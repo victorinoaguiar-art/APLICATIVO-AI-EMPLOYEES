@@ -305,5 +305,47 @@ describe('Marketplace & Billing Engine (P06)', () => {
     } finally {
       process.env.NODE_ENV = prevEnv;
     }
+
+    // 11. Test Multicaixa Reference Payment & Bank Transfer (Instruction + Proof + Reconciliation)
+    const refInv = await gateway.generateInvoice('tenant_ao_bank', 'PLAN_PRO', 200000, 'AOA', 'AO', 'REGIME_GERAL');
+    const refInstr = await gateway.createReferencePayment({
+      tenantId: 'tenant_ao_bank',
+      invoiceId: refInv.invoiceId
+    });
+    assert.strictEqual(refInstr.paymentMethod, 'MULTICAIXA_REFERENCE');
+    assert.strictEqual(refInstr.status, 'PENDING_PAYMENT');
+    assert.match(refInstr.referenceNumber, /^\d{9}$/);
+    assert.strictEqual(refInstr.amount, refInv.totalAmount);
+
+    const bankInstr = gateway.createBankTransferInstruction({
+      tenantId: 'tenant_ao_bank',
+      invoiceId: refInv.invoiceId
+    });
+    assert.strictEqual(bankInstr.paymentMethod, 'BANK_TRANSFER');
+    assert.strictEqual(bankInstr.status, 'AWAITING_TRANSFER_PROOF');
+    assert.ok(bankInstr.iban.length >= 10);
+
+    const { createHash } = await import('crypto');
+    const uniqueBankSuffix = `${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+    const receiptHash = createHash('sha256').update(`COMPROVATIVO_BAI_${uniqueBankSuffix}`).digest('hex');
+    const submittedProof = gateway.submitBankTransferProof(refInv.invoiceId, {
+      tenantId: 'tenant_ao_bank',
+      bankTransactionRef: `TRF-BAI-${uniqueBankSuffix}`,
+      amountPaid: refInv.totalAmount,
+      currency: 'AOA',
+      transferDate: new Date().toISOString(),
+      receiptHashSha256: receiptHash,
+      submittedBy: 'finance_client_01'
+    });
+    assert.strictEqual(submittedProof.status, 'PENDING_TREASURY_VERIFICATION');
+
+    const reconciled = gateway.reconcileBankTransfer(refInv.invoiceId, {
+      tenantId: 'tenant_ao_bank',
+      verifiedBy: 'treasury_admin_01',
+      bankStatementRef: `EXT-BAI-${uniqueBankSuffix}`,
+      approved: true
+    });
+    assert.strictEqual(reconciled.proof.status, 'APPROVED');
+    assert.strictEqual(reconciled.invoice.status, 'PAID');
   });
 });

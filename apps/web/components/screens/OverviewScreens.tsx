@@ -1,52 +1,54 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScreenLayout, COLORS, useIsDark } from '../ui/DesignSystem';
 import { useNavigation } from '../NavigationContext';
 import { CANONICAL_500_ROLES } from '@ai-employee/rolepack';
-import { Search } from 'lucide-react';
+import { translateRoleName, translateDepartment, translateRoleMission } from '../../lib/roleTranslations';
+import { apiClient } from '../../lib/apiClient';
+import { Search, MessageSquare, TrendingUp, ShieldCheck, Layers, Eye, Globe, ArrowRight } from 'lucide-react';
 
 const CANONICAL_44_AREAS = [
   { code: 'APP-01', name: 'Dashboard', cat: 'Início' },
-  { code: 'APP-02', name: 'Shell Global', cat: 'Início' },
+  { code: 'APP-02', name: 'Estrutura Global', cat: 'Início' },
   { code: 'ORG-01', name: 'Empresas', cat: 'Empresas' },
   { code: 'ORG-02', name: 'Detalhe da Empresa', cat: 'Empresas' },
   { code: 'ORG-03', name: 'Configuração Inicial', cat: 'Empresas' },
-  { code: 'WF-01', name: 'Meus AI Employees', cat: 'AI Employees' },
-  { code: 'WF-02', name: 'Catálogo de AI Employees', cat: 'AI Employees' },
-  { code: 'WF-03', name: 'Detalhe do AI Employee', cat: 'AI Employees' },
-  { code: 'WF-04', name: 'Equipas & Perfis', cat: 'AI Employees' },
-  { code: 'TASK-01', name: 'Conversas & Central de Trabalho', cat: 'Trabalho' },
+  { code: 'WF-01', name: 'Meus Funcionários de IA', cat: 'Funcionários de IA' },
+  { code: 'WF-02', name: 'Catálogo de Funcionários de IA', cat: 'Funcionários de IA' },
+  { code: 'WF-03', name: 'Detalhe do Funcionário de IA', cat: 'Funcionários de IA' },
+  { code: 'WF-04', name: 'Equipas e Perfis', cat: 'Funcionários de IA' },
+  { code: 'TASK-01', name: 'Conversas e Central de Trabalho', cat: 'Trabalho' },
   { code: 'TASK-02', name: 'Tarefas', cat: 'Trabalho' },
-  { code: 'TASK-03', name: 'Execução & Router Engine', cat: 'Trabalho' },
+  { code: 'TASK-03', name: 'Roteador de Execução e Modelos', cat: 'Trabalho' },
   { code: 'TASK-04', name: 'Verificação de Execução', cat: 'Trabalho' },
   { code: 'TASK-05', name: 'Comandos Remotos', cat: 'Trabalho' },
-  { code: 'TASK-06', name: 'Resultados & Aprovações', cat: 'Trabalho' },
+  { code: 'TASK-06', name: 'Resultados e Aprovações', cat: 'Trabalho' },
   { code: 'KNO-01', name: 'Biblioteca de Conhecimento', cat: 'Conhecimento' },
   { code: 'KNO-02', name: 'Adicionar Fonte de Conhecimento', cat: 'Conhecimento' },
   { code: 'KNO-03', name: 'Detalhe da Fonte de Conhecimento', cat: 'Conhecimento' },
   { code: 'KNO-04', name: 'Análise de Necessidade de Fonte', cat: 'Conhecimento' },
   { code: 'KNO-05', name: 'Conformidade de Conhecimento Autorizado', cat: 'Conhecimento' },
-  { code: 'KNO-06', name: 'Passaportes & Elegibilidade', cat: 'Conhecimento' },
+  { code: 'KNO-06', name: 'Passaportes e Elegibilidade', cat: 'Conhecimento' },
   { code: 'KNO-07', name: 'Monitorização Regulatória', cat: 'Conhecimento' },
   { code: 'KNO-08', name: 'Políticas da Empresa', cat: 'Conhecimento' },
-  { code: 'QUAL-01', name: 'Formação & Competências', cat: 'Qualidade' },
-  { code: 'QUAL-02', name: 'Fiabilidade & Medição de Erro', cat: 'Qualidade' },
+  { code: 'QUAL-01', name: 'Formação e Competências', cat: 'Qualidade' },
+  { code: 'QUAL-02', name: 'Fiabilidade e Medição de Erro', cat: 'Qualidade' },
   { code: 'QUAL-03', name: 'Revisão e Aceitação do Cliente', cat: 'Qualidade' },
   { code: 'QUAL-04', name: 'Certificação Profissional', cat: 'Qualidade' },
   { code: 'QUAL-05', name: 'Laboratório de Testes', cat: 'Qualidade' },
-  { code: 'QUAL-06', name: 'Piloto Enterprise', cat: 'Qualidade' },
+  { code: 'QUAL-06', name: 'Piloto Empresarial', cat: 'Qualidade' },
   { code: 'DOC-01', name: 'Estúdio de Documentos', cat: 'Documentos' },
-  { code: 'DOC-02', name: 'Branding & Papel Timbrado', cat: 'Documentos' },
+  { code: 'DOC-02', name: 'Marca e Papel Timbrado', cat: 'Documentos' },
   { code: 'COM-01', name: 'Comunicações Omnicanal', cat: 'Comunicações' },
   { code: 'COM-02', name: 'WhatsApp Business', cat: 'Comunicações' },
   { code: 'COM-03', name: 'Inteligência de Email', cat: 'Comunicações' },
   { code: 'COM-04', name: 'Redes Sociais', cat: 'Comunicações' },
-  { code: 'COM-05', name: 'Briefing Executivo Diário', cat: 'Comunicações' },
-  { code: 'COMMERCE-01', name: 'Plano & Subscrições', cat: 'Comercial' },
-  { code: 'COMMERCE-02', name: 'Facturação & Pagamentos', cat: 'Comercial' },
-  { code: 'COMMERCE-03', name: 'Expansão & Discovery', cat: 'Comercial' },
-  { code: 'INT-01', name: 'Integrações & Conectores', cat: 'Plataforma' },
-  { code: 'INT-02', name: 'Segurança & Permissões', cat: 'Plataforma' },
-  { code: 'INT-03', name: 'Segurança & Auditoria', cat: 'Plataforma' },
+  { code: 'COM-05', name: 'Resumo Executivo Diário', cat: 'Comunicações' },
+  { code: 'COMMERCE-01', name: 'Planos e Subscrições', cat: 'Comercial' },
+  { code: 'COMMERCE-02', name: 'Facturação e Pagamentos', cat: 'Comercial' },
+  { code: 'COMMERCE-03', name: 'Expansão e Descoberta', cat: 'Comercial' },
+  { code: 'INT-01', name: 'Integrações e Conectores', cat: 'Plataforma' },
+  { code: 'INT-02', name: 'Segurança e Permissões', cat: 'Plataforma' },
+  { code: 'INT-03', name: 'Segurança e Auditoria', cat: 'Plataforma' },
   { code: 'INT-04', name: 'Configurações', cat: 'Plataforma' },
   { code: 'INT-05', name: 'Catálogo de Prompts Mestres', cat: 'Plataforma' }
 ];
@@ -54,15 +56,43 @@ const CANONICAL_44_AREAS = [
 export const ExecutiveDashboardScreen: React.FC = () => {
   const [activeTab, setActiveTab] = useState('Resumo');
   const [employeeSearch, setEmployeeSearch] = useState('');
+  const [liveStats, setLiveStats] = useState<{ hired: number; tasks: number; approvals: number; knowledge: number } | null>(null);
   const isDark = useIsDark();
   const nav = useNavigation();
 
-  const filteredRoles = CANONICAL_500_ROLES.filter(r =>
-    !employeeSearch ||
-    r.display_name.toLowerCase().includes(employeeSearch.toLowerCase()) ||
-    r.department.toLowerCase().includes(employeeSearch.toLowerCase()) ||
-    r.role_key.toLowerCase().includes(employeeSearch.toLowerCase())
-  );
+  useEffect(() => {
+    if (!apiClient.getToken()) return;
+    let active = true;
+    Promise.all([
+      apiClient.listHiredEmployees().catch(() => ({ count: 0 })),
+      apiClient.listTasks().catch(() => ({ count: 0 })),
+      apiClient.listApprovals().catch(() => ({ count: 0 })),
+      apiClient.listKnowledgeSources().catch(() => ({ count: 0 }))
+    ]).then(([h, t, a, k]) => {
+      if (!active) return;
+      setLiveStats({
+        hired: Number(h.count || 0),
+        tasks: Number(t.count || 0),
+        approvals: Number(a.count || 0),
+        knowledge: Number(k.count || 0)
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const filteredRoles = CANONICAL_500_ROLES.filter(r => {
+    const q = employeeSearch.toLowerCase();
+    return (
+      !employeeSearch ||
+      translateRoleName(r.display_name).toLowerCase().includes(q) ||
+      translateDepartment(r.department).toLowerCase().includes(q) ||
+      r.display_name.toLowerCase().includes(q) ||
+      r.department.toLowerCase().includes(q) ||
+      r.role_key.toLowerCase().includes(q)
+    );
+  });
 
   const getBoxesForActiveTab = () => {
     switch (activeTab) {
@@ -70,7 +100,7 @@ export const ExecutiveDashboardScreen: React.FC = () => {
         return [
           {
             code: 'BOX-APP-01-WF',
-            title: 'Equipa Digital — Catálogo Integral dos 500 AI Employees',
+            title: 'Equipa Digital — Catálogo Integral dos 500 Funcionários de IA',
             tag: `${filteredRoles.length} Funções Disponíveis`,
             content: (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -79,7 +109,7 @@ export const ExecutiveDashboardScreen: React.FC = () => {
                     <Search size={15} color="#64748b" />
                     <input
                       type="text"
-                      placeholder="Pesquisar entre os 500 AI Employees por cargo, departamento ou sigla..."
+                      placeholder="Pesquisar entre os 500 Funcionários de IA por cargo, departamento ou sigla..."
                       value={employeeSearch}
                       onChange={e => setEmployeeSearch(e.target.value)}
                       style={{ background: 'transparent', border: 'none', outline: 'none', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem', width: '100%' }}
@@ -89,7 +119,7 @@ export const ExecutiveDashboardScreen: React.FC = () => {
                     onClick={() => nav?.setActiveTab('marketplace')}
                     style={{ padding: '8px 16px', borderRadius: '8px', background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', color: '#fff', fontWeight: 700, fontSize: '0.8rem', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap' }}
                   >
-                    Ver Marketplace Completo
+                    Ver Catálogo Completo
                   </button>
                 </div>
 
@@ -115,10 +145,10 @@ export const ExecutiveDashboardScreen: React.FC = () => {
                         <span style={{ fontSize: '0.68rem', fontWeight: 700, padding: '2px 6px', borderRadius: '4px', background: 'rgba(59, 130, 246, 0.2)', color: isDark ? '#60a5fa' : '#1d4ed8', fontFamily: 'monospace' }}>
                           {role.role_key}
                         </span>
-                        <span style={{ fontSize: '0.65rem', color: isDark ? '#94a3b8' : '#64748b', fontWeight: 600 }}>{role.department}</span>
+                        <span style={{ fontSize: '0.65rem', color: isDark ? '#94a3b8' : '#64748b', fontWeight: 600 }}>{translateDepartment(role.department)}</span>
                       </div>
-                      <div style={{ fontSize: '0.86rem', fontWeight: 700, color: isDark ? '#f8fafc' : '#0f172a' }}>{role.display_name}</div>
-                      <div style={{ fontSize: '0.72rem', color: isDark ? '#94a3b8' : '#64748b', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{role.mission}</div>
+                      <div style={{ fontSize: '0.86rem', fontWeight: 700, color: isDark ? '#f8fafc' : '#0f172a' }}>{translateRoleName(role.display_name)}</div>
+                      <div style={{ fontSize: '0.72rem', color: isDark ? '#94a3b8' : '#64748b', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{translateRoleMission(role)}</div>
                     </div>
                   ))}
                 </div>
@@ -159,7 +189,7 @@ export const ExecutiveDashboardScreen: React.FC = () => {
                         <span style={{ fontSize: '0.68rem', fontWeight: 700, padding: '2px 6px', borderRadius: '4px', background: 'rgba(59, 130, 246, 0.2)', color: isDark ? '#60a5fa' : '#1d4ed8', fontFamily: 'monospace' }}>
                           {area.code}
                         </span>
-                        <span style={{ fontSize: '0.65rem', fontWeight: 700, color: '#4ade80' }}>● ONLINE</span>
+                        <span style={{ fontSize: '0.65rem', fontWeight: 700, color: '#4ade80' }}>● LIGADO</span>
                       </div>
                       <div style={{ fontSize: '0.84rem', fontWeight: 700, color: isDark ? '#f8fafc' : '#0f172a' }}>{area.name}</div>
                       <div style={{ fontSize: '0.7rem', color: isDark ? '#94a3b8' : '#64748b' }}>Módulo: {area.cat}</div>
@@ -223,11 +253,11 @@ export const ExecutiveDashboardScreen: React.FC = () => {
                     <div style={{ fontWeight: 800, fontSize: '0.85rem', marginBottom: '8px' }}>Consumo por Provedor LLM</div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.8rem' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <span>Gemini 1.5 Pro (Tarefas Complexas)</span>
+                        <span>Gemini 2.5 Flash (Tarefas & Documentos Complexos)</span>
                         <strong style={{ color: '#60a5fa' }}>$94.20</strong>
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <span>Gemini 1.5 Flash (Classificação & Chat)</span>
+                        <span>Gemini 2.5 Flash (Classificação & Chat Rápido)</span>
                         <strong style={{ color: '#60a5fa' }}>$38.40</strong>
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -298,6 +328,89 @@ export const ExecutiveDashboardScreen: React.FC = () => {
       default:
         return [
           {
+            code: 'BOX-APP-01-GUIDE',
+            title: 'Guia Rápido — Como Trabalhar em 3 Passos',
+            tag: liveStats ? `${liveStats.hired} contratados · ${liveStats.tasks} tarefas` : 'Início Rápido',
+            content: (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
+                  {[
+                    { step: '1', title: 'Escolha ou contrate um Funcionário', desc: 'Explore as 500 funções com missão, entregáveis e KPIs reais.', cta: 'Abrir Catálogo', onClick: () => nav?.setActiveTab('marketplace'), color: '#38bdf8' },
+                    { step: '2', title: 'Atribua a tarefa em 1 clique', desc: 'Use Conversas com sugestões prontas, anexos (PDF/Excel/Word) ou Voz.', cta: 'Abrir Conversas', onClick: () => nav?.setActiveTab('work_center'), color: '#60a5fa' },
+                    { step: '3', title: 'Visualize, altere e imprima', desc: 'Reveja o documento integral em papel A4 timbrado antes de imprimir ou exportar.', cta: 'Ver Documentos', onClick: () => nav?.openDocumentStudioTab ? nav.openDocumentStudioTab('Pré-visualização') : nav?.setActiveTab('document_studio'), color: '#4ade80' }
+                  ].map(item => (
+                    <div
+                      key={item.step}
+                      style={{
+                        padding: '14px',
+                        borderRadius: '10px',
+                        background: isDark ? 'rgba(30, 41, 59, 0.55)' : '#f8fafc',
+                        border: isDark ? '1px solid rgba(148,163,184,0.18)' : '1px solid #cbd5e1',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '8px'
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <span style={{ width: '24px', height: '24px', borderRadius: '999px', background: `${item.color}22`, color: item.color, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.78rem' }}>{item.step}</span>
+                        <span style={{ fontWeight: 800, fontSize: '0.84rem' }}>{item.title}</span>
+                      </div>
+                      <div style={{ fontSize: '0.74rem', color: isDark ? '#94a3b8' : '#475569', lineHeight: 1.45 }}>{item.desc}</div>
+                      <button
+                        type="button"
+                        onClick={item.onClick}
+                        style={{ alignSelf: 'flex-start', marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '5px 10px', borderRadius: '7px', border: `1px solid ${item.color}55`, background: `${item.color}16`, color: item.color, fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }}
+                      >
+                        {item.cta} <ArrowRight size={12} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+
+                <div>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 800, marginBottom: '10px' }}>O que pretende fazer hoje?</div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
+                    {[
+                      { icon: MessageSquare, color: '#38bdf8', title: 'Conversar com Funcionário', desc: 'Tarefas prontas, anexos, voz e PDF', onClick: () => nav?.setActiveTab('work_center') },
+                      { icon: TrendingUp, color: '#4ade80', title: 'Estudo de Viabilidade (EVEF)', desc: 'VAL, TIR, Payback, DSCR e Excel', onClick: () => nav?.openDocumentStudioTab ? nav.openDocumentStudioTab('Viabilidade (EVEF)') : nav?.setActiveTab('document_studio') },
+                      { icon: ShieldCheck, color: '#fbbf24', title: 'Validar AGT & INSS', desc: 'INSS 3%+8%, IRT e SAF-T (AO) XML', onClick: () => nav?.openDocumentStudioTab ? nav.openDocumentStudioTab('Fiscal AGT & INSS') : nav?.setActiveTab('document_studio') },
+                      { icon: Layers, color: '#a78bfa', title: 'Engenharia, BOQ & CAD', desc: 'DXF/IFC, CPU/BDI, Gantt e Curva S', onClick: () => nav?.openDocumentStudioTab ? nav.openDocumentStudioTab('Engenharia & BOQ') : nav?.setActiveTab('document_studio') },
+                      { icon: Eye, color: '#60a5fa', title: 'Visualizar & Imprimir', desc: 'Folha A4 timbrada, PDF real e v2+', onClick: () => nav?.openDocumentStudioTab ? nav.openDocumentStudioTab('Pré-visualização') : nav?.setActiveTab('document_studio') },
+                      { icon: Globe, color: '#34d399', title: 'Monitor AGT / INSS / Leis', desc: 'Fontes públicas indexadas em KNO-01', onClick: () => nav?.openKnowledgeTab ? nav.openKnowledgeTab('Fontes') : nav?.setActiveTab('knowledge_center') }
+                    ].map(sc => {
+                      const Icon = sc.icon;
+                      return (
+                        <button
+                          key={sc.title}
+                          type="button"
+                          onClick={sc.onClick}
+                          style={{
+                            textAlign: 'left',
+                            padding: '12px',
+                            borderRadius: '10px',
+                            background: isDark ? 'rgba(15, 23, 42, 0.72)' : '#ffffff',
+                            border: isDark ? '1px solid rgba(148,163,184,0.18)' : '1px solid #cbd5e1',
+                            color: isDark ? '#f8fafc' : '#0f172a',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'flex-start',
+                            gap: '10px'
+                          }}
+                        >
+                          <Icon size={18} color={sc.color} style={{ flexShrink: 0, marginTop: '2px' }} />
+                          <div>
+                            <div style={{ fontSize: '0.8rem', fontWeight: 800 }}>{sc.title}</div>
+                            <div style={{ fontSize: '0.7rem', color: isDark ? '#94a3b8' : '#64748b', marginTop: '2px' }}>{sc.desc}</div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )
+          },
+          {
             code: 'BOX-APP-01-01',
             title: 'Mapa de Cobertura das Áreas Operacionais',
             tag: '44 Áreas de Negócio',
@@ -306,7 +419,7 @@ export const ExecutiveDashboardScreen: React.FC = () => {
                 <div style={{ fontSize: '0.82rem', color: isDark ? '#cbd5e1' : '#475569' }}>
                   Todas as 44 áreas operacionais da plataforma estão activas e integradas:
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', maxHeight: '340px', overflowY: 'auto', paddingRight: '4px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', maxHeight: '260px', overflowY: 'auto', paddingRight: '4px' }}>
                   {CANONICAL_44_AREAS.map((area, idx) => (
                     <div
                       key={idx}
@@ -339,7 +452,7 @@ export const ExecutiveDashboardScreen: React.FC = () => {
           },
           {
             code: 'BOX-APP-01-02',
-            title: 'Resumo da Equipa Digital (500 AI Employees)',
+            title: 'Resumo da Equipa Digital (500 Funcionários de IA)',
             tag: '500 Funções Disponíveis',
             content: (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -364,9 +477,9 @@ export const ExecutiveDashboardScreen: React.FC = () => {
                       }}
                       title="Ver no Catálogo"
                     >
-                      <div style={{ fontSize: '0.68rem', fontWeight: 700, color: isDark ? '#60a5fa' : '#1d4ed8' }}>{role.department}</div>
-                      <div style={{ fontSize: '0.85rem', fontWeight: 700, color: isDark ? '#f8fafc' : '#0f172a' }}>{role.display_name}</div>
-                      <div style={{ fontSize: '0.72rem', color: isDark ? '#94a3b8' : '#64748b', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{role.mission}</div>
+                      <div style={{ fontSize: '0.68rem', fontWeight: 700, color: isDark ? '#60a5fa' : '#1d4ed8' }}>{translateDepartment(role.department)}</div>
+                      <div style={{ fontSize: '0.85rem', fontWeight: 700, color: isDark ? '#f8fafc' : '#0f172a' }}>{translateRoleName(role.display_name)}</div>
+                      <div style={{ fontSize: '0.72rem', color: isDark ? '#94a3b8' : '#64748b', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{translateRoleMission(role)}</div>
                     </div>
                   ))}
                 </div>
@@ -385,14 +498,14 @@ export const ExecutiveDashboardScreen: React.FC = () => {
       breadcrumbs={['Início', 'Dashboard']}
       buttons={[
         { label: 'Novo Pedido', primary: true, onClick: () => nav?.openModal('command') },
-        { label: 'Contratar AI Employee', onClick: () => nav?.setActiveTab('marketplace') },
+        { label: 'Contratar Funcionário', onClick: () => nav?.setActiveTab('marketplace') },
         { label: 'Adicionar Conhecimento', onClick: () => nav?.setActiveTab('add_knowledge_wizard') },
         { label: 'Ver Aprovações', onClick: () => nav?.setActiveTab('approvals_center') },
-        { label: 'Gerar Briefing', onClick: () => nav?.setActiveTab('daily_briefing') }
+        { label: 'Gerar Resumo', onClick: () => nav?.setActiveTab('daily_briefing') }
       ]}
       kpis={[
-        { label: 'AI Employees activos', value: '500 / 500', change: 'Catálogo Integral', statusColor: COLORS.sucesso },
-        { label: 'Áreas de Negócio', value: '48 / 48', change: '100% Operacional', statusColor: COLORS.sucesso },
+        { label: 'Funcionários de IA activos', value: '500 / 500', change: 'Catálogo Integral', statusColor: COLORS.sucesso },
+        { label: 'Áreas de Negócio', value: '44 / 44', change: '100% Operacional', statusColor: COLORS.sucesso },
         { label: 'Tarefas em fila', value: '142', change: '98% taxa sucesso', statusColor: COLORS.operacao },
         { label: 'Alertas críticos', value: '0', change: 'Zero bloqueios', statusColor: COLORS.sucesso }
       ]}
@@ -402,8 +515,8 @@ export const ExecutiveDashboardScreen: React.FC = () => {
       boxes={getBoxesForActiveTab()}
       promptsBase={['MPR-001', 'MPR-002', 'MPR-031', 'MPR-033']}
       inventoryButtons={['01 Novo Pedido', '02 Contratar AI Employee', '03 Adicionar Conhecimento', '04 Ver Aprovações', '05 Gerar Briefing']}
-      inventoryKpis={['01 Employees activos', '02 Tarefas hoje', '03 Aguardam aprovação', '04 Alertas críticos']}
-      inventoryTabs={['01 Resumo', '02 Workforce', '03 Operações', '04 Custos', '05 Riscos']}
+      inventoryKpis={['01 Funcionários activos', '02 Tarefas hoje', '03 Aguardam aprovação', '04 Alertas críticos']}
+      inventoryTabs={['01 Resumo', '02 Força de Trabalho', '03 Operações', '04 Custos', '05 Riscos']}
     />
   );
 };
@@ -426,8 +539,8 @@ export const GlobalShellScreen: React.FC = () => {
                 {[
                   { keys: 'Ctrl + K', label: 'Pesquisa Global & Comandos' },
                   { keys: 'Ctrl + N', label: 'Novo Pedido / Tarefa' },
-                  { keys: 'Ctrl + B', label: 'Briefing Executivo do Dia' },
-                  { keys: 'Ctrl + E', label: 'Catálogo de AI Employees' },
+                  { keys: 'Ctrl + B', label: 'Resumo Executivo do Dia' },
+                  { keys: 'Ctrl + E', label: 'Catálogo de Funcionários de IA' },
                   { keys: 'Ctrl + A', label: 'Centro de Aprovações HITL' },
                   { keys: 'Esc', label: 'Fechar Modal ou Painel' }
                 ].map((s, idx) => (
@@ -451,9 +564,9 @@ export const GlobalShellScreen: React.FC = () => {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
                 {[
                   { code: 'TASK-01', name: 'Conversas & Central de Trabalho', cat: 'Trabalho' },
-                  { code: 'WF-01', name: 'Centro de Comando da Workforce', cat: 'AI Employees' },
-                  { code: 'COM-02', name: 'WhatsApp Business Operations', cat: 'Comunicações' },
-                  { code: 'KNO-02', name: 'Wizard Adicionar Conhecimento', cat: 'Conhecimento' }
+                  { code: 'WF-01', name: 'Centro de Comando da Força de Trabalho', cat: 'Funcionários de IA' },
+                  { code: 'COM-02', name: 'Operações WhatsApp Business', cat: 'Comunicações' },
+                  { code: 'KNO-02', name: 'Assistente Adicionar Conhecimento', cat: 'Conhecimento' }
                 ].map((f, idx) => (
                   <div key={idx} onClick={() => nav?.navigateToArea(f.code)} style={{ padding: '12px', borderRadius: '8px', background: isDark ? 'rgba(30, 41, 59, 0.5)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e2e8f0', cursor: 'pointer' }}>
                     <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#2563eb' }}>{f.cat}</div>
@@ -501,7 +614,7 @@ export const GlobalShellScreen: React.FC = () => {
         { label: 'Ajuda', onClick: () => nav?.openModal('help') }
       ]}
       kpis={[
-        { label: 'Empresa actual', value: 'MARVINE, LDA', change: 'Empresa Principal', statusColor: COLORS.operacao },
+        { label: 'Empresa actual', value: 'Empresa Activa', change: 'Empresa Principal', statusColor: COLORS.operacao },
         { label: 'Ambiente', value: 'PRIVADO', change: 'Activo', statusColor: COLORS.sucesso },
         { label: 'Modo de Operação', value: 'PRODUÇÃO', change: 'Execução Directa', statusColor: COLORS.sucesso },
         { label: 'Estado da plataforma', value: 'SAUDÁVEL', change: '99.9% Uptime', statusColor: COLORS.sucesso }

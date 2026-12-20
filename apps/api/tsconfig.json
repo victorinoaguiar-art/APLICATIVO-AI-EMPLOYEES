@@ -11,7 +11,8 @@
     { "path": "../../packages/approvals" },
     { "path": "../../packages/tool-sdk" },
     { "path": "../../packages/policies" },
-    { "path": "../../packages/marketplace-billing" }
+    { "path": "../../packages/marketplace-billing" },
+    { "path": "../../packages/evaluation-sdk" }
   ],
   "include": ["src/**/*"]
 }

@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScreenLayout, COLORS, useIsDark } from '../ui/DesignSystem';
 import { useNavigation } from '../NavigationContext';
+import { useToast } from '../ui/ToastContext';
+import { apiClient, ApiCompanyRecord } from '../../lib/apiClient';
 import { Building, X, ShieldCheck, Search, ChevronRight, UserCheck } from 'lucide-react';
 
 interface CompanyItem {
@@ -22,13 +24,31 @@ export const CompaniesTenantsScreen: React.FC = () => {
   const [filterText, setFilterText] = useState('');
   const nav = useNavigation();
   
-  // Real interactive state for companies
-  const [companies, setCompanies] = useState<CompanyItem[]>([
-    { id: 'ORG-001', name: 'MARVINE, LDA', nif: '541800912', sector: 'Tecnologia & Consultoria', status: 'Activa', employees: 18, readiness: '100%' },
-    { id: 'ORG-002', name: 'MINSA — Ministério da Saúde', nif: '500129384', sector: 'Saúde Pública', status: 'Activa', employees: 42, readiness: '100%' },
-    { id: 'ORG-003', name: 'BANCO COMERCIAL ANGOLANO', nif: '540192831', sector: 'Banca & Serviços Financeiros', status: 'Em configuração', employees: 6, readiness: '85%' },
-    { id: 'ORG-004', name: 'SONANGOL DISTRIBUIÇÃO LDA', nif: '541092833', sector: 'Energia & Petróleo', status: 'Activa', employees: 24, readiness: '100%' }
-  ]);
+  // Real API-backed state for companies
+  const [companies, setCompanies] = useState<CompanyItem[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    if (!apiClient.getToken()) return;
+    apiClient.listCompanies()
+      .then(resp => {
+        if (!active) return;
+        const mapped: CompanyItem[] = (resp.companies || []).map((c: ApiCompanyRecord, idx: number) => ({
+          id: String(c.companyId || c.id || `CMP-${idx + 1}`),
+          name: String(c.identification?.tradeName || c.identification?.legalName || c.companyId || 'Empresa'),
+          nif: String(c.identification?.nif || '—'),
+          sector: String((c as Record<string, Record<string, unknown>>).activity?.sector || 'Serviços'),
+          status: String(c.lifecycleState || 'Activa'),
+          employees: 0,
+          readiness: '100%'
+        }));
+        setCompanies(mapped);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleExportCompanies = () => {
     const header = ['ID,Nome,NIF,Sector,Estado,Employees,Prontidão'];
@@ -67,21 +87,43 @@ export const CompaniesTenantsScreen: React.FC = () => {
   const isDark = useIsDark();
 
   const handleUseMyData = () => {
-    setAdminName('Victorino Aguiar');
-    setAdminEmail('victorino.aguiar@marvine.co.ao');
+    setAdminName('Administrador');
+    setAdminEmail('admin@empresa.ao');
   };
 
-  const handleCreateCompany = (e: React.FormEvent) => {
+  const handleCreateCompany = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!legalName.trim()) return;
 
+    const generatedNif = nif || `540${Math.floor(100000 + Math.random() * 900000)}`;
+    let createdId = `ORG-00${companies.length + 1}`;
+    try {
+      const apiCreated = await apiClient.createCompany({
+        identification: {
+          legalName: legalName.trim(),
+          tradeName: tradeName.trim() || legalName.trim(),
+          nif: generatedNif,
+          legalForm,
+          registrationNumber: `AO-${Date.now()}`
+        },
+        location: { country, province, city: province, address: province },
+        activity: { sector, cnae: '6201', companySize: 'PME' },
+        contacts: { mainEmail: companyEmail || 'admin@empresa.ao', mainPhone: companyPhone || '+244900000000' },
+        principalResponsible: { name: adminName || 'Administrador', email: adminEmail || 'admin@empresa.ao', role: 'ADMIN' },
+        operationalConfig: { currency: 'AOA', timezone: 'Africa/Luanda', language: 'pt-AO', fiscalRegime: 'REGIME_GERAL' }
+      });
+      createdId = String(apiCreated.companyId || apiCreated.id || createdId);
+    } catch {
+      // Offline / unauthenticated fallback keeps item in local session state
+    }
+
     const newCompany = {
-      id: `ORG-00${companies.length + 1}`,
+      id: createdId,
       name: legalName.toUpperCase(),
-      nif: nif || `540${Math.floor(100000 + Math.random() * 900000)}`,
-      sector: sector,
+      nif: generatedNif,
+      sector,
       status: 'Activa',
-      employees: 1,
+      employees: 0,
       readiness: '100%'
     };
 
@@ -142,7 +184,7 @@ export const CompaniesTenantsScreen: React.FC = () => {
                     <input
                       type="text"
                       required
-                      placeholder="Ex: MARVINE TECNOLOGIAS LDA"
+                      placeholder="Ex: Empresa Cliente Lda"
                       value={legalName}
                       onChange={e => setLegalName(e.target.value)}
                       style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? 'rgba(30, 41, 59, 0.8)' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', outline: 'none', fontSize: '0.83rem' }}
@@ -153,7 +195,7 @@ export const CompaniesTenantsScreen: React.FC = () => {
                     <label style={{ fontSize: '0.78rem', fontWeight: 700, color: isDark ? '#cbd5e1' : '#475569', marginBottom: '4px', display: 'block' }}>Nome Comercial</label>
                     <input
                       type="text"
-                      placeholder="Ex: Marvine Tech"
+                      placeholder="Ex: Empresa Demo"
                       value={tradeName}
                       onChange={e => setTradeName(e.target.value)}
                       style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? 'rgba(30, 41, 59, 0.8)' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', outline: 'none', fontSize: '0.83rem' }}
@@ -359,7 +401,7 @@ export const CompaniesTenantsScreen: React.FC = () => {
                 </div>
 
                 <div style={{ fontSize: '0.75rem', padding: '10px 14px', borderRadius: '8px', background: isDark ? 'rgba(34, 197, 94, 0.15)' : '#dcfce7', color: isDark ? '#4ade80' : '#15803d', border: '1px solid rgba(34, 197, 94, 0.3)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <ShieldCheck size={16} /> O ambiente privado da empresa será criado com isolamento de dados e suporte total aos 500 AI Employees.
+                  <ShieldCheck size={16} /> O ambiente privado da empresa será criado com isolamento de dados e suporte total aos 500 Funcionários de IA.
                 </div>
               </div>
             )}
@@ -449,7 +491,7 @@ export const CompaniesTenantsScreen: React.FC = () => {
       <ScreenLayout
         moduleCode="ADMIN-01"
         title="Empresas"
-        subtitle="Gerir empresas, utilizadores, AI Employees, integrações e estado operacional."
+        subtitle="Gerir empresas, utilizadores, Funcionários de IA, integrações e estado operacional."
         breadcrumbs={['Empresas']}
         buttons={[
           { label: 'Criar Empresa', primary: true, onClick: () => { setWizardStep(1); setShowModal(true); } },
@@ -461,7 +503,7 @@ export const CompaniesTenantsScreen: React.FC = () => {
         kpis={[
           { label: 'Empresas activas', value: companies.filter(c => c.status === 'Activa').length, change: '100% isolamento', statusColor: COLORS.sucesso },
           { label: 'Em configuração', value: companies.filter(c => c.status === 'Em configuração').length, change: 'Em onboarding', statusColor: COLORS.operacao },
-          { label: 'Employees contratados', value: '90 / 500', change: 'Nas empresas', statusColor: COLORS.ia },
+          { label: 'Funcionários contratados', value: '90 / 500', change: 'Nas empresas', statusColor: COLORS.ia },
           { label: 'Estado do sistema', value: 'SAUDÁVEL', change: 'Zero bloqueios', statusColor: COLORS.sucesso }
         ]}
         tabs={['Todas', 'Activas', 'Configuração', 'Suspensas']}
@@ -470,7 +512,7 @@ export const CompaniesTenantsScreen: React.FC = () => {
         boxes={getBoxesForCompanies(activeTab, isDark, filteredCompanies, filterText, setFilterText, nav)}
         promptsBase={['MPR-003', 'MPR-004']}
         inventoryButtons={['01 Criar Empresa', '02 Importar Empresa', '03 Abrir Empresa', '04 Configurar', '05 Exportar']}
-        inventoryKpis={['01 Empresas activas', '02 Em configuração', '03 Employees contratados', '04 Estado do sistema']}
+        inventoryKpis={['01 Empresas activas', '02 Em configuração', '03 Funcionários contratados', '04 Estado do sistema']}
         inventoryTabs={['01 Todas', '02 Activas', '03 Configuração', '04 Suspensas']}
       />
     </div>
@@ -488,12 +530,12 @@ function getBoxesForCompanies(
   if (activeTab === 'Configuração') {
     const configItems = [
       { id: 'ORG-003', name: 'BANCO COMERCIAL ANGOLANO', nif: '540192831', step: 'Passo 3: Conexão ERP & Core Bancário', progress: '85%', pending: 'Falta autorização de chave API do Core Bancário' },
-      { id: 'ORG-005', name: 'LOGÍSTICA TRANS-ANGOLA LDA', nif: '541298410', step: 'Passo 2: Atribuição de 8 AI Employees', progress: '50%', pending: 'Aprovação de limites de crédito pela administração' }
+      { id: 'ORG-005', name: 'LOGÍSTICA TRANS-ANGOLA LDA', nif: '541298410', step: 'Passo 2: Atribuição de 8 Funcionários de IA', progress: '50%', pending: 'Aprovação de limites de crédito pela administração' }
     ];
     return [
       {
         code: 'BOX-ORG-CFG-01',
-        title: 'Empresas em Fase de Onboarding & Provisionamento',
+        title: 'Empresas em Fase de Integração e Configuração',
         tag: `${configItems.length} Em Configuração`,
         content: (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -541,7 +583,7 @@ function getBoxesForCompanies(
   return [
     {
       code: 'BOX-ORG-01-01',
-      title: activeTab === 'Activas' ? 'Empresas Activas com Workforce Operacional' : 'Lista Geral de Empresas Registadas no Sistema',
+      title: activeTab === 'Activas' ? 'Empresas Activas com Equipa Digital Operacional' : 'Lista Geral de Empresas Registadas no Sistema',
       tag: `${filteredCompanies.length} Empresas`,
       content: (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -566,7 +608,7 @@ function getBoxesForCompanies(
                   <th style={{ padding: '10px' }}>NIF</th>
                   <th style={{ padding: '10px' }}>SECTOR DE ACTIVIDADE</th>
                   <th style={{ padding: '10px' }}>ESTADO</th>
-                  <th style={{ padding: '10px' }}>EMPLOYEES</th>
+                  <th style={{ padding: '10px' }}>FUNCIONÁRIOS</th>
                   <th style={{ padding: '10px' }}>PRONTIDÃO</th>
                 </tr>
               </thead>
@@ -586,7 +628,7 @@ function getBoxesForCompanies(
                         {comp.status}
                       </span>
                     </td>
-                    <td style={{ padding: '12px 10px', fontWeight: 700 }}>{comp.employees} AI Employees</td>
+                    <td style={{ padding: '12px 10px', fontWeight: 700 }}>{comp.employees} Funcionários de IA</td>
                     <td style={{ padding: '12px 10px', color: '#4ade80', fontWeight: 800 }}>{comp.readiness}</td>
                   </tr>
                 ))}
@@ -607,44 +649,44 @@ export const CompanyDetail360Screen: React.FC = () => {
   return (
     <ScreenLayout
       moduleCode="ADMIN-01"
-      title="Detalhe da Empresa — MARVINE, LDA"
-      subtitle="Visão 360 da organização: dados legais, colaboradores, AI Employees, consumo e configurações."
+      title="Detalhe da Empresa — Empresa Activa"
+      subtitle="Visão 360 da organização: dados legais, colaboradores, Funcionários de IA, consumo e configurações."
       breadcrumbs={['Empresas', 'Detalhe da Empresa']}
       buttons={[
         { label: 'Editar Empresa', primary: true, onClick: () => nav?.setActiveTab('company_provisioning') },
-        { label: 'Adicionar AI Employee', onClick: () => nav?.setActiveTab('marketplace') },
+        { label: 'Adicionar Funcionário de IA', onClick: () => nav?.setActiveTab('marketplace') },
         { label: 'Convidar Utilizador', onClick: () => nav?.setActiveTab('security_permissions') },
         { label: 'Ver Facturação', onClick: () => nav?.setActiveTab('billing_payments') },
-        { label: 'Exportar Audit Pack', onClick: () => {
-          const content = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ empresa: "MARVINE, LDA", nif: "541800912", status: "ACTIVO", data: new Date().toISOString() }, null, 2));
+        { label: 'Exportar Pacote de Auditoria', onClick: () => {
+          const content = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ empresa: "Empresa Activa", nif: "541800912", status: "ACTIVO", data: new Date().toISOString() }, null, 2));
           const dl = document.createElement('a');
           dl.setAttribute('href', content);
-          dl.setAttribute('download', 'audit_pack_marvine.json');
+          dl.setAttribute('download', 'audit_pack_empresa.json');
           document.body.appendChild(dl);
           dl.click();
           document.body.removeChild(dl);
         }}
       ]}
       kpis={[
-        { label: 'Empresa', value: 'MARVINE, LDA', change: 'NIF 541800912', statusColor: COLORS.operacao },
-        { label: 'AI Employees', value: '18 contratados', change: '4 áreas', statusColor: COLORS.ia },
+        { label: 'Empresa', value: 'Empresa Activa', change: 'NIF 541800912', statusColor: COLORS.operacao },
+        { label: 'Funcionários de IA', value: '18 contratados', change: '4 áreas', statusColor: COLORS.ia },
         { label: 'Utilizadores', value: '12 humanos', change: 'Activos', statusColor: COLORS.sucesso },
         { label: 'Plano SaaS', value: 'ENTERPRISE 50', change: 'Facturação mensal', statusColor: COLORS.sucesso }
       ]}
-      tabs={['Resumo 360', 'AI Employees', 'Utilizadores', 'Conhecimento', 'Integrações', 'Facturação']}
+      tabs={['Resumo 360', 'Funcionários de IA', 'Utilizadores', 'Conhecimento', 'Integrações', 'Facturação']}
       activeTab={activeTab}
       onSelectTab={setActiveTab}
       boxes={getBoxesForCompanyDetail(activeTab, isDark, nav)}
       promptsBase={['MPR-003', 'MPR-004', 'MPR-005']}
-      inventoryButtons={['01 Editar Empresa', '02 Adicionar AI Employee', '03 Convidar Utilizador', '04 Ver Facturação', '05 Exportar Audit Pack']}
-      inventoryKpis={['01 Empresa', '02 AI Employees', '03 Utilizadores', '04 Plano SaaS']}
-      inventoryTabs={['01 Resumo 360', '02 AI Employees', '03 Utilizadores', '04 Conhecimento', '05 Integrações', '06 Facturação']}
+      inventoryButtons={['01 Editar Empresa', '02 Adicionar Funcionário de IA', '03 Convidar Utilizador', '04 Ver Facturação', '05 Exportar Pacote de Auditoria']}
+      inventoryKpis={['01 Empresa', '02 Funcionários de IA', '03 Utilizadores', '04 Plano SaaS']}
+      inventoryTabs={['01 Resumo 360', '02 Funcionários de IA', '03 Utilizadores', '04 Conhecimento', '05 Integrações', '06 Facturação']}
     />
   );
 };
 
 function getBoxesForCompanyDetail(activeTab: string, isDark: boolean, nav: ReturnType<typeof useNavigation>) {
-  if (activeTab === 'AI Employees') {
+  if (activeTab === 'Funcionários de IA') {
     const employees = [
       { key: 'FIN-01', name: 'Contabilista Sénior PGC', dept: 'Finanças', status: 'Activo', tasksToday: 14, efficiency: '99.8%' },
       { key: 'TAX-01', name: 'Perito Fiscal & IVA', dept: 'Fiscalidade', status: 'Activo', tasksToday: 8, efficiency: '100%' },
@@ -655,7 +697,7 @@ function getBoxesForCompanyDetail(activeTab: string, isDark: boolean, nav: Retur
     return [
       {
         code: 'BOX-ORG-EMP-01',
-        title: 'Workforce Digital Activa na Empresa (18 AI Employees)',
+        title: 'Equipa Digital Activa na Empresa (18 Funcionários de IA)',
         tag: '18 Contratados',
         content: (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -672,7 +714,7 @@ function getBoxesForCompanyDetail(activeTab: string, isDark: boolean, nav: Retur
               ))}
             </div>
             <button onClick={() => nav?.setActiveTab('marketplace')} style={{ alignSelf: 'flex-start', padding: '8px 18px', borderRadius: '8px', background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', color: '#fff', fontWeight: 700, border: 'none', cursor: 'pointer', fontSize: '0.8rem' }}>
-              + Contratar Mais AI Employees do Catálogo (500 Roles)
+              + Contratar Mais Funcionários de IA do Catálogo (500 Funções)
             </button>
           </div>
         )
@@ -682,9 +724,9 @@ function getBoxesForCompanyDetail(activeTab: string, isDark: boolean, nav: Retur
 
   if (activeTab === 'Utilizadores') {
     const users = [
-      { name: 'Victorino Aguiar', email: 'victorino.aguiar@marvine.co.ao', role: 'Administrador Geral', access: 'Total (Super Admin)', status: 'Activo' },
-      { name: 'Marta Silva', email: 'marta.silva@marvine.co.ao', role: 'Directora Financeira', access: 'Aprovações & Financeiro', status: 'Activo' },
-      { name: 'João Costa', email: 'joao.costa@marvine.co.ao', role: 'Gestor de Operações', access: 'Tarefas & Workforce', status: 'Activo' }
+      { name: 'Administrador', email: 'admin@empresa.ao', role: 'Administrador Geral', access: 'Total (Super Admin)', status: 'Activo' },
+      { name: 'Marta Silva', email: 'marta.silva@empresa.ao', role: 'Directora Financeira', access: 'Aprovações & Financeiro', status: 'Activo' },
+      { name: 'João Costa', email: 'joao.costa@empresa.ao', role: 'Gestor de Operações', access: 'Tarefas & Força de Trabalho', status: 'Activo' }
     ];
     return [
       {
@@ -723,7 +765,7 @@ function getBoxesForCompanyDetail(activeTab: string, isDark: boolean, nav: Retur
 
   if (activeTab === 'Conhecimento') {
     const docs = [
-      { title: 'Manual de Procedimentos Financeiros Marvine 2026', scope: 'Privado', verified: true },
+      { title: 'Manual de Procedimentos Financeiros da Empresa 2026', scope: 'Privado', verified: true },
       { title: 'Tabela de Preços & Condições Comerciais Internas', scope: 'Comercial', verified: true },
       { title: 'Política de Viagens & Despesas Reembolsáveis', scope: 'Geral', verified: true }
     ];
@@ -790,7 +832,7 @@ function getBoxesForCompanyDetail(activeTab: string, isDark: boolean, nav: Retur
               <div style={{ padding: '14px', borderRadius: '10px', background: isDark ? 'rgba(30, 41, 59, 0.5)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e2e8f0' }}>
                 <div style={{ fontSize: '0.74rem', color: '#64748b' }}>PLANO ACTUAL</div>
                 <div style={{ fontWeight: 800, fontSize: '1.05rem', color: isDark ? '#60a5fa' : '#1d4ed8' }}>ENTERPRISE 50</div>
-                <div style={{ fontSize: '0.74rem', color: '#4ade80', marginTop: '2px' }}>Até 50 AI Employees</div>
+                <div style={{ fontSize: '0.74rem', color: '#4ade80', marginTop: '2px' }}>Até 50 Funcionários de IA</div>
               </div>
               <div style={{ padding: '14px', borderRadius: '10px', background: isDark ? 'rgba(30, 41, 59, 0.5)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e2e8f0' }}>
                 <div style={{ fontSize: '0.74rem', color: '#64748b' }}>VALOR MENSAL</div>
@@ -818,7 +860,7 @@ function getBoxesForCompanyDetail(activeTab: string, isDark: boolean, nav: Retur
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
             <div style={{ padding: '12px', borderRadius: '8px', background: isDark ? 'rgba(30, 41, 59, 0.5)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e2e8f0' }}>
               <div style={{ fontSize: '0.72rem', color: '#64748b' }}>RAZÃO SOCIAL</div>
-              <div style={{ fontWeight: 800, fontSize: '0.88rem', marginTop: '2px' }}>MARVINE, LDA</div>
+              <div style={{ fontWeight: 800, fontSize: '0.88rem', marginTop: '2px' }}>Empresa Activa</div>
             </div>
             <div style={{ padding: '12px', borderRadius: '8px', background: isDark ? 'rgba(30, 41, 59, 0.5)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e2e8f0' }}>
               <div style={{ fontSize: '0.72rem', color: '#64748b' }}>NIF</div>
@@ -836,7 +878,7 @@ function getBoxesForCompanyDetail(activeTab: string, isDark: boolean, nav: Retur
           <div style={{ padding: '14px', borderRadius: '10px', background: isDark ? 'rgba(34, 197, 94, 0.08)' : '#f0fdf4', border: '1px solid rgba(34, 197, 94, 0.25)', display: 'flex', alignItems: 'center', gap: '10px' }}>
             <ShieldCheck size={20} color="#22c55e" />
             <div style={{ fontSize: '0.82rem', color: isDark ? '#f8fafc' : '#14532d' }}>
-              <strong>Isolamento Multi-Tenant Activo:</strong> As operações, documentos e tarefas de MARVINE, LDA encontram-se isoladas criptograficamente e protegidas contra acesso cruzado.
+              <strong>Isolamento Multi-Tenant Activo:</strong> As operações, documentos e tarefas de Empresa Activa encontram-se isoladas criptograficamente e protegidas contra acesso cruzado.
             </div>
           </div>
         </div>
@@ -849,15 +891,34 @@ export const ProvisioningWizardScreen: React.FC = () => {
   const [activeTab, setActiveTab] = useState('Passo 1 — Empresa');
   const nav = useNavigation();
   const isDark = useIsDark();
+  const { notify } = useToast();
 
-  const stepTabs = ['Passo 1 — Empresa', 'Passo 2 — Admin', 'Passo 3 — Employees', 'Passo 4 — Activação'];
+  const stepTabs = ['Passo 1 — Empresa', 'Passo 2 — Admin', 'Passo 3 — Funcionários', 'Passo 4 — Activação'];
 
-  const handleNext = () => {
+  const handleNext = async () => {
     const idx = stepTabs.indexOf(activeTab);
     if (idx < stepTabs.length - 1) {
       setActiveTab(stepTabs[idx + 1]);
     } else {
-      alert('Configuração concluída com sucesso! Empresa activada e pronta para produção.');
+      try {
+        await apiClient.createCompany({
+          identification: {
+            legalName: 'Nova Empresa Configurada Lda',
+            tradeName: 'Nova Empresa',
+            nif: `540${Date.now().toString().slice(-7)}`,
+            legalForm: 'Lda',
+            registrationNumber: `AO-${Date.now()}`
+          },
+          location: { country: 'Angola', province: 'Luanda', city: 'Luanda', address: 'Luanda' },
+          activity: { sector: 'Serviços Empresariais', cnae: '6201', companySize: 'PME' },
+          contacts: { mainEmail: 'admin@empresa.ao', mainPhone: '+244900000000' },
+          principalResponsible: { name: 'Administrador', email: 'admin@empresa.ao', role: 'ADMIN' },
+          operationalConfig: { currency: 'AOA', timezone: 'Africa/Luanda', language: 'pt-AO', fiscalRegime: 'REGIME_GERAL' }
+        });
+        notify({ title: 'Empresa activada na API', description: 'Registo persistido na base de dados.', variant: 'success' });
+      } catch (err) {
+        notify({ title: 'Configuração guardada localmente', description: err instanceof Error ? err.message : 'Inicie sessão SSO para persistir na API.', variant: 'warning' });
+      }
       nav?.setActiveTab('companies');
     }
   };
@@ -872,13 +933,13 @@ export const ProvisioningWizardScreen: React.FC = () => {
   return (
     <ScreenLayout
       moduleCode="ADMIN-01"
-      title="Configuração Inicial da Empresa (Provisioning Wizard)"
-      subtitle="Wizard de integração: empresa, utilizador admin, associar AI Employees e ativar canais operacionais."
+      title="Configuração Inicial da Empresa (Assistente)"
+      subtitle="Assistente de integração: empresa, utilizador administrador, associar Funcionários de IA e activar canais operacionais."
       breadcrumbs={['Empresas', 'Configuração Inicial']}
       buttons={[
-        { label: activeTab === 'Passo 4 — Activação' ? 'Concluir & Activar Empresa' : 'Seguinte', primary: true, onClick: handleNext },
+        { label: activeTab === 'Passo 4 — Activação' ? 'Concluir & Activar Empresa' : 'Seguinte', primary: true, onClick: () => { void handleNext(); } },
         { label: 'Voltar', onClick: handlePrev },
-        { label: 'Guardar Rascunho', onClick: () => alert('Rascunho da empresa guardado com sucesso!') },
+        { label: 'Guardar Rascunho', onClick: () => notify({ title: 'Rascunho da empresa guardado', variant: 'info' }) },
         { label: 'Cancelar', onClick: () => nav?.setActiveTab('companies') }
       ]}
       kpis={[
@@ -893,7 +954,7 @@ export const ProvisioningWizardScreen: React.FC = () => {
       promptsBase={['MPR-003', 'MPR-004']}
       inventoryButtons={['01 Seguinte', '02 Voltar', '03 Guardar Rascunho', '04 Cancelar']}
       inventoryKpis={['01 Passo actual', '02 Validação NIF', '03 Plano atribuído']}
-      inventoryTabs={['01 Passo 1 — Empresa', '02 Passo 2 — Admin', '03 Passo 3 — Employees', '04 Passo 4 — Activação']}
+      inventoryTabs={['01 Passo 1 — Empresa', '02 Passo 2 — Admin', '03 Passo 3 — Funcionários', '04 Passo 4 — Activação']}
     />
   );
 };
@@ -910,11 +971,11 @@ function getBoxesForProvisioning(activeTab: string, isDark: boolean, handleNext:
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               <div>
                 <label style={{ fontSize: '0.78rem', fontWeight: 700, color: isDark ? '#cbd5e1' : '#475569', marginBottom: '4px', display: 'block' }}>Nome Completo *</label>
-                <input type="text" defaultValue="Victorino Aguiar" style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? 'rgba(30, 41, 59, 0.8)' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem' }} />
+                <input type="text" defaultValue="Administrador" style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? 'rgba(30, 41, 59, 0.8)' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem' }} />
               </div>
               <div>
                 <label style={{ fontSize: '0.78rem', fontWeight: 700, color: isDark ? '#cbd5e1' : '#475569', marginBottom: '4px', display: 'block' }}>Email Corporativo *</label>
-                <input type="email" defaultValue="victorino.aguiar@marvine.co.ao" style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? 'rgba(30, 41, 59, 0.8)' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem' }} />
+                <input type="email" defaultValue="admin@empresa.ao" style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? 'rgba(30, 41, 59, 0.8)' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem' }} />
               </div>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
@@ -936,16 +997,16 @@ function getBoxesForProvisioning(activeTab: string, isDark: boolean, handleNext:
     ];
   }
 
-  if (activeTab === 'Passo 3 — Employees') {
+  if (activeTab === 'Passo 3 — Funcionários') {
     return [
       {
         code: 'BOX-PROV-03',
-        title: 'Passo 3: Selecção dos AI Employees Iniciais da Empresa',
-        tag: 'Pacote Inicial (5 Roles)',
+        title: 'Passo 3: Selecção dos Funcionários de IA Iniciais da Empresa',
+        tag: 'Pacote Inicial (5 Funções)',
         content: (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ fontSize: '0.82rem', color: isDark ? '#cbd5e1' : '#475569' }}>
-              Selecione as primeiras funções digitais a ativar para este tenant:
+              Seleccione as primeiras funções digitais a activar para este tenant:
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '10px' }}>
               {['Contabilista Sénior PGC', 'Perito Fiscal & IVA', 'SDR & Qualificação de Leads', 'Advogado Comercial & Contratos', 'Técnico de Salários'].map((role, idx) => (
@@ -971,7 +1032,7 @@ function getBoxesForProvisioning(activeTab: string, isDark: boolean, handleNext:
     return [
       {
         code: 'BOX-PROV-04',
-        title: 'Passo 4: Verificação Final & Activação do Tenant',
+        title: 'Passo 4: Verificação Final e Activação da Organização',
         tag: 'Pronto para Produção',
         content: (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -980,7 +1041,7 @@ function getBoxesForProvisioning(activeTab: string, isDark: boolean, handleNext:
               <div style={{ fontSize: '0.8rem', color: isDark ? '#cbd5e1' : '#14532d', lineHeight: 1.6 }}>
                 • NIF 541800912 validado na base de dados fiscal.<br />
                 • Ambiente multi-tenant isolado e base de dados encriptada provisionada.<br />
-                • 5 AI Employees prontos para inicialização de contexto e SOPs.<br />
+                • 5 Funcionários de IA prontos para inicialização de contexto e procedimentos.<br />
                 • Chave de webhook e conectores preparados para sincronização.
               </div>
             </div>
@@ -1004,7 +1065,7 @@ function getBoxesForProvisioning(activeTab: string, isDark: boolean, handleNext:
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
             <div>
               <label style={{ fontSize: '0.78rem', fontWeight: 700, color: isDark ? '#cbd5e1' : '#475569', marginBottom: '4px', display: 'block' }}>Razão Social *</label>
-              <input type="text" defaultValue="MARVINE TECNOLOGIAS LDA" style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? 'rgba(30, 41, 59, 0.8)' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem' }} />
+              <input type="text" defaultValue="Empresa Cliente Lda" style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? 'rgba(30, 41, 59, 0.8)' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem' }} />
             </div>
             <div>
               <label style={{ fontSize: '0.78rem', fontWeight: 700, color: isDark ? '#cbd5e1' : '#475569', marginBottom: '4px', display: 'block' }}>NIF / Identificação Fiscal *</label>

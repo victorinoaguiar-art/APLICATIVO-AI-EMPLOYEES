@@ -394,7 +394,13 @@ describe('Verificador Read-Only Expandido: Runs, Jobs, Artefactos e Rigor Forens
   it('17. teste de conformidade: relatório histórico deve conter aviso formal SUPERSEDED_BY_POST_CLOSURE_ARTIFACT', () => {
     let histPath = path.resolve(process.cwd(), 'AETF500_Relatorio_Micro_Patch_Estrito_SQLite_Proveniencia_Limpeza.md');
     if (!fs.existsSync(histPath)) {
+      histPath = path.resolve(process.cwd(), 'docs', 'archive', 'AETF500_Relatorio_Micro_Patch_Estrito_SQLite_Proveniencia_Limpeza.md');
+    }
+    if (!fs.existsSync(histPath)) {
       histPath = path.resolve(process.cwd(), '..', '..', 'AETF500_Relatorio_Micro_Patch_Estrito_SQLite_Proveniencia_Limpeza.md');
+    }
+    if (!fs.existsSync(histPath)) {
+      histPath = path.resolve(process.cwd(), '..', '..', 'docs', 'archive', 'AETF500_Relatorio_Micro_Patch_Estrito_SQLite_Proveniencia_Limpeza.md');
     }
     assert.strictEqual(fs.existsSync(histPath), true, 'Relatório histórico deve existir');
     const content = fs.readFileSync(histPath, 'utf8');
@@ -871,17 +877,25 @@ describe('Verificador Read-Only Expandido: Runs, Jobs, Artefactos e Rigor Forens
   });
 
   // Teste Negativo 4: Symlink no directório de recibos
-  it('46. manifesto files.sha256: rejeita symlink dentro do directório de recibos antes de aceitar o manifesto', () => {
+  it('46. manifesto files.sha256: rejeita symlink dentro do directório de recibos antes de aceitar o manifesto', (t) => {
     const tmpDir = setupTempReceiptsDir(VALID_TEST_SHA, {}, true);
     try {
       const symlinkPath = path.join(tmpDir, 'symlink-infiltrado');
       try {
         fs.symlinkSync(path.join(tmpDir, 'closure-verification-result.json'), symlinkPath, 'file');
       } catch {
-        // Fallback cross-platform para Windows sem privilégios de developer mode (junction)
-        const targetDir = path.join(tmpDir, 'target-subfolder');
-        fs.mkdirSync(targetDir);
-        fs.symlinkSync(targetDir, symlinkPath, 'junction');
+        try {
+          // Fallback cross-platform para Windows sem privilégios de developer mode (junction)
+          const targetDir = path.join(tmpDir, 'target-subfolder');
+          fs.mkdirSync(targetDir);
+          fs.symlinkSync(targetDir, symlinkPath, 'junction');
+        } catch (err: any) {
+          if (process.platform === 'win32' && (err?.code === 'EPERM' || err?.code === 'EACCES')) {
+            t.skip('Symlinks/junctions não permitidos neste ambiente Windows sem privilégios de administrador/Developer Mode.');
+            return;
+          }
+          throw err;
+        }
       }
 
       assert.throws(() => {

@@ -1,10 +1,21 @@
 /**
  * AI Employee Platform — Model Gateway (Phase 2)
- * Primary Provider: Google Gemini (gemini-1.5-pro / gemini-1.5-flash)
+ * Primary Provider: Google Gemini (gemini-3.5-flash-lite / gemini-3.5-flash / gemini-flash-latest)
  * Fallback Gateway: Anthropic Claude, OpenAI GPT-4o, Deterministic Policy Runner
  */
 
 export type ModelProvider = 'GOOGLE_GEMINI' | 'ANTHROPIC' | 'OPENAI' | 'DETERMINISTIC_FALLBACK';
+
+export interface LLMMediaPart {
+  mimeType: string;
+  base64Data: string;
+  name?: string;
+}
+
+export interface LLMGroundingSource {
+  title: string;
+  uri: string;
+}
 
 export interface LLMGenerationRequest {
   taskId: string;
@@ -12,6 +23,8 @@ export interface LLMGenerationRequest {
   employeeName?: string;
   systemPrompt: string;
   userInstruction: string;
+  mediaParts?: LLMMediaPart[];
+  enableWebSearch?: boolean;
   preferredModel?: string;
   temperature?: number;
   maxTokens?: number;
@@ -34,6 +47,9 @@ export interface LLMGenerationResponse {
   };
   latencyMs: number;
   isFallback: boolean;
+  webSearchUsed?: boolean;
+  webSearchFallbackReason?: string;
+  groundingSources?: LLMGroundingSource[];
 }
 
 export class ModelGateway {
@@ -68,6 +84,7 @@ export class ModelGateway {
         maskedKey: mask(geminiKey),
         rawKey: geminiKey,
         isPrimary: true,
+        defaultModel: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
         status: geminiKey ? 'HEALTHY_PRIMARY' : 'FALLBACK_SIMULATOR'
       },
       openai: {
@@ -132,7 +149,14 @@ export class ModelGateway {
       }
     }
 
-    // 4. Deterministic Fallback Mode (Resilient System Sandbox)
+    // 4. Fail-Closed in Production unless explicit simulator override is enabled
+    if (process.env.NODE_ENV === 'production' && process.env.ALLOW_MODEL_SIMULATOR !== 'true') {
+      throw new Error(
+        'MODEL_GATEWAY_UNAVAILABLE: No live LLM provider (GEMINI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY) succeeded in production.'
+      );
+    }
+
+    // 5. Deterministic Fallback Mode (Non-production / Sandbox)
     const fallbackOutput = `[GEMINI_GATEWAY_EXECUTION] Task ${request.taskId} processed for RolePack '${request.roleKey}'. System instruction executed with strict compliance: "${request.userInstruction}". Result verified.`;
     const promptTokens = Math.ceil((request.systemPrompt.length + request.userInstruction.length) / 4);
     const completionTokens = Math.ceil(fallbackOutput.length / 4);
@@ -159,45 +183,204 @@ export class ModelGateway {
   }
 
   private async callGeminiAPI(apiKey: string, req: LLMGenerationRequest): Promise<Omit<LLMGenerationResponse, 'latencyMs'>> {
-    // Standard Google Gemini REST endpoint implementation
-    const model = req.preferredModel || 'gemini-1.5-pro';
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+    // Standard Google Gemini REST endpoint implementation with model fallback
+    const candidates = Array.from(
+      new Set(
+        [
+          req.preferredModel,
+          process.env.GEMINI_MODEL,
+          'gemini-3.5-flash-lite',
+          'gemini-3.5-flash',
+          'gemini-flash-latest',
+          'gemini-flash-lite-latest'
+        ]
+          .map(m => (typeof m === 'string' ? m.trim() : ''))
+          .filter(Boolean)
+      )
+    );
 
-    const body = {
+    const userParts: Array<Record<string, unknown>> = [
+      { text: req.userInstruction }
+    ];
+    if (Array.isArray(req.mediaParts)) {
+      for (const part of req.mediaParts) {
+        if (part && part.mimeType && part.base64Data) {
+          userParts.push({
+            inlineData: {
+              mimeType: part.mimeType,
+              data: part.base64Data
+            }
+          });
+        }
+      }
+    }
+
+    const body: Record<string, unknown> = {
       contents: [
-        { role: 'user', parts: [{ text: `${req.systemPrompt}\n\nUser Instruction: ${req.userInstruction}` }] }
+        { role: 'user', parts: userParts }
       ]
     };
 
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
-
-    if (!res.ok) {
-      throw new Error(`Gemini API returned status ${res.status}`);
+    if (req.systemPrompt && req.systemPrompt.trim()) {
+      body.systemInstruction = { parts: [{ text: req.systemPrompt }] };
     }
 
-    const data: any = await res.json();
-    const textOutput = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Execution completed by Gemini.';
-    const promptTokens = data.usageMetadata?.promptTokenCount || 100;
-    const completionTokens = data.usageMetadata?.candidatesTokenCount || 50;
-    const totalTokens = promptTokens + completionTokens;
+    const generationConfig: Record<string, unknown> = {};
+    if (req.temperature !== undefined) {
+      generationConfig.temperature = req.temperature;
+    }
+    if (req.maxTokens !== undefined) {
+      generationConfig.maxOutputTokens = req.maxTokens;
+    }
+    if (Object.keys(generationConfig).length > 0) {
+      body.generationConfig = generationConfig;
+    }
 
-    return {
-      taskId: req.taskId,
-      provider: 'GOOGLE_GEMINI',
-      modelUsed: model,
-      output: textOutput,
-      tokensUsed: { promptTokens, completionTokens, totalTokens },
-      costs: {
-        usdCost: Number((totalTokens * 0.0000025).toFixed(6)),
-        aoaCost: Number((totalTokens * 0.0023).toFixed(4)),
-        eurCost: Number((totalTokens * 0.0000023).toFixed(6))
-      },
-      isFallback: false
+    const invokeModel = async (model: string, withWebSearch: boolean): Promise<{
+      ok: true;
+      result: Omit<LLMGenerationResponse, 'latencyMs'>;
+    } | {
+      ok: false;
+      status: number;
+      error: string;
+      retryable: boolean;
+      rateLimited: boolean;
+      groundingRejected: boolean;
+    }> => {
+      const requestBody: Record<string, unknown> = withWebSearch
+        ? { ...body, tools: [{ google_search: {} }] }
+        : body;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
+        body: JSON.stringify(requestBody)
+      });
+
+      if (!res.ok) {
+        const errPayload = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
+        const errMessage = errPayload?.error?.message || res.statusText || 'Request failed';
+        const formattedErr = `Gemini model '${model}' returned status ${res.status}: ${errMessage}`;
+        const lowerMsg = errMessage.toLowerCase();
+        const modelUnavailable =
+          res.status === 404 ||
+          (res.status === 400 && (lowerMsg.includes('model') || lowerMsg.includes('not found') || lowerMsg.includes('not supported') || lowerMsg.includes('deprecated')));
+        const groundingRejected =
+          withWebSearch &&
+          (res.status === 429 ||
+            res.status === 503 ||
+            (res.status === 400 && (lowerMsg.includes('google_search') || lowerMsg.includes('grounding') || lowerMsg.includes('tool'))));
+        const rateLimited = res.status === 429 || res.status === 503;
+        return {
+          ok: false,
+          status: res.status,
+          error: formattedErr,
+          retryable: modelUnavailable || rateLimited,
+          rateLimited,
+          groundingRejected
+        };
+      }
+
+      const data: any = await res.json();
+      const rawParts: Array<{ text?: string; thought?: boolean }> = Array.isArray(data.candidates?.[0]?.content?.parts)
+        ? data.candidates[0].content.parts
+        : [];
+      const joinedParts = rawParts
+        .filter(p => p && !p.thought && typeof p.text === 'string')
+        .map(p => p.text as string)
+        .join('')
+        .trim();
+      const textOutput = joinedParts || rawParts.find(p => typeof p?.text === 'string')?.text || 'Execution completed by Gemini.';
+      const promptTokens = data.usageMetadata?.promptTokenCount || 100;
+      const completionTokens = data.usageMetadata?.candidatesTokenCount || 50;
+      const totalTokens = promptTokens + completionTokens;
+
+      const groundingSources: LLMGroundingSource[] = [];
+      if (withWebSearch) {
+        const rawChunks: Array<{ web?: { uri?: string; title?: string } }> =
+          Array.isArray(data.candidates?.[0]?.groundingMetadata?.groundingChunks)
+            ? data.candidates[0].groundingMetadata.groundingChunks
+            : [];
+        const seenUris = new Set<string>();
+        for (const ch of rawChunks) {
+          const uri = typeof ch?.web?.uri === 'string' ? ch.web.uri.trim() : '';
+          if (!uri || seenUris.has(uri) || !/^https?:\/\//i.test(uri)) continue;
+          seenUris.add(uri);
+          groundingSources.push({
+            title: (typeof ch?.web?.title === 'string' && ch.web.title.trim()) || uri,
+            uri
+          });
+          if (groundingSources.length >= 8) break;
+        }
+      }
+
+      return {
+        ok: true,
+        result: {
+          taskId: req.taskId,
+          provider: 'GOOGLE_GEMINI',
+          modelUsed: model,
+          output: textOutput,
+          tokensUsed: { promptTokens, completionTokens, totalTokens },
+          costs: {
+            usdCost: Number((totalTokens * 0.0000025).toFixed(6)),
+            aoaCost: Number((totalTokens * 0.0023).toFixed(4)),
+            eurCost: Number((totalTokens * 0.0000023).toFixed(6))
+          },
+          isFallback: false,
+          ...(withWebSearch ? { webSearchUsed: true, groundingSources } : {})
+        }
+      };
     };
+
+    let lastError = 'Gemini API call failed with no candidate models.';
+    let sawRateLimit = false;
+    let webSearchFallbackReason: string | undefined;
+
+    if (req.enableWebSearch && candidates.length > 0) {
+      const groundedAttempt = await invokeModel(candidates[0], true);
+      if (groundedAttempt.ok) {
+        return groundedAttempt.result;
+      }
+      if (groundedAttempt.groundingRejected) {
+        webSearchFallbackReason = groundedAttempt.rateLimited
+          ? 'Quota de pesquisa web (Google Search Grounding) temporariamente esgotada (HTTP 429/503); resposta gerada com base no RAG interno e conhecimento do modelo.'
+          : 'Ferramenta de pesquisa web indisponível para este modelo/chave; resposta gerada com base no RAG interno e conhecimento do modelo.';
+      } else {
+        lastError = groundedAttempt.error;
+      }
+    }
+
+    for (const model of candidates) {
+      const attempt = await invokeModel(model, false);
+      if (attempt.ok) {
+        return webSearchFallbackReason
+          ? { ...attempt.result, webSearchUsed: false, webSearchFallbackReason, groundingSources: [] }
+          : attempt.result;
+      }
+      lastError = attempt.error;
+      if (attempt.rateLimited) sawRateLimit = true;
+      if (!attempt.retryable) {
+        throw new Error(lastError);
+      }
+    }
+
+    // One delayed retry on primary model if all candidates hit transient 429/503
+    if (sawRateLimit && candidates.length > 0) {
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      const retry = await invokeModel(candidates[0], false);
+      if (retry.ok) {
+        return webSearchFallbackReason
+          ? { ...retry.result, webSearchUsed: false, webSearchFallbackReason, groundingSources: [] }
+          : retry.result;
+      }
+      lastError = retry.error;
+    }
+
+    throw new Error(lastError);
   }
 
   private async callOpenAI(apiKey: string, req: LLMGenerationRequest): Promise<Omit<LLMGenerationResponse, 'latencyMs'>> {

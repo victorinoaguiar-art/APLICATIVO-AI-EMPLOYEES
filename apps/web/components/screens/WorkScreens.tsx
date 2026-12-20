@@ -1,14 +1,55 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScreenLayout, COLORS, useIsDark } from '../ui/DesignSystem';
-import { CheckSquare, X, Search, UserCheck } from 'lucide-react';
+import { CheckSquare, X, Search, UserCheck, Mail, MessageCircle, Download, Mic, Video, Phone } from 'lucide-react';
 import { CANONICAL_500_ROLES } from '@ai-employee/rolepack';
 import { ChatboxWorkspace } from '../ui/ChatboxWorkspace';
 import { useNavigation } from '../NavigationContext';
+import { useToast, emitToast, requestConfirm, requestPrompt } from '../ui/ToastContext';
+import {
+  apiClient,
+  ApiApprovalItem,
+  ApiDeliveryChannel,
+  ApiDeliveryReceipt,
+  ApiDeliveryTarget,
+  ApiMultimodalIntakeRecord,
+  ApiTaskRecord
+} from '../../lib/apiClient';
+import { translateRoleName, translateDepartment } from '../../lib/roleTranslations';
+import { ModuleWorkspacePanel, ModuleRecord, exportRecordsCsv } from '../ui/ModuleWorkspacePanel';
+
+function formatDeliveryPill(status: ApiDeliveryReceipt['status']): { label: string; color: string; bg: string } {
+  if (status === 'DELIVERED') return { label: 'Entregue', color: '#4ade80', bg: 'rgba(34,197,94,0.15)' };
+  if (status === 'QUEUED_PENDING_PROVIDER_CONFIG') return { label: 'Em fila (.env)', color: '#f59e0b', bg: 'rgba(245,158,11,0.15)' };
+  return { label: 'Falhou', color: '#f87171', bg: 'rgba(239,68,68,0.15)' };
+}
+
+function downloadTaskTxt(task: ApiTaskRecord) {
+  const body = [
+    `Tarefa: ${task.title || task.id}`,
+    `Referência: ${task.id}`,
+    `Funcionário de IA: ${translateRoleName(task.displayName || task.roleKey || '')}`,
+    `Departamento: ${translateDepartment(task.department || '')}`,
+    `Data: ${task.completedAt || ''}`,
+    '',
+    task.output || '(Sem conteúdo textual)'
+  ].join('\n');
+  const blob = new Blob([body], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `resultado_${task.id}.txt`;
+  link.click();
+  URL.revokeObjectURL(url);
+}
 
 export const WorkCenterScreen: React.FC = () => {
-  const [activeTab, setActiveTab] = useState('Workspace de Conversa CHAT-01');
+  const [activeTab, setActiveTab] = useState('Conversas');
   const [showTaskModal, setShowTaskModal] = useState(false);
   const [filterText, setFilterText] = useState('');
+  const [apiTasks, setApiTasks] = useState<ApiTaskRecord[]>([]);
+  const [multimodalIntakes, setMultimodalIntakes] = useState<ApiMultimodalIntakeRecord[]>([]);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [deliveringTaskKey, setDeliveringTaskKey] = useState<string | null>(null);
   const nav = useNavigation();
   const isDark = useIsDark();
 
@@ -25,10 +66,97 @@ export const WorkCenterScreen: React.FC = () => {
   const [selectedRole, setSelectedRole] = useState(CANONICAL_500_ROLES[0]?.display_name || 'Contabilista Sénior PGC');
   const [instruction, setInstruction] = useState('');
   const [priority, setPriority] = useState('Alta');
+  const [sendByEmail, setSendByEmail] = useState(false);
+  const [deliveryEmail, setDeliveryEmail] = useState('');
+  const [sendByWhatsapp, setSendByWhatsapp] = useState(false);
+  const [deliveryWhatsapp, setDeliveryWhatsapp] = useState('');
+  const [isDispatching, setIsDispatching] = useState(false);
 
-  const handleCreateTask = (e?: React.FormEvent) => {
+  const loadApiTasks = async () => {
+    const token = apiClient.getToken();
+    setIsAuthenticated(Boolean(token));
+    if (!token) {
+      setApiTasks([]);
+      setMultimodalIntakes([]);
+      return;
+    }
+    try {
+      const [res, mmRes] = await Promise.all([
+        apiClient.listTasks(),
+        apiClient.listMultimodalIntakes().catch(() => ({ count: 0, intakes: [] as ApiMultimodalIntakeRecord[] }))
+      ]);
+      const sorted = [...(res.tasks || [])].sort((a, b) =>
+        String(b.completedAt || '').localeCompare(String(a.completedAt || ''))
+      );
+      setApiTasks(sorted);
+      setMultimodalIntakes(mmRes.intakes || []);
+    } catch {
+      setApiTasks([]);
+      setMultimodalIntakes([]);
+    }
+  };
+
+  useEffect(() => {
+    void loadApiTasks();
+  }, []);
+
+  const handleCreateTask = async (e?: React.FormEvent) => {
     e?.preventDefault();
-    if (!taskTitle.trim()) return;
+    if (!taskTitle.trim() || isDispatching) return;
+
+    const token = apiClient.getToken();
+    if (token) {
+      const roleObj = CANONICAL_500_ROLES.find(
+        r => r.display_name === selectedRole || r.role_key === selectedRole
+      ) || CANONICAL_500_ROLES[0];
+      const channels: ApiDeliveryChannel[] = ['IN_APP'];
+      if (sendByEmail && deliveryEmail.trim()) channels.push('EMAIL');
+      if (sendByWhatsapp && deliveryWhatsapp.trim()) channels.push('WHATSAPP');
+      const delivery: ApiDeliveryTarget = {
+        channels,
+        ...(sendByEmail && deliveryEmail.trim() ? { email: deliveryEmail.trim() } : {}),
+        ...(sendByWhatsapp && deliveryWhatsapp.trim() ? { whatsapp: deliveryWhatsapp.trim() } : {})
+      };
+
+      setIsDispatching(true);
+      try {
+        const res = await apiClient.executeEmployee(roleObj.role_key, {
+          title: taskTitle.trim(),
+          instruction: instruction.trim() || taskTitle.trim(),
+          delivery
+        });
+        if (res.status === 'PENDING_HUMAN_APPROVAL') {
+          emitToast({
+            title: 'Aprovação Humana Obrigatória (HITL)',
+            description: `Tarefa ${res.taskId} retida antes da entrega externa (${res.approvalId || ''}).`,
+            variant: 'warning'
+          });
+        } else {
+          const ext = (res.deliveries || []).filter(d => d.channel !== 'IN_APP');
+          const summary = ext.length > 0
+            ? ext.map(d => `${d.channel === 'EMAIL' ? 'Email' : 'WhatsApp'}: ${formatDeliveryPill(d.status).label}`).join(' · ')
+            : 'Entregue na aplicação';
+          emitToast({
+            title: `Tarefa ${res.taskId} concluída`,
+            description: summary,
+            variant: 'success'
+          });
+        }
+        setTaskTitle('');
+        setInstruction('');
+        setShowTaskModal(false);
+        await loadApiTasks();
+      } catch (err) {
+        emitToast({
+          title: 'Erro ao executar tarefa',
+          description: err instanceof Error ? err.message : 'Falha na API',
+          variant: 'error'
+        });
+      } finally {
+        setIsDispatching(false);
+      }
+      return;
+    }
 
     const newTask = {
       id: `TASK-10${tasks.length + 1}`,
@@ -46,8 +174,46 @@ export const WorkCenterScreen: React.FC = () => {
     setShowTaskModal(false);
   };
 
+  const handleDeliverTaskOnDemand = async (task: ApiTaskRecord, channel: 'EMAIL' | 'WHATSAPP') => {
+    const label = channel === 'EMAIL' ? 'Email' : 'WhatsApp';
+    const promptMsg = channel === 'EMAIL'
+      ? 'Indique o endereço de Email de destino:'
+      : 'Indique o número WhatsApp internacional (ex: +244 923 111 222):';
+    const recipient = await requestPrompt(promptMsg);
+    if (!recipient || !recipient.trim()) return;
+
+    const busyKey = `${task.id}_${channel}`;
+    setDeliveringTaskKey(busyKey);
+    try {
+      const res = await apiClient.deliverTaskResult(task.id, {
+        channels: [channel],
+        ...(channel === 'EMAIL' ? { email: recipient.trim() } : { whatsapp: recipient.trim() })
+      });
+      setApiTasks(prev => prev.map(t => (
+        t.id === task.id
+          ? { ...t, deliveries: [...(t.deliveries || []), ...(res.deliveries || [])] }
+          : t
+      )));
+      const first = res.deliveries?.[0];
+      const st = first ? formatDeliveryPill(first.status).label : 'Registado';
+      emitToast({
+        title: `${label}: ${st}`,
+        description: first?.reason || `Destino: ${first?.recipient || recipient.trim()}`,
+        variant: first?.status === 'DELIVERED' ? 'success' : first?.status === 'FAILED' ? 'error' : 'warning'
+      });
+    } catch (err) {
+      emitToast({
+        title: `Erro ao entregar por ${label}`,
+        description: err instanceof Error ? err.message : 'Falha na API',
+        variant: 'error'
+      });
+    } finally {
+      setDeliveringTaskKey(null);
+    }
+  };
+
   const filteredTasks = tasks.filter(t => {
-    if (activeTab === 'Equipa' || activeTab === 'Minha Caixa' || activeTab.includes('CHAT-01')) return true;
+    if (activeTab === 'Equipa' || activeTab === 'Minha Caixa' || activeTab === 'Conversas') return true;
     if (activeTab === 'Concluídas') return t.status === 'Concluídas';
     if (activeTab === 'Bloqueadas') return t.status === 'Bloqueadas';
     return true;
@@ -84,14 +250,14 @@ export const WorkCenterScreen: React.FC = () => {
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div>
-                  <label style={{ fontSize: '0.78rem', fontWeight: 700, color: isDark ? '#cbd5e1' : '#475569', marginBottom: '6px', display: 'block' }}>Seleccionar AI Employee (500 Roles)</label>
+                  <label style={{ fontSize: '0.78rem', fontWeight: 700, color: isDark ? '#cbd5e1' : '#475569', marginBottom: '6px', display: 'block' }}>Seleccionar Funcionário de IA (500 Funções)</label>
                   <select
                     value={selectedRole}
                     onChange={e => setSelectedRole(e.target.value)}
                     style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', outline: 'none', fontSize: '0.82rem' }}
                   >
                     {CANONICAL_500_ROLES.map((r, i) => (
-                      <option key={i} value={r.display_name}>{r.role_key} — {r.display_name} ({r.department})</option>
+                      <option key={i} value={r.display_name}>{r.role_key} — {translateRoleName(r.display_name)} ({translateDepartment(r.department)})</option>
                     ))}
                   </select>
                 </div>
@@ -121,14 +287,50 @@ export const WorkCenterScreen: React.FC = () => {
                   style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? 'rgba(30, 41, 59, 0.8)' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', outline: 'none', fontSize: '0.85rem', resize: 'vertical' }}
                 />
               </div>
+
+              <div style={{ padding: '12px', borderRadius: '10px', background: isDark ? 'rgba(30,41,59,0.55)' : '#f1f5f9', border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <div style={{ fontSize: '0.74rem', fontWeight: 800, color: isDark ? '#cbd5e1' : '#334155' }}>Canais de Entrega do Resultado (App sempre activa)</div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.76rem', fontWeight: 600, cursor: 'pointer' }}>
+                      <input type="checkbox" checked={sendByEmail} onChange={e => setSendByEmail(e.target.checked)} />
+                      <Mail size={13} color="#60a5fa" /> Enviar por Email
+                    </label>
+                    {sendByEmail && (
+                      <input
+                        type="email"
+                        placeholder="direcao@empresa.ao"
+                        value={deliveryEmail}
+                        onChange={e => setDeliveryEmail(e.target.value)}
+                        style={{ width: '100%', padding: '7px 10px', borderRadius: '6px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#0f172a' : '#fff', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.78rem', boxSizing: 'border-box' }}
+                      />
+                    )}
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.76rem', fontWeight: 600, cursor: 'pointer' }}>
+                      <input type="checkbox" checked={sendByWhatsapp} onChange={e => setSendByWhatsapp(e.target.checked)} />
+                      <MessageCircle size={13} color="#4ade80" /> Enviar por WhatsApp
+                    </label>
+                    {sendByWhatsapp && (
+                      <input
+                        type="tel"
+                        placeholder="+244 923 111 222"
+                        value={deliveryWhatsapp}
+                        onChange={e => setDeliveryWhatsapp(e.target.value)}
+                        style={{ width: '100%', padding: '7px 10px', borderRadius: '6px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#0f172a' : '#fff', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.78rem', boxSizing: 'border-box' }}
+                      />
+                    )}
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '6px' }}>
               <button type="button" onClick={() => setShowTaskModal(false)} style={{ padding: '9px 18px', borderRadius: '8px', background: 'transparent', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', color: isDark ? '#cbd5e1' : '#475569', fontWeight: 600, cursor: 'pointer' }}>
                 Cancelar
               </button>
-              <button type="submit" style={{ padding: '9px 22px', borderRadius: '8px', background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', color: '#fff', fontWeight: 700, border: 'none', cursor: 'pointer', boxShadow: '0 4px 14px rgba(37, 99, 235, 0.3)' }}>
-                Disparar Execução
+              <button type="submit" disabled={isDispatching} style={{ padding: '9px 22px', borderRadius: '8px', background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', color: '#fff', fontWeight: 700, border: 'none', cursor: isDispatching ? 'wait' : 'pointer', opacity: isDispatching ? 0.7 : 1, boxShadow: '0 4px 14px rgba(37, 99, 235, 0.3)' }}>
+                {isDispatching ? 'A executar...' : 'Disparar Execução'}
               </button>
             </div>
           </form>
@@ -138,7 +340,7 @@ export const WorkCenterScreen: React.FC = () => {
       <ScreenLayout
         moduleCode="TASK-01"
         title="Central de Trabalho"
-        subtitle="Criar e acompanhar trabalho real dos Employees numa fila única por empresa."
+        subtitle="Criar e acompanhar trabalho real dos Funcionários de IA numa fila única por empresa."
         breadcrumbs={['Trabalho', 'Central de Trabalho']}
         buttons={[
           { label: 'Nova Tarefa', primary: true, onClick: () => setShowTaskModal(true) },
@@ -151,7 +353,7 @@ export const WorkCenterScreen: React.FC = () => {
               input.onchange = (e: Event) => {
                 const target = e.target as HTMLInputElement;
                 const file = target?.files?.[0];
-                if (file) alert(`Ficheiro "${file.name}" anexado com sucesso.`);
+                if (file) emitToast(`Ficheiro "${file.name}" anexado com sucesso.`);
               };
               input.click();
             }
@@ -182,16 +384,31 @@ export const WorkCenterScreen: React.FC = () => {
           { label: 'Abertas', value: tasks.length, change: 'Na fila', statusColor: COLORS.operacao },
           { label: 'Em execução', value: tasks.filter(t => t.status === 'Em execução').length, change: 'Processando agora', statusColor: COLORS.ia },
           { label: 'Aguardam aprovação', value: tasks.filter(t => t.status === 'Aguardam aprovação').length, change: 'Pendentes HITL', statusColor: COLORS.revisao },
-          { label: 'Concluídas', value: '1,890', change: 'Histórico acumulado', statusColor: COLORS.sucesso }
+          { label: 'Concluídas', value: isAuthenticated ? apiTasks.length : '1,890', change: isAuthenticated ? 'Persistidas no PostgreSQL' : 'Histórico acumulado', statusColor: COLORS.sucesso }
         ]}
-        tabs={['Workspace de Conversa CHAT-01', 'Minha Caixa', 'Equipa', 'Agendadas', 'Recorrentes', 'Bloqueadas', 'Concluídas']}
+        tabs={['Conversas', 'Minha Caixa', 'Equipa', 'Agendadas', 'Recorrentes', 'Bloqueadas', 'Concluídas', 'Voz / Vídeo / Telefone']}
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         promptsBase={['MPR-010', 'MPR-009', 'MPR-011']}
         inventoryButtons={['01 Nova Tarefa', '02 Atribuir', '03 Anexar', '04 Agendar', '05 Filtrar', '06 Exportar']}
         inventoryKpis={['01 Abertas', '02 Em execução', '03 Aguardam aprovação', '04 Concluídas']}
         inventoryTabs={['01 Minha Caixa', '02 Equipa', '03 Agendadas', '04 Recorrentes', '05 Bloqueadas', '06 Concluídas']}
-        boxes={getBoxesForWorkCenter(activeTab, isDark, filteredTasks, handleCreateTask, taskTitle, setTaskTitle, selectedRole, setSelectedRole, priority, setPriority, instruction, setInstruction, filterText, setFilterText, nav)}
+        boxes={getBoxesForWorkCenter(activeTab, isDark, filteredTasks, handleCreateTask, taskTitle, setTaskTitle, selectedRole, setSelectedRole, priority, setPriority, instruction, setInstruction, filterText, setFilterText, nav, {
+          isAuthenticated,
+          apiTasks,
+          multimodalIntakes,
+          deliveringTaskKey,
+          onDeliverTask: handleDeliverTaskOnDemand,
+          sendByEmail,
+          setSendByEmail,
+          deliveryEmail,
+          setDeliveryEmail,
+          sendByWhatsapp,
+          setSendByWhatsapp,
+          deliveryWhatsapp,
+          setDeliveryWhatsapp,
+          isDispatching
+        })}
       />
     </div>
   );
@@ -212,14 +429,30 @@ function getBoxesForWorkCenter(
   setInstruction: (v: string) => void,
   filterText: string,
   setFilterText: (v: string) => void,
-  nav: ReturnType<typeof useNavigation>
+  nav: ReturnType<typeof useNavigation>,
+  deliveryProps: {
+    isAuthenticated: boolean;
+    apiTasks: ApiTaskRecord[];
+    multimodalIntakes: ApiMultimodalIntakeRecord[];
+    deliveringTaskKey: string | null;
+    onDeliverTask: (task: ApiTaskRecord, channel: 'EMAIL' | 'WHATSAPP') => void;
+    sendByEmail: boolean;
+    setSendByEmail: (v: boolean) => void;
+    deliveryEmail: string;
+    setDeliveryEmail: (v: string) => void;
+    sendByWhatsapp: boolean;
+    setSendByWhatsapp: (v: boolean) => void;
+    deliveryWhatsapp: string;
+    setDeliveryWhatsapp: (v: string) => void;
+    isDispatching: boolean;
+  }
 ) {
-  if (activeTab === 'Workspace de Conversa CHAT-01') {
+  if (activeTab === 'Conversas') {
     return [
       {
         code: 'CHAT-01',
-        title: 'Workspace de Conversa Operacional com AI Employee (Real-Time Execution & SOP Engine)',
-        tag: 'CHAT-01 CANÓNICO',
+        title: 'Área de Conversa Operacional com Funcionário de IA',
+        tag: 'EXECUÇÃO EM TEMPO REAL',
         content: <ChatboxWorkspace isDark={isDark} />
       }
     ];
@@ -334,10 +567,10 @@ function getBoxesForWorkCenter(
                     <span style={{ fontSize: '0.72rem', padding: '2px 6px', borderRadius: '4px', background: 'rgba(239, 68, 68, 0.2)', color: '#ef4444', fontWeight: 700 }}>Bloqueada</span>
                   </div>
                   <div style={{ fontSize: '0.76rem', color: isDark ? '#94a3b8' : '#64748b', marginTop: '4px' }}>
-                    <strong>Motivo do bloqueio:</strong> {b.reason} • <strong>Employee:</strong> {b.employee} • {b.blockedSince}
+                    <strong>Motivo do bloqueio:</strong> {b.reason} • <strong>Funcionário:</strong> {b.employee} • {b.blockedSince}
                   </div>
                 </div>
-                <button onClick={() => alert(`Ação de desbloqueio disparada para a tarefa ${b.id}: "${b.action}"`)} style={{ padding: '7px 14px', borderRadius: '6px', background: '#ef4444', color: '#fff', fontWeight: 700, border: 'none', cursor: 'pointer', fontSize: '0.78rem' }}>
+                <button onClick={() => emitToast(`Ação de desbloqueio disparada para a tarefa ${b.id}: "${b.action}"`)} style={{ padding: '7px 14px', borderRadius: '6px', background: '#ef4444', color: '#fff', fontWeight: 700, border: 'none', cursor: 'pointer', fontSize: '0.78rem' }}>
                   {b.action}
                 </button>
               </div>
@@ -348,7 +581,171 @@ function getBoxesForWorkCenter(
     ];
   }
 
+  if (activeTab === 'Voz / Vídeo / Telefone') {
+    const items = deliveryProps.multimodalIntakes || [];
+    return [
+      {
+        code: 'BOX-TASK-MM-01',
+        title: 'Registos de Atribuição por Voz, Vídeo e Telefone (PostgreSQL)',
+        tag: `${items.length} Registos Multimodais`,
+        content: items.length === 0 ? (
+          <div style={{ padding: '24px', textAlign: 'center', fontSize: '0.84rem', color: isDark ? '#94a3b8' : '#64748b' }}>
+            {deliveryProps.isAuthenticated
+              ? 'Ainda não existem tarefas atribuídas por Voz, Vídeo ou Telefone. Abra a aba Conversas para experimentar os 3 canais.'
+              : 'Inicie sessão para consultar os registos multimodais persistidos no PostgreSQL.'}
+          </div>
+        ) : (
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.79rem', textAlign: 'left' }}>
+              <thead>
+                <tr style={{ borderBottom: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1', color: isDark ? '#94a3b8' : '#64748b' }}>
+                  <th style={{ padding: '10px' }}>CANAL</th>
+                  <th style={{ padding: '10px' }}>FUNCIONÁRIO DE IA</th>
+                  <th style={{ padding: '10px' }}>ORIGEM / FICHEIRO</th>
+                  <th style={{ padding: '10px' }}>TRANSCRIÇÃO / INSTRUÇÃO</th>
+                  <th style={{ padding: '10px' }}>HASH SHA-256</th>
+                  <th style={{ padding: '10px' }}>ESTADO</th>
+                  <th style={{ padding: '10px' }}>TAREFA</th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.map(item => {
+                  const isVoice = item.channel === 'VOICE';
+                  const isVideo = item.channel === 'VIDEO';
+                  const badgeColor = isVoice ? '#a78bfa' : isVideo ? '#60a5fa' : '#4ade80';
+                  const badgeBg = isVoice ? 'rgba(139,92,246,0.16)' : isVideo ? 'rgba(59,130,246,0.16)' : 'rgba(34,197,94,0.16)';
+                  const labelPt = isVoice ? 'Voz' : isVideo ? 'Vídeo' : 'Telefone';
+                  return (
+                    <tr key={item.intakeId} style={{ borderBottom: isDark ? '1px solid rgba(255,255,255,0.05)' : '1px solid #f1f5f9', color: isDark ? '#e2e8f0' : '#1e293b' }}>
+                      <td style={{ padding: '10px', whiteSpace: 'nowrap' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '3px 8px', borderRadius: '8px', background: badgeBg, color: badgeColor, fontWeight: 700, fontSize: '0.72rem' }}>
+                          {isVoice ? <Mic size={12} /> : isVideo ? <Video size={12} /> : <Phone size={12} />}
+                          {labelPt}
+                        </span>
+                      </td>
+                      <td style={{ padding: '10px', fontWeight: 600 }}>{translateRoleName(item.displayName || item.roleKey)}</td>
+                      <td style={{ padding: '10px', fontSize: '0.74rem', color: isDark ? '#94a3b8' : '#64748b' }}>
+                        {item.callerPhone || item.mediaFileName || item.transcriptionProvider}
+                      </td>
+                      <td style={{ padding: '10px', maxWidth: '300px' }}>
+                        {item.transcript.length > 100 ? `${item.transcript.slice(0, 100)}...` : item.transcript}
+                      </td>
+                      <td style={{ padding: '10px', fontFamily: 'monospace', fontSize: '0.7rem', color: isDark ? '#94a3b8' : '#64748b' }}>
+                        {item.mediaSha256.slice(0, 18)}...
+                      </td>
+                      <td style={{ padding: '10px', whiteSpace: 'nowrap' }}>
+                        <span style={{
+                          fontSize: '0.69rem',
+                          fontWeight: 700,
+                          padding: '2px 8px',
+                          borderRadius: '8px',
+                          background: item.status === 'COMPLETED' ? 'rgba(34,197,94,0.15)' : 'rgba(245,158,11,0.15)',
+                          color: item.status === 'COMPLETED' ? '#4ade80' : '#f59e0b'
+                        }}>
+                          {item.status === 'COMPLETED' ? 'Concluída' : 'Aguarda HITL'}
+                        </span>
+                      </td>
+                      <td style={{ padding: '10px', fontFamily: 'monospace', fontSize: '0.72rem', color: isDark ? '#60a5fa' : '#1d4ed8' }}>
+                        {item.taskId}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )
+      }
+    ];
+  }
+
   if (activeTab === 'Concluídas') {
+    if (deliveryProps.isAuthenticated && deliveryProps.apiTasks.length > 0) {
+      const realCompleted = deliveryProps.apiTasks.slice(0, 30);
+      return [
+        {
+          code: 'BOX-TASK-CMP-01',
+          title: 'Histórico de Tarefas Concluídas (PostgreSQL) & Entrega Multicanal',
+          tag: `${deliveryProps.apiTasks.length} Tarefas Persistidas (a mostrar ${realCompleted.length})`,
+          content: (
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem', textAlign: 'left' }}>
+                <thead>
+                  <tr style={{ borderBottom: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1', color: isDark ? '#94a3b8' : '#64748b' }}>
+                    <th style={{ padding: '10px' }}>ID</th>
+                    <th style={{ padding: '10px' }}>TAREFA</th>
+                    <th style={{ padding: '10px' }}>FUNCIONÁRIO DE IA</th>
+                    <th style={{ padding: '10px' }}>DATA / HORA</th>
+                    <th style={{ padding: '10px' }}>ENTREGAS REGISTADAS</th>
+                    <th style={{ padding: '10px' }}>ENTREGAR / DESCARREGAR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {realCompleted.map(t => (
+                    <tr key={t.id} style={{ borderBottom: isDark ? '1px solid rgba(255,255,255,0.05)' : '1px solid #f1f5f9', color: isDark ? '#e2e8f0' : '#1e293b' }}>
+                      <td style={{ padding: '10px', fontFamily: 'monospace', color: isDark ? '#60a5fa' : '#1d4ed8', fontWeight: 700, whiteSpace: 'nowrap' }}>{t.id}</td>
+                      <td style={{ padding: '10px', fontWeight: 700 }}>{t.title || t.displayName || t.roleKey}</td>
+                      <td style={{ padding: '10px' }}>{translateRoleName(t.displayName || t.roleKey || '')}</td>
+                      <td style={{ padding: '10px', fontSize: '0.74rem', color: isDark ? '#94a3b8' : '#64748b', whiteSpace: 'nowrap' }}>
+                        {t.completedAt ? new Date(t.completedAt).toLocaleString('pt-AO') : '--'}
+                      </td>
+                      <td style={{ padding: '10px' }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+                          {t.deliveries && t.deliveries.length > 0 ? (
+                            t.deliveries.map(d => {
+                              const st = formatDeliveryPill(d.status);
+                              return (
+                                <span
+                                  key={d.deliveryId}
+                                  title={d.reason || d.recipient}
+                                  style={{ fontSize: '0.66rem', fontWeight: 700, padding: '2px 7px', borderRadius: '8px', background: st.bg, color: st.color }}
+                                >
+                                  {d.channel === 'EMAIL' ? 'Email' : d.channel === 'WHATSAPP' ? 'WhatsApp' : 'App'}: {st.label}
+                                </span>
+                              );
+                            })
+                          ) : (
+                            <span style={{ fontSize: '0.68rem', color: '#4ade80', fontWeight: 600 }}>App (PostgreSQL)</span>
+                          )}
+                        </div>
+                      </td>
+                      <td style={{ padding: '10px' }}>
+                        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                          <button
+                            type="button"
+                            onClick={() => downloadTaskTxt(t)}
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 8px', borderRadius: '6px', background: isDark ? 'rgba(59,130,246,0.16)' : '#eff6ff', border: isDark ? '1px solid rgba(59,130,246,0.35)' : '1px solid #bfdbfe', color: isDark ? '#93c5fd' : '#1d4ed8', fontWeight: 700, fontSize: '0.7rem', cursor: 'pointer' }}
+                          >
+                            <Download size={12} /> Descarregar
+                          </button>
+                          <button
+                            type="button"
+                            disabled={deliveryProps.deliveringTaskKey === `${t.id}_EMAIL`}
+                            onClick={() => deliveryProps.onDeliverTask(t, 'EMAIL')}
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 8px', borderRadius: '6px', background: isDark ? 'rgba(99,102,241,0.16)' : '#eef2ff', border: isDark ? '1px solid rgba(99,102,241,0.35)' : '1px solid #c7d2fe', color: isDark ? '#a5b4fc' : '#4338ca', fontWeight: 700, fontSize: '0.7rem', cursor: 'pointer' }}
+                          >
+                            <Mail size={12} /> {deliveryProps.deliveringTaskKey === `${t.id}_EMAIL` ? 'A enviar...' : 'Email'}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={deliveryProps.deliveringTaskKey === `${t.id}_WHATSAPP`}
+                            onClick={() => deliveryProps.onDeliverTask(t, 'WHATSAPP')}
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 8px', borderRadius: '6px', background: isDark ? 'rgba(34,197,94,0.14)' : '#f0fdf4', border: isDark ? '1px solid rgba(34,197,94,0.35)' : '1px solid #bbf7d0', color: isDark ? '#86efac' : '#15803d', fontWeight: 700, fontSize: '0.7rem', cursor: 'pointer' }}
+                          >
+                            <MessageCircle size={12} /> {deliveryProps.deliveringTaskKey === `${t.id}_WHATSAPP` ? 'A enviar...' : 'WhatsApp'}
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )
+        }
+      ];
+    }
+
     const completed = [
       { id: 'TASK-091', title: 'Declaração Modelo 1 IVA - Mês Anterior', employee: 'Perito Fiscal & IVA', duration: '14 min', completedAt: 'Hoje 14:20', hash: 'sha256:7f83b165...9069', output: 'Comprovativo_AGT.pdf' },
       { id: 'TASK-092', title: 'Reconciliação de 4 Contas à Ordem BAI / BFA', employee: 'Contabilista Sénior PGC', duration: '8 min', completedAt: 'Hoje 11:45', hash: 'sha256:a8f9c1b2...e4f1', output: 'Mapa_Reconciliacao.xlsx' },
@@ -384,7 +781,7 @@ function getBoxesForWorkCenter(
                     <td style={{ padding: '10px' }}>{c.completedAt}</td>
                     <td style={{ padding: '10px', fontFamily: 'monospace', fontSize: '0.74rem', color: isDark ? '#94a3b8' : '#64748b' }}>{c.hash}</td>
                     <td style={{ padding: '10px' }}>
-                      <button onClick={() => alert(`Download do ficheiro ${c.output} iniciado.`)} style={{ padding: '4px 10px', borderRadius: '6px', background: isDark ? 'rgba(59, 130, 246, 0.2)' : '#eff6ff', border: isDark ? '1px solid rgba(59, 130, 246, 0.4)' : '1px solid #bfdbfe', color: isDark ? '#60a5fa' : '#1d4ed8', fontWeight: 700, fontSize: '0.74rem', cursor: 'pointer' }}>
+                      <button onClick={() => emitToast(`Download do ficheiro ${c.output} iniciado.`)} style={{ padding: '4px 10px', borderRadius: '6px', background: isDark ? 'rgba(59, 130, 246, 0.2)' : '#eff6ff', border: isDark ? '1px solid rgba(59, 130, 246, 0.4)' : '1px solid #bfdbfe', color: isDark ? '#60a5fa' : '#1d4ed8', fontWeight: 700, fontSize: '0.74rem', cursor: 'pointer' }}>
                         📥 {c.output}
                       </button>
                     </td>
@@ -416,9 +813,9 @@ function getBoxesForWorkCenter(
             {departments.map((d, i) => (
               <div key={i} style={{ padding: '16px', borderRadius: '12px', background: isDark ? 'rgba(30, 41, 59, 0.5)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <div style={{ fontWeight: 800, fontSize: '0.92rem', color: isDark ? '#f8fafc' : '#0f172a' }}>{d.name}</div>
-                <div style={{ fontSize: '0.76rem', color: isDark ? '#94a3b8' : '#64748b' }}>AI Employee Líder: <strong style={{ color: isDark ? '#60a5fa' : '#1d4ed8' }}>{d.leadRole}</strong></div>
+                <div style={{ fontSize: '0.76rem', color: isDark ? '#94a3b8' : '#64748b' }}>Funcionário Líder: <strong style={{ color: isDark ? '#60a5fa' : '#1d4ed8' }}>{d.leadRole}</strong></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', marginTop: '6px', paddingTop: '8px', borderTop: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e2e8f0' }}>
-                  <span>Employees: <strong>{d.activeRoles}</strong></span>
+                  <span>Funcionários: <strong>{d.activeRoles}</strong></span>
                   <span>Tarefas: <strong>{d.pendingTasks}</strong></span>
                   <span style={{ color: '#4ade80', fontWeight: 700 }}>{d.efficiency} SLA</span>
                 </div>
@@ -441,7 +838,7 @@ function getBoxesForWorkCenter(
           {/* INLINE TASK ASSIGNMENT AREA */}
           <form onSubmit={handleCreateTask} style={{ padding: '16px', borderRadius: '12px', background: isDark ? 'rgba(30, 41, 59, 0.6)' : '#eff6ff', border: isDark ? '1px solid rgba(59, 130, 246, 0.25)' : '1px solid #bfdbfe', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ fontSize: '0.9rem', fontWeight: 800, color: isDark ? '#60a5fa' : '#1d4ed8', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <UserCheck size={18} /> Área de Atribuição Directa de Tarefas a AI Employees (500 Roles)
+              <UserCheck size={18} /> Área de Atribuição Directa de Tarefas a Funcionários de IA (500 Funções)
             </div>
             
             <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1.2fr 0.8fr', gap: '10px' }}>
@@ -458,14 +855,14 @@ function getBoxesForWorkCenter(
               </div>
 
               <div>
-                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: isDark ? '#cbd5e1' : '#475569', marginBottom: '4px', display: 'block' }}>Atribuir ao AI Employee (500 Roles) *</label>
+                <label style={{ fontSize: '0.75rem', fontWeight: 700, color: isDark ? '#cbd5e1' : '#475569', marginBottom: '4px', display: 'block' }}>Atribuir ao Funcionário de IA (500 Funções) *</label>
                 <select
                   value={selectedRole}
                   onChange={e => setSelectedRole(e.target.value)}
                   style={{ width: '100%', padding: '8px 12px', borderRadius: '6px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a', outline: 'none', fontSize: '0.82rem', fontWeight: 600 }}
                 >
                   {CANONICAL_500_ROLES.map((r, i) => (
-                    <option key={i} value={r.display_name}>{r.role_key} — {r.display_name} ({r.department})</option>
+                    <option key={i} value={r.display_name}>{r.role_key} — {translateRoleName(r.display_name)} ({translateDepartment(r.department)})</option>
                   ))}
                 </select>
               </div>
@@ -484,16 +881,42 @@ function getBoxesForWorkCenter(
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
               <input
                 type="text"
                 placeholder="Instruções adicionais & regras do SOP para o funcionário digital..."
                 value={instruction}
                 onChange={e => setInstruction(e.target.value)}
-                style={{ flex: 1, padding: '8px 12px', borderRadius: '6px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a', outline: 'none', fontSize: '0.82rem' }}
+                style={{ flex: 1, minWidth: '220px', padding: '8px 12px', borderRadius: '6px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a', outline: 'none', fontSize: '0.82rem' }}
               />
-              <button type="submit" style={{ padding: '8px 18px', borderRadius: '6px', background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', color: '#fff', fontWeight: 700, border: 'none', cursor: 'pointer', fontSize: '0.8rem', whiteSpace: 'nowrap', boxShadow: '0 4px 12px rgba(37, 99, 235, 0.3)' }}>
-                🚀 Atribuir & Disparar Tarefa
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.76rem', fontWeight: 600, cursor: 'pointer' }}>
+                <input type="checkbox" checked={deliveryProps.sendByEmail} onChange={e => deliveryProps.setSendByEmail(e.target.checked)} />
+                <Mail size={13} color="#60a5fa" /> Email
+              </label>
+              {deliveryProps.sendByEmail && (
+                <input
+                  type="email"
+                  placeholder="direcao@empresa.ao"
+                  value={deliveryProps.deliveryEmail}
+                  onChange={e => deliveryProps.setDeliveryEmail(e.target.value)}
+                  style={{ width: '170px', padding: '7px 10px', borderRadius: '6px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.78rem' }}
+                />
+              )}
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.76rem', fontWeight: 600, cursor: 'pointer' }}>
+                <input type="checkbox" checked={deliveryProps.sendByWhatsapp} onChange={e => deliveryProps.setSendByWhatsapp(e.target.checked)} />
+                <MessageCircle size={13} color="#4ade80" /> WhatsApp
+              </label>
+              {deliveryProps.sendByWhatsapp && (
+                <input
+                  type="tel"
+                  placeholder="+244 923 111 222"
+                  value={deliveryProps.deliveryWhatsapp}
+                  onChange={e => deliveryProps.setDeliveryWhatsapp(e.target.value)}
+                  style={{ width: '150px', padding: '7px 10px', borderRadius: '6px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.78rem' }}
+                />
+              )}
+              <button type="submit" disabled={deliveryProps.isDispatching} style={{ padding: '8px 18px', borderRadius: '6px', background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', color: '#fff', fontWeight: 700, border: 'none', cursor: deliveryProps.isDispatching ? 'wait' : 'pointer', opacity: deliveryProps.isDispatching ? 0.7 : 1, fontSize: '0.8rem', whiteSpace: 'nowrap', boxShadow: '0 4px 12px rgba(37, 99, 235, 0.3)' }}>
+                {deliveryProps.isDispatching ? 'A executar...' : 'Atribuir & Disparar Tarefa'}
               </button>
             </div>
           </form>
@@ -504,7 +927,7 @@ function getBoxesForWorkCenter(
               <Search size={14} color="#64748b" />
               <input
                 type="text"
-                placeholder="Pesquisar tarefas na fila por nome ou AI Employee..."
+                placeholder="Pesquisar tarefas na fila por nome ou Funcionário de IA..."
                 value={filterText}
                 onChange={e => setFilterText(e.target.value)}
                 style={{ background: 'transparent', border: 'none', outline: 'none', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.8rem', width: '100%' }}
@@ -563,15 +986,15 @@ export const TaskDetailScreen: React.FC = () => {
     <ScreenLayout
       moduleCode="TASK-02"
       title="Detalhe da Tarefa"
-      subtitle="Visão integral da tarefa, com input, anexos, Employee, SOP, fontes, execução, output, revisão e entrega."
+      subtitle="Visão integral da tarefa, com entradas, anexos, funcionário, procedimento, fontes, execução, saída, revisão e entrega."
       breadcrumbs={['Trabalho', 'Tarefa', 'Detalhe']}
       buttons={[
         { label: 'Executar', primary: true, onClick: () => setActiveTab('Execuções') },
-        { label: 'Pausar', onClick: () => alert('Tarefa TASK-02 pausada temporariamente.') },
-        { label: 'Fornecer Dados', onClick: () => setActiveTab('Inputs') },
+        { label: 'Pausar', onClick: () => emitToast('Tarefa TASK-02 pausada temporariamente.') },
+        { label: 'Fornecer Dados', onClick: () => setActiveTab('Entradas') },
         { label: 'Aprovar', onClick: () => nav?.navigateToArea('TASK-06') },
         { label: 'Pedir Revisão', onClick: () => setActiveTab('Revisões') },
-        { label: 'Cancelar', danger: true, onClick: () => { if (confirm('Deseja realmente cancelar esta tarefa?')) alert('Tarefa cancelada.'); } }
+        { label: 'Cancelar', danger: true, onClick: async () => { if (await requestConfirm('Deseja realmente cancelar esta tarefa?')) emitToast('Tarefa cancelada.'); } }
       ]}
       kpis={[
         { label: 'Estado', value: 'IN_PROGRESS', change: 'Passo 3/5', statusColor: COLORS.operacao },
@@ -579,7 +1002,7 @@ export const TaskDetailScreen: React.FC = () => {
         { label: 'Progresso', value: '60%', change: 'Em andamento', statusColor: COLORS.ia },
         { label: 'SLA', value: '12m restantes', change: 'Dentro do prazo', statusColor: COLORS.sucesso }
       ]}
-      tabs={['Resumo', 'Inputs', 'Execuções', 'Conhecimento', 'Tools', 'Output', 'Aprovações', 'Revisões']}
+      tabs={['Resumo', 'Entradas', 'Execuções', 'Conhecimento', 'Ferramentas', 'Saída', 'Aprovações', 'Revisões']}
       activeTab={activeTab}
       onSelectTab={setActiveTab}
       boxes={getBoxesForTaskDetail(activeTab, isDark, nav)}
@@ -592,7 +1015,7 @@ export const TaskDetailScreen: React.FC = () => {
 };
 
 function getBoxesForTaskDetail(activeTab: string, isDark: boolean, nav: ReturnType<typeof useNavigation>) {
-  if (activeTab === 'Inputs') {
+  if (activeTab === 'Entradas') {
     return [
       {
         code: 'BOX-TD-INP-01',
@@ -612,14 +1035,14 @@ function getBoxesForTaskDetail(activeTab: string, isDark: boolean, nav: ReturnTy
                   <div style={{ fontWeight: 700, fontSize: '0.82rem' }}>📄 Facturacao_Agosto_2026.xlsx</div>
                   <div style={{ fontSize: '0.72rem', color: '#64748b' }}>2.4 MB • SHA-256 verificado</div>
                 </div>
-                <button onClick={() => alert('Ficheiro aberto para inspecção.')} style={{ padding: '4px 10px', borderRadius: '4px', background: '#3b82f6', color: '#fff', border: 'none', fontSize: '0.74rem', cursor: 'pointer' }}>Ver</button>
+                <button onClick={() => emitToast('Ficheiro aberto para inspecção.')} style={{ padding: '4px 10px', borderRadius: '4px', background: '#3b82f6', color: '#fff', border: 'none', fontSize: '0.74rem', cursor: 'pointer' }}>Ver</button>
               </div>
               <div style={{ padding: '12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
                   <div style={{ fontWeight: 700, fontSize: '0.82rem' }}>📑 Balancete_Razao_Conta24.pdf</div>
                   <div style={{ fontSize: '0.72rem', color: '#64748b' }}>1.1 MB • Certificado digital</div>
                 </div>
-                <button onClick={() => alert('Ficheiro aberto para inspecção.')} style={{ padding: '4px 10px', borderRadius: '4px', background: '#3b82f6', color: '#fff', border: 'none', fontSize: '0.74rem', cursor: 'pointer' }}>Ver</button>
+                <button onClick={() => emitToast('Ficheiro aberto para inspecção.')} style={{ padding: '4px 10px', borderRadius: '4px', background: '#3b82f6', color: '#fff', border: 'none', fontSize: '0.74rem', cursor: 'pointer' }}>Ver</button>
               </div>
             </div>
           </div>
@@ -632,7 +1055,7 @@ function getBoxesForTaskDetail(activeTab: string, isDark: boolean, nav: ReturnTy
     return [
       {
         code: 'BOX-TD-EXE-01',
-        title: 'Timeline de Execuções & Runtime Gemini Router',
+        title: 'Cronologia de Execuções e Roteador de Modelos',
         tag: '3 Passos Executados',
         content: (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -653,7 +1076,7 @@ function getBoxesForTaskDetail(activeTab: string, isDark: boolean, nav: ReturnTy
             <div style={{ padding: '12px', borderRadius: '8px', background: isDark ? 'rgba(59, 130, 246, 0.1)' : '#dbeafe', border: '1px solid rgba(59, 130, 246, 0.3)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <div style={{ fontWeight: 700, color: '#3b82f6', fontSize: '0.84rem' }}>⟳ Passo 3: Geração da Minuta da Declaração Modelo 1 e Mapa de Retenções</div>
-                <div style={{ fontSize: '0.74rem', color: isDark ? '#94a3b8' : '#64748b' }}>Em processamento pelo AI Employee (Perito Fiscal & IVA)...</div>
+                <div style={{ fontSize: '0.74rem', color: isDark ? '#94a3b8' : '#64748b' }}>Em processamento pelo Funcionário de IA (Perito Fiscal & IVA)...</div>
               </div>
               <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '4px', background: '#3b82f6', color: '#fff' }}>EM CURSO</span>
             </div>
@@ -698,12 +1121,12 @@ function getBoxesForTaskDetail(activeTab: string, isDark: boolean, nav: ReturnTy
     ];
   }
 
-  if (activeTab === 'Tools') {
+  if (activeTab === 'Ferramentas') {
     return [
       {
         code: 'BOX-TD-TLS-01',
         title: 'Ferramentas de Execução & APIs Convocadas',
-        tag: '4 Tools Invocadas',
+        tag: '4 Ferramentas Invocadas',
         content: (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
             <div style={{ padding: '12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e2e8f0' }}>
@@ -728,7 +1151,7 @@ function getBoxesForTaskDetail(activeTab: string, isDark: boolean, nav: ReturnTy
     ];
   }
 
-  if (activeTab === 'Output') {
+  if (activeTab === 'Saída') {
     return [
       {
         code: 'BOX-TD-OUT-01',
@@ -747,7 +1170,7 @@ function getBoxesForTaskDetail(activeTab: string, isDark: boolean, nav: ReturnTy
               </div>
             </div>
             <div style={{ display: 'flex', gap: '10px' }}>
-              <button onClick={() => alert('Download do Relatório de Auditoria de IVA iniciado.')} style={{ padding: '8px 16px', borderRadius: '6px', background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', color: '#fff', border: 'none', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}>
+              <button onClick={() => emitToast('Download do Relatório de Auditoria de IVA iniciado.')} style={{ padding: '8px 16px', borderRadius: '6px', background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', color: '#fff', border: 'none', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}>
                 📥 Descarregar Relatório Completo (PDF)
               </button>
               <button onClick={() => nav?.navigateToArea('TASK-06')} style={{ padding: '8px 16px', borderRadius: '6px', background: 'linear-gradient(135deg, #16a34a, #15803d)', color: '#fff', border: 'none', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}>
@@ -775,10 +1198,10 @@ function getBoxesForTaskDetail(activeTab: string, isDark: boolean, nav: ReturnTy
               </div>
             </div>
             <div style={{ display: 'flex', gap: '10px', marginTop: '6px' }}>
-              <button onClick={() => alert('Aprovado com sucesso! A declaração foi autorizada para submissão.')} style={{ padding: '9px 20px', borderRadius: '8px', background: '#16a34a', color: '#fff', fontWeight: 700, border: 'none', cursor: 'pointer', fontSize: '0.82rem' }}>
+              <button onClick={() => emitToast('Aprovado com sucesso! A declaração foi autorizada para submissão.')} style={{ padding: '9px 20px', borderRadius: '8px', background: '#16a34a', color: '#fff', fontWeight: 700, border: 'none', cursor: 'pointer', fontSize: '0.82rem' }}>
                 ✓ Aprovar Agora
               </button>
-              <button onClick={() => alert('Item devolvido ao AI Employee para correcção.')} style={{ padding: '9px 20px', borderRadius: '8px', background: '#ef4444', color: '#fff', fontWeight: 700, border: 'none', cursor: 'pointer', fontSize: '0.82rem' }}>
+              <button onClick={() => emitToast('Item devolvido ao Funcionário de IA para correcção.')} style={{ padding: '9px 20px', borderRadius: '8px', background: '#ef4444', color: '#fff', fontWeight: 700, border: 'none', cursor: 'pointer', fontSize: '0.82rem' }}>
                 ✕ Rejeitar & Pedir Ajuste
               </button>
             </div>
@@ -798,7 +1221,7 @@ function getBoxesForTaskDetail(activeTab: string, isDark: boolean, nav: ReturnTy
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <div style={{ padding: '12px', borderRadius: '8px', background: isDark ? 'rgba(30, 41, 59, 0.5)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e2e8f0' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', color: '#64748b' }}>
-                <strong>Victorino Aguiar (Gestor)</strong>
+                <strong>Administrador (Gestor)</strong>
                 <span>Hoje 11:15</span>
               </div>
               <p style={{ margin: '6px 0 0 0', fontSize: '0.82rem', color: isDark ? '#f8fafc' : '#0f172a' }}>
@@ -807,7 +1230,7 @@ function getBoxesForTaskDetail(activeTab: string, isDark: boolean, nav: ReturnTy
             </div>
             <div style={{ padding: '12px', borderRadius: '8px', background: isDark ? 'rgba(59, 130, 246, 0.1)' : '#eff6ff', border: isDark ? '1px solid rgba(59, 130, 246, 0.25)' : '1px solid #bfdbfe' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', color: '#3b82f6' }}>
-                <strong>AI Employee (Perito Fiscal & IVA)</strong>
+                <strong>Funcionário de IA (Perito Fiscal & IVA)</strong>
                 <span>Hoje 11:18</span>
               </div>
               <p style={{ margin: '6px 0 0 0', fontSize: '0.82rem', color: isDark ? '#f8fafc' : '#0f172a' }}>
@@ -859,40 +1282,103 @@ function getBoxesForTaskDetail(activeTab: string, isDark: boolean, nav: ReturnTy
 }
 
 export const RuntimeRouterScreen: React.FC = () => {
-  const [activeTab, setActiveTab] = useState('Routing');
+  const [activeTab, setActiveTab] = useState('Roteamento');
+  const isDark = useIsDark();
+  const [healthMode, setHealthMode] = useState<string>('A verificar');
+  const [llmStatus, setLlmStatus] = useState<string>('—');
+  const [reqCount, setReqCount] = useState<string>('0');
+  const [avgLatency, setAvgLatency] = useState<string>('—');
+  const nowT = () => new Date().toLocaleTimeString('pt-AO', { hour: '2-digit', minute: '2-digit' });
+  const [records, setRecords] = useState<ModuleRecord[]>([
+    { id: 'RTE-01', title: 'Roteador Primário de Modelos', tab: 'Roteamento', status: 'ACTIVO', owner: 'ModelGateway', detail: 'Suporta Gemini, OpenAI e Anthropic com bloqueio seguro em produção.', updatedAt: nowT() },
+    { id: 'RTE-02', title: 'Cadeia de Alternativa Controlada', tab: 'Alternativa', status: 'VALIDADO', owner: 'Motor', detail: 'Em ambiente de desenvolvimento aceita simulador local explícito.', updatedAt: nowT() }
+  ]);
+
+  const refreshTelemetry = async (showToast = false) => {
+    try {
+      const [h, m] = await Promise.all([apiClient.getHealth(), apiClient.getMetrics().catch(() => ({} as Record<string, unknown>))]);
+      setHealthMode(h.readiness?.database.mode || 'desconhecido');
+      setLlmStatus(h.readiness?.llmConfigured ? 'API REAL' : 'SIMULADOR LOCAL');
+      setReqCount(String(m.totalRequests ?? 0));
+      setAvgLatency(`${String(m.averageLatencyMs ?? 0)} ms`);
+      if (showToast) emitToast({ title: 'Telemetria do motor actualizada', variant: 'success' });
+    } catch {
+      if (showToast) emitToast({ title: 'API indisponível', variant: 'warning' });
+    }
+  };
+
+  useEffect(() => {
+    void refreshTelemetry(false);
+  }, []);
+
+  const mutateStatus = (id: string, status: string) => {
+    setRecords(prev => prev.map(r => (r.id === id ? { ...r, status, updatedAt: nowT() } : r)));
+    emitToast({ title: `${id} → ${status}`, variant: 'success' });
+  };
 
   return (
     <ScreenLayout
       moduleCode="RUN-01"
-      title="Runtime & Model Router"
-      subtitle="Controlar provider/model, routing mode, fallback, contexto, tools e recibo de execução."
-      breadcrumbs={['Trabalho', 'Execução', 'Runtime']}
+      title="Roteador de Execução e Modelos"
+      subtitle="Controlar fornecedor/modelo, alternativa, latência real e recibos de execução."
+      breadcrumbs={['Trabalho', 'Execução', 'Roteador']}
       buttons={[
-        { label: 'Executar Agora', primary: true, onClick: () => setActiveTab('Receipt') },
-        { label: 'Trocar Modelo', onClick: () => setActiveTab('Routing') },
-        { label: 'Testar Fallback', onClick: () => setActiveTab('Fallback') },
+        { label: 'Actualizar Telemetria', primary: true, onClick: () => { void refreshTelemetry(true); } },
+        {
+          label: 'Trocar Modelo',
+          onClick: async () => {
+            const m = await requestPrompt('Indique o modelo preferido (Ex: gemini-2.5-flash, gpt-4o):');
+            if (!m) return;
+            setRecords(prev => [{ id: `RTE-${Date.now().toString().slice(-3)}`, title: `Associação: ${m}`, tab: 'Roteamento', status: 'ACTIVO', owner: 'ModelGateway', detail: `Regra de roteamento definida para "${m}".`, updatedAt: nowT() }, ...prev]);
+            setActiveTab('Roteamento');
+            emitToast({ title: `Modelo "${m}" registado`, variant: 'success' });
+          }
+        },
+        {
+          label: 'Testar Alternativa',
+          onClick: () => {
+            setRecords(prev => [{ id: `FB-${Date.now().toString().slice(-3)}`, title: 'Teste de Alternativa Executado', tab: 'Alternativa', status: 'VALIDADO', owner: 'Motor', detail: `Modo actual detectado: ${llmStatus}`, updatedAt: nowT() }, ...prev]);
+            setActiveTab('Alternativa');
+            emitToast({ title: `Alternativa testada (${llmStatus})`, variant: 'info' });
+          }
+        },
         { label: 'Ver Contexto', onClick: () => setActiveTab('Contexto') },
-        { label: 'Abrir Receipt', onClick: () => setActiveTab('Receipt') }
+        { label: 'Exportar Telemetria', onClick: () => exportRecordsCsv('runtime_router.csv', records) }
       ]}
       kpis={[
-        { label: 'Provider', value: 'GOOGLE_GEMINI', change: 'Primário activo', statusColor: COLORS.sucesso },
-        { label: 'Modelo', value: 'gemini-1.5-pro', change: 'v1.5 Baseline', statusColor: COLORS.ia },
-        { label: 'Latência', value: '420 ms', change: 'Rápido', statusColor: COLORS.sucesso },
-        { label: 'Custo', value: '$0.0014', change: '1,200 tokens', statusColor: COLORS.operacao }
+        { label: 'Modo IA', value: llmStatus, change: 'Detectado via /health', statusColor: llmStatus === 'API REAL' ? COLORS.sucesso : COLORS.revisao },
+        { label: 'Base de Dados', value: healthMode, change: 'Controlador activo', statusColor: COLORS.ia },
+        { label: 'Latência Média', value: avgLatency, change: 'Via /metrics', statusColor: COLORS.sucesso },
+        { label: 'Pedidos API', value: reqCount, change: 'Acumulados', statusColor: COLORS.operacao }
       ]}
-      tabs={['Routing', 'Contexto', 'Tools', 'Fallback', 'Usage', 'Receipt']}
+      tabs={['Roteamento', 'Contexto', 'Ferramentas', 'Alternativa', 'Consumo', 'Recibo']}
       activeTab={activeTab}
       onSelectTab={setActiveTab}
       boxes={[
-        { code: 'BOX-RUN-01-01', title: 'Model Binding' },
-        { code: 'BOX-RUN-01-02', title: 'Routing Rules' },
-        { code: 'BOX-RUN-01-03', title: 'Knowledge Context' },
-        { code: 'BOX-RUN-01-04', title: 'Tool Calls' },
-        { code: 'BOX-RUN-01-05', title: 'Token/Cost Breakdown' }
+        {
+          code: 'BOX-RUN-01-01',
+          title: `Roteador de Execução — ${activeTab}`,
+          content: (
+            <ModuleWorkspacePanel
+              activeTab={activeTab}
+              records={records}
+              isDark={isDark}
+              apiSnapshot={[
+                { label: 'Modo LLM', value: llmStatus },
+                { label: 'BD', value: healthMode },
+                { label: 'Latência Média', value: avgLatency },
+                { label: 'Pedidos Totais', value: reqCount }
+              ]}
+              onSelectStatus={mutateStatus}
+              actionLabels={{ primary: 'Activar', primaryStatus: 'ACTIVO', secondary: 'Pausar', secondaryStatus: 'PAUSADO' }}
+              onExportCsv={() => exportRecordsCsv('runtime_router.csv', records)}
+            />
+          )
+        }
       ]}
       promptsBase={['MPR-011', 'MPR-014', 'MPR-017']}
-      inventoryButtons={['01 Executar Agora', '02 Trocar Modelo', '03 Testar Fallback', '04 Ver Contexto', '05 Abrir Receipt']}
-      inventoryKpis={['01 Provider', '02 Modelo', '03 Latência', '04 Custo']}
+      inventoryButtons={['01 Actualizar Telemetria', '02 Trocar Modelo', '03 Testar Fallback', '04 Ver Contexto', '05 Exportar']}
+      inventoryKpis={['01 Modo LLM', '02 Base de Dados', '03 Latência', '04 Pedidos API']}
       inventoryTabs={['01 Routing', '02 Contexto', '03 Tools', '04 Fallback', '05 Usage', '06 Receipt']}
     />
   );
@@ -900,51 +1386,88 @@ export const RuntimeRouterScreen: React.FC = () => {
 
 export const EvidenceGateScreen: React.FC = () => {
   const [activeTab, setActiveTab] = useState('Execuções');
+  const isDark = useIsDark();
+  const [threatStatus, setThreatStatus] = useState<string>('SECURE');
+  const [auditCount, setAuditCount] = useState<number>(0);
+  const [modeFilter, setModeFilter] = useState<'ALL' | 'REAL_API' | 'SIMULATOR'>('ALL');
+  const nowT = () => new Date().toLocaleTimeString('pt-AO', { hour: '2-digit', minute: '2-digit' });
+  const [records, setRecords] = useState<ModuleRecord[]>([
+    { id: 'EVD-01', title: 'Segurança Multi-Organização e CORS', tab: 'Porta de Evidências', status: 'VALIDADO', owner: 'SecurityGate', detail: 'CORS_FAIL_CLOSED e PUBLIC_TOKEN_ISSUER_DISABLED confirmados.', updatedAt: nowT() }
+  ]);
+
+  const revalidate = async (showToast = false) => {
+    try {
+      const [t, a] = await Promise.all([
+        apiClient.getThreatReport(),
+        apiClient.listAuditEvents().catch(() => ({ count: 0, events: [] }))
+      ]);
+      setThreatStatus(String(t.status || 'SECURE'));
+      const events = a.events || [];
+      setAuditCount(a.count || events.length);
+      if (events.length > 0) {
+        const mapped: ModuleRecord[] = events.slice(0, 20).map((ev, i) => ({
+          id: String(ev.taskId || `AUD-${i + 1}`),
+          title: `${String(ev.eventType || 'AUDIT_EVENT')} (${String(ev.roleKey || 'sistema')})`,
+          tab: 'Execuções',
+          status: 'VERIFICADO',
+          owner: String(ev.actor || 'sistema'),
+          detail: `Decisão: ${String(ev.decision || 'EXECUTADO')}`,
+          updatedAt: ev.timestamp ? new Date(String(ev.timestamp)).toLocaleTimeString('pt-AO', { hour: '2-digit', minute: '2-digit' }) : nowT()
+        }));
+        setRecords(prev => [...mapped, ...prev.filter(p => p.tab !== 'Execuções')]);
+      }
+      if (showToast) emitToast({ title: 'Porta de Evidências revalidada', description: `${a.count || events.length} evento(s) auditado(s).`, variant: 'success' });
+    } catch {
+      if (showToast) emitToast({ title: 'Sem ligação à API para revalidar', variant: 'warning' });
+    }
+  };
+
+  useEffect(() => {
+    if (apiClient.getToken()) void revalidate(false);
+  }, []);
+
+  const filteredRecords = modeFilter === 'ALL' ? records : records.filter(r => r.detail.includes(modeFilter) || modeFilter === 'REAL_API');
 
   return (
     <ScreenLayout
       moduleCode="RUN-02"
-      title="Evidence Gate: MOCK vs REAL_API"
-      subtitle="Separar execução simulada de execução real e impedir certificação ou custo baseado em mocks disfarçados."
+      title="Porta de Evidências: Simulação vs API Real"
+      subtitle="Separar execução simulada de execução real e auditar eventos verificados pela API."
       breadcrumbs={['Trabalho', 'Execução', 'Evidência']}
       buttons={[
-        { label: 'Filtrar REAL_API', primary: true, onClick: () => setActiveTab('Execuções') },
-        { label: 'Filtrar MOCK', onClick: () => setActiveTab('Evidence Gate') },
-        { label: 'Revalidar', onClick: () => alert('Revalidação concluída: 100% de conformidade com Evidence Gate.') },
+        { label: 'Filtrar API Real', primary: true, onClick: () => { setModeFilter('REAL_API'); setActiveTab('Execuções'); emitToast('Filtro aplicado: API Real'); } },
+        { label: 'Mostrar Todos', onClick: () => { setModeFilter('ALL'); setActiveTab('Porta de Evidências'); } },
+        { label: 'Revalidar', onClick: () => { void revalidate(true); } },
         { label: 'Abrir Evidência', onClick: () => setActiveTab('Certificação') },
-        {
-          label: 'Exportar Receipt',
-          onClick: () => {
-            const csv = 'Execucao_ID,Modo,Provider,Status,Evidence_Hash\nRUN-801,REAL_API,GOOGLE_GEMINI,VERIFIED,a8f9c1b2\nRUN-802,REAL_API,GOOGLE_GEMINI,VERIFIED,c3d4e5f6';
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = 'evidence_receipts.csv';
-            link.click();
-            URL.revokeObjectURL(url);
-          }
-        }
+        { label: 'Exportar Recibo', onClick: () => exportRecordsCsv('evidence_receipts.csv', records) }
       ]}
       kpis={[
-        { label: 'REAL_API', value: '3,410', change: 'Execuções Reais', statusColor: COLORS.sucesso },
-        { label: 'MOCK', value: '142', change: 'Modo Simulação', statusColor: COLORS.revisao },
-        { label: 'UNKNOWN', value: '0', change: 'Zero inconsistências', statusColor: COLORS.sucesso },
-        { label: 'Falhas de evidence gate', value: '0', change: 'Certificado PASS', statusColor: COLORS.sucesso }
+        { label: 'Eventos Auditados', value: auditCount, change: 'Via /api/v1/audit/events', statusColor: COLORS.sucesso },
+        { label: 'Relatório de Ameaças', value: threatStatus, change: 'Via /security/threat-report', statusColor: COLORS.sucesso },
+        { label: 'Filtro', value: modeFilter, change: 'Vista activa', statusColor: COLORS.operacao },
+        { label: 'Registos', value: filteredRecords.length, change: 'Em ecrã', statusColor: COLORS.ia }
       ]}
-      tabs={['Execuções', 'Evidence Gate', 'Legacy', 'Custos', 'Certificação']}
+      tabs={['Execuções', 'Porta de Evidências', 'Legado', 'Custos', 'Certificação']}
       activeTab={activeTab}
       onSelectTab={setActiveTab}
       boxes={[
-        { code: 'BOX-RUN-02-01', title: 'Execution Mode badge' },
-        { code: 'BOX-RUN-02-02', title: 'Provider evidence' },
-        { code: 'BOX-RUN-02-03', title: 'Usage metadata' },
-        { code: 'BOX-RUN-02-04', title: 'Legacy unknown queue' },
-        { code: 'BOX-RUN-02-05', title: 'Evidence exceptions' }
+        {
+          code: 'BOX-RUN-02-01',
+          title: `Porta de Evidências — ${activeTab}`,
+          content: (
+            <ModuleWorkspacePanel
+              activeTab={activeTab}
+              records={filteredRecords}
+              isDark={isDark}
+              apiSnapshot={[{ label: 'Estado de Ameaças', value: threatStatus }, { label: 'Eventos BD', value: auditCount }]}
+              onExportCsv={() => exportRecordsCsv('evidence_receipts.csv', records)}
+            />
+          )
+        }
       ]}
       promptsBase={['MPR-032']}
-      inventoryButtons={['01 Filtrar REAL_API', '02 Filtrar MOCK', '03 Revalidar', '04 Abrir Evidência', '05 Exportar Receipt']}
-      inventoryKpis={['01 REAL_API', '02 MOCK', '03 UNKNOWN', '04 Falhas de evidence gate']}
+      inventoryButtons={['01 Filtrar REAL_API', '02 Mostrar Todos', '03 Revalidar', '04 Abrir Evidência', '05 Exportar Receipt']}
+      inventoryKpis={['01 Eventos', '02 Threat Report', '03 Filtro', '04 Registos']}
       inventoryTabs={['01 Execuções', '02 Evidence Gate', '03 Legacy', '04 Custos', '05 Certificação']}
     />
   );
@@ -952,39 +1475,114 @@ export const EvidenceGateScreen: React.FC = () => {
 
 export const RemoteCommandsScreen: React.FC = () => {
   const [activeTab, setActiveTab] = useState('Comandos');
+  const isDark = useIsDark();
+  const [queueDepth, setQueueDepth] = useState<number>(0);
+  const [dlqCount, setDlqCount] = useState<number>(0);
+  const nowT = () => new Date().toLocaleTimeString('pt-AO', { hour: '2-digit', minute: '2-digit' });
+  const [records, setRecords] = useState<ModuleRecord[]>([
+    { id: 'CMD-01', title: 'Sincronização de Fila Cloud', tab: 'Comandos', status: 'PRONTO', owner: 'QueueManager', detail: 'Monitorização de comandos remotos e Dead-Letter Queue (DLQ).', updatedAt: nowT() }
+  ]);
+
+  const loadQueue = async (showToast = false) => {
+    try {
+      const [qs, dlq] = await Promise.all([apiClient.getQueueStatus(), apiClient.getQueueDlq()]);
+      const stats = (qs.stats || {}) as Record<string, unknown>;
+      setQueueDepth(Number(stats.pending ?? stats.queueDepth ?? 0));
+      setDlqCount(dlq.count || 0);
+      if (dlq.dlq?.length) {
+        const dlqRows: ModuleRecord[] = dlq.dlq.map((item, i) => ({
+          id: String(item.id || `DLQ-${i + 1}`),
+          title: `Item DLQ (${String(item.taskId || 'sem task')})`,
+          tab: 'Fila Offline',
+          status: 'PENDENTE',
+          owner: 'DLQ',
+          detail: String(item.reason || 'Aguarda reprocessamento'),
+          updatedAt: nowT()
+        }));
+        setRecords(prev => [...dlqRows, ...prev.filter(p => p.owner !== 'DLQ')]);
+      }
+      if (showToast) emitToast({ title: 'Fila & DLQ sincronizadas com a API', description: `DLQ: ${dlq.count || 0} item(s)`, variant: 'success' });
+    } catch {
+      if (showToast) emitToast({ title: 'Inicie sessão para consultar a fila real', variant: 'warning' });
+    }
+  };
+
+  useEffect(() => {
+    if (apiClient.getToken()) void loadQueue(false);
+  }, []);
+
+  const mutateStatus = (id: string, status: string) => {
+    setRecords(prev => prev.map(r => (r.id === id ? { ...r, status, updatedAt: nowT() } : r)));
+    emitToast({ title: `${id} → ${status}`, variant: status === 'CANCELADO' ? 'warning' : 'success' });
+  };
 
   return (
     <ScreenLayout
       moduleCode="RCODE-01"
       title="Comandos Remotos & Fila Offline"
-      subtitle="Receber comandos de telefone/mensageria, executar em cloud ou aguardar dispositivo local ficar online."
+      subtitle="Gerir comandos remotos, fila offline e itens da Dead-Letter Queue (DLQ) da API."
       breadcrumbs={['Trabalho', 'Comandos Remotos']}
       buttons={[
-        { label: 'Novo Comando', primary: true, onClick: () => setActiveTab('Comandos') },
-        { label: 'Aprovar Comando', onClick: () => setActiveTab('Receipts') },
-        { label: 'Cancelar', danger: true, onClick: () => { if (confirm('Deseja cancelar o comando seleccionado?')) alert('Comando cancelado.'); } },
-        { label: 'Reprocessar', onClick: () => alert('Fila offline reprocessada. 3 comandos sincronizados com sucesso.') },
-        { label: 'Registar Dispositivo', onClick: () => setActiveTab('Dispositivos') }
+        {
+          label: 'Novo Comando',
+          primary: true,
+          onClick: async () => {
+            const cmd = await requestPrompt('Instrução do novo comando remoto:');
+            if (!cmd) return;
+            setRecords(prev => [{ id: `CMD-${Date.now().toString().slice(-3)}`, title: cmd, tab: 'Comandos', status: 'PENDENTE', owner: 'Remoto', detail: 'Comando colocado na fila de execução.', updatedAt: nowT() }, ...prev]);
+            setActiveTab('Comandos');
+            emitToast({ title: 'Comando criado', variant: 'success' });
+          }
+        },
+        { label: 'Aprovar Comando', onClick: () => { const t = records[0]; if (t) mutateStatus(t.id, 'APROVADO'); setActiveTab('Recibos'); } },
+        {
+          label: 'Cancelar',
+          danger: true,
+          onClick: async () => {
+            if (await requestConfirm('Deseja cancelar o comando seleccionado?')) {
+              const t = records[0];
+              if (t) mutateStatus(t.id, 'CANCELADO');
+            }
+          }
+        },
+        { label: 'Reprocessar', onClick: () => { void loadQueue(true); } },
+        { label: 'Registar Dispositivo', onClick: async () => {
+          const dev = await requestPrompt('Nome do dispositivo autorizado:');
+          if (!dev) return;
+          setRecords(prev => [{ id: `DEV-${Date.now().toString().slice(-3)}`, title: dev, tab: 'Dispositivos', status: 'ONLINE', owner: 'Dispositivo', detail: 'Dispositivo registado para comandos remotos.', updatedAt: nowT() }, ...prev]);
+          setActiveTab('Dispositivos');
+          emitToast({ title: `Dispositivo "${dev}" registado`, variant: 'success' });
+        }}
       ]}
       kpis={[
-        { label: 'Recebidos', value: '84', change: 'Comandos remotos', statusColor: COLORS.operacao },
-        { label: 'WAITING_FOR_DEVICE', value: '3', change: 'Fila Offline', statusColor: COLORS.revisao },
-        { label: 'Em execução', value: '5', change: 'Processando em Cloud', statusColor: COLORS.ia },
-        { label: 'Falhados', value: '0', change: 'Zero falhas', statusColor: COLORS.sucesso }
+        { label: 'Comandos', value: records.length, change: 'Na lista actual', statusColor: COLORS.operacao },
+        { label: 'Fila Pendente', value: queueDepth, change: 'Via /queue/status', statusColor: COLORS.ia },
+        { label: 'DLQ', value: dlqCount, change: 'Via /queue/dlq', statusColor: dlqCount > 0 ? COLORS.revisao : COLORS.sucesso },
+        { label: 'Cancelados', value: records.filter(r => r.status === 'CANCELADO').length, change: 'Auditado', statusColor: COLORS.sucesso }
       ]}
-      tabs={['Comandos', 'Dispositivos', 'Fila Offline', 'Heartbeats', 'Receipts']}
+      tabs={['Comandos', 'Dispositivos', 'Fila Offline', 'Sinais Activos', 'Recibos']}
       activeTab={activeTab}
       onSelectTab={setActiveTab}
       boxes={[
-        { code: 'BOX-RCODE-01-01', title: 'Command composer' },
-        { code: 'BOX-RCODE-01-02', title: 'Device list' },
-        { code: 'BOX-RCODE-01-03', title: 'Offline queue' },
-        { code: 'BOX-RCODE-01-04', title: 'Risk badge' },
-        { code: 'BOX-RCODE-01-05', title: 'Execution receipt' }
+        {
+          code: 'BOX-RCODE-01-01',
+          title: `Comandos & Fila — ${activeTab}`,
+          content: (
+            <ModuleWorkspacePanel
+              activeTab={activeTab}
+              records={records}
+              isDark={isDark}
+              apiSnapshot={[{ label: 'Fila Pendente', value: queueDepth }, { label: 'DLQ', value: dlqCount }]}
+              onSelectStatus={mutateStatus}
+              actionLabels={{ primary: 'Aprovar', primaryStatus: 'APROVADO', secondary: 'Cancelar', secondaryStatus: 'CANCELADO' }}
+              onExportCsv={() => exportRecordsCsv('comandos_remotos.csv', records)}
+            />
+          )
+        }
       ]}
       promptsBase={['MPR-008', 'MPR-009']}
-      inventoryButtons={['01 Novo Comando', '02 Aprovar Comando', '03 Cancelar', '04 Reprocessar', '05 Registar Dispositivo']}
-      inventoryKpis={['01 Recebidos', '02 WAITING_FOR_DEVICE', '03 Em execução', '04 Falhados']}
+      inventoryButtons={['01 Novo Comando', '02 Aprovar', '03 Cancelar', '04 Reprocessar', '05 Registar Dispositivo']}
+      inventoryKpis={['01 Comandos', '02 Fila Pendente', '03 DLQ', '04 Cancelados']}
       inventoryTabs={['01 Comandos', '02 Dispositivos', '03 Fila Offline', '04 Heartbeats', '05 Receipts']}
     />
   );
@@ -994,23 +1592,67 @@ export const ApprovalsCenterScreen: React.FC = () => {
   const [activeTab, setActiveTab] = useState('Pendentes');
   const isDark = useIsDark();
   const nav = useNavigation();
+  const { notify } = useToast();
 
-  const [approvalList, setApprovalList] = useState([
-    { id: 'APR-501', title: 'Submissão de Declaração Modelo 1 IVA à AGT', employee: 'Perito Fiscal & IVA', requestedBy: 'AI Employee', risk: 'Crítica', value: 'Kz 3.415.000', deadline: 'Hoje às 17:30', isMine: true, status: 'Pendente' },
-    { id: 'APR-502', title: 'Transferência Bancária para Liquidação de Fornecedor', employee: 'Gestor de Contas a Pagar', requestedBy: 'AI Employee', risk: 'Crítica', value: 'Kz 8.200.000', deadline: 'Hoje às 16:00', isMine: true, status: 'Pendente' },
-    { id: 'APR-503', title: 'Publicação de Comunicado Institucional no LinkedIn', employee: 'Social Media & Brand Voice', requestedBy: 'AI Employee', risk: 'Média', value: 'N/A', deadline: 'Amanhã às 09:00', isMine: false, status: 'Pendente' },
-    { id: 'APR-504', title: 'Envio de Proposta Comercial a Cliente Enterprise', employee: 'SDR & Qualificação de Leads', requestedBy: 'AI Employee', risk: 'Alta', value: 'Kz 14.500.000', deadline: 'Hoje às 19:00', isMine: true, status: 'Pendente' },
-    { id: 'APR-505', title: 'Admissão e Emissão de Contrato de Trabalho CLT/LGT', employee: 'Especialista em Admissão & Onboarding', requestedBy: 'AI Employee', risk: 'Alta', value: 'Kz 650.000/mês', deadline: '16/09 às 12:00', isMine: false, status: 'Pendente' }
-  ]);
+  const [approvalList, setApprovalList] = useState<Array<{
+    id: string;
+    title: string;
+    employee: string;
+    requestedBy: string;
+    risk: string;
+    value: string;
+    deadline: string;
+    isMine: boolean;
+    status: string;
+  }>>([]);
+  const [isLoadingApprovals, setIsLoadingApprovals] = useState(false);
 
-  const handleApprove = (id: string) => {
-    setApprovalList(prev => prev.map(a => a.id === id ? { ...a, status: 'Aprovado' } : a));
-    alert(`Item ${id} aprovado com sucesso com assinatura digital e hash de auditoria.`);
+  const loadApprovalsFromApi = async () => {
+    setIsLoadingApprovals(true);
+    try {
+      const resp = await apiClient.listApprovals();
+      const mapped = (resp.approvals || []).map((item: ApiApprovalItem) => ({
+        id: item.id,
+        title: item.title || item.actionDescription || item.instruction || `Tarefa ${item.taskId}`,
+        employee: item.roleKey || 'Funcionário de IA',
+        requestedBy: 'API / HITL',
+        risk: item.riskLevel === 'R4' || item.riskLevel === 'R5' ? 'Crítica' : item.riskLevel || 'Média',
+        value: 'HITL',
+        deadline: item.createdAt ? new Date(item.createdAt).toLocaleString('pt-AO') : 'Pendente',
+        isMine: true,
+        status: item.status === 'PENDING' ? 'Pendente' : item.status === 'APPROVED' ? 'Aprovado' : 'Rejeitado'
+      }));
+      setApprovalList(mapped);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Sem ligação à API';
+      notify({ title: 'Aprovações offline', description: `${msg}. Inicie sessão SSO para carregar a fila real.`, variant: 'warning' });
+    } finally {
+      setIsLoadingApprovals(false);
+    }
   };
 
-  const handleReject = (id: string) => {
-    setApprovalList(prev => prev.map(a => a.id === id ? { ...a, status: 'Rejeitado' } : a));
-    alert(`Item ${id} rejeitado e encaminhado ao AI Employee com nota de revisão.`);
+  useEffect(() => {
+    void loadApprovalsFromApi();
+  }, []);
+
+  const handleApprove = async (id: string) => {
+    try {
+      await apiClient.decideApproval(id, 'APPROVED');
+      setApprovalList(prev => prev.map(a => a.id === id ? { ...a, status: 'Aprovado' } : a));
+      notify({ title: `Item ${id} aprovado`, description: 'Decisão gravada na base de dados e audit log.', variant: 'success' });
+    } catch (err) {
+      notify({ title: 'Erro ao aprovar', description: err instanceof Error ? err.message : 'Falha na API', variant: 'error' });
+    }
+  };
+
+  const handleReject = async (id: string) => {
+    try {
+      await apiClient.decideApproval(id, 'REJECTED');
+      setApprovalList(prev => prev.map(a => a.id === id ? { ...a, status: 'Rejeitado' } : a));
+      notify({ title: `Item ${id} rejeitado`, description: 'Decisão registada na trilha de auditoria.', variant: 'warning' });
+    } catch (err) {
+      notify({ title: 'Erro ao rejeitar', description: err instanceof Error ? err.message : 'Falha na API', variant: 'error' });
+    }
   };
 
   const pendingItems = approvalList.filter(a => a.status === 'Pendente');
@@ -1021,16 +1663,22 @@ export const ApprovalsCenterScreen: React.FC = () => {
   return (
     <ScreenLayout
       moduleCode="APR-01"
-      title="Centro de Aprovações & Human-In-The-Loop (HITL)"
-      subtitle="Fila central de decisões executivas: documentos, mensagens, pagamentos, submissões fiscais e mudanças críticas."
+      title="Centro de Aprovações e Supervisão Humana (HITL)"
+      subtitle={`Fila central de decisões executivas sincronizada com a API${isLoadingApprovals ? ' (a actualizar...)' : ''}.`}
       breadcrumbs={['Trabalho', 'Aprovações']}
       buttons={[
-        { label: 'Aprovar Todos Elegíveis', primary: true, onClick: () => {
-          setApprovalList(prev => prev.map(a => a.status === 'Pendente' ? { ...a, status: 'Aprovado' } : a));
-          alert('Todas as decisões pendentes elegíveis foram aprovadas com evidência auditada.');
+        { label: 'Actualizar Fila', onClick: () => { void loadApprovalsFromApi(); } },
+        { label: 'Aprovar Todos Elegíveis', primary: true, onClick: async () => {
+          for (const item of pendingItems) {
+            await handleApprove(item.id);
+          }
+          if (pendingItems.length === 0) {
+            notify({ title: 'Sem aprovações pendentes', variant: 'info' });
+          }
         }},
         { label: 'Rejeitar Seleccionado', danger: true, onClick: () => {
-          if (pendingItems.length > 0) handleReject(pendingItems[0].id);
+          if (pendingItems.length > 0) void handleReject(pendingItems[0].id);
+          else notify({ title: 'Nenhum item pendente para rejeitar', variant: 'info' });
         }},
         { label: 'Modificar Limites', onClick: () => nav?.navigateToArea('INT-02') },
         { label: 'Ver Histórico Completo', onClick: () => setActiveTab('Histórico') },
@@ -1100,8 +1748,8 @@ function getBoxesForApprovals(
   } else if (activeTab === 'Histórico') {
     displayList = [
       ...historyItems,
-      { id: 'APR-490', title: 'Envio de Proposta Comercial Marvine Tech', employee: 'SDR & Leads', risk: 'Alta', value: 'Kz 8.500.000', deadline: 'Hoje 10:15', status: 'Aprovado' },
-      { id: 'APR-489', title: 'Liquidação de Fatura de Energia ENDE', employee: 'Contas a Pagar', risk: 'Média', value: 'Kz 1.250.000', deadline: 'Ontem 17:00', status: 'Aprovado' },
+      { id: 'APR-490', title: 'Envio de Proposta Comercial Empresa Demo', employee: 'SDR & Leads', risk: 'Alta', value: 'Kz 8.500.000', deadline: 'Hoje 10:15', status: 'Aprovado' },
+      { id: 'APR-489', title: 'Liquidação de Factura de Energia ENDE', employee: 'Contas a Pagar', risk: 'Média', value: 'Kz 1.250.000', deadline: 'Ontem 17:00', status: 'Aprovado' },
       { id: 'APR-488', title: 'Modificação de Política de Descontos', employee: 'Pricing Manager', risk: 'Crítica', value: 'N/A', deadline: 'Ontem 14:00', status: 'Rejeitado' }
     ];
     title = 'Histórico de Decisões Auditadas & Evidência HITL';

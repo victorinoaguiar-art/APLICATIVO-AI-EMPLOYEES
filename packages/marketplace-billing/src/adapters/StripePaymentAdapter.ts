@@ -66,11 +66,50 @@ export class StripePaymentAdapter {
       };
     }
 
-    return {
-      sessionId: 'UNCONFIGURED',
-      checkoutUrl: '',
-      status: 'FAILED',
-      error: 'PROVIDER_NOT_CONFIGURED: Stripe live client connection pending verified production credentials'
-    };
+    try {
+      const form = new URLSearchParams({
+        mode: 'payment',
+        success_url: params.successUrl,
+        cancel_url: params.cancelUrl,
+        customer_email: params.customerEmail,
+        'line_items[0][price_data][currency]': params.currency,
+        'line_items[0][price_data][product_data][name]': `AI Employee Invoice ${params.invoiceId}`,
+        'line_items[0][price_data][unit_amount]': String(params.amountInCents),
+        'line_items[0][quantity]': '1',
+        'metadata[tenantId]': params.tenantId,
+        'metadata[invoiceId]': params.invoiceId
+      });
+
+      const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${this.apiKey}`,
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Idempotency-Key': params.idempotencyKey
+        },
+        body: form.toString()
+      });
+
+      const data: any = await res.json();
+      if (!res.ok || !data?.id || !data?.url) {
+        return {
+          sessionId: data?.id || 'STRIPE_API_ERROR',
+          status: 'FAILED',
+          error: `STRIPE_API_ERROR: ${data?.error?.message || `HTTP ${res.status}`}`
+        };
+      }
+
+      return {
+        sessionId: data.id,
+        checkoutUrl: data.url,
+        status: 'OPEN'
+      };
+    } catch (err: any) {
+      return {
+        sessionId: 'STRIPE_NETWORK_ERROR',
+        status: 'FAILED',
+        error: `STRIPE_NETWORK_ERROR: ${err.message}`
+      };
+    }
   }
 }

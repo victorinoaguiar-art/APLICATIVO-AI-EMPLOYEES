@@ -375,7 +375,7 @@ describe('AETF-500 Evidence Coherence & Negative Security Gate (Auditoria Comple
         targetSha: testSha,
         enforceRemoteCi: true,
         targetClassification: 'PATCH_VERIFIED_AND_CI_ENFORCED_WITH_ADMIN_BYPASS',
-        reportPath: 'AETF500_Relatorio_Correccao_Final_Evidencias_CI.md',
+        reportPath: 'docs/archive/AETF500_Relatorio_Correccao_Final_Evidencias_CI.md',
         expectedQueryActor: 'GitHub Actions'
       });
       assert.strictEqual(res.valid, true);

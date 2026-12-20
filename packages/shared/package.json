@@ -22,5 +22,11 @@
     "build": "tsc",
     "test": "node --test dist/__tests__/releaseReadiness.test.js dist/__tests__/infraPhase1to5.test.js",
     "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1"
   }
 }

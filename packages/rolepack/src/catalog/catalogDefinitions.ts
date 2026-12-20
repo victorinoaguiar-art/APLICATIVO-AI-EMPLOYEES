@@ -6481,9 +6481,243 @@ const RAW_500_ROLES: RawRoleDef[] = [
   }
 ];
 
+interface DeptSpecialization {
+  requiredTools: string[];
+  optionalTools: string[];
+  inputs: string[];
+  outputs: string[];
+  extraPermissions: string[];
+}
+
+const DEPARTMENT_SPECIALIZATIONS: Record<string, DeptSpecialization> = {
+  Finance: {
+    requiredTools: ['T.ERP.MULTI', 'T.DOCS.GENERATOR'],
+    optionalTools: ['T.COMM.GMAIL', 'T.COMM.SLACK'],
+    inputs: ['IN.LEDGER_BALANCES', 'IN.CASHFLOW_FORECAST', 'IN.BUDGET_TARGETS'],
+    outputs: ['OUT.FINANCIAL_REPORT', 'OUT.VARIANCE_ANALYSIS', 'OUT.APPROVAL_PACK'],
+    extraPermissions: ['finance.ledger.read', 'erp.journal.draft']
+  },
+  Accounting: {
+    requiredTools: ['T.ERP.MULTI', 'T.DOCS.GENERATOR'],
+    optionalTools: ['T.COMM.GMAIL'],
+    inputs: ['IN.INVOICES', 'IN.BANK_STATEMENTS', 'IN.CHART_OF_ACCOUNTS'],
+    outputs: ['OUT.JOURNAL_DRAFT', 'OUT.RECONCILIATION_SHEET', 'OUT.TRIAL_BALANCE'],
+    extraPermissions: ['accounting.ledger.read', 'erp.journal.draft']
+  },
+  'Tax & Compliance': {
+    requiredTools: ['T.ERP.MULTI', 'T.DOCS.GENERATOR'],
+    optionalTools: ['T.COMM.GMAIL'],
+    inputs: ['IN.TAX_LEDGER', 'IN.STATUTORY_RULES', 'IN.FILING_CALENDAR'],
+    outputs: ['OUT.TAX_FILING_DRAFT', 'OUT.COMPLIANCE_CHECKLIST', 'OUT.AUDIT_MEMO'],
+    extraPermissions: ['tax.filing.draft', 'compliance.policy.read']
+  },
+  Audit: {
+    requiredTools: ['T.ERP.MULTI', 'T.DOCS.GENERATOR'],
+    optionalTools: ['T.COMM.SLACK'],
+    inputs: ['IN.AUDIT_TRAIL', 'IN.CONTROL_MATRIX', 'IN.SAMPLE_TRANSACTIONS'],
+    outputs: ['OUT.AUDIT_FINDINGS', 'OUT.RISK_REGISTER', 'OUT.REMEDIATION_PLAN'],
+    extraPermissions: ['audit.evidence.read', 'controls.assess']
+  },
+  Procurement: {
+    requiredTools: ['T.ERP.MULTI', 'T.COMM.GMAIL'],
+    optionalTools: ['T.DOCS.GENERATOR', 'T.COMM.SLACK'],
+    inputs: ['IN.PURCHASE_REQUISITIONS', 'IN.VENDOR_QUOTES', 'IN.CONTRACT_TERMS'],
+    outputs: ['OUT.PO_DRAFT', 'OUT.VENDOR_COMPARISON', 'OUT.SAVINGS_REPORT'],
+    extraPermissions: ['procurement.po.draft', 'vendor.read']
+  },
+  Inventory: {
+    requiredTools: ['T.ERP.MULTI', 'T.DOCS.GENERATOR'],
+    optionalTools: ['T.COMM.SLACK'],
+    inputs: ['IN.STOCK_LEVELS', 'IN.WAREHOUSE_MOVEMENTS', 'IN.DEMAND_FORECAST'],
+    outputs: ['OUT.REPLENISHMENT_PLAN', 'OUT.INVENTORY_VALUATION', 'OUT.STOCK_ALERT'],
+    extraPermissions: ['inventory.stock.read', 'erp.stock.query']
+  },
+  'Banking & Financial Services': {
+    requiredTools: ['T.ERP.MULTI', 'T.DOCS.GENERATOR'],
+    optionalTools: ['T.COMM.GMAIL', 'T.COMM.SLACK'],
+    inputs: ['IN.CREDIT_FILE', 'IN.TRANSACTION_STREAM', 'IN.KYC_DOSSIER'],
+    outputs: ['OUT.CREDIT_MEMO', 'OUT.AML_ALERT_SUMMARY', 'OUT.REGULATORY_DRAFT'],
+    extraPermissions: ['banking.case.read', 'compliance.kyc.review']
+  },
+  Insurance: {
+    requiredTools: ['T.ERP.MULTI', 'T.DOCS.GENERATOR'],
+    optionalTools: ['T.COMM.GMAIL', 'T.COMM.WHATSAPP.CLOUD'],
+    inputs: ['IN.POLICY_TERMS', 'IN.CLAIM_EVIDENCE', 'IN.UNDERWRITING_FILE'],
+    outputs: ['OUT.CLAIM_ASSESSMENT', 'OUT.UNDERWRITING_MEMO', 'OUT.RENEWAL_PROPOSAL'],
+    extraPermissions: ['insurance.policy.read', 'claims.review.draft']
+  },
+  Sales: {
+    requiredTools: ['T.CRM.HUBSPOT', 'T.COMM.GMAIL'],
+    optionalTools: ['T.COMM.WHATSAPP.CLOUD', 'T.DOCS.GENERATOR'],
+    inputs: ['IN.CRM_PIPELINE', 'IN.LEAD_PROFILE', 'IN.PRICING_RULES'],
+    outputs: ['OUT.COMMERCIAL_PROPOSAL', 'OUT.FOLLOWUP_MESSAGE', 'OUT.PIPELINE_FORECAST'],
+    extraPermissions: ['crm.deal.write', 'communication.message.send']
+  },
+  Marketing: {
+    requiredTools: ['T.CRM.HUBSPOT', 'T.DOCS.GENERATOR'],
+    optionalTools: ['T.COMM.GMAIL', 'T.COMM.SLACK'],
+    inputs: ['IN.BRAND_GUIDELINES', 'IN.CAMPAIGN_METRICS', 'IN.AUDIENCE_SEGMENTS'],
+    outputs: ['OUT.CAMPAIGN_BRIEF', 'OUT.COPY_DRAFT', 'OUT.PERFORMANCE_REPORT'],
+    extraPermissions: ['crm.segment.read', 'marketing.content.draft']
+  },
+  'Customer Service': {
+    requiredTools: ['T.COMM.WHATSAPP.CLOUD', 'T.COMM.GMAIL'],
+    optionalTools: ['T.CRM.HUBSPOT', 'T.COMM.SLACK'],
+    inputs: ['IN.SUPPORT_TICKET', 'IN.KNOWLEDGE_BASE', 'IN.SLA_POLICY'],
+    outputs: ['OUT.CUSTOMER_REPLY', 'OUT.ESCALATION_NOTE', 'OUT.CSAT_SUMMARY'],
+    extraPermissions: ['support.ticket.write', 'communication.message.send']
+  },
+  IT: {
+    requiredTools: ['T.DEV.GITHUB', 'T.COMM.SLACK'],
+    optionalTools: ['T.DOCS.GENERATOR'],
+    inputs: ['IN.SYSTEM_LOGS', 'IN.INCIDENT_TICKETS', 'IN.INFRA_INVENTORY'],
+    outputs: ['OUT.RUNBOOK', 'OUT.INCIDENT_REPORT', 'OUT.PATCH_PROPOSAL'],
+    extraPermissions: ['infra.logs.read', 'dev.pr.draft']
+  },
+  'Data & AI Operations': {
+    requiredTools: ['T.DEV.GITHUB', 'T.COMM.SLACK'],
+    optionalTools: ['T.DOCS.GENERATOR'],
+    inputs: ['IN.MODEL_TELEMETRY', 'IN.DATASET_SCHEMA', 'IN.EVAL_RESULTS'],
+    outputs: ['OUT.MODEL_CARD', 'OUT.DRIFT_REPORT', 'OUT.COST_OPTIMIZATION'],
+    extraPermissions: ['aiops.metrics.read', 'dev.repo.read']
+  },
+  'Security & Safety': {
+    requiredTools: ['T.DEV.GITHUB', 'T.COMM.SLACK'],
+    optionalTools: ['T.DOCS.GENERATOR'],
+    inputs: ['IN.SECURITY_ALERTS', 'IN.ACCESS_LOGS', 'IN.SAFETY_CHECKLIST'],
+    outputs: ['OUT.THREAT_ASSESSMENT', 'OUT.INCIDENT_CONTAINMENT', 'OUT.COMPLIANCE_REPORT'],
+    extraPermissions: ['security.alert.read', 'audit.evidence.read']
+  },
+  Legal: {
+    requiredTools: ['T.DOCS.GENERATOR', 'T.COMM.GMAIL'],
+    optionalTools: ['T.COMM.SLACK'],
+    inputs: ['IN.CONTRACT_DRAFT', 'IN.LEGAL_PRECEDENTS', 'IN.REGULATORY_CONTEXT'],
+    outputs: ['OUT.REDLINE_SUMMARY', 'OUT.LEGAL_MEMO', 'OUT.CLAUSE_RISK_MATRIX'],
+    extraPermissions: ['legal.contract.read', 'compliance.policy.read']
+  },
+  'Public Administration': {
+    requiredTools: ['T.DOCS.GENERATOR', 'T.COMM.GMAIL'],
+    optionalTools: ['T.COMM.SLACK'],
+    inputs: ['IN.CITIZEN_DOSSIER', 'IN.PUBLIC_REGULATIONS', 'IN.PROCUREMENT_SPEC'],
+    outputs: ['OUT.ADMIN_DECISION_DRAFT', 'OUT.PUBLIC_NOTICE_DRAFT', 'OUT.PROCESS_SUMMARY'],
+    extraPermissions: ['public.dossier.read', 'compliance.policy.read']
+  },
+  'Healthcare Admin': {
+    requiredTools: ['T.DOCS.GENERATOR', 'T.COMM.GMAIL'],
+    optionalTools: ['T.COMM.WHATSAPP.CLOUD'],
+    inputs: ['IN.PATIENT_ADMIN_FILE', 'IN.CLINICAL_SCHEDULE', 'IN.INSURANCE_RULES'],
+    outputs: ['OUT.APPOINTMENT_SUMMARY', 'OUT.BILLING_PACKET', 'OUT.COMPLIANCE_NOTE'],
+    extraPermissions: ['health.admin.read', 'privacy.pii.masked']
+  },
+  HR: {
+    requiredTools: ['T.DOCS.GENERATOR', 'T.COMM.GMAIL'],
+    optionalTools: ['T.COMM.SLACK'],
+    inputs: ['IN.CANDIDATE_PROFILE', 'IN.HR_POLICY', 'IN.ATTENDANCE_DATA'],
+    outputs: ['OUT.RECRUITMENT_BRIEF', 'OUT.ONBOARDING_PACK', 'OUT.HR_REPORT'],
+    extraPermissions: ['hr.records.read', 'privacy.pii.masked']
+  },
+  Operations: {
+    requiredTools: ['T.COMM.WHATSAPP.CLOUD', 'T.DOCS.GENERATOR'],
+    optionalTools: ['T.ERP.MULTI', 'T.COMM.SLACK'],
+    inputs: ['IN.OPS_KPI_FEED', 'IN.WORK_ORDERS', 'IN.SLA_TARGETS'],
+    outputs: ['OUT.SHIFT_REPORT', 'OUT.SOP_UPDATE', 'OUT.ISSUE_ESCALATION'],
+    extraPermissions: ['ops.workflow.read', 'communication.message.send']
+  },
+  Logistics: {
+    requiredTools: ['T.ERP.MULTI', 'T.COMM.WHATSAPP.CLOUD'],
+    optionalTools: ['T.DOCS.GENERATOR', 'T.COMM.GMAIL'],
+    inputs: ['IN.SHIPMENT_MANIFEST', 'IN.CARRIER_RATES', 'IN.DELIVERY_SCHEDULE'],
+    outputs: ['OUT.DISPATCH_PLAN', 'OUT.TRACKING_UPDATE', 'OUT.FREIGHT_RECONCILIATION'],
+    extraPermissions: ['logistics.shipment.read', 'erp.orders.read']
+  },
+  Documents: {
+    requiredTools: ['T.DOCS.GENERATOR', 'T.COMM.GMAIL'],
+    optionalTools: ['T.COMM.SLACK'],
+    inputs: ['IN.SOURCE_DOCUMENTS', 'IN.TEMPLATE_LIBRARY', 'IN.RETENTION_POLICY'],
+    outputs: ['OUT.STRUCTURED_DOCUMENT', 'OUT.ARCHIVE_INDEX', 'OUT.METADATA_SUMMARY'],
+    extraPermissions: ['docs.archive.write', 'docs.template.read']
+  }
+};
+
+const DEFAULT_SPECIALIZATION: DeptSpecialization = {
+  requiredTools: ['T.COMM.GMAIL', 'T.DOCS.GENERATOR'],
+  optionalTools: ['T.COMM.SLACK', 'T.CRM.HUBSPOT'],
+  inputs: ['IN.BUSINESS_METRICS', 'IN.OPERATIONAL_CONTEXT', 'IN.STRATEGIC_OBJECTIVES'],
+  outputs: ['OUT.EXECUTIVE_REPORT', 'OUT.DECISION_SUMMARY', 'OUT.ACTION_PLAN'],
+  extraPermissions: ['communication.message.send']
+};
+
+const HIGH_RISK_ROLE_KEYS_BY_SECTOR: Record<string, Set<string>> = {
+  Accounting: new Set([
+    'reconciliation',
+    'closing',
+    'journal_preparation',
+    'accounting_review',
+    'consolidation',
+    'fixed_assets',
+    'inventory_accounting'
+  ]),
+  'Banking & Financial Services': new Set([
+    'loan_origination_employee',
+    'credit_analysis_employee',
+    'kyc_verification_employee',
+    'aml_monitoring_employee',
+    'transaction_monitoring_employee',
+    'credit_portfolio_employee',
+    'regulatory_banking_reporting_employee',
+    'banking_fraud_review_employee',
+    'account_opening_employee',
+    'banking_dispute_resolution_employee'
+  ]),
+  Insurance: new Set([
+    'claims_review_employee',
+    'underwriting_assistant_employee',
+    'claims_fraud_monitoring_employee',
+    'claims_settlement_preparation_employee',
+    'policy_cancellation_employee',
+    'reinsurance_administration_employee',
+    'insurance_compliance_employee'
+  ]),
+  'Public Administration': new Set([
+    'permit_processing_employee',
+    'municipal_licensing_employee',
+    'municipal_inspection_employee',
+    'public_procurement_administration_employee',
+    'government_grant_administration_employee',
+    'regulatory_permit_renewal_employee',
+    'municipal_revenue_follow_up_employee'
+  ])
+};
+
+function applySectorHitlCalibration(raw: RawRoleDef): {
+  risk: RiskLevel;
+  autonomyDefault: AutonomyLevel;
+  autonomyMax: AutonomyLevel;
+} {
+  const highRiskSet = HIGH_RISK_ROLE_KEYS_BY_SECTOR[raw.department];
+  if (highRiskSet && highRiskSet.has(raw.role_key) && raw.risk !== 'R4' && raw.risk !== 'R5') {
+    return {
+      risk: 'R4',
+      autonomyDefault: 'L2',
+      autonomyMax: raw.autonomyMax === 'L1' ? 'L2' : 'L3'
+    };
+  }
+  return {
+    risk: raw.risk,
+    autonomyDefault: raw.autonomyDefault,
+    autonomyMax: raw.autonomyMax
+  };
+}
+
 export function buildRolePack(raw: RawRoleDef): RolePack {
-  const isHighRisk = raw.risk === 'R4' || raw.risk === 'R5';
+  const calibrated = applySectorHitlCalibration(raw);
+  const isHighRisk = calibrated.risk === 'R4' || calibrated.risk === 'R5';
   const approvalPolicy: ApprovalPolicy = isHighRisk ? 'AP.HUMAN_REQUIRED' : 'AP.NONE';
+
+  const spec = DEPARTMENT_SPECIALIZATIONS[raw.department] || DEFAULT_SPECIALIZATION;
+  const requiredTools = Array.from(new Set(spec.requiredTools));
+  const optionalTools = Array.from(new Set(spec.optionalTools)).filter(t => !requiredTools.includes(t));
+  const deptSlug = raw.department.toLowerCase().replace(/[^a-z0-9]/g, '_');
 
   return {
     schema_version: "2.0.0",
@@ -6492,32 +6726,37 @@ export function buildRolePack(raw: RawRoleDef): RolePack {
     display_name: raw.display_name,
     department: raw.department,
     archetypes: raw.archetypes,
-    mission: `Execute the ${raw.display_name} role within the ${raw.department} department with full policy compliance, risk limits (${raw.risk}) and human escalation controls.`,
-    inputs: ["IN.BUSINESS_METRICS", "IN.STRATEGIC_OBJECTIVES"],
-    outputs: ["OUT.EXECUTIVE_REPORT", "OUT.DECISION_SUMMARY"],
-    capabilities: [`CAP.${raw.role_key.toUpperCase()}_OPERATIONS`],
+    mission: `Execute the ${raw.display_name} role within the ${raw.department} department using domain-specialized workflows, strict policy compliance, risk tier (${calibrated.risk}), and ${approvalPolicy} escalation controls.`,
+    inputs: spec.inputs,
+    outputs: spec.outputs,
+    capabilities: [
+      `CAP.${raw.role_key.toUpperCase()}_OPERATIONS`,
+      `CAP.${deptSlug.toUpperCase()}_DOMAIN`
+    ],
     tools: {
-      required: ["T.COMM.GMAIL", "T.DOCS.GENERATOR"],
-      optional: ["T.CRM.HUBSPOT"]
+      required: requiredTools,
+      optional: optionalTools
     },
-    permissions: [
-      `${raw.department.toLowerCase().replace(/[^a-z0-9]/g, '_')}.read`,
+    permissions: Array.from(new Set([
+      `${deptSlug}.read`,
       `${raw.role_key}.execute`,
       'communication.message.send',
-      'crm.customer.write'
-    ],
+      ...spec.extraPermissions
+    ])),
     autonomy: {
-      default: raw.autonomyDefault,
-      maximum: raw.autonomyMax
+      default: calibrated.autonomyDefault,
+      maximum: calibrated.autonomyMax
     },
     risk: {
-      level: raw.risk,
-      controls: [`RC.${raw.risk}_HUMAN_APPROVAL_ON_MATERIAL`]
+      level: calibrated.risk,
+      controls: isHighRisk
+        ? [`RC.${calibrated.risk}_HUMAN_APPROVAL_ON_MATERIAL`, 'RC.SECTOR_REGULATED_DUAL_CONTROL']
+        : [`RC.${calibrated.risk}_HUMAN_APPROVAL_ON_MATERIAL`]
     },
     approval_policy: approvalPolicy,
     events: {
       triggers: ["EV.task.assigned"],
-      emits: ["EV.task.completed"]
+      emits: isHighRisk ? ["EV.approval.requested", "EV.task.completed"] : ["EV.task.completed"]
     },
     workflow: {
       primary: `WF.PRIMARY_${raw.role_key.toUpperCase()}`
@@ -6527,7 +6766,7 @@ export function buildRolePack(raw: RawRoleDef): RolePack {
       {
         id: `AT.${raw.id}.01`,
         name: `${raw.display_name} Basic Test`,
-        description: `Validates default execution contract for ${raw.role_key}`,
+        description: `Validates default execution contract for ${raw.role_key} in ${raw.department}`,
         expectedOutcome: "SUCCESS"
       }
     ],

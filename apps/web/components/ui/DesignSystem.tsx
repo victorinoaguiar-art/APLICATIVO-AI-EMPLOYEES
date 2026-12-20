@@ -6,14 +6,15 @@ import {
   Sparkles
 } from 'lucide-react';
 import { useNavigation } from '../NavigationContext';
+import { emitToast } from './ToastContext';
 
 export const COLORS = {
-  operacao: '#2563eb', // Blue
-  sucesso: '#16a34a',  // Green
-  revisao: '#d97706',  // Amber
-  risco: '#dc2626',    // Red
-  ia: '#7c3aed',       // Purple
-  conhecimento: '#14b8a6', // Teal
+  operacao: '#38bdf8',     // Quantum Cyan
+  sucesso: '#10b981',      // Emerald Signal
+  revisao: '#f59e0b',      // Solar Amber
+  risco: '#f43f5e',        // Laser Rose
+  ia: '#8b5cf6',           // Neural Violet
+  conhecimento: '#06b6d4', // Bio Teal
 };
 
 // Action Types for Action Taxonomy
@@ -94,21 +95,52 @@ export const KpiCard: React.FC<KpiCardProps> = ({ label, value, change, statusCo
 
   return (
     <div
-      className="glass-card"
+      className="kpi-card"
       style={{
-        padding: '18px 20px',
-        borderRadius: '12px',
-        border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #cbd5e1',
-        background: isDark ? 'rgba(15, 23, 42, 0.85)' : '#ffffff',
-        boxShadow: isDark ? '0 4px 20px rgba(0,0,0,0.35)' : '0 4px 16px rgba(0,0,0,0.05)',
-        transition: 'all 0.2s ease'
+        position: 'relative',
+        overflow: 'hidden',
+        padding: '20px 22px',
+        borderRadius: '16px',
+        border: isDark ? '1px solid rgba(148, 163, 184, 0.14)' : '1px solid rgba(15, 23, 42, 0.08)',
+        background: isDark
+          ? 'linear-gradient(180deg, rgba(16, 25, 48, 0.84) 0%, rgba(9, 14, 29, 0.88) 100%)'
+          : 'linear-gradient(180deg, #ffffff 0%, #f8fafd 100%)',
+        boxShadow: isDark
+          ? '0 10px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06)'
+          : '0 6px 24px rgba(15, 23, 42, 0.05)'
       }}
     >
-      <div style={{ fontSize: '0.78rem', color: isDark ? '#94a3b8' : '#475569', marginBottom: '6px', fontWeight: 600 }}>{label}</div>
-      <div style={{ fontSize: '1.75rem', fontWeight: 700, color: isDark ? '#f8fafc' : '#0f172a', letterSpacing: '-0.02em' }}>{value || '--'}</div>
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '2px',
+          background: `linear-gradient(90deg, ${statusColor} 0%, transparent 85%)`,
+          opacity: isDark ? 0.9 : 0.75
+        }}
+      />
+      <div style={{ fontSize: '0.73rem', color: isDark ? '#94a3b8' : '#475569', marginBottom: '8px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+        {label}
+      </div>
+      <div
+        style={{
+          fontFamily: "'Space Grotesk', 'Outfit', system-ui, sans-serif",
+          fontSize: '1.95rem',
+          fontWeight: 700,
+          color: isDark ? '#f8fafc' : '#0b1120',
+          letterSpacing: '-0.03em',
+          fontVariantNumeric: 'tabular-nums',
+          lineHeight: 1.1
+        }}
+      >
+        {value === '' || value === null || value === undefined ? '--' : value}
+      </div>
       {change && (
-        <div style={{ fontSize: '0.75rem', color: statusColor, marginTop: '4px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '5px' }}>
-          <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: statusColor }}></span>
+        <div style={{ fontSize: '0.74rem', color: statusColor, marginTop: '8px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+          <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: statusColor, boxShadow: `0 0 8px ${statusColor}` }} />
           {change}
         </div>
       )}
@@ -129,42 +161,64 @@ export const ContentBox: React.FC<ContentBoxProps> = ({ code, title, tag, childr
   const isDark = useIsDark(overrideIsDark);
   return (
     <div
+      className="surface-box"
       style={{
-        background: isDark ? 'rgba(30, 41, 59, 0.6)' : '#ffffff',
-        border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #e2e8f0',
-        borderRadius: '12px',
-        padding: '18px 20px',
+        background: isDark ? 'rgba(10, 16, 32, 0.78)' : '#ffffff',
+        backdropFilter: 'blur(18px)',
+        WebkitBackdropFilter: 'blur(18px)',
+        border: isDark ? '1px solid rgba(148, 163, 184, 0.14)' : '1px solid rgba(15, 23, 42, 0.08)',
+        borderRadius: '16px',
+        padding: '22px 24px',
         display: 'flex',
         flexDirection: 'column',
-        gap: '12px',
-        boxShadow: isDark ? '0 4px 20px rgba(0, 0, 0, 0.2)' : '0 2px 8px rgba(0, 0, 0, 0.04)',
-        transition: 'all 0.15s ease'
+        gap: '14px',
+        boxShadow: isDark
+          ? '0 12px 34px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
+          : '0 6px 24px rgba(15, 23, 42, 0.045)'
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
         {code && (
-          <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', background: isDark ? 'rgba(59, 130, 246, 0.2)' : 'rgba(37, 99, 235, 0.1)', color: isDark ? '#60a5fa' : '#1d4ed8', fontFamily: 'monospace' }}>
+          <span style={{
+            fontSize: '0.68rem',
+            fontWeight: 700,
+            padding: '3px 9px',
+            borderRadius: '6px',
+            background: isDark ? 'rgba(56, 189, 248, 0.12)' : 'rgba(14, 165, 233, 0.1)',
+            border: isDark ? '1px solid rgba(56, 189, 248, 0.28)' : '1px solid rgba(14, 165, 233, 0.25)',
+            color: isDark ? '#38bdf8' : '#0369a1',
+            fontFamily: "'JetBrains Mono', monospace",
+            letterSpacing: '0.03em'
+          }}>
             {code}
           </span>
         )}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
           {activeTab && (
-            <span style={{ fontSize: '0.68rem', fontWeight: 700, padding: '2px 8px', borderRadius: '10px', background: isDark ? 'rgba(59, 130, 246, 0.15)' : 'rgba(37, 99, 235, 0.08)', color: isDark ? '#60a5fa' : '#2563eb' }}>
+            <span style={{
+              fontSize: '0.67rem',
+              fontWeight: 700,
+              padding: '3px 9px',
+              borderRadius: '999px',
+              background: isDark ? 'rgba(99, 102, 241, 0.15)' : 'rgba(79, 70, 229, 0.08)',
+              border: isDark ? '1px solid rgba(99, 102, 241, 0.28)' : '1px solid rgba(79, 70, 229, 0.2)',
+              color: isDark ? '#a5b4fc' : '#4338ca'
+            }}>
               Aba: {activeTab}
             </span>
           )}
-          {tag && <span style={{ fontSize: '0.7rem', color: isDark ? '#94a3b8' : '#64748b', fontWeight: 500 }}>{tag}</span>}
+          {tag && <span style={{ fontSize: '0.7rem', color: isDark ? '#94a3b8' : '#64748b', fontWeight: 600 }}>{tag}</span>}
         </div>
       </div>
-      <div style={{ fontSize: '0.98rem', fontWeight: 700, color: isDark ? '#f8fafc' : '#0f172a' }}>{title}</div>
+      <div style={{ fontFamily: "'Space Grotesk', 'Outfit', system-ui, sans-serif", fontSize: '1.05rem', fontWeight: 700, color: isDark ? '#f8fafc' : '#0b1120', letterSpacing: '-0.015em' }}>{title}</div>
       {children || (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px 14px', borderRadius: '8px', background: isDark ? 'rgba(15, 23, 42, 0.5)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.05)' : '1px solid #f1f5f9' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '14px 16px', borderRadius: '10px', background: isDark ? 'rgba(4, 7, 18, 0.5)' : '#f8fafc', border: isDark ? '1px solid rgba(148,163,184,0.08)' : '1px solid #e2e8f0' }}>
           <div style={{ fontSize: '0.82rem', color: isDark ? '#cbd5e1' : '#334155', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Sparkles size={15} color={isDark ? '#60a5fa' : '#2563eb'} />
+            <Sparkles size={15} color={isDark ? '#38bdf8' : '#4f46e5'} />
             <span>Dados e métricas sincronizados para a vista <strong>&ldquo;{activeTab || title}&rdquo;</strong>.</span>
           </div>
           <div style={{ display: 'flex', gap: '14px', fontSize: '0.72rem', color: isDark ? '#94a3b8' : '#64748b', flexWrap: 'wrap' }}>
-            <span>Estado: <strong style={{ color: '#4ade80' }}>● Operacional</strong></span>
+            <span>Estado: <strong style={{ color: '#10b981' }}>● Operacional</strong></span>
             <span>Fluxo: <strong>Tempo Real</strong></span>
             <span>Conformidade: <strong>100% Validado</strong></span>
           </div>
@@ -328,7 +382,7 @@ export const ScreenLayout: React.FC<ScreenLayoutProps> = ({
         const target = e.target as HTMLInputElement;
         const file = target?.files?.[0];
         if (file) {
-          alert(`Ficheiro "${file.name}" carregado com sucesso.`);
+          emitToast(`Ficheiro "${file.name}" carregado com sucesso.`);
         }
       };
       fileInput.click();
@@ -344,7 +398,7 @@ export const ScreenLayout: React.FC<ScreenLayoutProps> = ({
           return;
         }
       }
-      alert(`Validação concluída: 100% de conformidade com os requisitos.`);
+      emitToast(`Validação concluída: 100% de conformidade com os requisitos.`);
       return;
     }
 
@@ -355,7 +409,7 @@ export const ScreenLayout: React.FC<ScreenLayoutProps> = ({
         onSelectTab(revTab);
         return;
       }
-      alert(`Submissão enviada para revisão técnica com sucesso.`);
+      emitToast(`Submissão enviada para revisão técnica com sucesso.`);
       return;
     }
 
@@ -366,7 +420,7 @@ export const ScreenLayout: React.FC<ScreenLayoutProps> = ({
         onSelectTab(pubTab);
         return;
       }
-      alert(`Publicação concluída com sucesso! Os registos estão operacionais.`);
+      emitToast(`Publicação concluída com sucesso! Os registos estão operacionais.`);
       return;
     }
 
@@ -412,20 +466,20 @@ export const ScreenLayout: React.FC<ScreenLayoutProps> = ({
   };
 
   const handleConfirmResume = () => {
-    setToastMessage(`AI Employee retomado com sucesso.`);
+    setToastMessage(`Funcionário de IA retomado com sucesso.`);
     setResumeModalTarget(null);
     setTimeout(() => setToastMessage(null), 3000);
   };
 
   const handleConfirmPause = () => {
-    setToastMessage(`AI Employee pausado com sucesso.`);
+    setToastMessage(`Funcionário de IA pausado com sucesso.`);
     setPauseModalTarget(null);
     setPauseReason('');
     setTimeout(() => setToastMessage(null), 3000);
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', position: 'relative' }}>
+    <div className="screen-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '22px', position: 'relative' }}>
       
       {/* Toast Notification */}
       {toastMessage && (
@@ -443,11 +497,11 @@ export const ScreenLayout: React.FC<ScreenLayoutProps> = ({
         <div className="modal-overlay" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 999, background: 'rgba(15, 23, 42, 0.55)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
           <div style={{ background: isDark ? '#0f172a' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', borderRadius: '16px', padding: '24px', maxWidth: '440px', width: '100%', boxShadow: '0 20px 40px rgba(0,0,0,0.4)', display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div style={{ fontSize: '1.05rem', fontWeight: 800 }}>Retomar AI Employee?</div>
+              <div style={{ fontSize: '1.05rem', fontWeight: 800 }}>Retomar Funcionário de IA?</div>
               <button onClick={() => setResumeModalTarget(null)} style={{ background: 'transparent', border: 'none', color: isDark ? '#94a3b8' : '#64748b', cursor: 'pointer' }}><X size={18} /></button>
             </div>
             <p style={{ fontSize: '0.85rem', color: isDark ? '#cbd5e1' : '#475569', margin: 0 }}>
-              O AI Employee voltará a receber e a processar tarefas pendentes para a empresa activa.
+              O Funcionário de IA voltará a receber e a processar tarefas pendentes para a empresa activa.
             </p>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '8px' }}>
               <button onClick={() => setResumeModalTarget(null)} style={{ padding: '8px 16px', borderRadius: '8px', background: 'transparent', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', color: isDark ? '#cbd5e1' : '#475569', fontWeight: 600, cursor: 'pointer' }}>Cancelar</button>
@@ -462,7 +516,7 @@ export const ScreenLayout: React.FC<ScreenLayoutProps> = ({
         <div className="modal-overlay" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 999, background: 'rgba(15, 23, 42, 0.55)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
           <div style={{ background: isDark ? '#0f172a' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', borderRadius: '16px', padding: '24px', maxWidth: '440px', width: '100%', boxShadow: '0 20px 40px rgba(0,0,0,0.4)', display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div style={{ fontSize: '1.05rem', fontWeight: 800 }}>Pausar AI Employee</div>
+              <div style={{ fontSize: '1.05rem', fontWeight: 800 }}>Pausar Funcionário de IA</div>
               <button onClick={() => setPauseModalTarget(null)} style={{ background: 'transparent', border: 'none', color: isDark ? '#94a3b8' : '#64748b', cursor: 'pointer' }}><X size={18} /></button>
             </div>
             <div>
@@ -483,9 +537,19 @@ export const ScreenLayout: React.FC<ScreenLayoutProps> = ({
         </div>
       )}
 
-      {/* Breadcrumbs & Header */}
-      <div>
-        <div style={{ fontSize: '0.78rem', color: isDark ? '#94a3b8' : '#64748b', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 500 }}>
+      {/* Breadcrumbs & Hero Header */}
+      <div
+        style={{
+          padding: '18px 22px',
+          borderRadius: '18px',
+          background: isDark
+            ? 'linear-gradient(135deg, rgba(14, 22, 44, 0.72) 0%, rgba(10, 14, 30, 0.52) 100%)'
+            : 'linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(241, 245, 255, 0.85) 100%)',
+          border: isDark ? '1px solid rgba(148, 163, 184, 0.12)' : '1px solid rgba(15, 23, 42, 0.07)',
+          boxShadow: isDark ? 'inset 0 1px 0 rgba(255,255,255,0.05)' : '0 4px 20px rgba(15,23,42,0.035)'
+        }}
+      >
+        <div style={{ fontSize: '0.73rem', color: isDark ? '#94a3b8' : '#64748b', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600 }}>
           {breadcrumbs.map((crumb, idx) => (
             <React.Fragment key={idx}>
               {idx > 0 && <ChevronRight size={12} />}
@@ -496,76 +560,128 @@ export const ScreenLayout: React.FC<ScreenLayoutProps> = ({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', flexWrap: 'wrap' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <h1 style={{ fontSize: '1.65rem', fontWeight: 800, color: isDark ? '#f8fafc' : '#0f172a', margin: 0, letterSpacing: '-0.02em' }}>{title}</h1>
+              <h1 style={{
+                fontFamily: "'Space Grotesk', 'Outfit', system-ui, sans-serif",
+                fontSize: '1.78rem',
+                fontWeight: 700,
+                color: isDark ? '#f8fafc' : '#0b1120',
+                margin: 0,
+                letterSpacing: '-0.03em'
+              }}>
+                {title}
+              </h1>
               {moduleCode && (
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '3px 9px', borderRadius: '12px', background: isDark ? 'rgba(147, 51, 234, 0.2)' : 'rgba(126, 34, 206, 0.1)', color: isDark ? '#c084fc' : '#7e22ce', border: isDark ? '1px solid rgba(168, 85, 247, 0.3)' : '1px solid rgba(126, 34, 206, 0.3)' }}>
+                <span style={{
+                  fontSize: '0.68rem',
+                  fontWeight: 700,
+                  padding: '3px 10px',
+                  borderRadius: '999px',
+                  background: isDark ? 'rgba(139, 92, 246, 0.18)' : 'rgba(124, 58, 237, 0.1)',
+                  color: isDark ? '#c4b5fd' : '#6d28d9',
+                  border: isDark ? '1px solid rgba(139, 92, 246, 0.34)' : '1px solid rgba(124, 58, 237, 0.25)',
+                  fontFamily: "'JetBrains Mono', monospace"
+                }}>
                   {moduleCode}
                 </span>
               )}
               {canonicalTag && (
-                <span style={{ fontSize: '0.68rem', fontWeight: 700, padding: '3px 8px', borderRadius: '6px', background: isDark ? 'rgba(34, 197, 94, 0.15)' : 'rgba(22, 163, 74, 0.12)', color: isDark ? '#4ade80' : '#15803d', letterSpacing: '0.05em' }}>
+                <span style={{
+                  fontSize: '0.66rem',
+                  fontWeight: 700,
+                  padding: '3px 9px',
+                  borderRadius: '999px',
+                  background: isDark ? 'rgba(16, 185, 129, 0.15)' : 'rgba(16, 185, 129, 0.12)',
+                  color: isDark ? '#34d399' : '#047857',
+                  border: isDark ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(16, 185, 129, 0.3)',
+                  letterSpacing: '0.05em'
+                }}>
                   {canonicalTag}
                 </span>
               )}
             </div>
-            <p style={{ fontSize: '0.88rem', color: isDark ? '#94a3b8' : '#475569', marginTop: '6px', marginBottom: 0, fontWeight: 400 }}>{subtitle}</p>
+            <p style={{ fontSize: '0.88rem', color: isDark ? '#94a3b8' : '#475569', marginTop: '6px', marginBottom: 0, fontWeight: 400, maxWidth: '820px' }}>{subtitle}</p>
           </div>
+        </div>
+
+        {/* Primary Action Buttons */}
+        <div style={{ display: 'flex', gap: '9px', flexWrap: 'wrap', marginTop: '16px' }}>
+          {buttons.map((btn, idx) => (
+            <button
+              key={idx}
+              className="ui-btn"
+              onClick={() => handleButtonClick(btn)}
+              style={{
+                padding: '9px 18px',
+                borderRadius: '10px',
+                fontSize: '0.8rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                border: btn.primary
+                  ? '1px solid rgba(56, 189, 248, 0.35)'
+                  : (btn.danger
+                    ? '1px solid rgba(244, 63, 94, 0.5)'
+                    : (isDark ? '1px solid rgba(148, 163, 184, 0.18)' : '1px solid rgba(15, 23, 42, 0.14)')),
+                background: btn.primary
+                  ? 'linear-gradient(135deg, #0ea5e9 0%, #6366f1 55%, #7c3aed 100%)'
+                  : (btn.danger
+                    ? 'rgba(244, 63, 94, 0.14)'
+                    : (isDark ? 'rgba(15, 23, 42, 0.72)' : '#ffffff')),
+                color: btn.primary
+                  ? '#ffffff'
+                  : (btn.danger ? (isDark ? '#fb7185' : '#be123c') : (isDark ? '#e2e8f0' : '#0f172a')),
+                boxShadow: btn.primary
+                  ? '0 4px 18px rgba(99, 102, 241, 0.38)'
+                  : (isDark ? 'inset 0 1px 0 rgba(255,255,255,0.05)' : '0 2px 8px rgba(15,23,42,0.04)')
+              }}
+            >
+              {btn.label}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Primary Action Buttons */}
-      <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-        {buttons.map((btn, idx) => (
-          <button
-            key={idx}
-            onClick={() => handleButtonClick(btn)}
-            style={{
-              padding: '9px 18px',
-              borderRadius: '8px',
-              fontSize: '0.82rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              border: btn.primary ? 'none' : (btn.danger ? '1px solid #ef4444' : (isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1')),
-              background: btn.primary ? 'linear-gradient(135deg, #2563eb, #1d4ed8)' : (btn.danger ? 'rgba(239, 68, 68, 0.15)' : (isDark ? 'rgba(30, 41, 59, 0.8)' : '#ffffff')),
-              color: btn.primary ? '#ffffff' : (btn.danger ? '#ef4444' : (isDark ? '#f8fafc' : '#0f172a')),
-              boxShadow: btn.primary ? '0 4px 14px rgba(37, 99, 235, 0.3)' : '0 2px 6px rgba(0,0,0,0.04)',
-              transition: 'all 0.15s ease'
-            }}
-          >
-            {btn.label}
-          </button>
-        ))}
-      </div>
-
       {/* KPI Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(kpis.length, 4)}, 1fr)`, gap: '16px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '16px' }}>
         {kpis.map((kpi, idx) => (
           <KpiCard key={idx} {...kpi} isDark={isDark} />
         ))}
       </div>
 
-      {/* Tabs */}
+      {/* Floating Segmented Tabs */}
       {tabs.length > 0 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <div style={{ borderBottom: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #e2e8f0', display: 'flex', gap: '8px', overflowX: 'auto' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div style={{
+            padding: '5px',
+            borderRadius: '14px',
+            background: isDark ? 'rgba(10, 16, 32, 0.74)' : 'rgba(255, 255, 255, 0.86)',
+            border: isDark ? '1px solid rgba(148, 163, 184, 0.12)' : '1px solid rgba(15, 23, 42, 0.08)',
+            backdropFilter: 'blur(16px)',
+            display: 'flex',
+            gap: '4px',
+            overflowX: 'auto'
+          }}>
             {tabs.map((tab, idx) => {
               const isActive = activeTab === tab;
               return (
                 <button
                   key={idx}
+                  className="tab-pill"
                   onClick={() => onSelectTab(tab)}
                   style={{
-                    padding: '10px 18px',
-                    fontSize: '0.84rem',
-                    fontWeight: isActive ? 800 : 500,
-                    color: isActive ? (isDark ? '#60a5fa' : '#1d4ed8') : (isDark ? '#94a3b8' : '#64748b'),
-                    border: 'none',
-                    borderBottom: isActive ? '2px solid #2563eb' : '2px solid transparent',
-                    background: isActive ? (isDark ? 'rgba(37, 99, 235, 0.12)' : 'rgba(37, 99, 235, 0.06)') : 'transparent',
-                    borderRadius: '8px 8px 0 0',
+                    padding: '8px 16px',
+                    fontSize: '0.82rem',
+                    fontWeight: isActive ? 700 : 500,
+                    color: isActive ? (isDark ? '#f8fafc' : '#4338ca') : (isDark ? '#94a3b8' : '#475569'),
+                    border: isActive
+                      ? (isDark ? '1px solid rgba(56, 189, 248, 0.35)' : '1px solid rgba(79, 70, 229, 0.25)')
+                      : '1px solid transparent',
+                    background: isActive
+                      ? (isDark ? 'linear-gradient(135deg, rgba(14,165,233,0.22), rgba(99,102,241,0.24))' : 'rgba(79, 70, 229, 0.1)')
+                      : 'transparent',
+                    borderRadius: '10px',
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
-                    transition: 'all 0.15s ease'
+                    boxShadow: isActive && isDark ? '0 2px 12px rgba(56, 189, 248, 0.14)' : 'none'
                   }}
                 >
                   {tab}
@@ -574,17 +690,36 @@ export const ScreenLayout: React.FC<ScreenLayoutProps> = ({
             })}
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 14px', borderRadius: '8px', background: isDark ? 'rgba(30, 41, 59, 0.4)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid #e2e8f0', fontSize: '0.78rem' }}>
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '8px 14px',
+            borderRadius: '10px',
+            background: isDark ? 'rgba(10, 16, 32, 0.5)' : 'rgba(255, 255, 255, 0.72)',
+            border: isDark ? '1px solid rgba(148, 163, 184, 0.09)' : '1px solid rgba(15, 23, 42, 0.06)',
+            fontSize: '0.76rem'
+          }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: isDark ? '#cbd5e1' : '#334155' }}>
               <span style={{ color: isDark ? '#94a3b8' : '#64748b' }}>Vista activa:</span>
-              <strong style={{ color: isDark ? '#60a5fa' : '#1d4ed8' }}>{activeTab}</strong>
+              <strong style={{ color: isDark ? '#38bdf8' : '#0369a1' }}>{activeTab}</strong>
               {moduleCode && (
-                <span style={{ fontSize: '0.68rem', padding: '1px 6px', borderRadius: '4px', background: isDark ? 'rgba(59, 130, 246, 0.15)' : 'rgba(37, 99, 235, 0.1)', color: isDark ? '#60a5fa' : '#2563eb', fontFamily: 'monospace' }}>
+                <span style={{
+                  fontSize: '0.66rem',
+                  padding: '2px 7px',
+                  borderRadius: '5px',
+                  background: isDark ? 'rgba(56, 189, 248, 0.12)' : 'rgba(14, 165, 233, 0.1)',
+                  color: isDark ? '#38bdf8' : '#0369a1',
+                  fontFamily: "'JetBrains Mono', monospace"
+                }}>
                   {moduleCode}
                 </span>
               )}
             </div>
-            <span style={{ fontSize: '0.72rem', color: '#4ade80', fontWeight: 700 }}>● Sincronizado</span>
+            <span style={{ fontSize: '0.71rem', color: isDark ? '#34d399' : '#047857', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <span className="status-dot-live" style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981' }} />
+              Sincronizado
+            </span>
           </div>
         </div>
       )}

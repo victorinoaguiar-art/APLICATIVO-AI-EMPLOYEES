@@ -202,6 +202,22 @@ export interface CertificationResult {
   score: number;
   blockingFailures: string[];
   timestamp: string;
+  readinessTier?: 'PRODUCTION_READY' | 'PILOT_SUPERVISED' | 'STRUCTURALLY_CERTIFIED_NEEDS_LLM' | 'BLOCKED';
+  axes?: {
+    contractSchema: number;
+    securityHitl: number;
+    toolAlignment: number;
+    sopSpecificity: number;
+    testEvidence: number;
+    liveReadiness: number;
+  };
+  toolSummary?: {
+    required: number;
+    registered: number;
+    authorized: number;
+    unregisteredIds: string[];
+  };
+  liveLlmConfigured?: boolean;
 }
 
 // V2.1 Work Contract & Enterprise Data Fabric Types

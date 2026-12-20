@@ -55,6 +55,20 @@ export interface NavigationContextType {
   openModal: (modal: string) => void;
   closeModal: () => void;
   navigateToArea: (codeOrTab: string) => void;
+  selectedChatRoleKey?: string;
+  setSelectedChatRoleKey?: (roleKey: string) => void;
+  openChatWithRole?: (roleKey: string, initialPrompt?: string) => void;
+  pendingChatPrompt?: string | null;
+  clearPendingChatPrompt?: () => void;
+  pendingDocumentSubTab?: string | null;
+  openDocumentStudioTab?: (tab: string) => void;
+  clearPendingDocumentSubTab?: () => void;
+  pendingKnowledgeSubTab?: string | null;
+  openKnowledgeTab?: (tab: string) => void;
+  clearPendingKnowledgeSubTab?: () => void;
+  selectedEmployeeRoleKey?: string;
+  openEmployeeDetail?: (roleKey: string) => void;
+  activeCompanyName?: string;
 }
 
 export const NavigationContext = createContext<NavigationContextType | null>(null);

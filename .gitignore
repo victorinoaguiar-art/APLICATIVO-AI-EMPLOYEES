@@ -41,6 +41,9 @@ billing_store.json
 *.db
 *.db-journal
 *.db-wal
+*.db-shm
+aetf-pilot-stage-a-*/
+scratch/
 packages/*/data/
 apps/*/data/
 data/*.db

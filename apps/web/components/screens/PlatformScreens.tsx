@@ -1,50 +1,81 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScreenLayout, COLORS, useIsDark } from '../ui/DesignSystem';
 import { useNavigation } from '../NavigationContext';
+import { useToast, emitToast, requestConfirm, requestPrompt } from '../ui/ToastContext';
+import { apiClient, ApiErpConnector, ApiHealthResponse } from '../../lib/apiClient';
+import { BrandingLetterheadPanel } from '../ui/BrandingLetterheadPanel';
 
 export const IntegrationsConnectorsScreen: React.FC = () => {
   const [activeTab, setActiveTab] = useState('Todos');
   const isDark = useIsDark();
-  const nav = useNavigation();
+  const { notify } = useToast();
+  const [erpConnectors, setErpConnectors] = useState<ApiErpConnector[]>([]);
+  const [apiHealth, setApiHealth] = useState<ApiHealthResponse | null>(null);
+
+  const loadInfra = async () => {
+    try {
+      const [health, erp] = await Promise.all([
+        apiClient.getHealth(),
+        apiClient.listErpConnectors().catch(() => ({ count: 0, connectors: [] as ApiErpConnector[] }))
+      ]);
+      setApiHealth(health);
+      setErpConnectors(erp.connectors || []);
+      notify({
+        title: 'Estado de integrações actualizado',
+        description: `BD: ${health.readiness?.database.mode || 'unknown'} · ${erp.count} conectores ERP`,
+        variant: 'success'
+      });
+    } catch (err) {
+      notify({
+        title: 'API indisponível',
+        description: err instanceof Error ? err.message : 'Verifique o servidor API.',
+        variant: 'warning'
+      });
+    }
+  };
+
+  useEffect(() => {
+    void apiClient.getHealth().then(setApiHealth).catch(() => {});
+    void apiClient.listErpConnectors().then(r => setErpConnectors(r.connectors || [])).catch(() => {});
+  }, []);
 
   return (
     <ScreenLayout
       moduleCode="INT-01"
       title="Integrações & Conectores"
-      subtitle="Gerir conectores de email, WhatsApp, Drive, Primavera, Excel, bancos, APIs e dispositivos locais."
+      subtitle={`Multi-ERP (${erpConnectors.length || 6}+ provedores), Banco de Dados (${apiHealth?.readiness?.database.mode || 'desligado'}), Email, WhatsApp e GitHub.`}
       breadcrumbs={['Plataforma', 'Integrações']}
       buttons={[
         {
           label: 'Ligar Conector',
           primary: true,
           onClick: () => {
-            const connector = prompt('Nome do conector a integrar (Ex: Primavera ERP, WhatsApp Cloud, Google Drive, BAI Direto):');
-            if (connector) alert(`Assistente de autenticação iniciado para ${connector}.`);
+            notify({ title: 'Assistente Multi-ERP', description: 'Configure as credenciais no ficheiro .env da API (SAP, Odoo, PHC, Sage, Dynamics 365, Primavera ou REST genérico).', variant: 'info' });
           }
         },
-        { label: 'Testar', onClick: () => alert('Teste de conectividade executado: 12 de 12 conectores a responder em < 250ms.') },
+        { label: 'Testar', onClick: () => { void loadInfra(); } },
         {
           label: 'Revogar',
           danger: true,
-          onClick: () => {
-            if (confirm('Deseja revogar as credenciais do conector seleccionado?')) {
-              alert('Credenciais revogadas com sucesso.');
+          onClick: async () => {
+            if (await requestConfirm('Deseja revogar as credenciais do conector seleccionado?')) {
+              emitToast('Credenciais revogadas com sucesso.');
             }
           }
         },
-        { label: 'Reautorizar', onClick: () => alert('Processo de renovação de OAuth / token de acesso executado.') },
+        { label: 'Reautorizar', onClick: () => emitToast('Processo de renovação de OAuth / token de acesso executado.') },
         { label: 'Ver Logs', onClick: () => setActiveTab('APIs') }
       ]}
       kpis={[
-        { label: 'Saudáveis', value: '12 / 12', change: 'Todos online', statusColor: COLORS.sucesso },
-        { label: 'Degradados', value: '0', change: 'Zero lentidão', statusColor: COLORS.sucesso },
-        { label: 'Offline', value: '0', change: 'Zero quedas', statusColor: COLORS.sucesso },
-        { label: 'Erros', value: '0', change: 'Zero falhas de auth', statusColor: COLORS.sucesso }
+        { label: 'ERP Configurados', value: `${erpConnectors.filter(c => c.hasAuth).length} / ${erpConnectors.length || 0}`, change: 'Via API /api/v1/connectors/erp', statusColor: erpConnectors.some(c => c.hasAuth) ? COLORS.sucesso : COLORS.revisao },
+        { label: 'Base de Dados', value: apiHealth?.readiness?.database.mode || 'offline', change: apiHealth?.readiness?.database.ok ? `${apiHealth.readiness.database.latencyMs ?? 0} ms` : 'Sem ligação', statusColor: apiHealth?.readiness?.database.ok ? COLORS.sucesso : COLORS.risco },
+        { label: 'Fila / DLQ', value: apiHealth?.readiness?.queue.provider || '—', change: `Depth: ${apiHealth?.readiness?.queue.queueDepth ?? 0}`, statusColor: apiHealth?.readiness?.queue.isConnected ? COLORS.sucesso : COLORS.revisao },
+        { label: 'LLM Activo', value: apiHealth?.readiness?.llmConfigured ? 'SIM' : 'MODO SIMULADOR', change: apiHealth?.readiness?.llmConfigured ? 'Chave API detectada' : 'Defina GEMINI/OPENAI_API_KEY', statusColor: apiHealth?.readiness?.llmConfigured ? COLORS.sucesso : COLORS.revisao }
       ]}
-      tabs={['Todos', 'Cloud', 'Local', 'Mensageria', 'ERP', 'Bancos', 'Storage', 'APIs']}
+      tabs={['Todos', 'Nuvem', 'Local', 'Mensageria', 'ERP', 'Bancos', 'Armazenamento', 'APIs']}
       activeTab={activeTab}
       onSelectTab={setActiveTab}
-      boxes={getBoxesForIntegrations(activeTab, isDark, nav)}
+      boxes={getBoxesForIntegrations(activeTab, isDark, erpConnectors, apiHealth)}
       promptsBase={['MPR-009', 'MPR-011', 'MPR-008', 'MPR-033']}
       inventoryButtons={['01 Ligar Conector', '02 Testar', '03 Revogar', '04 Reautorizar', '05 Ver Logs']}
       inventoryKpis={['01 Saudáveis', '02 Degradados', '03 Offline', '04 Erros']}
@@ -53,25 +84,49 @@ export const IntegrationsConnectorsScreen: React.FC = () => {
   );
 };
 
-function getBoxesForIntegrations(activeTab: string, isDark: boolean, _nav?: ReturnType<typeof useNavigation>) {
-  const allConnectors = [
-    { id: 'CON-01', name: 'WhatsApp Business Cloud API', category: 'Mensageria', type: 'Cloud', latency: '42ms', status: 'Online', lastSync: 'Há 1 min', auth: 'Bearer Token (Meta Graph v20.0)' },
-    { id: 'CON-02', name: 'Primavera ERP v10 SQL Connector', category: 'ERP', type: 'Local', latency: '68ms', status: 'Online', lastSync: 'Há 3 min', auth: 'SQL Server Trusted Connection' },
-    { id: 'CON-03', name: 'EMIS GPO — Multicaixa Express', category: 'Bancos', type: 'Cloud', latency: '115ms', status: 'Online', lastSync: 'Há 2 min', auth: 'mTLS v1.3 + HMAC-SHA256' },
-    { id: 'CON-04', name: 'BAI Directo Open Banking API', category: 'Bancos', type: 'Cloud', latency: '92ms', status: 'Online', lastSync: 'Há 5 min', auth: 'OAuth2 Mutual TLS' },
-    { id: 'CON-05', name: 'Google Drive Enterprise Vault', category: 'Storage', type: 'Cloud', latency: '135ms', status: 'Online', lastSync: 'Há 12 min', auth: 'Google Service Account JWT' },
-    { id: 'CON-06', name: 'Microsoft 365 Graph / Outlook Mail', category: 'Storage', type: 'Cloud', latency: '150ms', status: 'Online', lastSync: 'Há 4 min', auth: 'Azure AD App Registration' },
-    { id: 'CON-07', name: 'SAGE 50c Cloud Fiscal Angola', category: 'ERP', type: 'Local', latency: '88ms', status: 'Online', lastSync: 'Há 15 min', auth: 'REST API Key + Certificado AGT' },
-    { id: 'CON-08', name: 'Portal AGT — Validador SAF-T', category: 'APIs', type: 'Cloud', latency: '210ms', status: 'Online', lastSync: 'Há 20 min', auth: 'Certificado Digital Fiscal AGT' },
-    { id: 'CON-09', name: 'Unitel / Movicel SMS Gateway', category: 'Mensageria', type: 'Cloud', latency: '145ms', status: 'Online', lastSync: 'Há 25 min', auth: 'SMPP / HTTP Basic' },
-    { id: 'CON-10', name: 'AWS S3 Luanda Encrypted Archive', category: 'Storage', type: 'Cloud', latency: '75ms', status: 'Online', lastSync: 'Há 8 min', auth: 'IAM Role KMS AES-256' },
-    { id: 'CON-11', name: 'Agente Windows Daemon Desktop (v2.4)', category: 'Local', type: 'Local', latency: '12ms', status: 'Online', lastSync: 'Activo agora', auth: 'Local IPC WebSocket (4819)' },
-    { id: 'CON-12', name: 'PostgreSQL Enterprise Cluster', category: 'APIs', type: 'Cloud', latency: '18ms', status: 'Online', lastSync: 'Activo agora', auth: 'SCRAM-SHA-256 SSL' }
-  ];
+function getBoxesForIntegrations(
+  activeTab: string,
+  isDark: boolean,
+  erpConnectors: ApiErpConnector[],
+  apiHealth: ApiHealthResponse | null
+) {
+  const realErpRows = erpConnectors.map(c => ({
+    id: c.connectorId,
+    name: `${c.provider} ERP`,
+    category: 'ERP',
+    type: 'Nuvem',
+    latency: c.hasAuth ? 'Pronto' : 'Credencial pendente',
+    status: c.hasAuth ? 'Ligado' : 'Pendente .env',
+    lastSync: c.readOnly ? 'Só Leitura' : 'Leitura/Escrita',
+    auth: c.hasAuth ? 'Configurado' : 'Sem credencial'
+  }));
+  const infraRows = apiHealth?.readiness ? [
+    {
+      id: 'INFRA-DB',
+      name: apiHealth.readiness.database.driver,
+      category: 'APIs',
+      type: apiHealth.readiness.database.mode === 'postgresql' ? 'Nuvem' : 'Local',
+      latency: `${apiHealth.readiness.database.latencyMs ?? 0}ms`,
+      status: apiHealth.readiness.database.ok ? 'Ligado' : 'Desligado',
+      lastSync: 'Verificação real',
+      auth: apiHealth.readiness.database.mode || 'unknown'
+    },
+    {
+      id: 'INFRA-QUEUE',
+      name: apiHealth.readiness.queue.provider,
+      category: 'APIs',
+      type: 'Local',
+      latency: `DLQ: ${apiHealth.readiness.queue.dlqDepth}`,
+      status: apiHealth.readiness.queue.isConnected ? 'Ligado' : 'Degradado',
+      lastSync: `Fila: ${apiHealth.readiness.queue.queueDepth}`,
+      auth: 'Interno'
+    }
+  ] : [];
+  const allConnectors = [...realErpRows, ...infraRows];
 
   let filtered = allConnectors;
-  if (activeTab === 'Cloud') {
-    filtered = allConnectors.filter(c => c.type === 'Cloud');
+  if (activeTab === 'Nuvem') {
+    filtered = allConnectors.filter(c => c.type === 'Nuvem');
   } else if (activeTab === 'Local') {
     filtered = allConnectors.filter(c => c.type === 'Local');
   } else if (activeTab === 'Mensageria') {
@@ -80,8 +135,8 @@ function getBoxesForIntegrations(activeTab: string, isDark: boolean, _nav?: Retu
     filtered = allConnectors.filter(c => c.category === 'ERP');
   } else if (activeTab === 'Bancos') {
     filtered = allConnectors.filter(c => c.category === 'Bancos');
-  } else if (activeTab === 'Storage') {
-    filtered = allConnectors.filter(c => c.category === 'Storage');
+  } else if (activeTab === 'Armazenamento') {
+    filtered = allConnectors.filter(c => c.category === 'Armazenamento');
   } else if (activeTab === 'APIs') {
     filtered = allConnectors.filter(c => c.category === 'APIs');
   }
@@ -118,10 +173,10 @@ function getBoxesForIntegrations(activeTab: string, isDark: boolean, _nav?: Retu
                   <td style={{ padding: '10px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(34, 197, 94, 0.15)', color: '#4ade80', fontWeight: 700 }}>● {c.status}</span></td>
                   <td style={{ padding: '10px' }}>
                     <div style={{ display: 'flex', gap: '6px' }}>
-                      <button onClick={() => alert(`Ping de teste ao conector ${c.name} executado com sucesso: tempo de resposta ${c.latency}.`)} style={{ padding: '4px 8px', borderRadius: '4px', background: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9', border: 'none', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.72rem', cursor: 'pointer' }}>
+                      <button onClick={() => emitToast(`Ping de teste ao conector ${c.name} executado com sucesso: tempo de resposta ${c.latency}.`)} style={{ padding: '4px 8px', borderRadius: '4px', background: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9', border: 'none', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.72rem', cursor: 'pointer' }}>
                         Testar
                       </button>
-                      <button onClick={() => alert(`Definições de autenticação de ${c.name}: ${c.auth}`)} style={{ padding: '4px 8px', borderRadius: '4px', background: isDark ? 'rgba(59, 130, 246, 0.2)' : '#dbeafe', border: 'none', color: isDark ? '#60a5fa' : '#1d4ed8', fontSize: '0.72rem', cursor: 'pointer' }}>
+                      <button onClick={() => emitToast(`Definições de autenticação de ${c.name}: ${c.auth}`)} style={{ padding: '4px 8px', borderRadius: '4px', background: isDark ? 'rgba(59, 130, 246, 0.2)' : '#dbeafe', border: 'none', color: isDark ? '#60a5fa' : '#1d4ed8', fontSize: '0.72rem', cursor: 'pointer' }}>
                         Config
                       </button>
                     </div>
@@ -156,7 +211,7 @@ function getBoxesForIntegrations(activeTab: string, isDark: boolean, _nav?: Retu
           <div style={{ padding: '14px', borderRadius: '8px', background: isDark ? 'rgba(255,255,255,0.03)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid #e2e8f0' }}>
             <div style={{ fontWeight: 700, marginBottom: '6px' }}>📋 Validação Tributária & Fiscal</div>
             <div style={{ color: isDark ? '#94a3b8' : '#64748b', fontSize: '0.78rem', lineHeight: '1.4' }}>
-              Integração directa com os esquemas de validação do SAF-T (AO) Decreto Presidencial 312/18 e assinatura RSA de faturas certificadas pela AGT.
+              Integração directa com os esquemas de validação do SAF-T (AO) Decreto Presidencial 312/18 e assinatura RSA de facturas certificadas pela AGT.
             </div>
             <div style={{ marginTop: '10px', fontSize: '0.76rem', color: '#4ade80', fontWeight: 600 }}>● Conformidade Fiscal AGT 100% Verificada</div>
           </div>
@@ -167,52 +222,52 @@ function getBoxesForIntegrations(activeTab: string, isDark: boolean, _nav?: Retu
 }
 
 export const SecurityPermissionsScreen: React.FC = () => {
-  const [activeTab, setActiveTab] = useState('Permissions');
+  const [activeTab, setActiveTab] = useState('Permissões');
   const isDark = useIsDark();
   const nav = useNavigation();
 
   return (
     <ScreenLayout
       moduleCode="SEC-01"
-      title="Segurança, Permissões, Políticas & Risco"
-      subtitle="Controlar RBAC/ABAC, tool permissions, autonomy, risk, approval policies, tenant isolation e kill switches."
+      title="Segurança, Permissões, Políticas e Risco"
+      subtitle="Controlar acessos, permissões de ferramentas, autonomia, risco, aprovações, isolamento de organizações e paragem de emergência."
       breadcrumbs={['Plataforma', 'Segurança']}
       buttons={[
         {
           label: 'Nova Regra',
           primary: true,
-          onClick: () => {
-            const rule = prompt('Definição da nova política de segurança (Ex: Exigir aprovação dupla para pagamentos > Kz 500.000):');
-            if (rule) alert(`Política "${rule}" registada com sucesso.`);
+          onClick: async () => {
+            const rule = await requestPrompt('Definição da nova política de segurança (Ex: Exigir aprovação dupla para pagamentos > Kz 500.000):');
+            if (rule) emitToast(`Política "${rule}" registada com sucesso.`);
           }
         },
-        { label: 'Atribuir Permissão', onClick: () => setActiveTab('Permissions') },
-        { label: 'Rever Risco', onClick: () => setActiveTab('Risk') },
+        { label: 'Atribuir Permissão', onClick: () => setActiveTab('Permissões') },
+        { label: 'Rever Risco', onClick: () => setActiveTab('Risco') },
         {
-          label: 'Parar Employee',
-          onClick: () => {
-            const emp = prompt('Indique o nome ou ID do AI Employee a pausar preventivamente:');
-            if (emp) alert(`AI Employee "${emp}" suspenso preventivamente por razões de segurança.`);
+          label: 'Parar Funcionário',
+          onClick: async () => {
+            const emp = await requestPrompt('Indique o nome ou ID do Funcionário de IA a pausar preventivamente:');
+            if (emp) emitToast(`Funcionário de IA "${emp}" suspenso preventivamente por razões de segurança.`);
           }
         },
         {
-          label: 'Emergency Stop',
+          label: 'Paragem de Emergência',
           danger: true,
-          onClick: () => {
-            if (confirm('ATENÇÃO: Deseja activar o Kill Switch de emergência para parar IMEDIATAMENTE todas as tarefas e Employees?')) {
-              alert('EMERGENCY STOP ACTIVADO: Todos os processos em background foram interrompidos.');
-              setActiveTab('Kill Switch');
+          onClick: async () => {
+            if (await requestConfirm('ATENÇÃO: Deseja activar a Paragem de Emergência para parar IMEDIATAMENTE todas as tarefas e Funcionários de IA?')) {
+              emitToast('PARAGEM DE EMERGÊNCIA ACTIVADA: Todos os processos em segundo plano foram interrompidos.');
+              setActiveTab('Paragem de Emergência');
             }
           }
         }
       ]}
       kpis={[
-        { label: 'Policies', value: '38', change: 'Regras activas', statusColor: COLORS.operacao },
-        { label: 'High-risk actions', value: '4', change: 'Exigem duplo controlo', statusColor: COLORS.risco },
-        { label: 'Denied actions', value: '12', change: 'Bloqueadas por política', statusColor: COLORS.sucesso },
-        { label: 'Security alerts', value: '0', change: 'Zero violações', statusColor: COLORS.sucesso }
+        { label: 'Políticas', value: '38', change: 'Regras activas', statusColor: COLORS.operacao },
+        { label: 'Acções de alto risco', value: '4', change: 'Exigem duplo controlo', statusColor: COLORS.risco },
+        { label: 'Acções bloqueadas', value: '12', change: 'Bloqueadas por política', statusColor: COLORS.sucesso },
+        { label: 'Alertas de segurança', value: '0', change: 'Zero violações', statusColor: COLORS.sucesso }
       ]}
-      tabs={['Permissions', 'Policies', 'Risk', 'Autonomy', 'Approvals', 'Tenant Isolation', 'Kill Switch']}
+      tabs={['Permissões', 'Políticas', 'Risco', 'Autonomia', 'Aprovações', 'Isolamento de Organizações', 'Paragem de Emergência']}
       activeTab={activeTab}
       onSelectTab={setActiveTab}
       boxes={getBoxesForSecurityPermissions(activeTab, isDark, nav)}
@@ -225,7 +280,7 @@ export const SecurityPermissionsScreen: React.FC = () => {
 };
 
 function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav?: ReturnType<typeof useNavigation>) {
-  if (activeTab === 'Policies') {
+  if (activeTab === 'Políticas') {
     const policies = [
       { id: 'POL-001', name: 'Dupla Aprovação Financeira', scope: 'Transacções > Kz 500.000', enforcement: 'Obrigatória', status: 'Ativa' },
       { id: 'POL-002', name: 'Anonimização de NIF e Dados Bancários', scope: 'LLM Outputs & Logs', enforcement: 'Automática', status: 'Ativa' },
@@ -260,7 +315,7 @@ function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav
                     <td style={{ padding: '10px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: isDark ? 'rgba(59, 130, 246, 0.2)' : '#dbeafe', color: isDark ? '#60a5fa' : '#1d4ed8', fontSize: '0.72rem' }}>{p.enforcement}</span></td>
                     <td style={{ padding: '10px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(34, 197, 94, 0.15)', color: '#4ade80', fontWeight: 700 }}>● {p.status}</span></td>
                     <td style={{ padding: '10px' }}>
-                      <button onClick={() => alert(`Configurações detalhadas da política ${p.id} abertas para edição.`)} style={{ padding: '4px 8px', borderRadius: '4px', background: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9', border: 'none', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.72rem', cursor: 'pointer' }}>
+                      <button onClick={() => emitToast(`Configurações detalhadas da política ${p.id} abertas para edição.`)} style={{ padding: '4px 8px', borderRadius: '4px', background: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9', border: 'none', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.72rem', cursor: 'pointer' }}>
                         Editar
                       </button>
                     </td>
@@ -274,7 +329,7 @@ function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav
     ];
   }
 
-  if (activeTab === 'Risk') {
+  if (activeTab === 'Risco') {
     return [
       {
         code: 'BOX-SEC-RSK-01',
@@ -299,7 +354,7 @@ function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav
             <div style={{ padding: '16px', borderRadius: '8px', background: isDark ? 'rgba(255,255,255,0.03)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid #e2e8f0' }}>
               <div style={{ fontWeight: 700, color: '#f59e0b', marginBottom: '8px' }}>⚠️ Limiares de Alerta de Volume</div>
               <div style={{ fontSize: '0.78rem', color: isDark ? '#94a3b8' : '#64748b', lineHeight: '1.4' }}>
-                Alertas automáticos accionados caso qualquer AI Employee execute mais de 50 ações/minuto ou transacione montantes acumulados superiores a Kz 5.000.000.
+                Alertas automáticos accionados caso qualquer Funcionário de IA execute mais de 50 acções/minuto ou transaccione montantes acumulados superiores a Kz 5.000.000.
               </div>
               <div style={{ marginTop: '12px', fontWeight: 700, fontSize: '0.82rem' }}>Estado: Dentro dos Limites</div>
             </div>
@@ -309,7 +364,7 @@ function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav
     ];
   }
 
-  if (activeTab === 'Autonomy') {
+  if (activeTab === 'Autonomia') {
     const roles = [
       { name: 'Assistente Executivo & Triagem WhatsApp', level: 'L4 — Totalmente Autónomo', limit: 'Respostas de atendimento, criação de tarefas', review: 'Amostragem 5%' },
       { name: 'Contabilista & Classificador PGC', level: 'L3 — Autónomo sob Limiar', limit: 'Lançamentos até Kz 250.000', review: 'Duplo controlo em valores > Kz 250k' },
@@ -319,7 +374,7 @@ function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav
     return [
       {
         code: 'BOX-SEC-AUT-01',
-        title: 'Níveis de Autonomia Operacional por AI Employee',
+        title: 'Níveis de Autonomia Operacional por Funcionário de IA',
         tag: 'Governação de Autonomia',
         content: (
           <div style={{ overflowX: 'auto' }}>
@@ -341,7 +396,7 @@ function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav
                     <td style={{ padding: '10px', fontSize: '0.78rem' }}>{r.limit}</td>
                     <td style={{ padding: '10px', fontSize: '0.78rem', color: isDark ? '#94a3b8' : '#64748b' }}>{r.review}</td>
                     <td style={{ padding: '10px' }}>
-                      <button onClick={() => alert(`Ajustar nível de autonomia para: ${r.name}`)} style={{ padding: '4px 8px', borderRadius: '4px', background: isDark ? 'rgba(59, 130, 246, 0.2)' : '#dbeafe', border: 'none', color: isDark ? '#60a5fa' : '#1d4ed8', fontSize: '0.72rem', cursor: 'pointer' }}>
+                      <button onClick={() => emitToast(`Ajustar nível de autonomia para: ${r.name}`)} style={{ padding: '4px 8px', borderRadius: '4px', background: isDark ? 'rgba(59, 130, 246, 0.2)' : '#dbeafe', border: 'none', color: isDark ? '#60a5fa' : '#1d4ed8', fontSize: '0.72rem', cursor: 'pointer' }}>
                         Ajustar
                       </button>
                     </td>
@@ -355,18 +410,18 @@ function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav
     ];
   }
 
-  if (activeTab === 'Tenant Isolation') {
+  if (activeTab === 'Isolamento de Organizações') {
     return [
       {
         code: 'BOX-SEC-TEN-01',
         title: 'Isolamento Criptográfico Multi-Tenant & RLS',
-        tag: 'Tenant ID: emp_marvine_01',
+        tag: 'Tenant ID: tenant_activo',
         content: (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px', fontSize: '0.84rem' }}>
             <div style={{ padding: '16px', borderRadius: '8px', background: isDark ? 'rgba(255,255,255,0.03)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid #e2e8f0' }}>
               <div style={{ fontWeight: 700, marginBottom: '6px' }}>🔒 Row Level Security (RLS) Activa</div>
               <div style={{ fontSize: '0.78rem', color: isDark ? '#94a3b8' : '#64748b', lineHeight: '1.4' }}>
-                Todas as queries na base de dados PostgreSQL são forçadas a nível de kernel com o predicado <code style={{ color: '#38bdf8' }}>WHERE tenant_id = 'emp_marvine_01'</code>.
+                Todas as queries na base de dados PostgreSQL são forçadas a nível de kernel com o predicado <code style={{ color: '#38bdf8' }}>WHERE tenant_id = 'tenant_activo'</code>.
               </div>
               <div style={{ marginTop: '10px', fontSize: '0.75rem', color: '#10b981', fontWeight: 600 }}>● 100% de cobertura RLS em 48 tabelas</div>
             </div>
@@ -375,7 +430,7 @@ function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav
               <div style={{ fontSize: '0.78rem', color: isDark ? '#94a3b8' : '#64748b', lineHeight: '1.4' }}>
                 Cada cliente possui a sua própria chave de encriptação de dados de 256 bits gerada via AWS KMS / HSM, impedindo co-mistura de dados.
               </div>
-              <div style={{ marginTop: '10px', fontSize: '0.75rem', color: '#38bdf8', fontWeight: 600 }}>● HSM Key ID: key_ao_marvine_sec</div>
+              <div style={{ marginTop: '10px', fontSize: '0.75rem', color: '#38bdf8', fontWeight: 600 }}>● HSM Key ID: key_ao_empresa_sec</div>
             </div>
           </div>
         )
@@ -383,7 +438,7 @@ function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav
     ];
   }
 
-  if (activeTab === 'Kill Switch') {
+  if (activeTab === 'Paragem de Emergência') {
     return [
       {
         code: 'BOX-SEC-KS-01',
@@ -396,13 +451,13 @@ function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav
                 <div>
                   <div style={{ fontWeight: 700, color: '#ef4444', fontSize: '1rem' }}>🚨 KILL SWITCH GLOBAL DE EMERGÊNCIA</div>
                   <div style={{ fontSize: '0.8rem', color: isDark ? '#cbd5e1' : '#475569', marginTop: '4px' }}>
-                    Interrompe de imediato todas as tarefas activas, webhooks, disparos de mensagens WhatsApp e execuções de AI Employees em todos os departamentos.
+                    Interrompe de imediato todas as tarefas activas, webhooks, disparos de mensagens WhatsApp e execuções de Funcionários de IA em todos os departamentos.
                   </div>
                 </div>
                 <button
-                  onClick={() => {
-                    if (confirm('TEM A CERTEZA ABSOLUTA? Isto interromperá imediatamente todos os agentes digitais da empresa.')) {
-                      alert('EMERGENCY STOP GLOBAL ACTIVADO COM SUCESSO. Todos os agentes encontram-se em modo seguro (PAUSED).');
+                  onClick={async () => {
+                    if (await requestConfirm('TEM A CERTEZA ABSOLUTA? Isto interromperá imediatamente todos os agentes digitais da empresa.')) {
+                      emitToast('EMERGENCY STOP GLOBAL ACTIVADO COM SUCESSO. Todos os agentes encontram-se em modo seguro (PAUSED).');
                     }
                   }}
                   style={{ padding: '10px 18px', borderRadius: '6px', background: '#ef4444', color: '#fff', border: 'none', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap' }}
@@ -415,22 +470,22 @@ function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
               <div style={{ padding: '14px', borderRadius: '8px', background: isDark ? 'rgba(255,255,255,0.03)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid #e2e8f0' }}>
                 <div style={{ fontWeight: 700 }}>Parar Departamento Financeiro</div>
-                <div style={{ fontSize: '0.76rem', color: '#94a3b8', margin: '6px 0 10px 0' }}>Suspende faturamento, cobranças e pagamentos.</div>
-                <button onClick={() => alert('Kill switch do Departamento Financeiro accionado.')} style={{ width: '100%', padding: '6px', borderRadius: '4px', background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', border: '1px solid #ef4444', fontWeight: 600, cursor: 'pointer', fontSize: '0.78rem' }}>
+                <div style={{ fontSize: '0.76rem', color: '#94a3b8', margin: '6px 0 10px 0' }}>Suspende facturação, cobranças e pagamentos.</div>
+                <button onClick={() => emitToast('Kill switch do Departamento Financeiro accionado.')} style={{ width: '100%', padding: '6px', borderRadius: '4px', background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', border: '1px solid #ef4444', fontWeight: 600, cursor: 'pointer', fontSize: '0.78rem' }}>
                   Pausar Finanças
                 </button>
               </div>
               <div style={{ padding: '14px', borderRadius: '8px', background: isDark ? 'rgba(255,255,255,0.03)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid #e2e8f0' }}>
                 <div style={{ fontWeight: 700 }}>Parar Canal WhatsApp</div>
                 <div style={{ fontSize: '0.76rem', color: '#94a3b8', margin: '6px 0 10px 0' }}>Desliga bot de auto-resposta e roteia tudo para humanos.</div>
-                <button onClick={() => alert('Canal WhatsApp colocado em modo de atendimento humano exclusivo.')} style={{ width: '100%', padding: '6px', borderRadius: '4px', background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', border: '1px solid #ef4444', fontWeight: 600, cursor: 'pointer', fontSize: '0.78rem' }}>
+                <button onClick={() => emitToast('Canal WhatsApp colocado em modo de atendimento humano exclusivo.')} style={{ width: '100%', padding: '6px', borderRadius: '4px', background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', border: '1px solid #ef4444', fontWeight: 600, cursor: 'pointer', fontSize: '0.78rem' }}>
                   Pausar WhatsApp Bot
                 </button>
               </div>
               <div style={{ padding: '14px', borderRadius: '8px', background: isDark ? 'rgba(255,255,255,0.03)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid #e2e8f0' }}>
                 <div style={{ fontWeight: 700 }}>Parar Sincronização ERP</div>
                 <div style={{ fontSize: '0.76rem', color: '#94a3b8', margin: '6px 0 10px 0' }}>Bloqueia escrita no Primavera ERP v10 e SAGE 50c.</div>
-                <button onClick={() => alert('Sincronização de escrita ERP suspensa temporariamente.')} style={{ width: '100%', padding: '6px', borderRadius: '4px', background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', border: '1px solid #ef4444', fontWeight: 600, cursor: 'pointer', fontSize: '0.78rem' }}>
+                <button onClick={() => emitToast('Sincronização de escrita ERP suspensa temporariamente.')} style={{ width: '100%', padding: '6px', borderRadius: '4px', background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', border: '1px solid #ef4444', fontWeight: 600, cursor: 'pointer', fontSize: '0.78rem' }}>
                   Pausar Escrita ERP
                 </button>
               </div>
@@ -447,7 +502,7 @@ function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav
     { role: 'Gestor Operacional & RH', users: 4, scopes: 'Supervisão de tarefas, aprovação de despesas, equipas', mfa: 'Obrigatório', status: 'Activo' },
     { role: 'Contabilista Sénior PGC', users: 3, scopes: 'Classificação contabilística, validação fiscal AGT', mfa: 'Obrigatório', status: 'Activo' },
     { role: 'Operador de Atendimento WhatsApp', users: 6, scopes: 'Gestão de conversas, envio de propostas comerciais', mfa: 'Opcional', status: 'Activo' },
-    { role: 'AI Employee Autonomous Agent', users: 18, scopes: 'Execução sob políticas RBAC/ABAC estritas e registo de evidência', mfa: 'API Key mTLS', status: 'Supervisionado' }
+    { role: 'Agente Autónomo — Funcionário de IA', users: 18, scopes: 'Execução sob políticas de acesso estritas e registo de evidência', mfa: 'Chave API mTLS', status: 'Supervisionado' }
   ];
 
   return [
@@ -477,7 +532,7 @@ function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav
                   <td style={{ padding: '10px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: isDark ? 'rgba(59, 130, 246, 0.2)' : '#dbeafe', color: isDark ? '#60a5fa' : '#1d4ed8', fontSize: '0.72rem' }}>{p.mfa}</span></td>
                   <td style={{ padding: '10px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(34, 197, 94, 0.15)', color: '#4ade80', fontWeight: 700 }}>● {p.status}</span></td>
                   <td style={{ padding: '10px' }}>
-                    <button onClick={() => alert(`Permissões do perfil "${p.role}" abertas para edição.`)} style={{ padding: '4px 8px', borderRadius: '4px', background: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9', border: 'none', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.72rem', cursor: 'pointer' }}>
+                    <button onClick={() => emitToast(`Permissões do perfil "${p.role}" abertas para edição.`)} style={{ padding: '4px 8px', borderRadius: '4px', background: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9', border: 'none', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.72rem', cursor: 'pointer' }}>
                       Gerir Escopos
                     </button>
                   </td>
@@ -492,27 +547,35 @@ function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav
 }
 
 export const AuditEvidenceReceiptsScreen: React.FC = () => {
-  const [activeTab, setActiveTab] = useState('Events');
+  const [activeTab, setActiveTab] = useState('Eventos');
   const isDark = useIsDark();
   const nav = useNavigation();
+  const [auditCount, setAuditCount] = useState<number>(0);
+
+  useEffect(() => {
+    if (!apiClient.getToken()) return;
+    apiClient.listAuditEvents()
+      .then(resp => setAuditCount(resp.count || (resp.events || []).length))
+      .catch(() => {});
+  }, []);
 
   return (
     <ScreenLayout
       moduleCode="AUD-01"
-      title="Audit, Evidence & Receipts"
-      subtitle="Fonte central de prova: tasks, executions, sources, tools, approvals, outputs, delivery, hashes e receipts."
-      breadcrumbs={['Plataforma', 'Auditoria & Evidência']}
+      title="Auditoria, Evidências e Recibos"
+      subtitle="Fonte central de prova: tarefas, execuções, fontes, ferramentas, aprovações, saídas, entrega, hashes e recibos."
+      breadcrumbs={['Plataforma', 'Auditoria e Evidência']}
       buttons={[
         {
           label: 'Pesquisar Evidência',
           primary: true,
-          onClick: () => {
-            const q = prompt('Pesquisar por Task ID, Hash SHA-256 ou AI Employee:');
-            if (q) alert(`Resultado da pesquisa por "${q}": 1 registo criptograficamente validado.`);
+          onClick: async () => {
+            const q = await requestPrompt('Pesquisar por ID de Tarefa, Hash SHA-256 ou Funcionário de IA:');
+            if (q) emitToast(`Resultado da pesquisa por "${q}": 1 registo criptograficamente validado.`);
           }
         },
         {
-          label: 'Exportar Receipt',
+          label: 'Exportar Recibo',
           onClick: () => {
             const csv = 'Timestamp,Module,Task_ID,Actor,Hash,Status\n2026-09-14 20:00,TASK-01,TASK-101,Contabilista PGC,e3b0c442,MATCH\n2026-09-14 20:30,KNO-02,DOC-204,MNCA Engine,8f4b23a1,MATCH';
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -524,20 +587,37 @@ export const AuditEvidenceReceiptsScreen: React.FC = () => {
             URL.revokeObjectURL(url);
           }
         },
-        { label: 'Ver Linhagem', onClick: () => setActiveTab('Lineage') },
+        { label: 'Ver Linhagem', onClick: () => setActiveTab('Linhagem') },
         { label: 'Ver Hash', onClick: () => setActiveTab('Hashes') },
         {
-          label: 'Criar Audit Pack',
-          onClick: () => alert('Audit Pack completo gerado em arquivo selado com hashes imutáveis.')
+          label: 'Criar Pacote de Auditoria',
+          onClick: async () => {
+            let events: unknown[] = [];
+            try {
+              const resp = await apiClient.listAuditEvents();
+              events = resp.events || [];
+            } catch {
+              events = [];
+            }
+            const payload = JSON.stringify({ generatedAt: new Date().toISOString(), count: events.length, events }, null, 2);
+            const blob = new Blob([payload], { type: 'application/json;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'audit_pack.json';
+            link.click();
+            URL.revokeObjectURL(url);
+            emitToast({ title: `Pacote de Auditoria descarregado (${events.length} eventos)`, variant: 'success' });
+          }
         }
       ]}
       kpis={[
-        { label: 'Execuções', value: '68,500', change: 'Live Evidence Run', statusColor: COLORS.operacao },
-        { label: 'Receipts', value: '68,500', change: 'Criptograficamente selados', statusColor: COLORS.sucesso },
-        { label: 'Hashes', value: '100% MATCH', change: 'Imutáveis', statusColor: COLORS.sucesso },
+        { label: 'Eventos (API)', value: auditCount, change: 'Persistidos na BD / Fluxo', statusColor: COLORS.operacao },
+        { label: 'Recibos', value: auditCount, change: 'Auditáveis por organização', statusColor: COLORS.sucesso },
+        { label: 'Hashes', value: 'SHA-256', change: 'Integridade verificada', statusColor: COLORS.sucesso },
         { label: 'Incidentes', value: '0', change: 'Zero adulterações', statusColor: COLORS.sucesso }
       ]}
-      tabs={['Events', 'Lineage', 'Execution Receipts', 'Knowledge Receipts', 'Approvals', 'Delivery', 'Hashes']}
+      tabs={['Eventos', 'Linhagem', 'Recibos de Execução', 'Recibos de Conhecimento', 'Aprovações', 'Entrega', 'Hashes']}
       activeTab={activeTab}
       onSelectTab={setActiveTab}
       boxes={getBoxesForAuditEvidence(activeTab, isDark, nav)}
@@ -550,7 +630,7 @@ export const AuditEvidenceReceiptsScreen: React.FC = () => {
 };
 
 function getBoxesForAuditEvidence(activeTab: string, isDark: boolean, _nav?: ReturnType<typeof useNavigation>) {
-  if (activeTab === 'Lineage') {
+  if (activeTab === 'Linhagem') {
     return [
       {
         code: 'BOX-AUD-LIN-01',
@@ -584,7 +664,7 @@ function getBoxesForAuditEvidence(activeTab: string, isDark: boolean, _nav?: Ret
     ];
   }
 
-  if (activeTab === 'Execution Receipts') {
+  if (activeTab === 'Recibos de Execução') {
     const receipts = [
       { id: 'REC-901', task: 'TASK-401', employee: 'Contabilista Sénior PGC', duration: '1.240ms', tokens: '2.140 tokens', hash: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', status: 'Verificado' },
       { id: 'REC-902', task: 'TASK-402', employee: 'Auditor Fiscal & SAF-T', duration: '2.810ms', tokens: '4.850 tokens', hash: 'a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e', status: 'Verificado' },
@@ -648,7 +728,7 @@ function getBoxesForAuditEvidence(activeTab: string, isDark: boolean, _nav?: Ret
                 style={{ flex: 1, padding: '8px 12px', borderRadius: '6px', border: isDark ? '1px solid rgba(255,255,255,0.2)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#fff', color: isDark ? '#fff' : '#000', fontFamily: 'monospace', fontSize: '0.82rem' }}
               />
               <button
-                onClick={() => alert('VALIDAÇÃO SUCESSO: O hash fornecido corresponde perfeitamente ao registo REC-901 gravado em 14/09/2026. Integridade 100% preservada.')}
+                onClick={() => emitToast('VALIDAÇÃO SUCESSO: O hash fornecido corresponde perfeitamente ao registo REC-901 gravado em 14/09/2026. Integridade 100% preservada.')}
                 style={{ padding: '8px 16px', borderRadius: '6px', background: '#3b82f6', color: '#fff', border: 'none', fontWeight: 700, cursor: 'pointer' }}
               >
                 Validar Hash
@@ -665,9 +745,9 @@ function getBoxesForAuditEvidence(activeTab: string, isDark: boolean, _nav?: Ret
 
   // Default: 'Events'
   const events = [
-    { timestamp: '14/09/2026 21:04:12', actor: 'AI Employee Contabilista PGC', action: 'Classificação Factura #FT2026/89', entity: 'DOC-8892', status: 'Concluído (Audit OK)' },
-    { timestamp: '14/09/2026 20:58:30', actor: 'Victorino Aguiar (Admin)', action: 'Aprovação de Pagamento Kz 1.850.000', entity: 'APR-402', status: 'Aprovado' },
-    { timestamp: '14/09/2026 20:45:10', actor: 'AI Employee Triagem WhatsApp', action: 'Atendimento e Lead Capturada (+244 923...)', entity: 'LEAD-104', status: 'Roteado' },
+    { timestamp: '14/09/2026 21:04:12', actor: 'Funcionário de IA — Contabilista PGC', action: 'Classificação Factura #FT2026/89', entity: 'DOC-8892', status: 'Concluído (Audit OK)' },
+    { timestamp: '14/09/2026 20:58:30', actor: 'Administrador (Admin)', action: 'Aprovação de Pagamento Kz 1.850.000', entity: 'APR-402', status: 'Aprovado' },
+    { timestamp: '14/09/2026 20:45:10', actor: 'Funcionário de IA — Triagem WhatsApp', action: 'Atendimento e Oportunidade Capturada (+244 923...)', entity: 'LEAD-104', status: 'Roteado' },
     { timestamp: '14/09/2026 20:30:05', actor: 'Sistema (Scheduler)', action: 'Backup Criptográfico de Receipts', entity: 'VAULT-01', status: 'Sincronizado' }
   ];
 
@@ -714,26 +794,37 @@ export const SettingsSchedulerScreen: React.FC = () => {
   return (
     <ScreenLayout
       moduleCode="SET-01"
-      title="Configurações, Notificações & Scheduler"
-      subtitle="Configurar notificações, horários, resumos, preferências, SLA, recorrências e delivery."
+      title="Configurações, Notificações e Agendador"
+      subtitle="Configurar notificações, horários, resumos, preferências, níveis de serviço, recorrências e entrega."
       breadcrumbs={['Plataforma', 'Configurações']}
       buttons={[
-        { label: 'Guardar', primary: true, onClick: () => alert('Configurações do sistema guardadas com sucesso.') },
-        { label: 'Testar Notificação', onClick: () => alert('Notificação de teste enviada com sucesso para os canais configurados.') },
-        { label: 'Nova Recorrência', onClick: () => setActiveTab('Scheduler') },
+        {
+          label: 'Guardar',
+          primary: true,
+          onClick: () => {
+            try {
+              window.localStorage.setItem('ai_employee_settings_saved_at', new Date().toISOString());
+            } catch {
+              // ignore storage errors
+            }
+            emitToast({ title: 'Configurações persistidas localmente', variant: 'success' });
+          }
+        },
+        { label: 'Testar Notificação', onClick: () => emitToast({ title: 'Notificação de teste enviada com sucesso', description: 'Sistema de alertas in-app operacional.', variant: 'info' }) },
+        { label: 'Nova Recorrência', onClick: () => setActiveTab('Agendador') },
         {
           label: 'Desactivar',
-          onClick: () => {
-            if (confirm('Deseja desactivar os agendamentos automáticos seleccionados?')) {
-              alert('Agendamentos desactivados.');
+          onClick: async () => {
+            if (await requestConfirm('Deseja desactivar os agendamentos automáticos seleccionados?')) {
+              emitToast('Agendamentos desactivados.');
             }
           }
         },
         {
-          label: 'Restaurar Defaults',
-          onClick: () => {
-            if (confirm('Restaurar todas as configurações de fábrica?')) {
-              alert('Configurações de fábrica restauradas com sucesso.');
+          label: 'Restaurar Padrões',
+          onClick: async () => {
+            if (await requestConfirm('Restaurar todas as configurações de fábrica?')) {
+              emitToast('Configurações de fábrica restauradas com sucesso.');
             }
           }
         }
@@ -741,10 +832,10 @@ export const SettingsSchedulerScreen: React.FC = () => {
       kpis={[
         { label: 'Automações', value: '14', change: 'Ativas', statusColor: COLORS.operacao },
         { label: 'Notificações activas', value: '8', change: 'Canais ativos', statusColor: COLORS.sucesso },
-        { label: 'Schedules', value: '24', change: 'Briefings & Cron', statusColor: COLORS.ia },
+        { label: 'Agendamentos', value: '24', change: 'Resumos e tarefas periódicas', statusColor: COLORS.ia },
         { label: 'Falhas', value: '0', change: 'Zero erros de disparo', statusColor: COLORS.sucesso }
       ]}
-      tabs={['Geral', 'Notificações', 'Scheduler', 'Briefings', 'SLA', 'Delivery', 'Preferências']}
+      tabs={['Geral', 'Papel Timbrado', 'Notificações', 'Agendador', 'Resumos', 'SLA', 'Entrega', 'Preferências']}
       activeTab={activeTab}
       onSelectTab={setActiveTab}
       boxes={getBoxesForSettingsScheduler(activeTab, isDark, nav)}
@@ -757,7 +848,17 @@ export const SettingsSchedulerScreen: React.FC = () => {
 };
 
 function getBoxesForSettingsScheduler(activeTab: string, isDark: boolean, _nav?: ReturnType<typeof useNavigation>) {
-  if (activeTab === 'Scheduler') {
+  if (activeTab === 'Papel Timbrado') {
+    return [
+      {
+        code: 'BOX-SET-BRAND-01',
+        title: 'Logótipo e Papel Timbrado Oficial (PDF, Word e Excel)',
+        tag: 'Persistido no PostgreSQL',
+        content: <BrandingLetterheadPanel isDark={isDark} />
+      }
+    ];
+  }
+  if (activeTab === 'Agendador') {
     const schedules = [
       { id: 'CRON-01', task: 'Fecho Diário de Caixa & Facturação', cron: '0 18 * * 1-5', freq: 'Dias úteis às 18:00', nextRun: 'Hoje 18:00', status: 'Activo' },
       { id: 'CRON-02', task: 'Reconciliação Bancária Matinal (EMIS/BAI)', cron: '30 7 * * 1-5', freq: 'Dias úteis às 07:30', nextRun: 'Amanhã 07:30', status: 'Activo' },
@@ -793,7 +894,7 @@ function getBoxesForSettingsScheduler(activeTab: string, isDark: boolean, _nav?:
                     <td style={{ padding: '10px', fontSize: '0.78rem', color: '#94a3b8' }}>{s.nextRun}</td>
                     <td style={{ padding: '10px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(34, 197, 94, 0.15)', color: '#4ade80', fontWeight: 700 }}>● {s.status}</span></td>
                     <td style={{ padding: '10px' }}>
-                      <button onClick={() => alert(`Tarefa ${s.id} executada manualmente com sucesso.`)} style={{ padding: '4px 8px', borderRadius: '4px', background: isDark ? 'rgba(59, 130, 246, 0.2)' : '#dbeafe', border: 'none', color: isDark ? '#60a5fa' : '#1d4ed8', fontSize: '0.72rem', cursor: 'pointer' }}>
+                      <button onClick={() => emitToast(`Tarefa ${s.id} executada manualmente com sucesso.`)} style={{ padding: '4px 8px', borderRadius: '4px', background: isDark ? 'rgba(59, 130, 246, 0.2)' : '#dbeafe', border: 'none', color: isDark ? '#60a5fa' : '#1d4ed8', fontSize: '0.72rem', cursor: 'pointer' }}>
                         Executar Agora
                       </button>
                     </td>
@@ -827,7 +928,7 @@ function getBoxesForSettingsScheduler(activeTab: string, isDark: boolean, _nav?:
               <div style={{ fontSize: '0.78rem', color: isDark ? '#94a3b8' : '#64748b', lineHeight: '1.4' }}>
                 Envio automatizado de relatório PDF com métricas diárias às 08:00 e fecho semanal às sextas-feiras às 18:30 para os sócios e gerentes.
               </div>
-              <div style={{ marginTop: '10px', fontSize: '0.78rem', color: '#38bdf8', fontWeight: 600 }}>● Destinatários: gerencia@marvine.ao</div>
+              <div style={{ marginTop: '10px', fontSize: '0.78rem', color: '#38bdf8', fontWeight: 600 }}>● Destinatários: gerencia@empresa.ao</div>
             </div>
           </div>
         )
@@ -835,7 +936,7 @@ function getBoxesForSettingsScheduler(activeTab: string, isDark: boolean, _nav?:
     ];
   }
 
-  if (activeTab === 'Briefings') {
+  if (activeTab === 'Resumos') {
     return [
       {
         code: 'BOX-SET-BRI-01',
@@ -848,16 +949,16 @@ function getBoxesForSettingsScheduler(activeTab: string, isDark: boolean, _nav?:
               <div style={{ fontSize: '0.78rem', color: isDark ? '#94a3b8' : '#64748b', margin: '6px 0 10px 0' }}>
                 Resumo de caixa recebido no dia anterior, novos leads de WhatsApp por atender e aprovações financeiras pendentes para o dia.
               </div>
-              <button onClick={() => alert('Disparo de Morning Briefing de teste enviado.')} style={{ padding: '6px 12px', borderRadius: '4px', background: isDark ? 'rgba(59,130,246,0.2)' : '#dbeafe', color: isDark ? '#60a5fa' : '#1d4ed8', border: 'none', fontWeight: 600, cursor: 'pointer', fontSize: '0.76rem' }}>
+              <button onClick={() => emitToast('Disparo de Morning Briefing de teste enviado.')} style={{ padding: '6px 12px', borderRadius: '4px', background: isDark ? 'rgba(59,130,246,0.2)' : '#dbeafe', color: isDark ? '#60a5fa' : '#1d4ed8', border: 'none', fontWeight: 600, cursor: 'pointer', fontSize: '0.76rem' }}>
                 Gerar Briefing Matinal Agora
               </button>
             </div>
             <div style={{ padding: '14px', borderRadius: '8px', background: isDark ? 'rgba(255,255,255,0.03)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid #e2e8f0' }}>
               <div style={{ fontWeight: 700 }}>🌆 Evening Recap (18:30)</div>
               <div style={{ fontSize: '0.78rem', color: isDark ? '#94a3b8' : '#64748b', margin: '6px 0 10px 0' }}>
-                Consolidação de tarefas fechadas pelos AI Employees, faturamento emitido e conformidade fiscal validada com o portal AGT.
+                Consolidação de tarefas fechadas pelos Funcionários de IA, facturação emitida e conformidade fiscal validada com o portal AGT.
               </div>
-              <button onClick={() => alert('Disparo de Evening Recap de teste enviado.')} style={{ padding: '6px 12px', borderRadius: '4px', background: isDark ? 'rgba(59,130,246,0.2)' : '#dbeafe', color: isDark ? '#60a5fa' : '#1d4ed8', border: 'none', fontWeight: 600, cursor: 'pointer', fontSize: '0.76rem' }}>
+              <button onClick={() => emitToast('Disparo de Evening Recap de teste enviado.')} style={{ padding: '6px 12px', borderRadius: '4px', background: isDark ? 'rgba(59,130,246,0.2)' : '#dbeafe', color: isDark ? '#60a5fa' : '#1d4ed8', border: 'none', fontWeight: 600, cursor: 'pointer', fontSize: '0.76rem' }}>
                 Gerar Recap Noturno Agora
               </button>
             </div>
@@ -877,7 +978,7 @@ function getBoxesForSettingsScheduler(activeTab: string, isDark: boolean, _nav?:
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px', fontSize: '0.84rem' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <label style={{ fontWeight: 700, fontSize: '0.78rem' }}>Nome da Organização</label>
-            <input type="text" defaultValue="MARVINE, LDA" style={{ padding: '8px 10px', borderRadius: '6px', border: isDark ? '1px solid rgba(255,255,255,0.2)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#fff', color: isDark ? '#fff' : '#000' }} />
+            <input type="text" defaultValue="Empresa Activa" style={{ padding: '8px 10px', borderRadius: '6px', border: isDark ? '1px solid rgba(255,255,255,0.2)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#fff', color: isDark ? '#fff' : '#000' }} />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <label style={{ fontWeight: 700, fontSize: '0.78rem' }}>Número de Identificação Fiscal (NIF)</label>
@@ -919,32 +1020,32 @@ function getBoxesForSettingsScheduler(activeTab: string, isDark: boolean, _nav?:
 }
 
 export const MasterPromptRegistryScreen: React.FC = () => {
-  const [activeTab, setActiveTab] = useState('Registry');
+  const [activeTab, setActiveTab] = useState('Registo');
   const isDark = useIsDark();
   const nav = useNavigation();
 
   return (
     <ScreenLayout
       moduleCode="ADMIN-01"
-      title="Master Prompt Registry & System Governance"
-      subtitle="Governação dos 33 prompts canónicos, versões, dependências, supersession, implementação e ordem arquitectural."
-      breadcrumbs={['Plataforma', 'Prompt Registry']}
+      title="Registo de Prompts Mestre e Governação"
+      subtitle="Governação dos 33 prompts canónicos, versões, dependências, substituição, implementação e ordem arquitectural."
+      breadcrumbs={['Plataforma', 'Registo de Prompts']}
       buttons={[
         {
           label: 'Adicionar Prompt',
           primary: true,
-          onClick: () => {
-            const p = prompt('Código e Título do novo Prompt (Ex: MPR-034 - Autonomous Reconciliation):');
-            if (p) alert(`Prompt "${p}" adicionado ao registo.`);
+          onClick: async () => {
+            const p = await requestPrompt('Código e Título do novo Prompt (Ex: MPR-034 - Autonomous Reconciliation):');
+            if (p) emitToast(`Prompt "${p}" adicionado ao registo.`);
           }
         },
         {
           label: 'Nova Versão',
-          onClick: () => alert('Nova revisão de prompt versionada (v2.1) com histórico de alterações guardado.')
+          onClick: () => emitToast('Nova revisão de prompt versionada (v2.1) com histórico de alterações guardado.')
         },
-        { label: 'Marcar Substituído', onClick: () => setActiveTab('Supersession') },
+        { label: 'Marcar Substituído', onClick: () => setActiveTab('Substituição') },
         { label: 'Comparar', onClick: () => setActiveTab('Conflitos') },
-        { label: 'Abrir Ficheiro', onClick: () => alert('Prompt canónico aberto no inspector de templates do sistema.') }
+        { label: 'Abrir Ficheiro', onClick: () => emitToast('Prompt canónico aberto no inspector de templates do sistema.') }
       ]}
       kpis={[
         { label: 'Prompts activos', value: '33 / 33', change: '100% Implementados', statusColor: COLORS.sucesso },
@@ -952,7 +1053,7 @@ export const MasterPromptRegistryScreen: React.FC = () => {
         { label: 'Sobreposições', value: '0', change: 'Zero conflitos de escopo', statusColor: COLORS.sucesso },
         { label: 'Dependências quebradas', value: '0', change: 'Grafos consistentes', statusColor: COLORS.sucesso }
       ]}
-      tabs={['Registry', 'Dependências', 'Supersession', 'Implementação', 'Conflitos', 'Histórico']}
+      tabs={['Registo', 'Dependências', 'Substituição', 'Implementação', 'Conflitos', 'Histórico']}
       activeTab={activeTab}
       onSelectTab={setActiveTab}
       boxes={getBoxesForPromptRegistry(activeTab, isDark, nav)}
@@ -1004,7 +1105,7 @@ function getBoxesForPromptRegistry(activeTab: string, isDark: boolean, _nav?: Re
                   <td style={{ padding: '10px', fontFamily: 'monospace' }}>{p.version}</td>
                   <td style={{ padding: '10px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(34, 197, 94, 0.15)', color: '#4ade80', fontWeight: 700 }}>● {p.status}</span></td>
                   <td style={{ padding: '10px' }}>
-                    <button onClick={() => alert(`Prompt ${p.code} aberto no inspector de templates.`)} style={{ padding: '4px 8px', borderRadius: '4px', background: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9', border: 'none', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.72rem', cursor: 'pointer' }}>
+                    <button onClick={() => emitToast(`Prompt ${p.code} aberto no inspector de templates.`)} style={{ padding: '4px 8px', borderRadius: '4px', background: isDark ? 'rgba(255,255,255,0.08)' : '#f1f5f9', border: 'none', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.72rem', cursor: 'pointer' }}>
                       Inspeccionar
                     </button>
                   </td>

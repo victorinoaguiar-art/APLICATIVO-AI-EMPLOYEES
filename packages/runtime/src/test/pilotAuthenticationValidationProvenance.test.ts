@@ -68,7 +68,7 @@ test('Pilot Authentication, Validation and Provenance — 22 Mandatory Verificat
     authorized_by: 'dr_antonio_silva_dir_executivo',
     authorized_at: '2026-09-15T08:30:00Z',
     start_at: '2026-09-15T09:00:00Z',
-    end_at: '2026-10-15T18:00:00Z',
+    end_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
     selected_employee_ids: [66, 263, 58, 52, 73],
     allowed_data_categories: ['ACCOUNTING', 'INVOICES', 'LETTERS'],
     prohibited_data_categories: ['RAW_CREDIT_CARD'],

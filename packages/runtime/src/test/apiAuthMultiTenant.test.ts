@@ -587,4 +587,157 @@ describe('AETF-500 Multi-Tenant Authentication & Authorization Hardening', () =>
       process.env.NODE_ENV = prevEnv;
     }
   });
+
+  it('27. Operational 500/500: R2/R3 employee (AP.NONE) executes directly via /api/v1/employees/:roleKey/execute', async () => {
+    const token = tokenService.signToken({
+      tenant_id: 'tenant_ops_500',
+      user_id: 'operator_ops_500',
+      roles: ['ADMIN'],
+      permissions: ['*']
+    });
+    tokenService.upsertAccount({
+      user_id: 'operator_ops_500',
+      tenant_id: 'tenant_ops_500',
+      roles: ['ADMIN'],
+      permissions: ['*'],
+      status: 'ACTIVE'
+    });
+
+    const res = await fetch(`${baseUrl}/api/v1/employees/ceo_assistant/execute`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        title: 'Resumo Executivo Q4',
+        instruction: 'Gerar resumo operacional para direcção.'
+      })
+    });
+
+    assert.strictEqual(res.status, 200);
+    const data = await res.json() as any;
+    assert.strictEqual(data.status, 'COMPLETED');
+    assert.strictEqual(data.employee.role_key, 'ceo_assistant');
+    assert.strictEqual(data.employee.approval_policy, 'AP.NONE');
+  });
+
+  it('28. Operational 500/500 HITL Gate: R4/R5 employee (71 roles) blocks without human approval (202) and executes only after APPROVED', async () => {
+    const token = tokenService.signToken({
+      tenant_id: 'tenant_ops_500',
+      user_id: 'operator_ops_500',
+      roles: ['ADMIN'],
+      permissions: ['*']
+    });
+
+    // ai_incident_triage_employee is R4 -> AP.HUMAN_REQUIRED
+    const blockedRes = await fetch(`${baseUrl}/api/v1/employees/ai_incident_triage_employee/execute`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        title: 'Triagem Crítica',
+        instruction: 'Classificar incidente de segurança R4.'
+      })
+    });
+
+    assert.strictEqual(blockedRes.status, 202);
+    const blockedData = await blockedRes.json() as any;
+    assert.strictEqual(blockedData.status, 'PENDING_HUMAN_APPROVAL');
+    assert.strictEqual(blockedData.approvalPolicy, 'AP.HUMAN_REQUIRED');
+    assert.ok(blockedData.approvalId);
+
+    // Human reviewer approves the request
+    const approveRes = await fetch(`${baseUrl}/api/v1/approvals/${blockedData.approvalId}/decide`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        decision: 'APPROVED',
+        decidedBy: 'human_supervisor_01'
+      })
+    });
+    assert.strictEqual(approveRes.status, 200);
+
+    // Re-submit with verified approvalId -> executes and completes
+    const execRes = await fetch(`${baseUrl}/api/v1/employees/ai_incident_triage_employee/execute`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        title: 'Triagem Crítica',
+        instruction: 'Classificar incidente de segurança R4.',
+        approvalId: blockedData.approvalId
+      })
+    });
+
+    assert.strictEqual(execRes.status, 200);
+    const execData = await execRes.json() as any;
+    assert.strictEqual(execData.status, 'COMPLETED');
+    assert.strictEqual(execData.employee.risk, 'R4');
+    assert.strictEqual(execData.employee.approval_policy, 'AP.HUMAN_REQUIRED');
+  });
+
+  it('29. SSO Exchange & /api/v1/auth/me: rejects invalid/unverified IdP token (401 or 502 offline) and returns authenticated profile', async () => {
+    const ssoRes = await fetch(`${baseUrl}/api/v1/auth/sso/exchange`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken: 'invalid_idp_token', provider: 'google' })
+    });
+    assert.ok(ssoRes.status === 401 || ssoRes.status === 502, `Expected 401 or 502, got ${ssoRes.status}`);
+
+    const token = tokenService.signToken({
+      tenant_id: 'tenant_ops_500',
+      user_id: 'operator_ops_500',
+      roles: ['ADMIN'],
+      permissions: ['*']
+    });
+    const meRes = await fetch(`${baseUrl}/api/v1/auth/me`, {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    assert.strictEqual(meRes.status, 200);
+    const meData = await meRes.json() as any;
+    assert.strictEqual(meData.user_id, 'operator_ops_500');
+    assert.strictEqual(meData.tenant_id, 'tenant_ops_500');
+  });
+
+  it('30. Production Fail-Closed ModelGateway: throws MODEL_GATEWAY_UNAVAILABLE in production without LLM keys', async () => {
+    const { ModelGateway } = await import('../model/ModelGateway.js');
+    const prevEnv = process.env.NODE_ENV;
+    const prevAllow = process.env.ALLOW_MODEL_SIMULATOR;
+    const prevGem = process.env.GEMINI_API_KEY;
+    const prevOai = process.env.OPENAI_API_KEY;
+    const prevAnt = process.env.ANTHROPIC_API_KEY;
+    try {
+      process.env.NODE_ENV = 'production';
+      delete process.env.ALLOW_MODEL_SIMULATOR;
+      delete process.env.GEMINI_API_KEY;
+      delete process.env.OPENAI_API_KEY;
+      delete process.env.ANTHROPIC_API_KEY;
+
+      await assert.rejects(
+        async () => {
+          await ModelGateway.getInstance().generate({
+            taskId: 'prod_fail_closed_test',
+            roleKey: 'ceo_assistant',
+            systemPrompt: 'Test',
+            userInstruction: 'Test'
+          });
+        },
+        /MODEL_GATEWAY_UNAVAILABLE/
+      );
+    } finally {
+      process.env.NODE_ENV = prevEnv;
+      if (prevAllow !== undefined) process.env.ALLOW_MODEL_SIMULATOR = prevAllow;
+      if (prevGem !== undefined) process.env.GEMINI_API_KEY = prevGem;
+      if (prevOai !== undefined) process.env.OPENAI_API_KEY = prevOai;
+      if (prevAnt !== undefined) process.env.ANTHROPIC_API_KEY = prevAnt;
+    }
+  });
 });

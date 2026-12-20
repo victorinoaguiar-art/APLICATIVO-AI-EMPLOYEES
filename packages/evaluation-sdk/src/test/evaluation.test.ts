@@ -100,3 +100,56 @@ test('Evaluation Catalog 10 — Enforces CERT-L1 to CERT-L4 Certification Levels
   const cert = await EvaluationRunner.evaluateRolePack(role);
   assert.ok(cert);
 });
+
+test('Dynamic 6-axis scoring penalizes unregistered tools and missing schemas', async () => {
+  const registry = RolePackRegistry.getInstance();
+  const base = registry.require('ceo_assistant');
+  const fullCert = await EvaluationRunner.evaluateRolePack(base, {
+    hasSpecializedSop: true,
+    liveLlmConfigured: false
+  });
+  assert.ok(fullCert.axes);
+  assert.strictEqual(fullCert.axes.toolAlignment, 20);
+  assert.strictEqual(fullCert.axes.sopSpecificity, 15);
+  assert.strictEqual(fullCert.readinessTier, 'STRUCTURALLY_CERTIFIED_NEEDS_LLM');
+
+  const broken = JSON.parse(JSON.stringify(base));
+  broken.tools.required = ['T.UNKNOWN.MISSING', 'T.DOCS.GENERATOR'];
+  broken.inputs = [];
+  broken.outputs = [];
+  const brokenCert = await EvaluationRunner.evaluateRolePack(broken, {
+    hasSpecializedSop: false,
+    liveLlmConfigured: false
+  });
+  assert.ok(brokenCert.score < fullCert.score);
+  assert.ok(brokenCert.axes!.toolAlignment < 20);
+  assert.ok(brokenCert.axes!.contractSchema < 20);
+  assert.deepStrictEqual(brokenCert.toolSummary?.unregisteredIds, ['T.UNKNOWN.MISSING']);
+});
+
+test('Readiness tier transitions accurately with live LLM and tool auth', async () => {
+  const registry = RolePackRegistry.getInstance();
+  const role = registry.require('ceo_assistant');
+
+  const needsLlm = await EvaluationRunner.evaluateRolePack(role, {
+    hasSpecializedSop: true,
+    liveLlmConfigured: false,
+    authorizedToolIdsOverride: []
+  });
+  assert.strictEqual(needsLlm.readinessTier, 'STRUCTURALLY_CERTIFIED_NEEDS_LLM');
+
+  const pilot = await EvaluationRunner.evaluateRolePack(role, {
+    hasSpecializedSop: true,
+    liveLlmConfigured: true,
+    authorizedToolIdsOverride: ['T.DOCS.GENERATOR']
+  });
+  assert.strictEqual(pilot.readinessTier, 'PILOT_SUPERVISED');
+
+  const prod = await EvaluationRunner.evaluateRolePack(role, {
+    hasSpecializedSop: true,
+    liveLlmConfigured: true,
+    authorizedToolIdsOverride: role.tools.required
+  });
+  assert.strictEqual(prod.readinessTier, 'PRODUCTION_READY');
+  assert.strictEqual(prod.score, 100);
+});

@@ -1,0 +1,1389 @@
+export interface ApiHealthResponse {
+  status: string;
+  system: string;
+  environment?: string;
+  readiness?: {
+    database: {
+      isConnected: boolean;
+      ok?: boolean;
+      driver: string;
+      mode?: 'postgresql' | 'sqlite_wal' | 'memory';
+      latencyMs?: number;
+      tablesCount: number;
+      error?: string;
+    };
+    queue: { isConnected: boolean; provider: string; queueDepth: number; dlqDepth: number };
+    llmConfigured: boolean;
+    rateLimiterActive?: boolean;
+    structuredLoggingActive?: boolean;
+    erpConnectors?: { total: number; configured: number; providers: string[] };
+    deliveryChannels?: {
+      emailConfigured: boolean;
+      whatsappConfigured: boolean;
+      emailProvider: string;
+      whatsappProvider: string;
+    };
+    multimodalChannels?: {
+      voiceConfigured: boolean;
+      videoConfigured: boolean;
+      phoneWebhookConfigured: boolean;
+      voiceSttProvider: string;
+      phoneProvider: string;
+    };
+    telephony?: {
+      twilioConfigured: boolean;
+      inboundWebhookConfigured: boolean;
+      outboundWebhookConfigured: boolean;
+      provider: string;
+    };
+    uptimeSeconds: number;
+  };
+  timestamp: string;
+}
+
+export interface ApiCatalogIntegrityResponse {
+  status?: string;
+  totalRoles?: number;
+  valid?: boolean;
+  [key: string]: unknown;
+}
+
+export interface ApiUserProfile {
+  user_id: string;
+  tenant_id: string;
+  roles: string[];
+  permissions: string[];
+}
+
+export interface ApiSsoConfig {
+  google: { configured: boolean; clientId: string | null };
+  oidc: { configured: boolean; authorizeUrl: string | null };
+  devTestLoginAvailable?: boolean;
+}
+
+export interface ApiChatMessageRecord {
+  id: string;
+  tenantId?: string;
+  roleKey?: string;
+  sender: 'user' | 'ai';
+  author?: string;
+  text: string;
+  taskId?: string;
+  provider?: string;
+  isComplexDocument?: boolean;
+  sectionsCount?: number;
+  templateLabel?: string;
+  createdAt?: string;
+}
+
+export interface ApiCompanyRecord {
+  companyId?: string;
+  id?: string;
+  tenantId?: string;
+  lifecycleState?: string;
+  identification?: {
+    legalName?: string;
+    tradeName?: string;
+    nif?: string;
+    legalForm?: string;
+  };
+  location?: {
+    country?: string;
+    city?: string;
+  };
+  [key: string]: unknown;
+}
+
+export interface ApiCompanyInstanceRecord {
+  instanceId?: string;
+  id?: string;
+  companyId?: string;
+  roleKey?: string;
+  displayName?: string;
+  customName?: string | null;
+  department?: string;
+  status?: string;
+  riskLevel?: string;
+  approvalPolicy?: string;
+  hiredAt?: string;
+  updatedAt?: string;
+  alreadyHired?: boolean;
+  [key: string]: unknown;
+}
+
+export interface ApiKnowledgeSourceRecord {
+  id: string;
+  tenantId?: string;
+  title: string;
+  category: string;
+  scope: string;
+  content?: string;
+  version?: string;
+  effectiveDate?: string;
+  expiresAt?: string | null;
+  jurisdiction?: string;
+  sourceRef?: string | null;
+  validityStatus?: 'VIGENTE' | 'EXPIRADA' | 'REVOGADA' | 'FUTURA' | string;
+  fileName?: string;
+  fileKind?: string;
+  fileSummary?: string;
+  fileSizeBytes?: number;
+  status: string;
+  hash: string;
+  createdBy?: string;
+  createdAt?: string;
+}
+
+export interface ApiResolvedToolStatus {
+  toolId: string;
+  registered: boolean;
+  provider: string;
+  classification: string;
+  hasAuth: boolean;
+  healthStatus: 'HEALTHY' | 'DEGRADED' | 'UNAVAILABLE' | 'BLOCKED';
+  writeAccessAllowed: boolean;
+  gateAllowed: boolean;
+}
+
+export interface ApiEmployeeEvaluationResponse {
+  roleKey: string;
+  displayName: string;
+  department: string;
+  riskLevel: string;
+  approvalPolicy: string;
+  evaluation: {
+    roleKey: string;
+    version: string;
+    fingerprint: string;
+    certified: boolean;
+    autonomyLevel: string;
+    score: number;
+    blockingFailures: string[];
+    timestamp: string;
+    readinessTier?: 'PRODUCTION_READY' | 'PILOT_SUPERVISED' | 'STRUCTURALLY_CERTIFIED_NEEDS_LLM' | 'BLOCKED';
+    axes?: {
+      contractSchema: number;
+      securityHitl: number;
+      toolAlignment: number;
+      sopSpecificity: number;
+      testEvidence: number;
+      liveReadiness: number;
+    };
+    toolSummary?: {
+      required: number;
+      registered: number;
+      authorized: number;
+      unregisteredIds: string[];
+    };
+    liveLlmConfigured?: boolean;
+  };
+  sop: {
+    title: string;
+    regulatoryFramework: string;
+    steps: string[];
+    deliverables?: string[];
+  };
+  resolvedTools: ApiResolvedToolStatus[];
+  knowledgeSourcesCount: number;
+}
+
+export interface ApiErpConnector {
+  connectorId: string;
+  provider: string;
+  hasAuth: boolean;
+  readOnly?: boolean;
+  status?: string;
+  [key: string]: unknown;
+}
+
+export interface ApiAuditEvent {
+  eventType?: string;
+  taskId?: string;
+  roleKey?: string;
+  actor?: string;
+  decision?: string;
+  timestamp?: string;
+  [key: string]: unknown;
+}
+
+export type ApiDeliveryChannel = 'IN_APP' | 'EMAIL' | 'WHATSAPP';
+
+export interface ApiDeliveryTarget {
+  channels: ApiDeliveryChannel[];
+  email?: string;
+  whatsapp?: string;
+  subject?: string;
+  attachFormat?: 'pdf' | 'docx' | 'xlsx' | 'none';
+}
+
+export interface ApiDeliveryReceipt {
+  deliveryId: string;
+  taskId: string;
+  tenantId: string;
+  channel: ApiDeliveryChannel;
+  recipient: string;
+  provider: string;
+  status: 'DELIVERED' | 'QUEUED_PENDING_PROVIDER_CONFIG' | 'FAILED';
+  externalMessageId?: string;
+  reason?: string;
+  attachmentFileName?: string;
+  attachmentFormat?: string;
+  attachmentSha256?: string;
+  attachmentSizeBytes?: number;
+  contentSha256: string;
+  deliveredAt: string;
+}
+
+export interface ApiDeliveryChannelStatus {
+  configured: boolean;
+  provider: string;
+  requiredEnvVars: string[];
+}
+
+export interface ApiDeliveryChannelsStatus {
+  IN_APP: ApiDeliveryChannelStatus;
+  EMAIL: ApiDeliveryChannelStatus;
+  WHATSAPP: ApiDeliveryChannelStatus;
+}
+
+export interface ApiTaskRecord {
+  id: string;
+  roleKey?: string;
+  displayName?: string;
+  customName?: string | null;
+  department?: string;
+  title?: string;
+  instruction?: string;
+  status?: string;
+  output?: string;
+  provider?: string;
+  riskLevel?: string;
+  createdAt?: string;
+  completedAt?: string;
+  deliveries?: ApiDeliveryReceipt[];
+}
+
+export interface ApiBillingInvoice {
+  invoiceId: string;
+  tenantId?: string;
+  planId?: string;
+  amount?: number;
+  totalAmount?: number;
+  currency?: string;
+  status?: string;
+  [key: string]: unknown;
+}
+
+export interface ApiReferencePayment {
+  entity?: string;
+  entityCode?: string;
+  reference?: string;
+  referenceNumber?: string;
+  amount?: number;
+  currency?: string;
+  expiresAt?: string;
+  invoiceId?: string;
+  status?: string;
+  [key: string]: unknown;
+}
+
+export interface ApiBankTransferInstruction {
+  bankName?: string;
+  accountHolder?: string;
+  iban?: string;
+  nib?: string;
+  swift?: string;
+  reference?: string;
+  amount?: number;
+  currency?: string;
+  invoiceId?: string;
+  [key: string]: unknown;
+}
+
+export type ApiIntakeChannel = 'VOICE' | 'VIDEO' | 'PHONE_CALL';
+
+export interface ApiMultimodalMediaInput {
+  fileName?: string;
+  mimeType?: string;
+  sizeBytes?: number;
+  durationSeconds?: number;
+  base64Data?: string;
+  keyframeBase64?: string;
+  recordingUrl?: string;
+}
+
+export interface ApiMultimodalIntakeRecord {
+  intakeId: string;
+  tenantId: string;
+  channel: ApiIntakeChannel;
+  roleKey: string;
+  displayName: string;
+  callerPhone?: string;
+  transcript: string;
+  transcriptionProvider: string;
+  mediaFileName?: string;
+  mediaMimeType?: string;
+  mediaSizeBytes?: number;
+  durationSeconds?: number;
+  mediaSha256: string;
+  status: 'COMPLETED' | 'PENDING_HUMAN_APPROVAL';
+  taskId: string;
+  approvalId?: string;
+  actor: string;
+  createdAt: string;
+}
+
+export interface ApiMultimodalChannelsStatus {
+  VOICE: {
+    configured: boolean;
+    browserDictationSupported: boolean;
+    serverSttProvider: string;
+    requiredEnvVars: string[];
+  };
+  VIDEO: {
+    configured: boolean;
+    browserCaptureSupported: boolean;
+    serverSttProvider: string;
+    requiredEnvVars: string[];
+  };
+  PHONE_CALL: {
+    configured: boolean;
+    webhookPath: string;
+    provider: string;
+    requiredEnvVars: string[];
+  };
+}
+
+export interface ApiPhoneCallTurn {
+  turnId: string;
+  speaker: 'CLIENT' | 'AI_EMPLOYEE' | 'SYSTEM';
+  text: string;
+  taskId?: string;
+  approvalId?: string;
+  status?: string;
+  timestamp: string;
+}
+
+export interface ApiPhoneCallRecord {
+  callId: string;
+  tenantId: string;
+  direction: 'INBOUND' | 'OUTBOUND' | 'BROWSER_VOICE';
+  clientPhone: string;
+  roleKey: string;
+  displayName: string;
+  provider: string;
+  externalCallSid?: string;
+  status: 'IN_PROGRESS' | 'COMPLETED' | 'QUEUED_PENDING_PROVIDER_CONFIG' | 'PENDING_HUMAN_APPROVAL' | 'FAILED';
+  turns: ApiPhoneCallTurn[];
+  transcriptSha256: string;
+  reason?: string;
+  actor: string;
+  startedAt: string;
+  updatedAt: string;
+  endedAt?: string;
+}
+
+export interface ApiTelephonyStatus {
+  twilioConfigured: boolean;
+  inboundWebhookConfigured: boolean;
+  outboundWebhookConfigured: boolean;
+  provider: string;
+  inboundPath: string;
+  gatherPath: string;
+  requiredEnvVars: string[];
+}
+
+export interface ApiMultimodalIntakeResponse extends ApiExecuteEmployeeResponse {
+  intake: ApiMultimodalIntakeRecord;
+}
+
+export interface ApiTaskAttachment {
+  name: string;
+  content?: string;
+  base64Data?: string;
+  mimeType?: string;
+}
+
+export interface ApiCompanyBranding {
+  tenantId?: string;
+  companyName: string;
+  nif?: string;
+  address?: string;
+  city?: string;
+  country?: string;
+  phone?: string;
+  email?: string;
+  website?: string;
+  primaryColor: string;
+  footerText?: string;
+  logoBase64?: string | null;
+  logoMimeType?: string | null;
+  updatedAt?: string | null;
+}
+
+export interface ApiUploadedDocumentRecord {
+  documentId: string;
+  tenantId?: string;
+  name: string;
+  mimeType: string;
+  kind: 'PDF' | 'EXCEL' | 'WORD' | 'CSV' | 'TEXT' | 'IMAGE' | 'LEGACY_XLS' | string;
+  sizeBytes: number;
+  sha256: string;
+  summary: string;
+  sheetCount?: number;
+  rowCount?: number;
+  numericTotals?: Record<string, number>;
+  supportsInlineGemini?: boolean;
+  createdAt?: string;
+}
+
+export interface ApiBoqLineItemInput {
+  code: string;
+  chapter: string;
+  description: string;
+  unit: string;
+  contractQty: number;
+  unitPrice: number;
+  previousMeasuredQty?: number;
+  currentMeasuredQty?: number;
+}
+
+export interface ApiEngineeringBoqRecord {
+  boqId: string;
+  tenantId?: string;
+  projectName: string;
+  contractRef: string;
+  contractorName: string;
+  location: string;
+  currency: string;
+  measurementNumber: number;
+  measurementPeriod: string;
+  items: Array<ApiBoqLineItemInput & {
+    contractAmount: number;
+    previousMeasuredQty: number;
+    previousAmount: number;
+    currentMeasuredQty: number;
+    currentAmount: number;
+    cumulativeQty: number;
+    cumulativeAmount: number;
+    balanceQty: number;
+    balanceAmount: number;
+    executionPct: number;
+    deviationStatus: 'EXCEDIDO' | 'CONCLUIDO' | 'EM_CURSO' | 'NAO_INICIADO';
+    overrunAmount: number;
+  }>;
+  chapters: Array<{
+    chapter: string;
+    itemsCount: number;
+    contractAmount: number;
+    previousAmount: number;
+    currentAmount: number;
+    cumulativeAmount: number;
+    balanceAmount: number;
+    executionPct: number;
+    overrunAmount: number;
+  }>;
+  overrunItems: Array<{
+    code: string;
+    description: string;
+    unit: string;
+    contractQty: number;
+    cumulativeQty: number;
+    overrunAmount: number;
+  }>;
+  totals: {
+    totalContract: number;
+    totalPrevious: number;
+    totalCurrent: number;
+    totalCumulative: number;
+    totalBalance: number;
+    physicalExecutionPct: number;
+    totalOverrunAmount: number;
+    overrunItemsCount: number;
+  };
+  financials: {
+    vatRate: number;
+    vatAmount: number;
+    grossCurrentWithVat: number;
+    retentionRate: number;
+    retentionAmount: number;
+    advanceRecoveryRate: number;
+    advanceRecoveryAmount: number;
+    netPayableCurrent: number;
+  };
+  curveS: Array<{
+    period: string;
+    plannedValue: number;
+    actualValue: number;
+    plannedCumulative: number;
+    actualCumulative: number;
+    plannedCumPct: number;
+    actualCumPct: number;
+    varianceValue: number;
+    spi: number;
+  }>;
+  calculationSha256: string;
+  computedAt: string;
+  createdAt?: string;
+}
+
+export interface ApiTaskFeedbackRecord {
+  id: string;
+  taskId: string;
+  tenantId: string;
+  roleKey?: string | null;
+  rating: 'APPROVED' | 'REVISION_REQUESTED';
+  comment?: string | null;
+  actor: string;
+  createdAt: string;
+}
+
+export interface ApiDocumentPreviewSection {
+  index: number;
+  level: number;
+  title: string;
+  anchorId: string;
+}
+
+export interface ApiDocumentRevisionItem {
+  taskId: string;
+  versionNumber: number;
+  title: string;
+  completedAt?: string;
+  revisionNote?: string | null;
+  isCurrent: boolean;
+}
+
+export interface ApiDocumentPreviewResponse {
+  taskId?: string;
+  boqId?: string;
+  rootTaskId?: string;
+  versionNumber?: number;
+  revisionOfTaskId?: string | null;
+  title: string;
+  roleKey: string;
+  displayName: string;
+  customName?: string | null;
+  department: string;
+  output: string;
+  completedAt?: string;
+  status?: string;
+  preferredOutputFormat?: string;
+  wordCount: number;
+  charCount: number;
+  estimatedPages: number;
+  sections: ApiDocumentPreviewSection[];
+  contentSha256: string;
+  branding: ApiCompanyBranding;
+  revisions?: ApiDocumentRevisionItem[];
+  feedback?: ApiTaskFeedbackRecord[];
+}
+
+export interface ApiDocumentReviseResponse {
+  status: 'REVISED' | 'PENDING_HUMAN_APPROVAL';
+  taskId: string;
+  approvalId?: string;
+  revisionOfTaskId?: string;
+  rootTaskId?: string;
+  versionNumber?: number;
+  roleKey?: string;
+  riskLevel?: string;
+  approvalPolicy?: string;
+  title?: string;
+  output?: string;
+  completedAt?: string;
+  message?: string;
+  contextMetadata?: ApiExecuteEmployeeResponse['contextMetadata'];
+}
+
+export interface ApiComplexDocumentTemplate {
+  key: string;
+  label: string;
+  description: string;
+  defaultFormat: 'PDF' | 'DOCX' | 'XLSX' | 'TEXT';
+  recommendedDepartments: string[];
+  sections: string[];
+}
+
+export interface ApiComplexDocumentSectionStat {
+  index: number;
+  title: string;
+  chars: number;
+  provider: string;
+  modelUsed: string;
+  latencyMs: number;
+  tokensTotal: number;
+  isFallback: boolean;
+}
+
+export interface ApiComplexDocumentProgress {
+  progressId: string;
+  tenantId?: string;
+  taskId: string;
+  roleKey: string;
+  templateKey: string;
+  templateLabel: string;
+  asyncMode?: boolean;
+  depthMode?: 'STANDARD' | 'LONG_FORM';
+  status: 'INITIALIZING' | 'GENERATING' | 'CONSOLIDATING' | 'COMPLETED' | 'PENDING_HUMAN_APPROVAL' | 'FAILED';
+  currentChapter: number;
+  totalChapters: number;
+  currentTitle: string;
+  percent: number;
+  chapters: Array<{
+    index: number;
+    title: string;
+    status: 'PENDING' | 'IN_PROGRESS' | 'DONE';
+    chars?: number;
+    latencyMs?: number;
+    provider?: string;
+    isFallback?: boolean;
+  }>;
+  result?: ApiExecuteEmployeeResponse;
+  error?: string;
+  startedAt: string;
+  updatedAt: string;
+}
+
+export interface ApiExecuteEmployeeResponse {
+  status: 'COMPLETED' | 'PENDING_HUMAN_APPROVAL' | 'EXECUTION_BLOCKED' | 'ACCEPTED_ASYNC';
+  taskId: string;
+  approvalId?: string;
+  progressId?: string;
+  totalChapters?: number;
+  depthMode?: 'STANDARD' | 'LONG_FORM';
+  roleKey?: string;
+  riskLevel?: string;
+  approvalPolicy?: string;
+  message?: string;
+  error?: string;
+  isComplexDocument?: boolean;
+  templateKey?: string;
+  sections?: string[] | ApiComplexDocumentSectionStat[];
+  template?: { key: string; label: string };
+  employee?: {
+    id: number;
+    role_key: string;
+    display_name: string;
+    customName?: string | null;
+    department: string;
+    risk: string;
+    approval_policy: string;
+  };
+  execution?: {
+    provider: string;
+    modelUsed: string;
+    output: string;
+    isFallback: boolean;
+    webSearchUsed?: boolean;
+    webSearchFallbackReason?: string;
+    groundingSources?: Array<{ title: string; uri: string }>;
+  };
+  contextMetadata?: {
+    customName?: string | null;
+    sopTitle?: string;
+    regulatoryFramework?: string;
+    companyName?: string | null;
+    isComplexDocument?: boolean;
+    templateKey?: string;
+    templateLabel?: string;
+    sectionsCount?: number;
+    sectionStats?: ApiComplexDocumentSectionStat[];
+    webSearchUsed?: boolean;
+    webSearchFallbackReason?: string;
+    groundingSources?: Array<{ title: string; uri: string }>;
+    knowledgeSourcesUsed?: Array<{ id: string; title: string; category?: string; version?: string; effectiveDate?: string; jurisdiction?: string; fileKind?: string; sha256?: string; score?: number }>;
+    historyMessagesUsed?: number;
+    attachmentsUsed?: Array<{
+      documentId?: string;
+      name: string;
+      kind?: string;
+      sizeBytes?: number;
+      summary?: string;
+      chars: number;
+      sha256: string;
+    }>;
+    systemPromptChars?: number;
+  };
+  deliveries?: ApiDeliveryReceipt[];
+}
+
+export interface ApiApprovalItem {
+  id: string;
+  tenantId?: string;
+  organizationId?: string;
+  taskId: string;
+  roleKey?: string;
+  riskLevel?: string;
+  title?: string;
+  instruction?: string;
+  actionDescription?: string;
+  status: string;
+  createdAt?: string;
+}
+
+const DEFAULT_API_BASE_URL =
+  typeof process !== 'undefined' && process.env.NEXT_PUBLIC_API_URL
+    ? process.env.NEXT_PUBLIC_API_URL
+    : 'http://localhost:4000';
+
+const TOKEN_STORAGE_KEY = 'ai_employee_api_token';
+
+function getStoredToken(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    return window.localStorage.getItem(TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+async function fetchJson<T>(path: string, init?: RequestInit, timeoutMs = 8000): Promise<T> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  const token = getStoredToken();
+  try {
+    const res = await fetch(`${DEFAULT_API_BASE_URL}${path}`, {
+      ...init,
+      signal: controller.signal,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(init?.headers || {})
+      }
+    });
+    const data = (await res.json().catch(() => ({}))) as { error?: string };
+    if (!res.ok) {
+      throw new Error(data?.error || `HTTP ${res.status}`);
+    }
+    return data as T;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+export const apiClient = {
+  baseUrl: DEFAULT_API_BASE_URL,
+  getToken: getStoredToken,
+  setToken: (token: string) => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(TOKEN_STORAGE_KEY, token.trim());
+    }
+  },
+  clearToken: () => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+    }
+  },
+  getHealth: () => fetchJson<ApiHealthResponse>('/api/v1/health'),
+  getCatalogIntegrity: () => fetchJson<ApiCatalogIntegrityResponse>('/api/v1/catalog/integrity'),
+  getSsoConfig: () => fetchJson<ApiSsoConfig>('/api/v1/auth/sso/config'),
+  issueLocalTestToken: async (payload: {
+    tenantId: string;
+    userId: string;
+    roles?: string[];
+    permissions?: string[];
+  }) => {
+    const res = await fetchJson<{ token: string; token_type: string; expires_in: number }>('/api/v1/auth/test-token', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+    if (res.token) apiClient.setToken(res.token);
+    return res;
+  },
+  listChatMessages: (roleKey?: string) =>
+    fetchJson<{ count: number; messages: ApiChatMessageRecord[] }>(
+      `/api/v1/chat/messages${roleKey ? `?roleKey=${encodeURIComponent(roleKey)}` : ''}`
+    ),
+  ssoExchange: async (idToken: string, provider: 'google' | 'oidc' = 'google') => {
+    const res = await fetchJson<{ token: string; user: ApiUserProfile }>('/api/v1/auth/sso/exchange', {
+      method: 'POST',
+      body: JSON.stringify({ idToken, provider })
+    });
+    if (res.token) apiClient.setToken(res.token);
+    return res;
+  },
+  getMe: () => fetchJson<ApiUserProfile>('/api/v1/auth/me'),
+  listCompanies: () => fetchJson<{ count: number; companies: ApiCompanyRecord[] }>('/api/v1/companies'),
+  createCompany: (payload: Record<string, unknown>) =>
+    fetchJson<ApiCompanyRecord>('/api/v1/companies', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  listCompanyInstances: (companyId: string) =>
+    fetchJson<{ count: number; instances: ApiCompanyInstanceRecord[] }>(
+      `/api/v1/companies/${encodeURIComponent(companyId)}/instances`
+    ),
+  hireEmployee: (companyId: string, payload: { catalogEmployeeId?: number; roleKey?: string; departmentId?: string; planId?: string; customName?: string }) =>
+    fetchJson<ApiCompanyInstanceRecord>(`/api/v1/companies/${encodeURIComponent(companyId)}/hire`, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  listHiredEmployees: () =>
+    fetchJson<{ count: number; instances: ApiCompanyInstanceRecord[] }>('/api/v1/hired-employees'),
+  hireEmployeePersistent: (payload: { roleKey?: string; catalogEmployeeId?: number; companyId?: string; planId?: string; customName?: string }) =>
+    fetchJson<ApiCompanyInstanceRecord>('/api/v1/hired-employees', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  renameHiredEmployee: (instanceId: string, customName: string | null) =>
+    fetchJson<ApiCompanyInstanceRecord>(`/api/v1/hired-employees/${encodeURIComponent(instanceId)}/name`, {
+      method: 'PUT',
+      body: JSON.stringify({ customName })
+    }),
+  updateHiredEmployeeStatus: (instanceId: string, status: 'ACTIVE' | 'PAUSED') =>
+    fetchJson<ApiCompanyInstanceRecord>(`/api/v1/hired-employees/${encodeURIComponent(instanceId)}/status`, {
+      method: 'PUT',
+      body: JSON.stringify({ status })
+    }),
+  removeHiredEmployee: (instanceId: string) =>
+    fetchJson<{ deleted?: boolean; instanceId?: string }>(`/api/v1/hired-employees/${encodeURIComponent(instanceId)}`, {
+      method: 'DELETE'
+    }),
+  listKnowledgeSources: () =>
+    fetchJson<{ count: number; sources: ApiKnowledgeSourceRecord[] }>('/api/v1/knowledge/sources'),
+  createKnowledgeSource: (payload: {
+    title: string;
+    category: string;
+    scope: string;
+    content?: string;
+    version?: string;
+    effectiveDate?: string;
+    expiresAt?: string | null;
+    jurisdiction?: string;
+    sourceRef?: string;
+    fileName?: string;
+    mimeType?: string;
+    base64Data?: string;
+  }) =>
+    fetchJson<ApiKnowledgeSourceRecord>('/api/v1/knowledge/sources', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  updateKnowledgeSourceStatus: (id: string, status: 'Publicada' | 'Revogada' | 'Em Revisão') =>
+    fetchJson<ApiKnowledgeSourceRecord>(`/api/v1/knowledge/sources/${encodeURIComponent(id)}/status`, {
+      method: 'PUT',
+      body: JSON.stringify({ status })
+    }),
+  getEmployeeEvaluation: (roleKey: string) =>
+    fetchJson<ApiEmployeeEvaluationResponse>(`/api/v1/employees/${encodeURIComponent(roleKey)}/evaluation`),
+  listEmployees: (query?: { department?: string; search?: string; risk?: string }) => {
+    const params = new URLSearchParams();
+    if (query?.department) params.set('department', query.department);
+    if (query?.search) params.set('search', query.search);
+    if (query?.risk) params.set('risk', query.risk);
+    const qs = params.toString();
+    return fetchJson<{ count: number; departments: string[]; employees: Array<Record<string, unknown>> }>(
+      `/api/v1/employees${qs ? `?${qs}` : ''}`
+    );
+  },
+  listTasks: () => fetchJson<{ count: number; tasks: ApiTaskRecord[] }>('/api/v1/tasks'),
+  getCompanyBranding: () => fetchJson<ApiCompanyBranding>('/api/v1/company/branding'),
+  updateCompanyBranding: (payload: Omit<ApiCompanyBranding, 'tenantId' | 'updatedAt' | 'logoMimeType'>) =>
+    fetchJson<ApiCompanyBranding>('/api/v1/company/branding', {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    }),
+  exportTaskFile: async (taskId: string, format: 'pdf' | 'xlsx' | 'docx' | 'txt') => {
+    const token = getStoredToken();
+    const res = await fetch(`${DEFAULT_API_BASE_URL}/api/v1/tasks/${encodeURIComponent(taskId)}/export?format=${encodeURIComponent(format)}`, {
+      method: 'GET',
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
+    if (!res.ok) {
+      const errData = (await res.json().catch(() => ({}))) as { error?: string };
+      throw new Error(errData.error || `HTTP ${res.status}`);
+    }
+    const blob = await res.blob();
+    const disp = res.headers.get('Content-Disposition') || '';
+    const match = disp.match(/filename="([^"]+)"/i);
+    const fileName = match?.[1] || `resultado_${taskId}.${format}`;
+    const sha256 = res.headers.get('X-Export-Sha256') || '';
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return { fileName, sha256, sizeBytes: blob.size };
+  },
+  getTaskPreview: (taskId: string) =>
+    fetchJson<ApiDocumentPreviewResponse>(`/api/v1/tasks/${encodeURIComponent(taskId)}/preview`),
+  reviseTaskDocument: (
+    taskId: string,
+    payload: {
+      revisionInstruction: string;
+      sectionTitle?: string;
+      approvalId?: string;
+      enableWebSearch?: boolean;
+    }
+  ) =>
+    fetchJson<ApiDocumentReviseResponse>(
+      `/api/v1/tasks/${encodeURIComponent(taskId)}/revise`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      },
+      120000
+    ),
+  fetchTaskPdfBlobUrl: async (taskId: string) => {
+    const token = getStoredToken();
+    const res = await fetch(
+      `${DEFAULT_API_BASE_URL}/api/v1/tasks/${encodeURIComponent(taskId)}/export?format=pdf&inline=1`,
+      {
+        method: 'GET',
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
+      }
+    );
+    if (!res.ok) {
+      const errData = (await res.json().catch(() => ({}))) as { error?: string };
+      throw new Error(errData.error || `HTTP ${res.status}`);
+    }
+    const blob = await res.blob();
+    const disp = res.headers.get('Content-Disposition') || '';
+    const match = disp.match(/filename="([^"]+)"/i);
+    const fileName = match?.[1] || `documento_${taskId}.pdf`;
+    const sha256 = res.headers.get('X-Export-Sha256') || '';
+    const blobUrl = URL.createObjectURL(blob);
+    return { blobUrl, fileName, sha256, sizeBytes: blob.size };
+  },
+  uploadDocument: (payload: { name: string; mimeType?: string; base64Data?: string; content?: string }) =>
+    fetchJson<ApiUploadedDocumentRecord>('/api/v1/documents/upload', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  listDocuments: () =>
+    fetchJson<{ count: number; documents: ApiUploadedDocumentRecord[] }>('/api/v1/documents'),
+  calculateEngineeringBoq: (payload: {
+    projectName: string;
+    contractRef?: string;
+    contractorName?: string;
+    location?: string;
+    currency?: string;
+    measurementNumber?: number;
+    measurementPeriod?: string;
+    vatRate?: number;
+    retentionRate?: number;
+    advanceRecoveryRate?: number;
+    items: ApiBoqLineItemInput[];
+  }) =>
+    fetchJson<ApiEngineeringBoqRecord>('/api/v1/engineering/boq/calculate', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  listEngineeringBoqs: () =>
+    fetchJson<{ count: number; boqs: ApiEngineeringBoqRecord[] }>('/api/v1/engineering/boq'),
+  exportEngineeringBoq: async (boqId: string, format: 'xlsx' | 'pdf' | 'docx' | 'txt') => {
+    const token = getStoredToken();
+    const res = await fetch(
+      `${DEFAULT_API_BASE_URL}/api/v1/engineering/boq/${encodeURIComponent(boqId)}/export?format=${encodeURIComponent(format)}`,
+      { headers: token ? { Authorization: `Bearer ${token}` } : {} }
+    );
+    if (!res.ok) {
+      const errData = (await res.json().catch(() => ({}))) as { error?: string };
+      throw new Error(errData.error || `HTTP ${res.status}`);
+    }
+    const blob = await res.blob();
+    const disp = res.headers.get('Content-Disposition') || '';
+    const match = disp.match(/filename="([^"]+)"/i);
+    const fileName = match?.[1] || `auto_medicao_${boqId}.${format}`;
+    const sha256 = res.headers.get('X-Export-Sha256') || '';
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return { fileName, sha256, sizeBytes: blob.size };
+  },
+  getEngineeringBoqPreview: (boqId: string) =>
+    fetchJson<ApiDocumentPreviewResponse>(`/api/v1/engineering/boq/${encodeURIComponent(boqId)}/preview`),
+  fetchEngineeringBoqPdfBlobUrl: async (boqId: string) => {
+    const token = getStoredToken();
+    const res = await fetch(
+      `${DEFAULT_API_BASE_URL}/api/v1/engineering/boq/${encodeURIComponent(boqId)}/export?format=pdf&inline=1`,
+      {
+        method: 'GET',
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
+      }
+    );
+    if (!res.ok) {
+      const errData = (await res.json().catch(() => ({}))) as { error?: string };
+      throw new Error(errData.error || `HTTP ${res.status}`);
+    }
+    const blob = await res.blob();
+    const disp = res.headers.get('Content-Disposition') || '';
+    const match = disp.match(/filename="([^"]+)"/i);
+    const fileName = match?.[1] || `auto_medicao_${boqId}.pdf`;
+    const sha256 = res.headers.get('X-Export-Sha256') || '';
+    const blobUrl = URL.createObjectURL(blob);
+    return { blobUrl, fileName, sha256, sizeBytes: blob.size };
+  },
+  listDocumentTemplates: () =>
+    fetchJson<{ count: number; templates: ApiComplexDocumentTemplate[] }>('/api/v1/documents/templates'),
+  getComplexDocumentProgress: (progressId: string) =>
+    fetchJson<ApiComplexDocumentProgress>(
+      `/api/v1/complex-documents/progress/${encodeURIComponent(progressId)}`,
+      undefined,
+      5000
+    ),
+  executeComplexDocument: (
+    roleKey: string,
+    payload: {
+      title?: string;
+      instruction: string;
+      templateKey?: string;
+      sections?: string[];
+      maxSections?: number;
+      outputFormat?: string;
+      approvalId?: string;
+      progressId?: string;
+      asyncMode?: boolean;
+      depthMode?: 'STANDARD' | 'LONG_FORM';
+      delivery?: ApiDeliveryTarget;
+      attachments?: ApiTaskAttachment[];
+      documentIds?: string[];
+      enableWebSearch?: boolean;
+    }
+  ) =>
+    fetchJson<ApiExecuteEmployeeResponse>(
+      `/api/v1/employees/${encodeURIComponent(roleKey)}/complex-document`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      },
+      120000
+    ),
+  getDeliveryChannelsStatus: () => fetchJson<ApiDeliveryChannelsStatus>('/api/v1/delivery/channels'),
+  deliverTaskResult: (taskId: string, payload: ApiDeliveryTarget) =>
+    fetchJson<{ taskId: string; deliveries: ApiDeliveryReceipt[]; channelsStatus: ApiDeliveryChannelsStatus }>(
+      `/api/v1/tasks/${encodeURIComponent(taskId)}/deliver`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      }
+    ),
+  listTaskDeliveries: (taskId: string) =>
+    fetchJson<{ taskId: string; count: number; deliveries: ApiDeliveryReceipt[] }>(
+      `/api/v1/tasks/${encodeURIComponent(taskId)}/deliveries`
+    ),
+  submitTaskFeedback: (taskId: string, payload: { rating: 'APPROVED' | 'REVISION_REQUESTED'; comment?: string }) =>
+    fetchJson<ApiTaskFeedbackRecord>(`/api/v1/tasks/${encodeURIComponent(taskId)}/feedback`, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  listTaskFeedback: (taskId: string) =>
+    fetchJson<{ taskId: string; count: number; feedback: ApiTaskFeedbackRecord[] }>(
+      `/api/v1/tasks/${encodeURIComponent(taskId)}/feedback`
+    ),
+  getMultimodalChannelsStatus: () =>
+    fetchJson<ApiMultimodalChannelsStatus>('/api/v1/intake/channels'),
+  listMultimodalIntakes: () =>
+    fetchJson<{ count: number; intakes: ApiMultimodalIntakeRecord[] }>('/api/v1/intake/history'),
+  submitMultimodalIntake: (payload: {
+    channel: ApiIntakeChannel;
+    roleKey?: string;
+    title?: string;
+    transcript?: string;
+    callerPhone?: string;
+    returnViaWhatsapp?: boolean;
+    delivery?: ApiDeliveryTarget;
+    media?: ApiMultimodalMediaInput;
+    approvalId?: string;
+  }) =>
+    fetchJson<ApiMultimodalIntakeResponse>('/api/v1/intake/multimodal', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  getTelephonyStatus: () =>
+    fetchJson<ApiTelephonyStatus>('/api/v1/telephony/status'),
+  listPhoneCalls: () =>
+    fetchJson<{ count: number; calls: ApiPhoneCallRecord[] }>('/api/v1/telephony/calls'),
+  startPhoneCall: (payload: { direction?: 'INBOUND' | 'OUTBOUND' | 'BROWSER_VOICE'; clientPhone?: string; roleKey?: string }) =>
+    fetchJson<ApiPhoneCallRecord>('/api/v1/telephony/calls/start', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  sendPhoneCallTurn: (callId: string, payload: { clientText: string; roleKey?: string; returnViaWhatsapp?: boolean }) =>
+    fetchJson<{
+      httpStatus: 200 | 202;
+      call: ApiPhoneCallRecord;
+      replyText: string;
+      status: 'COMPLETED' | 'PENDING_HUMAN_APPROVAL';
+      taskId: string;
+      approvalId?: string;
+    }>(`/api/v1/telephony/calls/${encodeURIComponent(callId)}/turn`, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  endPhoneCall: (callId: string) =>
+    fetchJson<ApiPhoneCallRecord>(`/api/v1/telephony/calls/${encodeURIComponent(callId)}/end`, {
+      method: 'POST'
+    }),
+  initiateOutboundCall: (payload: {
+    toPhone: string;
+    roleKey?: string;
+    message: string;
+    taskId?: string;
+    allowClientReply?: boolean;
+  }) =>
+    fetchJson<ApiPhoneCallRecord>('/api/v1/telephony/calls/outbound', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  executeEmployee: (
+    roleKey: string,
+    payload: {
+      title?: string;
+      instruction: string;
+      approvalId?: string;
+      delivery?: ApiDeliveryTarget;
+      attachments?: ApiTaskAttachment[];
+      documentIds?: string[];
+      revisionOfTaskId?: string;
+      outputFormat?: string;
+      enableWebSearch?: boolean;
+    }
+  ) =>
+    fetchJson<ApiExecuteEmployeeResponse>(`/api/v1/employees/${encodeURIComponent(roleKey)}/execute`, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  listApprovals: () => fetchJson<{ count: number; approvals: ApiApprovalItem[] }>('/api/v1/approvals'),
+  decideApproval: (id: string, decision: 'APPROVED' | 'REJECTED' | 'CANCELLED') =>
+    fetchJson<ApiApprovalItem>(`/api/v1/approvals/${encodeURIComponent(id)}/decide`, {
+      method: 'POST',
+      body: JSON.stringify({ decision })
+    }),
+  listErpConnectors: () => fetchJson<{ count: number; connectors: ApiErpConnector[] }>('/api/v1/connectors/erp'),
+  listAuditEvents: () => fetchJson<{ count: number; events: ApiAuditEvent[] }>('/api/v1/audit/events'),
+  getMetrics: () => fetchJson<Record<string, unknown>>('/api/v1/metrics'),
+  listInvoices: () => fetchJson<{ count: number; invoices: ApiBillingInvoice[] }>('/api/v1/billing/invoices'),
+  createInvoice: (payload: { planId: string; amount: number; currency: string; jurisdiction?: string; regime?: string }) =>
+    fetchJson<ApiBillingInvoice>('/api/v1/billing/invoices', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  getInvoice: (id: string) => fetchJson<ApiBillingInvoice>(`/api/v1/billing/invoices/${encodeURIComponent(id)}`),
+  createReferencePayment: (payload: { invoiceId: string; entityCode?: string; validityHours?: number }) =>
+    fetchJson<ApiReferencePayment>('/api/v1/billing/reference', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  createBankTransfer: (payload: { invoiceId: string }) =>
+    fetchJson<ApiBankTransferInstruction>('/api/v1/billing/bank-transfer', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  submitBankTransferProof: (payload: {
+    invoiceId: string;
+    bankTransactionRef: string;
+    amountPaid: number;
+    currency: string;
+    receiptHashSha256: string;
+  }) =>
+    fetchJson<Record<string, unknown>>('/api/v1/billing/bank-transfer/proof', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  reconcileBankTransfer: (payload: {
+    invoiceId: string;
+    bankStatementRef: string;
+    approved: boolean;
+    rejectionReason?: string;
+  }) =>
+    fetchJson<Record<string, unknown>>('/api/v1/billing/bank-transfer/reconcile', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  createCheckoutSession: (payload: { planId: string; amount: number; currency: string; customerEmail?: string }) =>
+    fetchJson<Record<string, unknown>>('/api/v1/billing/checkout', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  getQueueStatus: () => fetchJson<Record<string, unknown>>('/api/v1/queue/status'),
+  getQueueDlq: () => fetchJson<{ count: number; dlq: Array<Record<string, unknown>> }>('/api/v1/queue/dlq'),
+  scanSecurity: (input: string) =>
+    fetchJson<Record<string, unknown>>('/api/v1/security/scan', {
+      method: 'POST',
+      body: JSON.stringify({ input })
+    }),
+  getThreatReport: () => fetchJson<Record<string, unknown>>('/api/v1/security/threat-report'),
+  getReleaseReadinessAudit: () => fetchJson<Record<string, unknown>>('/api/v1/release-readiness/audit'),
+  getEmvtcsSummary: () => fetchJson<Record<string, unknown>>('/api/v1/emvtcs/summary'),
+  getEptowdsSummary: () => fetchJson<Record<string, unknown>>('/api/v1/eptowds/summary'),
+  getApcatosSummary: () => fetchJson<Record<string, unknown>>('/api/v1/apcatos/summary'),
+
+  // ===== Pilar 1: Monitor de Fontes Públicas Oficiais & Validador AGT/INSS =====
+  listRegulatorySources: () =>
+    fetchJson<{
+      count: number;
+      sources: Array<{
+        key: string;
+        name: string;
+        url: string;
+        category: string;
+        roleKey: string;
+        jurisdiction: string;
+        description: string;
+        lastCheck: Record<string, unknown> | null;
+      }>;
+      alerts: Array<Record<string, unknown>>;
+      officialConnectors: Array<Record<string, unknown>>;
+    }>('/api/v1/regulatory/sources'),
+  syncRegulatorySources: (payload?: { sourceKey?: string; indexIntoKnowledge?: boolean; timeoutMs?: number }) =>
+    fetchJson<{
+      syncedAt: string;
+      count: number;
+      changedCount: number;
+      unreachableCount: number;
+      results: Array<Record<string, unknown>>;
+    }>('/api/v1/regulatory/sources/sync', {
+      method: 'POST',
+      body: JSON.stringify(payload || {})
+    }, 30000),
+  indexPublicBulletin: (payload: { sourceKey: string; title: string; content: string; sourceRef?: string; effectiveDate?: string }) =>
+    fetchJson<{ knowledgeId: string; hash: string; sourceKey: string }>('/api/v1/regulatory/bulletins', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  validateFiscalPackage: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/fiscal/validate', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  listFiscalValidations: () =>
+    fetchJson<{ count: number; validations: Array<Record<string, unknown>> }>('/api/v1/fiscal/validations'),
+  getFiscalValidationPreview: (id: string) =>
+    fetchJson<ApiDocumentPreviewResponse>(`/api/v1/fiscal/validations/${encodeURIComponent(id)}/preview`),
+  exportFiscalValidation: async (id: string, format: 'xlsx' | 'pdf' | 'docx' | 'txt') => {
+    const token = getStoredToken();
+    const res = await fetch(`${DEFAULT_API_BASE_URL}/api/v1/fiscal/validations/${encodeURIComponent(id)}/export?format=${encodeURIComponent(format)}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const match = (res.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/i);
+    const fileName = match?.[1] || `validacao_${id}.${format}`;
+    const sha256 = res.headers.get('X-Export-Sha256') || '';
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return { fileName, sha256, sizeBytes: blob.size };
+  },
+  fetchFiscalValidationPdfBlobUrl: async (id: string) => {
+    const token = getStoredToken();
+    const res = await fetch(`${DEFAULT_API_BASE_URL}/api/v1/fiscal/validations/${encodeURIComponent(id)}/export?format=pdf&inline=1`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const match = (res.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/i);
+    return { blobUrl: URL.createObjectURL(blob), fileName: match?.[1] || `validacao_${id}.pdf`, sha256: res.headers.get('X-Export-Sha256') || '', sizeBytes: blob.size };
+  },
+
+  // ===== Pilar 2: Engenharia Nível 2 (DXF/IFC, CPU/BDI, Cronograma Gantt & SVG) =====
+  parseCadBimFile: (payload: { fileName: string; content?: string; base64Data?: string }) =>
+    fetchJson<Record<string, unknown>>('/api/v1/engineering/cad-bim/parse', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  listEngineeringCpus: () =>
+    fetchJson<{ count: number; customCount: number; cpus: Array<Record<string, unknown>> }>('/api/v1/engineering/cpu'),
+  saveEngineeringCpu: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/engineering/cpu', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  deleteEngineeringCpu: (cpuId: string) =>
+    fetchJson<{ deleted: boolean; cpuId: string }>(`/api/v1/engineering/cpu/${encodeURIComponent(cpuId)}`, {
+      method: 'DELETE'
+    }),
+  calculateEngineeringSchedule: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/engineering/schedule/calculate', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  listEngineeringSchedules: () =>
+    fetchJson<{ count: number; schedules: Array<Record<string, unknown>> }>('/api/v1/engineering/schedule'),
+  getEngineeringSchedulePreview: (scheduleId: string) =>
+    fetchJson<ApiDocumentPreviewResponse>(`/api/v1/engineering/schedule/${encodeURIComponent(scheduleId)}/preview`),
+  exportEngineeringSchedule: async (scheduleId: string, format: 'xlsx' | 'pdf' | 'docx' | 'txt' | 'svg_gantt' | 'svg_curves') => {
+    const token = getStoredToken();
+    const res = await fetch(`${DEFAULT_API_BASE_URL}/api/v1/engineering/schedule/${encodeURIComponent(scheduleId)}/export?format=${encodeURIComponent(format)}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const match = (res.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/i);
+    const ext = format.startsWith('svg_') ? 'svg' : format;
+    const fileName = match?.[1] || `cronograma_${scheduleId}.${ext}`;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return { fileName, sha256: res.headers.get('X-Export-Sha256') || '', sizeBytes: blob.size };
+  },
+  fetchEngineeringSchedulePdfBlobUrl: async (scheduleId: string) => {
+    const token = getStoredToken();
+    const res = await fetch(`${DEFAULT_API_BASE_URL}/api/v1/engineering/schedule/${encodeURIComponent(scheduleId)}/export?format=pdf&inline=1`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const match = (res.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/i);
+    return { blobUrl: URL.createObjectURL(blob), fileName: match?.[1] || `cronograma_${scheduleId}.pdf`, sha256: res.headers.get('X-Export-Sha256') || '', sizeBytes: blob.size };
+  },
+
+  // ===== Pilar 3: Estudo de Viabilidade (EVEF Determinístico) =====
+  calculateFeasibilityStudy: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/feasibility/calculate', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  listFeasibilityStudies: () =>
+    fetchJson<{ count: number; studies: Array<Record<string, unknown>> }>('/api/v1/feasibility'),
+  getFeasibilityStudyPreview: (studyId: string) =>
+    fetchJson<ApiDocumentPreviewResponse>(`/api/v1/feasibility/${encodeURIComponent(studyId)}/preview`),
+  exportFeasibilityStudy: async (studyId: string, format: 'xlsx' | 'pdf' | 'docx' | 'txt') => {
+    const token = getStoredToken();
+    const res = await fetch(`${DEFAULT_API_BASE_URL}/api/v1/feasibility/${encodeURIComponent(studyId)}/export?format=${encodeURIComponent(format)}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const match = (res.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/i);
+    const fileName = match?.[1] || `estudo_viabilidade_${studyId}.${format}`;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return { fileName, sha256: res.headers.get('X-Export-Sha256') || '', sizeBytes: blob.size };
+  },
+  fetchFeasibilityStudyPdfBlobUrl: async (studyId: string) => {
+    const token = getStoredToken();
+    const res = await fetch(`${DEFAULT_API_BASE_URL}/api/v1/feasibility/${encodeURIComponent(studyId)}/export?format=pdf&inline=1`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const match = (res.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/i);
+    return { blobUrl: URL.createObjectURL(blob), fileName: match?.[1] || `estudo_viabilidade_${studyId}.pdf`, sha256: res.headers.get('X-Export-Sha256') || '', sizeBytes: blob.size };
+  },
+  generateFeasibilityNarrativeReport: (studyId: string, payload?: { roleKey?: string; enableWebSearch?: boolean }) =>
+    fetchJson<ApiExecuteEmployeeResponse>(`/api/v1/feasibility/${encodeURIComponent(studyId)}/generate-report`, {
+      method: 'POST',
+      body: JSON.stringify(payload || {})
+    }, 120000),
+  getEmployeesCatalogAudit: () =>
+    fetchJson<Record<string, unknown>>('/api/v1/employees/audit/catalog'),
+  getEmployeePlaybook: (roleKey: string) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/employees/${encodeURIComponent(roleKey)}/playbook`)
+};
