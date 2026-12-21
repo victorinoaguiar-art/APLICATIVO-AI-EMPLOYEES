@@ -15,7 +15,6 @@
     "@ai-employee/rolepack": "1.0.0",
     "@ai-employee/shared": "1.0.0",
     "@ai-employee/tool-sdk": "1.0.0",
-    "exceljs": "^4.4.0",
     "jszip": "^3.10.1",
     "mammoth": "^1.12.3",
     "pdf-lib": "^1.17.1"

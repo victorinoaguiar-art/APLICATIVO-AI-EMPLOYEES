@@ -1,0 +1,960 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R] /Count 9 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 7184 >>
+stream
+0.114 0.306 0.847 rg 0 833.89 595.28 8 re f
+0.114 0.306 0.847 rg 46 783.89 38 38 re f
+1 1 1 rg BT /F2 15 Tf 55 797.89 Td (PL) Tj ET
+0.114 0.306 0.847 rg BT /F2 15 Tf 96.00 807.89 Td (Plataforma de Funcion\341rios de IA) Tj ET
+0.35 0.39 0.45 rg BT /F1 7.6 Tf 96.00 793.89 Td (NIF: Manual Oficial de Utiliza\347\343o  |  Digital Workforce OS - Edi\347\343o Empresarial, Luanda, Angola) Tj ET
+0.114 0.306 0.847 RG 1.2 w 46 773.89 m 549.28 773.89 l S
+0.96 0.97 0.99 rg 46 707.89 503.28 56 re f
+0.82 0.86 0.92 RG 0.6 w 46 707.89 503.28 56 re S
+0.07 0.10 0.18 rg BT /F2 11.5 Tf 56 745.89 Td (Manual Completo - Plataforma de Funcion\341rios de IA) Tj ET
+0.28 0.33 0.41 rg BT /F1 8.5 Tf 56 729.89 Td (Funcion\341rio: Guia Executivo e Operacional  |  Depto: Governan\347a e Opera\347\365es) Tj ET
+0.28 0.33 0.41 rg BT /F1 8.5 Tf 56 716.89 Td (Data: 21/12/2026  |  Ref.: MANUAL-OFICIAL-v2.0) Tj ET
+0.114 0.306 0.847 rg BT /F2 12.5 Tf 46 683.89 Td (Cap\355tulo 1 - Vis\343o Geral da Plataforma) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 668.39 m 549.28 668.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 662.39 Td (A Plataforma de Funcion\341rios de IA \(Digital Workforce OS\) \351 um sistema empresarial completo) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 649.39 Td (concebido para organizar, supervisionar e acelerar o trabalho administrativo, financeiro,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 636.39 Td (fiscal, jur\355dico, comercial, t\351cnico e operacional de uma empresa atrav\351s de 500 Funcion\341rios) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 623.39 Td (de IA especializados, distribu\355dos por 44 departamentos.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 606.39 Td (O sistema foi constru\355do para trabalhar sempre ao lado da equipa humana: a IA prepara) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 593.39 Td (rascunhos, calcula, analisa anexos, gera documentos formatados e monitoriza fontes p\372blicas) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 580.39 Td (oficiais, enquanto as decis\365es cr\355ticas \(financeiras, fiscais, jur\355dicas, de pagamento e) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 567.39 Td (submiss\365es externas\) permanecem protegidas por aprova\347\343o humana obrigat\363ria \(HITL\).) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 544.39 Td (1.1 N\372meros Reais da Arquitectura Actual) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 530.39 m 549.28 530.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 524.39 Td (\225  500 fun\347\365es can\363nicas em 44 departamentos empresariais.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 509.39 Td (\225  400 fun\347\365es em execu\347\343o assistida directa \(AP.NONE: 178 de risco R2 e 222 de risco R3\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 494.39 Td (\225  100 fun\347\365es com bloqueio preventivo de aprova\347\343o humana obrigat\363ria \(AP.HUMAN_REQUIRED:) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 481.39 Td (    96 de risco R4 e 4 de risco R5\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 466.39 Td (\225  266 fun\347\365es ligadas directamente a 5 motores determin\355sticos no servidor \(c\341lculos) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 453.39 Td (    exactos sem erro aritm\351tico da IA\):) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 438.39 Td (\225  Est\372dio & Pr\351-visualiza\347\343o \(DOC_STUDIO\): 86 cargos.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 423.39 Td (\225  Viabilidade Econ\363mico-Financeira \(EVEF\): 62 cargos.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 408.39 Td (\225  Fiscal AGT & INSS: 45 cargos.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 393.39 Td (\225  Engenharia, BOQ & CAD: 44 cargos.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 378.39 Td (\225  Monitor AGT / INSS / Leis: 29 cargos.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 363.39 Td (\225  234 cargos em modo Chat Especializado + Anexos + Biblioteca RAG \(KNO-01\) + Documentos) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 350.39 Td (    Complexos \(15-50 p\341ginas\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 335.39 Td (\225  Base de dados PostgreSQL com 23 tabelas, fila distribu\355da SKIP LOCKED \(pronta para) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 322.39 Td (    m\372ltiplos servidores\) e integra\347\343o com Gemini 2.5 Flash.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 301.39 Td (1.2 Princ\355pio Fundamental: IA + C\341lculo Determin\355stico + Supervis\343o Humana) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 287.39 m 549.28 287.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 281.39 Td (\225  A IA \(LLM\) interpreta pedidos, analisa documentos carregados, redige textos executivos,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 268.39 Td (    estrutura pareceres e prop\365e recomenda\347\365es.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 253.39 Td (\225  Os Motores Determin\355sticos executam f\363rmulas exactas no servidor \(VAL/TIR/Payback/DSCR,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 240.39 Td (    INSS 3%+8%, IRT progressivo, SAF-T AO, BOQ, CPU/BDI, \341reas DXF/IFC e cronograma) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 227.39 Td (    Gantt/Curva S\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 212.39 Td (\225  O Supervisor Humano rev\352, solicita altera\347\365es \(v1 para v2+\), aprova ou rejeita qualquer) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 199.39 Td (    entrega cr\355tica antes da utiliza\347\343o externa ou submiss\343o em portais oficiais.) Tj ET
+0.114 0.306 0.847 rg BT /F2 12.5 Tf 46 178.39 Td (Cap\355tulo 2 - Mapa Completo do Aplicativo) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 162.89 m 549.28 162.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 156.89 Td (A barra lateral esquerda est\341 organizada em 7 sec\347\365es que acompanham o ciclo completo de) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 143.89 Td (trabalho empresarial.) Tj ET
+0.114 0.306 0.847 rg 46 110.89 503.28 18 re f
+1 1 1 rg BT /F2 7.8 Tf 50.00 115.89 Td (Sec\347\343o) Tj ET
+1 1 1 rg BT /F2 7.8 Tf 217.76 115.89 Td (Ecr\343 / Atalho) Tj ET
+1 1 1 rg BT /F2 7.8 Tf 385.52 115.89 Td (Fun\347\343o Principal) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 94.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 98.89 Td (IN\315CIO) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 98.89 Td (Dashboard) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 98.89 Td (Guia r\341pido em 3 passos, 6 atalhos ) Tj ET
+0.96 0.97 0.99 rg 46 79.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 79.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 83.89 Td (FUNCION\301RIOS DE IA) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 83.89 Td (Cat\341logo \(WF-02\)) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 83.89 Td (Pesquisar e filtrar os 500 cargos, ) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 64.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 68.89 Td (FUNCION\301RIOS DE IA) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 68.89 Td (Meus Funcion\341rios de IA \(WF-01\)) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 68.89 Td (Gerir funcion\341rios contratados: pau) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 40 m 549.28 40 l S
+0.42 0.47 0.54 rg BT /F1 7.2 Tf 46 28 Td (Manual Completo da Plataforma de Funcion\341rios de IA \(500 Fun\347\365es / 44 Depa) Tj ET
+0.42 0.47 0.54 rg BT /F1 7.0 Tf 46 18 Td (SHA-256: sha256:873ab0f5184cf08...) Tj ET
+0.35 0.40 0.48 rg BT /F2 7.4 Tf 491.28 23 Td (P\341gina 1 de 9) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 9523 >>
+stream
+0.114 0.306 0.847 rg 0 833.89 595.28 8 re f
+0.40 0.45 0.52 rg BT /F2 8.2 Tf 46 813.89 Td (Plataforma de Funcion\341rios de IA) Tj ET
+0.55 0.60 0.67 rg BT /F1 7.6 Tf 306 813.89 Td (Manual Completo - Plataforma de Funcion\341rios de ) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 805.89 m 549.28 805.89 l S
+0.96 0.97 0.99 rg 46 763.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 763.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 767.89 Td (FUNCION\301RIOS DE IA) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 767.89 Td (Detalhe do Funcion\341rio \(WF-03\)) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 767.89 Td (Perfil 360: miss\343o, entreg\341veis, KP) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 748.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 752.89 Td (FUNCION\301RIOS DE IA) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 752.89 Td (Equipas) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 752.89 Td (Equipas pr\351-configuradas multidisci) Tj ET
+0.96 0.97 0.99 rg 46 733.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 733.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 737.89 Td (TRABALHO) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 737.89 Td (Conversas) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 737.89 Td (Chat directo com qualquer funcion\341r) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 718.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 722.89 Td (TRABALHO) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 722.89 Td (Tarefas) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 722.89 Td (Fila persistida no PostgreSQL, esta) Tj ET
+0.96 0.97 0.99 rg 46 703.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 703.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 707.89 Td (TRABALHO) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 707.89 Td (Resultados & Aprova\347\365es) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 707.89 Td (Fila de revis\343o humana \(HITL\) para ) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 688.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 692.89 Td (DOCUMENTOS & MOTORES) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 692.89 Td (Est\372dio & Pr\351-visualiza\347\343o \(DOC-01\)) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 692.89 Td (Visualizador integral A4 timbrado, ) Tj ET
+0.96 0.97 0.99 rg 46 673.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 673.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 677.89 Td (DOCUMENTOS & MOTORES) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 677.89 Td (Viabilidade \(EVEF\)) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 677.89 Td (Estudo econ\363mico-financeiro com VAL) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 658.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 662.89 Td (DOCUMENTOS & MOTORES) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 662.89 Td (Fiscal AGT & INSS) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 662.89 Td (Valida\347\343o determin\355stica de INSS \(3) Tj ET
+0.96 0.97 0.99 rg 46 643.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 643.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 647.89 Td (DOCUMENTOS & MOTORES) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 647.89 Td (Engenharia, BOQ & CAD) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 647.89 Td (Mapas de Quantidades \(BOQ\), Autos d) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 628.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 632.89 Td (DOCUMENTOS & MOTORES) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 632.89 Td (Marca & Papel Timbrado \(DOC-02\)) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 632.89 Td (Configurar nome da empresa, NIF, mo) Tj ET
+0.96 0.97 0.99 rg 46 613.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 613.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 617.89 Td (CONHECIMENTO) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 617.89 Td (Biblioteca de Conhecimento \(KNO-01\)) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 617.89 Td (Carregar leis, regulamentos, contra) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 598.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 602.89 Td (CONHECIMENTO) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 602.89 Td (Monitor AGT / INSS / Leis) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 602.89 Td (Monitorizar fontes p\372blicas oficiai) Tj ET
+0.96 0.97 0.99 rg 46 583.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 583.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 587.89 Td (CONHECIMENTO) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 587.89 Td (Detalhe da Fonte \(KNO-03\)) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 587.89 Td (Inspeccionar hash SHA-256, fragment) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 568.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 572.89 Td (COMUNICA\307\325ES & INTEGRA\307\325ES) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 572.89 Td (Comunica\347\365es) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 572.89 Td (Opera\347\365es omnicanal \(Telefone, What) Tj ET
+0.96 0.97 0.99 rg 46 553.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 553.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 557.89 Td (COMUNICA\307\325ES & INTEGRA\307\325ES) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 557.89 Td (Integra\347\365es) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 557.89 Td (Estado da base de dados, fila distr) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 538.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 542.89 Td (EMPRESA & ADMINISTRA\307\303O) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 217.76 542.89 Td (Empresa / Utilizadores / Plano / Se) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 385.52 542.89 Td (Dados legais da empresa, permiss\365es) Tj ET
+0.114 0.306 0.847 rg BT /F2 12.5 Tf 46 523.89 Td (Cap\355tulo 3 - Configura\347\343o Inicial da Empresa \(Passo a Passo\)) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 508.39 m 549.28 508.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 502.39 Td (Antes de colocar os funcion\341rios a trabalhar em documentos reais da sua empresa, execute esta) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 489.39 Td (configura\347\343o uma \372nica vez.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 466.39 Td (Passo 3.1 - Iniciar Sess\343o e Confirmar Estado da API) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 452.39 m 549.28 452.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 446.39 Td (\225  1. Abra o endere\347o da aplica\347\343o no browser \(em ambiente local: http://localhost:3001; em) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 433.39 Td (    produ\347\343o: o dom\355nio HTTPS da sua empresa\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 418.39 Td (\225  2. Confirme no canto superior direito o utilizador autenticado e o indicador verde API) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 405.39 Td (    LIGADA.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 390.39 Td (\225  3. Se estiver em ambiente de desenvolvimento local, clique em Iniciar Sess\343o / Teste) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 377.39 Td (    Local para gerar o token da sess\343o de administrador.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 356.39 Td (Passo 3.2 - Configurar a Identidade da Empresa e Papel Timbrado \(DOC-02\)) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 342.39 m 549.28 342.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 336.39 Td (\225  1. Na barra lateral, abra DOCUMENTOS & MOTORES -> Marca & Papel Timbrado.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 321.39 Td (\225  2. Preencha os campos oficiais:) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 306.39 Td (\225  Nome da Empresa \(ex.: Sua Empresa, Lda.\)) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 291.39 Td (\225  NIF e morada completa \(cidade, pa\355s\)) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 276.39 Td (\225  Telefone, Email e Website) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 261.39 Td (\225  Cor Prim\341ria \(ex.: #1d4ed8 ou a cor da marca\)) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 246.39 Td (\225  Texto de Rodap\351 \(aparece automaticamente no fundo de todos os PDFs, Word e Excel\)) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 231.39 Td (\225  3. Carregue o Log\363tipo \(formato PNG ou JPEG leve e n\355tido\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 216.39 Td (\225  4. Clique em Guardar Configura\347\343o. A partir deste momento, todos os documentos) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 203.39 Td (    exportados e pr\351-visualizados sair\343o automaticamente timbrados e persistidos no) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 190.39 Td (    PostgreSQL.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 169.39 Td (Passo 3.3 - Alimentar a Biblioteca de Conhecimento \(KNO-01\)) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 155.39 m 549.28 155.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 149.39 Td (\225  1. Abra CONHECIMENTO -> Biblioteca de Conhecimento.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 134.39 Td (\225  2. Carregue os documentos de refer\352ncia da empresa em PDF, Word \(.docx\), Excel) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 121.39 Td (    \(.xlsx/.xls\), CSV ou TXT:) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 106.39 Td (\225  Manual de procedimentos internos \(SOPs\) e pol\355tica de despesas/compras.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 91.39 Td (\225  Tabela de pre\347os, cat\341logo de servi\347os ou modelos de contrato aprovados.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 76.39 Td (\225  Legisla\347\343o espec\355fica aplic\341vel \(C\363digos Fiscais, LGT, normas ANPG, regulamentos) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 40 m 549.28 40 l S
+0.42 0.47 0.54 rg BT /F1 7.2 Tf 46 28 Td (Manual Completo da Plataforma de Funcion\341rios de IA \(500 Fun\347\365es / 44 Depa) Tj ET
+0.42 0.47 0.54 rg BT /F1 7.0 Tf 46 18 Td (SHA-256: sha256:873ab0f5184cf08...) Tj ET
+0.35 0.40 0.48 rg BT /F2 7.4 Tf 491.28 23 Td (P\341gina 2 de 9) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 6462 >>
+stream
+0.114 0.306 0.847 rg 0 833.89 595.28 8 re f
+0.40 0.45 0.52 rg BT /F2 8.2 Tf 46 813.89 Td (Plataforma de Funcion\341rios de IA) Tj ET
+0.55 0.60 0.67 rg BT /F1 7.6 Tf 306 813.89 Td (Manual Completo - Plataforma de Funcion\341rios de ) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 805.89 m 549.28 805.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 777.89 Td (    municipais\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 762.89 Td (\225  3. Registe vers\343o e vig\352ncia para que os funcion\341rios de IA usem sempre o normativo) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 749.89 Td (    actualizado.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 734.89 Td (\225  4. Opcionalmente, abra Monitor AGT / INSS / Leis para verificar fontes p\372blicas oficiais) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 721.89 Td (    dispon\355veis e indexar resumos permitidos no KNO-01.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 700.89 Td (Passo 3.4 - Vari\341veis de Ambiente \(.env\) em Servidor Real) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 686.89 m 549.28 686.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 680.89 Td (Para opera\347\343o real em empresa, configure no servidor \(sem nunca publicar o ficheiro .env no) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 667.89 Td (GitHub\):) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 650.89 Td (\225  DATABASE_URL - liga\347\343o ao PostgreSQL de produ\347\343o.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 635.89 Td (\225  JWT_SECRET - segredo forte aleat\363rio \(m\355nimo 32 caracteres\) para sess\365es e tokens.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 620.89 Td (\225  GEMINI_API_KEY - chave de API exclusiva para a plataforma \(habilita respostas reais, OCR) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 607.89 Td (    visual de PDFs e pesquisa web Grounding\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 592.89 Td (\225  CORS_ALLOWED_ORIGINS - dom\355nio HTTPS oficial do frontend \(a API \351 fail-closed em) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 579.89 Td (    produ\347\343o\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 564.89 Td (\225  Opcional \(quando activar canais externos\): credenciais SMTP \(Email\), WhatsApp Cloud API,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 551.89 Td (    Twilio \(Telefone\) e chaves de ERP em modo leitura primeiro.) Tj ET
+0.114 0.306 0.847 rg BT /F2 12.5 Tf 46 530.89 Td (Cap\355tulo 4 - Escolher, Contratar, Personalizar e Gerir Funcion\341rios) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 515.39 m 549.28 515.39 l S
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 503.39 Td (Passo 4.1 - Explorar o Cat\341logo \(WF-02\)) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 489.39 m 549.28 489.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 483.39 Td (\225  1. Na barra lateral, clique em FUNCION\301RIOS DE IA -> Cat\341logo.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 468.39 Td (\225  2. Use a barra de pesquisa \(nome, c\363digo t\351cnico ou miss\343o\) ou o filtro por Departamento) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 455.39 Td (    \(44 \341reas\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 440.39 Td (\225  3. Em cada cart\343o, observe tr\352s informa\347\365es essenciais:) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 425.39 Td (\225  \301rea / Departamento \(etiqueta roxa\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 410.39 Td (\225  Motor Ligado \(etiqueta verde Motor: ... quando o cargo tem motor determin\355stico) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 397.39 Td (    associado\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 382.39 Td (\225  Estado \(Contratado se j\341 estiver activo na empresa\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 367.39 Td (\225  4. Clique em Ver Perfil para estudar a ficha t\351cnica completa antes de contratar.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 346.39 Td (Passo 4.2 - Analisar o Perfil Profissional \(WF-03\)) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 332.39 m 549.28 332.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 326.39 Td (No ecr\343 Detalhe do Funcion\341rio, o cart\343o Perfil Profissional, Entreg\341veis & Valor Empresarial) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 313.39 Td (mostra:) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 296.39 Td (\225  Miss\343o empresarial espec\355fica \(o papel real no neg\363cio, n\343o texto gen\351rico\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 281.39 Td (\225  Entreg\341veis Reais \(ex.: Auto de Medi\347\343o, Estudo EVEF, Dossier IVA/INSS\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 266.39 Td (\225  KPIs de Desempenho para medir o valor gerado na empresa.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 251.39 Td (\225  Melhorias de Mercado Activas \(motores ligados, documentos complexos, RAG\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 236.39 Td (\225  Colabora com: bot\365es clic\341veis em portugu\352s para saltar imediatamente para cargos) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 223.39 Td (    complementares \(ex.: do Assistente do CEO para Planeamento Financeiro ou Redator) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 210.39 Td (    Jur\355dico\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 195.39 Td (\225  Abrir Motor: atalho verde que leva directamente \340 ferramenta determin\355stica daquele) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 182.39 Td (    cargo.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 167.39 Td (\225  Tarefas Prontas \(1 clique -> abrir Conversas\): tr\352s pedidos profissionais j\341) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 154.39 Td (    estruturados para iniciar trabalho imediatamente.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 133.39 Td (Passo 4.3 - Contratar e Atribuir Nome Personalizado) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 119.39 m 549.28 119.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 113.39 Td (\225  1. No cart\343o do Cat\341logo \(WF-02\), clique em Contratar Funcion\341rio.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 98.39 Td (\225  2. No campo Nome Personalizado do Funcion\341rio \(opcional\), atribua um nome f\341cil para a) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 85.39 Td (    sua equipa reconhecer \(ex.: Ana Silva para Reconcilia\347\343o Banc\341ria, Dr. Carlos Mendes) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 72.39 Td (    para Jur\355dico, Eng. Paulo Sousa para Medi\347\365es BOQ\).) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 40 m 549.28 40 l S
+0.42 0.47 0.54 rg BT /F1 7.2 Tf 46 28 Td (Manual Completo da Plataforma de Funcion\341rios de IA \(500 Fun\347\365es / 44 Depa) Tj ET
+0.42 0.47 0.54 rg BT /F1 7.0 Tf 46 18 Td (SHA-256: sha256:873ab0f5184cf08...) Tj ET
+0.35 0.40 0.48 rg BT /F2 7.4 Tf 491.28 23 Td (P\341gina 3 de 9) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 6656 >>
+stream
+0.114 0.306 0.847 rg 0 833.89 595.28 8 re f
+0.40 0.45 0.52 rg BT /F2 8.2 Tf 46 813.89 Td (Plataforma de Funcion\341rios de IA) Tj ET
+0.55 0.60 0.67 rg BT /F1 7.6 Tf 306 813.89 Td (Manual Completo - Plataforma de Funcion\341rios de ) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 805.89 m 549.28 805.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 777.89 Td (\225  3. Confirme a contrata\347\343o - o registo fica gravado de forma persistente no PostgreSQL.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 756.89 Td (Passo 4.4 - Gerir a Equipa Contratada \(WF-01\)) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 742.89 m 549.28 742.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 736.89 Td (\225  1. Abra FUNCION\301RIOS DE IA -> Meus Funcion\341rios de IA.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 721.89 Td (\225  2. Para cada funcion\341rio contratado pode:) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 706.89 Td (\225  Pausar / Retomar: suspende ou reactiva imediatamente a execu\347\343o \(gravado no PostgreSQL\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 691.89 Td (\225  Renomear: alterar ou remover o nome personalizado sem perder o hist\363rico.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 676.89 Td (\225  Remover: retirar a inst\342ncia da empresa \(mediante confirma\347\343o\).) Tj ET
+0.114 0.306 0.847 rg BT /F2 12.5 Tf 46 655.89 Td (Cap\355tulo 5 - Trabalhar no Dia a Dia \(Conversas e Tarefas\)) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 640.39 m 549.28 640.39 l S
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 628.39 Td (Passo 5.1 - Iniciar uma Tarefa em 1 Clique) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 614.39 m 549.28 614.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 608.39 Td (\225  1. Abra TRABALHO -> Conversas \(ou clique numa das Tarefas Prontas em WF-03\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 593.39 Td (\225  2. Seleccione o funcion\341rio desejado no selector de conversa.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 578.39 Td (\225  3. Clique numa das 3 sugest\365es da barra Tarefas prontas: acima do campo de texto para) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 565.39 Td (    preencher o pedido automaticamente, ou escreva o seu pr\363prio pedido.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 550.39 Td (\225  4. Se o funcion\341rio tiver um motor determin\355stico associado, clique no bot\343o verde Abrir) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 537.39 Td (    Motor: ... sempre que quiser executar c\341lculos exactos no formul\341rio estruturado.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 516.39 Td (Passo 5.2 - F\363rmula de um Bom Pedido Empresarial) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 502.39 m 549.28 502.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 496.39 Td (Para obter entregas de n\355vel s\351nior logo na primeira tentativa, inclua sempre 4 elementos:) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 479.39 Td (\225  1. Objectivo claro: o que quer produzir \(ex.: parecer, reconcilia\347\343o, minuta, mapa) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 466.39 Td (    comparativo\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 451.39 Td (\225  2. Contexto e moeda/prazo: pa\355s/norma \(ex.: PGC Angola, LGT, IVA 14%\), moeda) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 438.39 Td (    \(AOA/USD/EUR\) e per\355odo.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 423.39 Td (\225  3. Dados reais ou anexos: carregue extractos, facturas, folhas ou contratos reais.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 408.39 Td (\225  4. Formato de entrega pretendido: PDF, Word \(.docx\), Excel \(.xlsx\) ou TXT.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 387.39 Td (Passo 5.3 - Carregar Documentos Externos \(Anexos\)) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 373.39 m 549.28 373.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 367.39 Td (No compositor de Conversas, utilize o bot\343o de anexo para enviar documentos reais da empresa:) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 350.39 Td (\225  Folhas de c\341lculo: .xlsx, .xls \(legado BIFF\) e .csv.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 335.39 Td (\225  Documentos de texto: .docx e .txt.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 320.39 Td (\225  PDFs: com texto seleccion\341vel ou digitalizados \(leitura visual via Gemini 2.5 e fallback) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 307.39 Td (    OCR local\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 292.39 Td (\225  Imagens: fotografias ou capturas de facturas, recibos e extractos.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 277.39 Td (Exemplo pr\341tico \(Reconcilia\347\343o Banc\341ria\): carregue o extracto do banco em PDF/Excel e o raz\343o) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 264.39 Td (contabil\355stico em Excel, seleccione o funcion\341rio de Reconcilia\347\343o Banc\341ria, pe\347a para cruzar) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 251.39 Td (datas/refer\352ncias/valores e listar diverg\352ncias, e exporte o resultado em Excel \(.xlsx\) e PDF) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 238.39 Td (timbrado.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 215.39 Td (Passo 5.4 - Voz, V\355deo e Telefone) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 201.39 m 549.28 201.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 195.39 Td (\225  Voz e V\355deo: no ambiente de trabalho pode ditar pedidos ou enviar \341udio/v\355deo para) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 182.39 Td (    transcri\347\343o e interpreta\347\343o multimodal \(requer GEMINI_API_KEY activa\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 167.39 Td (\225  Telefone: a infraestrutura de telefonia \(Twilio\) j\341 est\341 preparada; enquanto n\343o inserir) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 154.39 Td (    credenciais no .env, utilize o microfone integrado do browser.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 133.39 Td (Passo 5.5 - Op\347\365es Avan\347adas de Execu\347\343o) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 119.39 m 549.28 119.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 113.39 Td (\225  Pesquisa Web Fundamentada \(Google Search Grounding\): active quando precisar de consultar) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 100.39 Td (    informa\347\343o p\372blica recente \(normativos, taxas de c\342mbio ou contexto de mercado\),) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 87.39 Td (    exigindo distin\347\343o entre facto e estimativa.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 72.39 Td (\225  Modo Documento Complexo \(15-50 p\341ginas\): use para relat\363rios extensos multi-sec\347\343o) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 40 m 549.28 40 l S
+0.42 0.47 0.54 rg BT /F1 7.2 Tf 46 28 Td (Manual Completo da Plataforma de Funcion\341rios de IA \(500 Fun\347\365es / 44 Depa) Tj ET
+0.42 0.47 0.54 rg BT /F1 7.0 Tf 46 18 Td (SHA-256: sha256:873ab0f5184cf08...) Tj ET
+0.35 0.40 0.48 rg BT /F2 7.4 Tf 491.28 23 Td (P\341gina 4 de 9) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 6901 >>
+stream
+0.114 0.306 0.847 rg 0 833.89 595.28 8 re f
+0.40 0.45 0.52 rg BT /F2 8.2 Tf 46 813.89 Td (Plataforma de Funcion\341rios de IA) Tj ET
+0.55 0.60 0.67 rg BT /F1 7.6 Tf 306 813.89 Td (Manual Completo - Plataforma de Funcion\341rios de ) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 805.89 m 549.28 805.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 777.89 Td (    \(Relat\363rio de Gest\343o, Estudo de Viabilidade, Contrato Comercial, Caderno de Encargos,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 764.89 Td (    Pol\355tica/SOP, Mem\363ria Descritiva, Auto de Medi\347\343o, Plano HSE, Parecer de Fiscaliza\347\343o ou) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 751.89 Td (    cap\355tulos personalizados\). A gera\347\343o corre em modo ass\355ncrono por cap\355tulo sem timeout.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 736.89 Td (\225  Entrega Multicanal: no m\363dulo Tarefas, configure o envio da entrega para Email e/ou) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 723.89 Td (    WhatsApp \(envio externo real requer credenciais SMTP / WhatsApp Cloud API no .env\).) Tj ET
+0.114 0.306 0.847 rg BT /F2 12.5 Tf 46 702.89 Td (Cap\355tulo 6 - Visualizar, Rever \(v1 -> v2+\), Aprovar e Imprimir \(DOC-01\)) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 687.39 m 549.28 687.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 681.39 Td (Nunca imprima ou envie um documento para clientes sem o rever no Visualizador Integral.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 664.39 Td (\225  1. A partir de uma resposta em Conversas \(ou abrindo DOCUMENTOS & MOTORES -> Est\372dio &) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 651.39 Td (    Pr\351-visualiza\347\343o\), abra o Visualizador Integral A4.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 636.39 Td (\225  2. \315ndice e Navega\347\343o: use o \355ndice lateral para saltar rapidamente entre sec\347\365es e) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 623.39 Td (    cap\355tulos. Pode recolher ou expandir o \355ndice com Ocultar \315ndice / \315ndice para ganhar) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 610.39 Td (    \341rea de leitura.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 595.39 Td (\225  3. Zoom e Modo PDF Real: ajuste o zoom \(85% a 130%\) e alterne entre a vista A4 HTML) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 582.39 Td (    timbrada e o PDF bin\341rio real renderizado.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 567.39 Td (\225  4. Solicitar Altera\347\343o \(Versionamento v1 -> v2+\):) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 552.39 Td (\225  Abra o painel lateral direito Solicitar Altera\347\343o.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 537.39 Td (\225  Descreva exactamente o que pretende corrigir \(ex.: alterar prazo de pagamento para 30) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 524.39 Td (    dias, incluir cl\341usula de confidencialidade, recalcular subtotais\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 509.39 Td (\225  O sistema cria uma nova vers\343o preservando o hist\363rico \(v1, v2, v3...\) com selector de) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 496.39 Td (    vers\365es.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 481.39 Td (\225  Em cargos cr\355ticos \(AP.HUMAN_REQUIRED\), a revis\343o entra automaticamente em estado) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 468.39 Td (    pendente de aprova\347\343o humana \(HITL\) at\351 valida\347\343o.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 453.39 Td (\225  5. Aprovar, Descarregar ou Imprimir:) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 438.39 Td (\225  Clique em Aprovar para selar a vers\343o final.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 423.39 Td (\225  Escolha PDF, Word \(.docx\), Excel \(.xlsx\) ou TXT - todos incluem papel timbrado,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 410.39 Td (    log\363tipo, hash SHA-256 e rodap\351 da empresa.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 395.39 Td (\225  Clique em Imprimir para impress\343o limpa em folha A4.) Tj ET
+0.114 0.306 0.847 rg BT /F2 12.5 Tf 46 374.39 Td (Cap\355tulo 7 - Guia Pr\341tico dos 5 Motores Determin\355sticos) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 358.89 m 549.28 358.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 352.89 Td (Estes motores executam matem\341tica e parsing estrutural exacto no servidor. Sempre que o) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 339.89 Td (trabalho exigir precis\343o num\351rica absoluta, utilize o motor correspondente em vez de pedir) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 326.89 Td (apenas texto livre ao chat.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 303.89 Td (7.1 Viabilidade Econ\363mico-Financeira \(EVEF\)) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 289.89 m 549.28 289.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 283.89 Td (\225  Onde abrir: Barra lateral -> DOCUMENTOS & MOTORES -> Viabilidade \(EVEF\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 268.89 Td (\225  O que inserir: CAPEX inicial, horizonte \(anos\), vida \372til/deprecia\347\343o, financiamento e) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 255.89 Td (    car\352ncia, receitas e custos operacionais, taxa de desconto e imposto.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 240.89 Td (\225  O que o servidor calcula sem erro: Demonstra\347\343o de Resultados, Fluxo de Caixa Livre) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 227.89 Td (    \(FCF\), VAL \(NPV\), TIR \(IRR\) por bissec\347\343o, Payback simples e descontado, Ponto de) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 214.89 Td (    Equil\355brio \(Break-Even\), DSCR e 3 cen\341rios \(Base, Optimista, Pessimista\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 199.89 Td (\225  Sa\355das: Pr\351-visualiza\347\343o integral, relat\363rio Markdown/PDF timbrado e Excel \(.xlsx\) de 5) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 186.89 Td (    folhas com f\363rmulas vivas \(NPV, IRR, SUM\).) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 165.89 Td (7.2 Fiscal AGT & INSS) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 151.89 m 549.28 151.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 145.89 Td (\225  Onde abrir: Barra lateral -> DOCUMENTOS & MOTORES -> Fiscal AGT & INSS.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 130.89 Td (\225  O que valida:) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 115.89 Td (\225  INSS Angola: 3% trabalhador + 8% entidade empregadora = 11% total.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 100.89 Td (\225  IRT Progressivo Angola: verifica\347\343o por escal\365es sobre mat\351ria colect\341vel.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 85.89 Td (\225  IVA \(14%\) e SAF-T \(AO\): consist\352ncia de XML, cabe\347alhos, totais de factura e) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 72.89 Td (    diverg\352ncias antes da submiss\343o humana.) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 40 m 549.28 40 l S
+0.42 0.47 0.54 rg BT /F1 7.2 Tf 46 28 Td (Manual Completo da Plataforma de Funcion\341rios de IA \(500 Fun\347\365es / 44 Depa) Tj ET
+0.42 0.47 0.54 rg BT /F1 7.0 Tf 46 18 Td (SHA-256: sha256:873ab0f5184cf08...) Tj ET
+0.35 0.40 0.48 rg BT /F2 7.4 Tf 491.28 23 Td (P\341gina 5 de 9) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 6680 >>
+stream
+0.114 0.306 0.847 rg 0 833.89 595.28 8 re f
+0.40 0.45 0.52 rg BT /F2 8.2 Tf 46 813.89 Td (Plataforma de Funcion\341rios de IA) Tj ET
+0.55 0.60 0.67 rg BT /F1 7.6 Tf 306 813.89 Td (Manual Completo - Plataforma de Funcion\341rios de ) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 805.89 m 549.28 805.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 777.89 Td (\225  Regra obrigat\363ria: o sistema prepara, valida e gera o dossier em Excel/PDF com gr\341fico -) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 764.89 Td (    a submiss\343o final no portal oficial da AGT ou INSS \351 sempre executada manualmente por um) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 751.89 Td (    humano autorizado.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 730.89 Td (7.3 Engenharia, BOQ, CAD/BIM, CPU & Cronograma Gantt) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 716.89 m 549.28 716.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 710.89 Td (\225  Onde abrir: Barra lateral -> DOCUMENTOS & MOTORES -> Engenharia, BOQ & CAD.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 695.89 Td (\225  Sub-ferramentas integradas:) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 680.89 Td (\225  Mapa de Quantidades \(BOQ\) & Auto de Medi\347\343o: c\341lculo de desvios medido vs contratado,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 667.89 Td (    reten\347\365es, IVA 14% e exporta\347\343o em Excel com f\363rmulas SUM reais.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 652.89 Td (\225  Parser CAD/BIM \(.dxf / .ifc\): extrai automaticamente \341reas \(m\351todo Shoelace\), linhas,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 639.89 Td (    c\355rculos, blocos e texto, gerando esquema vectorial SVG.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 624.89 Td (\225  Composi\347\343o de Pre\347os Unit\341rios \(CPU / BDI\): calcula custo directo \(materiais +) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 611.89 Td (    m\343o-de-obra + equipamento\) e aplica BDI com 6 composi\347\365es padr\343o Angola edit\341veis.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 596.89 Td (\225  Cronograma F\355sico-Financeiro \(Gantt & Curva S\): caminho cr\355tico, \355ndice SPI, diagrama) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 583.89 Td (    vectorial SVG e folha Excel.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 562.89 Td (7.4 Monitor AGT / INSS / Leis) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 548.89 m 549.28 548.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 542.89 Td (\225  Onde abrir: Barra lateral -> CONHECIMENTO -> Monitor AGT / INSS / Leis.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 527.89 Td (\225  Fontes oficiais monitorizadas \(leitura p\372blica apenas\): AGT, INSS, Di\341rio da Rep\372blica,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 514.89 Td (    BNA e SNCP.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 499.89 Td (\225  Como usar: consulte o estado de cada fonte, execute a verifica\347\343o p\372blica e indexe o) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 486.89 Td (    resumo no KNO-01 para que todos os funcion\341rios fiscais, jur\355dicos e de contrata\347\343o) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 473.89 Td (    p\372blica passem a citar informa\347\343o actualizada.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 458.89 Td (\225  Seguran\347a \351tica e legal: o sistema nunca automatiza logins privados nem contorna) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 445.89 Td (    CAPTCHA, 2FA ou protec\347\365es anti-bot de portais governamentais.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 424.89 Td (7.5 Est\372dio & Marca \(DOC-01 / DOC-02\)) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 410.89 m 549.28 410.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 404.89 Td (Centraliza a pr\351-visualiza\347\343o A4, revis\365es versionadas, gest\343o do log\363tipo/papel timbrado e) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 391.89 Td (exporta\347\343o final em PDF, Word, Excel e TXT.) Tj ET
+0.114 0.306 0.847 rg BT /F2 12.5 Tf 46 368.89 Td (Cap\355tulo 8 - Governa\347\343o, Aprova\347\343o Humana \(HITL\), Seguran\347a e Auditoria) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 353.39 m 549.28 353.39 l S
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 341.39 Td (8.1 Pol\355ticas de Aprova\347\343o) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 327.39 m 549.28 327.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 321.39 Td (\225  AP.NONE \(400 cargos - R2/R3\): o funcion\341rio executa e entrega o rascunho/an\341lise) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 308.39 Td (    directamente ao utilizador sem bloquear na fila de aprova\347\343o.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 293.39 Td (\225  AP.HUMAN_REQUIRED \(100 cargos - R4/R5\): sempre que envolve decis\343o sens\355vel \(ex.:) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 280.39 Td (    impostos finais, pagamentos, parecer de cr\351dito, minutas finais jur\355dicas,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 267.39 Td (    licenciamento, auditoria de fraude\), o pedido fica retido em TRABALHO -> Resultados &) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 254.39 Td (    Aprova\347\365es at\351 um revisor humano aprovar ou rejeitar.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 233.39 Td (8.2 Seguran\347a T\351cnica Garantida) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 219.39 m 549.28 219.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 213.39 Td (\225  Isolamento Multi-Empresa \(Multi-Tenant\): cada empresa v\352 apenas os seus dados, anexos,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 200.39 Td (    log\363tipos, estudos EVEF, valida\347\365es fiscais e tarefas \(tentativas cruzadas devolvem erro) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 187.39 Td (    403\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 172.39 Td (\225  Integridade Criptogr\341fica SHA-256: todos os ficheiros exportados, revis\365es e evid\352ncias) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 159.39 Td (    recebem hash verific\341vel.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 144.39 Td (\225  Fail-Closed em Produ\347\343o: a API bloqueia CORS n\343o autorizado \(CORS_FAIL_CLOSED\),) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 131.39 Td (    desactiva emissores p\372blicos de tokens de teste \(PUBLIC_TOKEN_ISSUER_DISABLED\) e exige) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 118.39 Td (    credenciais reais para conectores de produ\347\343o.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 103.39 Td (\225  Controlo de Acesso \(RBAC\): permiss\365es diferenciadas entre Administrador,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 90.39 Td (    Revisor/Supervisor e Operador.) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 40 m 549.28 40 l S
+0.42 0.47 0.54 rg BT /F1 7.2 Tf 46 28 Td (Manual Completo da Plataforma de Funcion\341rios de IA \(500 Fun\347\365es / 44 Depa) Tj ET
+0.42 0.47 0.54 rg BT /F1 7.0 Tf 46 18 Td (SHA-256: sha256:873ab0f5184cf08...) Tj ET
+0.35 0.40 0.48 rg BT /F2 7.4 Tf 491.28 23 Td (P\341gina 6 de 9) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 10131 >>
+stream
+0.114 0.306 0.847 rg 0 833.89 595.28 8 re f
+0.40 0.45 0.52 rg BT /F2 8.2 Tf 46 813.89 Td (Plataforma de Funcion\341rios de IA) Tj ET
+0.55 0.60 0.67 rg BT /F1 7.6 Tf 306 813.89 Td (Manual Completo - Plataforma de Funcion\341rios de ) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 805.89 m 549.28 805.89 l S
+0.114 0.306 0.847 rg BT /F2 12.5 Tf 46 771.89 Td (Cap\355tulo 9 - Como Iniciar Piloto em Empresas Reais e Prontid\343o dos 500) Tj ET
+0.114 0.306 0.847 rg BT /F2 12.5 Tf 46 754.39 Td (Funcion\341rios) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 738.89 m 549.28 738.89 l S
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 726.89 Td (9.1 Plano Pr\341tico de 14 Dias \(Passo a Passo\)) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 712.89 m 549.28 712.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 706.89 Td (\225  1. Dias 1-2 \(Infraestrutura & Identidade\): alojar API + Web + PostgreSQL em servidor com) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 693.89 Td (    HTTPS, definir .env de produ\347\343o \(sem segredos no Git\) e configurar DOC-02) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 680.89 Td (    \(log\363tipo/papel timbrado\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 665.89 Td (\225  2. Dias 2-3 \(Base de Conhecimento\): carregar em KNO-01 os documentos internos da empresa) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 652.89 Td (    \(SOPs, tabela de pre\347os, minutas aprovadas, legisla\347\343o sectorial\) e activar o Monitor) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 639.89 Td (    P\372blico.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 624.89 Td (\225  3. Dia 4 \(Equipa Piloto Enxuta\): contratar 3 a 5 cargos da Onda 1 \(ex.: Assistente do) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 611.89 Td (    CEO, Reconcilia\347\343o Banc\341ria, IVA/SAF-T, Folha INSS/IRT, Medi\347\365es BOQ ou Planeamento) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 598.89 Td (    Financeiro EVEF\) e nomear 1 supervisor humano respons\341vel por aprovar entregas.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 583.89 Td (\225  4. Dias 5-12 \(Execu\347\343o em Paralelo\): correr tarefas reais do dia a dia em paralelo com o) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 570.89 Td (    processo manual actual, registando tempo poupado, qualidade da 1.\252 entrega e desvios) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 557.89 Td (    encontrados.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 542.89 Td (\225  5. Dias 13-14 \(Decis\343o de Escala\): se a taxa de aprova\347\343o atingir >= 85%, zero erros) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 529.89 Td (    aritm\351ticos nos motores determin\355sticos e zero fugas de isolamento, expandir para mais) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 516.89 Td (    cargos da Onda 1 e Onda 2.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 495.89 Td (9.2 As 3 Ondas de Prontid\343o Real) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 481.89 m 549.28 481.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 475.89 Td (\225  Onda 1 - Pronto para Teste Imediato em Empresas \(Maior Valor\): as 266 fun\347\365es ligadas) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 462.89 Td (    aos 5 motores determin\355sticos e as fun\347\365es documentais/anal\355ticas AP.NONE \(400 cargos) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 449.89 Td (    R2/R3\), apoiadas nativamente por T.DOCS.GENERATOR \(426 cargos\) e Gemini 2.5. Exemplos) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 436.89 Td (    imediatos: Assistente do CEO, Planeamento Financeiro \(EVEF\), Reconcilia\347\343o Banc\341ria, IVA) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 423.89 Td (    & SAF-T \(AO\), IRT & INSS, Medi\347\365es BOQ / CAD / CPU / Gantt, Propostas Comerciais,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 410.89 Td (    Minutas Contratuais \(rascunho\), Monitor Regulat\363rio.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 395.89 Td (\225  Onda 2 - Teste Real com Supervis\343o Humana Obrigat\363ria \(100 cargos HITL R4/R5\): inclui) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 382.89 Td (    fun\347\365es cr\355ticas de Banca/Cr\351dito, Seguros, Jur\355dico final, Fiscalidade de entrega,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 369.89 Td (    Sa\372de administrativa, Avia\347\343o, Petr\363leo & G\341s e Administra\347\343o P\372blica. Podem ser) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 356.89 Td (    testadas j\341 em empresas reais desde que o supervisor humano valide cada sa\355da em) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 343.89 Td (    Resultados & Aprova\347\365es antes de qualquer uso externo.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 328.89 Td (\225  Onda 3 - Automa\347\343o Omnicanal e Integra\347\343o ERP Directa: todos os 500 cargos declaram pelo) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 315.89 Td (    menos um conector externo \(ex.: Email em 348 cargos, Multi-ERP em 108, WhatsApp em 30,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 302.89 Td (    GitHub em 30, Slack em 30, CRM em 28\). Para passarem de "prepara\347\343o assistida" a) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 289.89 Td (    "envio/sincroniza\347\343o autom\341tica", basta configurar as respectivas credenciais no .env e) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 276.89 Td (    autorizar em Integra\347\365es.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 255.89 Td (9.3 Quadro Completo dos 44 Departamentos \(500 Fun\347\365es\)) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 241.89 m 549.28 241.89 l S
+0.114 0.306 0.847 rg 46 219.89 503.28 18 re f
+1 1 1 rg BT /F2 7.8 Tf 50.00 224.89 Td (Departamento) Tj ET
+1 1 1 rg BT /F2 7.8 Tf 150.66 224.89 Td (Cargos) Tj ET
+1 1 1 rg BT /F2 7.8 Tf 251.31 224.89 Td (HITL) Tj ET
+1 1 1 rg BT /F2 7.8 Tf 351.97 224.89 Td (Cad\352ncia) Tj ET
+1 1 1 rg BT /F2 7.8 Tf 452.62 224.89 Td (Motor Determin\355stico ) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 203.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 207.89 Td (Administra\347\343o de Sa\372d) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 207.89 Td (8) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 207.89 Td (8) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 207.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 207.89 Td (Chat + Documentos) Tj ET
+0.96 0.97 0.99 rg 46 188.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 188.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 192.89 Td (Administra\347\343o P\372blica) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 192.89 Td (16) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 192.89 Td (7) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 192.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 192.89 Td (Monitor AGT / INSS / ) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 173.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 177.89 Td (Agricultura e Agroneg) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 177.89 Td (14) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 177.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 177.89 Td (Mensal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 177.89 Td (Viabilidade \(EVEF\)) Tj ET
+0.96 0.97 0.99 rg 46 158.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 158.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 162.89 Td (Atendimento ao Client) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 162.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 162.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 162.89 Td (Cont\355nua / Sob Demand) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 162.89 Td (Chat + Documentos) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 143.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 147.89 Td (Auditoria Interna) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 147.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 147.89 Td (1) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 147.89 Td (Mensal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 147.89 Td (Fiscal AGT & INSS) Tj ET
+0.96 0.97 0.99 rg 46 128.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 128.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 132.89 Td (Avia\347\343o e Aeroportos) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 132.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 132.89 Td (5) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 132.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 132.89 Td (Chat + Documentos) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 113.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 117.89 Td (Banca e Servi\347os Fina) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 117.89 Td (16) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 117.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 117.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 117.89 Td (Viabilidade \(EVEF\)) Tj ET
+0.96 0.97 0.99 rg 46 98.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 98.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 102.89 Td (Com\351rcio Internaciona) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 102.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 102.89 Td (2) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 102.89 Td (Cont\355nua / Sob Demand) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 102.89 Td (Est\372dio & Pr\351-visuali) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 83.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 87.89 Td (Compras e Aprovisiona) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 87.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 87.89 Td (3) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 87.89 Td (Semanal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 87.89 Td (Est\372dio & Pr\351-visuali) Tj ET
+0.96 0.97 0.99 rg 46 68.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 68.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 72.89 Td (Constru\347\343o Civil e En) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 72.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 72.89 Td (1) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 72.89 Td (Semanal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 72.89 Td (Engenharia, BOQ & CAD) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 40 m 549.28 40 l S
+0.42 0.47 0.54 rg BT /F1 7.2 Tf 46 28 Td (Manual Completo da Plataforma de Funcion\341rios de IA \(500 Fun\347\365es / 44 Depa) Tj ET
+0.42 0.47 0.54 rg BT /F1 7.0 Tf 46 18 Td (SHA-256: sha256:873ab0f5184cf08...) Tj ET
+0.35 0.40 0.48 rg BT /F2 7.4 Tf 491.28 23 Td (P\341gina 7 de 9) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 16648 >>
+stream
+0.114 0.306 0.847 rg 0 833.89 595.28 8 re f
+0.40 0.45 0.52 rg BT /F2 8.2 Tf 46 813.89 Td (Plataforma de Funcion\341rios de IA) Tj ET
+0.55 0.60 0.67 rg BT /F1 7.6 Tf 306 813.89 Td (Manual Completo - Plataforma de Funcion\341rios de ) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 805.89 m 549.28 805.89 l S
+0.82 0.86 0.92 RG 0.4 w 46 763.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 767.89 Td (Contabilidade \(PGC\)) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 767.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 767.89 Td (7) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 767.89 Td (Mensal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 767.89 Td (Fiscal AGT & INSS) Tj ET
+0.96 0.97 0.99 rg 46 748.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 748.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 752.89 Td (Dados e Opera\347\365es de ) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 752.89 Td (6) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 752.89 Td (1) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 752.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 752.89 Td (Chat + Documentos) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 733.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 737.89 Td (Documentos e Redac\347\343o) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 737.89 Td (26) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 737.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 737.89 Td (Cont\355nua / Sob Demand) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 737.89 Td (Est\372dio & Pr\351-visuali) Tj ET
+0.96 0.97 0.99 rg 46 718.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 718.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 722.89 Td (Educa\347\343o e Forma\347\343o) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 722.89 Td (8) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 722.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 722.89 Td (Semanal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 722.89 Td (Chat + Documentos) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 703.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 707.89 Td (Energia e Servi\347os P\372) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 707.89 Td (14) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 707.89 Td (4) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 707.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 707.89 Td (Chat + Documentos) Tj ET
+0.96 0.97 0.99 rg 46 688.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 688.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 692.89 Td (ESG e Sustentabilidad) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 692.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 692.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 692.89 Td (Mensal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 692.89 Td (Chat + Documentos) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 673.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 677.89 Td (Estrat\351gia) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 677.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 677.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 677.89 Td (Semanal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 677.89 Td (Est\372dio & Pr\351-visuali) Tj ET
+0.96 0.97 0.99 rg 46 658.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 658.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 662.89 Td (Farmac\352utica \(Adminis) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 662.89 Td (8) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 662.89 Td (1) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 662.89 Td (Semanal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 662.89 Td (Chat + Documentos) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 643.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 647.89 Td (Finan\347as e Tesouraria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 647.89 Td (16) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 647.89 Td (4) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 647.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 647.89 Td (Viabilidade \(EVEF\)) Tj ET
+0.96 0.97 0.99 rg 46 628.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 628.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 632.89 Td (Fiscalidade e Conform) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 632.89 Td (12) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 632.89 Td (3) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 632.89 Td (Mensal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 632.89 Td (Fiscal AGT & INSS) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 613.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 617.89 Td (Franchising e Multi-U) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 617.89 Td (6) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 617.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 617.89 Td (Semanal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 617.89 Td (Chat + Documentos) Tj ET
+0.96 0.97 0.99 rg 46 598.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 598.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 602.89 Td (Gest\343o da For\347a Digit) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 602.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 602.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 602.89 Td (Semanal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 602.89 Td (Chat + Documentos) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 583.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 587.89 Td (Gest\343o de Instala\347\365es) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 587.89 Td (12) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 587.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 587.89 Td (Semanal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 587.89 Td (Engenharia, BOQ & CAD) Tj ET
+0.96 0.97 0.99 rg 46 568.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 568.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 572.89 Td (Gest\343o de Projectos \() Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 572.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 572.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 572.89 Td (Semanal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 572.89 Td (Engenharia, BOQ & CAD) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 553.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 557.89 Td (Hotelaria e Turismo) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 557.89 Td (8) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 557.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 557.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 557.89 Td (Chat + Documentos) Tj ET
+0.96 0.97 0.99 rg 46 538.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 538.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 542.89 Td (Imobili\341rio) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 542.89 Td (8) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 542.89 Td (1) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 542.89 Td (Mensal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 542.89 Td (Viabilidade \(EVEF\)) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 523.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 527.89 Td (Ind\372stria e Produ\347\343o) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 527.89 Td (16) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 527.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 527.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 527.89 Td (Chat + Documentos) Tj ET
+0.96 0.97 0.99 rg 46 508.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 508.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 512.89 Td (Invent\341rio e Armaz\351m) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 512.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 512.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 512.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 512.89 Td (Chat + Documentos) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 493.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 497.89 Td (Jur\355dico e Contratos) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 497.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 497.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 497.89 Td (Cont\355nua / Sob Demand) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 497.89 Td (Est\372dio & Pr\351-visuali) Tj ET
+0.96 0.97 0.99 rg 46 478.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 478.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 482.89 Td (Log\355stica e Transport) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 482.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 482.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 482.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 482.89 Td (Chat + Documentos) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 463.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 467.89 Td (Marketing e Marca) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 467.89 Td (14) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 467.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 467.89 Td (Semanal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 467.89 Td (Est\372dio & Pr\351-visuali) Tj ET
+0.96 0.97 0.99 rg 46 448.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 448.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 452.89 Td (M\351dia e Conte\372dos) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 452.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 452.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 452.89 Td (Semanal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 452.89 Td (Chat + Documentos) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 433.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 437.89 Td (Minera\347\343o) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 437.89 Td (12) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 437.89 Td (2) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 437.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 437.89 Td (Engenharia, BOQ & CAD) Tj ET
+0.96 0.97 0.99 rg 46 418.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 418.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 422.89 Td (Opera\347\365es e SLA) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 422.89 Td (10) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 422.89 Td (1) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 422.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 422.89 Td (Chat + Documentos) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 403.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 407.89 Td (Pesquisa e Intelig\352nc) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 407.89 Td (12) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 407.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 407.89 Td (Semanal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 407.89 Td (Monitor AGT / INSS / ) Tj ET
+0.96 0.97 0.99 rg 46 388.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 388.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 392.89 Td (Petr\363leo e G\341s) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 392.89 Td (12) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 392.89 Td (3) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 392.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 392.89 Td (Chat + Documentos) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 373.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 377.89 Td (Produto Digital) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 377.89 Td (8) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 377.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 377.89 Td (Semanal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 377.89 Td (Chat + Documentos) Tj ET
+0.96 0.97 0.99 rg 46 358.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 358.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 362.89 Td (Recursos Humanos) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 362.89 Td (14) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 362.89 Td (2) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 362.89 Td (Semanal) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 362.89 Td (Fiscal AGT & INSS) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 343.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 347.89 Td (Retalho e Lojas) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 347.89 Td (8) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 347.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 347.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 347.89 Td (Chat + Documentos) Tj ET
+0.96 0.97 0.99 rg 46 328.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 328.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 332.89 Td (Seguran\347a F\355sica) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 332.89 Td (12) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 332.89 Td (9) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 332.89 Td (Cont\355nua / Sob Demand) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 332.89 Td (Chat + Documentos) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 313.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 317.89 Td (Seguros) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 317.89 Td (14) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 317.89 Td (7) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 317.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 317.89 Td (Chat + Documentos) Tj ET
+0.96 0.97 0.99 rg 46 298.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 298.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 302.89 Td (Tecnologia e TI) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 302.89 Td (12) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 302.89 Td (4) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 302.89 Td (Cont\355nua / Sob Demand) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 302.89 Td (Chat + Documentos) Tj ET
+0.82 0.86 0.92 RG 0.4 w 46 283.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 287.89 Td (Telecomunica\347\365es) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 287.89 Td (14) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 287.89 Td (4) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 287.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 287.89 Td (Chat + Documentos) Tj ET
+0.96 0.97 0.99 rg 46 268.89 503.28 15 re f
+0.82 0.86 0.92 RG 0.4 w 46 268.89 503.28 15 re S
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 50.00 272.89 Td (Vendas e Comercial) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 150.66 272.89 Td (14) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 251.31 272.89 Td (0) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 351.97 272.89 Td (Di\341ria) Tj ET
+0.14 0.17 0.24 rg BT /F1 7.6 Tf 452.62 272.89 Td (Est\372dio & Pr\351-visuali) Tj ET
+0.97 0.98 0.99 rg 46.00 77.89 503.28 182.00 re f
+0.80 0.84 0.90 RG 0.6 w 46.00 77.89 503.28 182.00 re S
+0.114 0.306 0.847 rg BT /F2 9 Tf 56.00 243.89 Td (Gr\341fico: Manual Completo - Plataforma de Funcion\341rios de IA \(Cargos\)) Tj ET
+0.88 0.91 0.95 RG 0.4 w 254.07 85.89 m 254.07 235.89 l S
+0.88 0.91 0.95 RG 0.4 w 327.14 85.89 m 327.14 235.89 l S
+0.88 0.91 0.95 RG 0.4 w 400.21 85.89 m 400.21 235.89 l S
+0.88 0.91 0.95 RG 0.4 w 473.28 85.89 m 473.28 235.89 l S
+0.18 0.22 0.30 rg BT /F1 7.2 Tf 54.00 223.89 Td (Administra\347\343o de Sa\372de) Tj ET
+0.114 0.306 0.847 rg 181.00 221.89 146.14 10 re f
+0.20 0.25 0.34 rg BT /F2 7.0 Tf 479.28 223.89 Td (8) Tj ET
+0.18 0.22 0.30 rg BT /F1 7.2 Tf 54.00 205.89 Td (Administra\347\343o P\372blica) Tj ET
+0.114 0.306 0.847 rg 181.00 203.89 292.28 10 re f
+0.20 0.25 0.34 rg BT /F2 7.0 Tf 479.28 205.89 Td (16) Tj ET
+0.18 0.22 0.30 rg BT /F1 7.2 Tf 54.00 187.89 Td (Agricultura e Agroneg\363) Tj ET
+0.114 0.306 0.847 rg 181.00 185.89 255.74 10 re f
+0.20 0.25 0.34 rg BT /F2 7.0 Tf 479.28 187.89 Td (14) Tj ET
+0.18 0.22 0.30 rg BT /F1 7.2 Tf 54.00 169.89 Td (Atendimento ao Cliente) Tj ET
+0.114 0.306 0.847 rg 181.00 167.89 182.67 10 re f
+0.20 0.25 0.34 rg BT /F2 7.0 Tf 479.28 169.89 Td (10) Tj ET
+0.18 0.22 0.30 rg BT /F1 7.2 Tf 54.00 151.89 Td (Auditoria Interna) Tj ET
+0.114 0.306 0.847 rg 181.00 149.89 182.67 10 re f
+0.20 0.25 0.34 rg BT /F2 7.0 Tf 479.28 151.89 Td (10) Tj ET
+0.18 0.22 0.30 rg BT /F1 7.2 Tf 54.00 133.89 Td (Avia\347\343o e Aeroportos) Tj ET
+0.114 0.306 0.847 rg 181.00 131.89 182.67 10 re f
+0.20 0.25 0.34 rg BT /F2 7.0 Tf 479.28 133.89 Td (10) Tj ET
+0.18 0.22 0.30 rg BT /F1 7.2 Tf 54.00 115.89 Td (Banca e Servi\347os Finan) Tj ET
+0.114 0.306 0.847 rg 181.00 113.89 292.28 10 re f
+0.20 0.25 0.34 rg BT /F2 7.0 Tf 479.28 115.89 Td (16) Tj ET
+0.18 0.22 0.30 rg BT /F1 7.2 Tf 54.00 97.89 Td (Com\351rcio Internacional) Tj ET
+0.114 0.306 0.847 rg 181.00 95.89 182.67 10 re f
+0.20 0.25 0.34 rg BT /F2 7.0 Tf 479.28 97.89 Td (10) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 40 m 549.28 40 l S
+0.42 0.47 0.54 rg BT /F1 7.2 Tf 46 28 Td (Manual Completo da Plataforma de Funcion\341rios de IA \(500 Fun\347\365es / 44 Depa) Tj ET
+0.42 0.47 0.54 rg BT /F1 7.0 Tf 46 18 Td (SHA-256: sha256:873ab0f5184cf08...) Tj ET
+0.35 0.40 0.48 rg BT /F2 7.4 Tf 491.28 23 Td (P\341gina 8 de 9) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 5139 >>
+stream
+0.114 0.306 0.847 rg 0 833.89 595.28 8 re f
+0.40 0.45 0.52 rg BT /F2 8.2 Tf 46 813.89 Td (Plataforma de Funcion\341rios de IA) Tj ET
+0.55 0.60 0.67 rg BT /F1 7.6 Tf 306 813.89 Td (Manual Completo - Plataforma de Funcion\341rios de ) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 805.89 m 549.28 805.89 l S
+0.114 0.306 0.847 rg BT /F2 12.5 Tf 46 771.89 Td (Cap\355tulo 10 - Resolu\347\343o de Problemas \(FAQ\) e Checklist de Produ\347\343o) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 756.39 m 549.28 756.39 l S
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 744.39 Td (10.1 Perguntas Frequentes) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 730.39 m 549.28 730.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 724.39 Td (\225  Porque \351 que uma ferramenta aparece como "N\303O CONFIGURADO" em WF-03? Significa que a) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 711.39 Td (    credencial externa \(ex.: Email SMTP, WhatsApp ou ERP\) ainda n\343o foi inserida no .env do) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 698.39 Td (    servidor. O funcion\341rio continua a poder gerar o documento completo em PDF/Word/Excel) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 685.39 Td (    para revis\343o e envio humano.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 670.39 Td (\225  Porque \351 que uma tarefa ficou parada em "Aguarda Aprova\347\343o"? O cargo \351 de risco R4/R5) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 657.39 Td (    \(AP.HUMAN_REQUIRED\). Abra TRABALHO -> Resultados & Aprova\347\365es, leia a proposta ou) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 644.39 Td (    pr\351-visualize o A4 e clique em Aprovar ou Rejeitar.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 629.39 Td (\225  Os c\341lculos financeiros ou fiscais podem ter erros de IA? Nos motores determin\355sticos) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 616.39 Td (    \(EVEF, Fiscal AGT & INSS, BOQ/CPU/Gantt\), os c\341lculos s\343o executados por c\363digo) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 603.39 Td (    matem\341tico no servidor \(zero c\341lculo por texto da IA\). Mesmo assim, a valida\347\343o final) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 590.39 Td (    antes da submiss\343o oficial cabe sempre ao respons\341vel t\351cnico da empresa.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 575.39 Td (\225  Posso usar o aplicativo para v\341rias empresas ou clientes diferentes? Sim. Cada empresa) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 562.39 Td (    tem o seu pr\363prio tenant_id, papel timbrado, log\363tipo, biblioteca KNO-01 e hist\363rico) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 549.39 Td (    isolado.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 534.39 Td (\225  A plataforma entra sozinha nos portais da AGT ou INSS? N\343o. Apenas monitoriza p\341ginas) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 521.39 Td (    p\372blicas permitidas e prepara ficheiros/dossiers validados. Qualquer autentica\347\343o) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 508.39 Td (    privada, CAPTCHA ou submiss\343o oficial \351 sempre humana.) Tj ET
+0.114 0.306 0.847 rg BT /F2 11 Tf 46 487.39 Td (10.2 Checklist Final Antes de Entrar em Produ\347\343o) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 473.39 m 549.28 473.39 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 467.39 Td (\225  [ ] Servidor cloud com HTTPS activo e acesso restrito por CORS \(CORS_ALLOWED_ORIGINS\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 452.39 Td (\225  [ ] PostgreSQL de produ\347\343o configurado com backups di\341rios autom\341ticos.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 437.39 Td (\225  [ ] JWT_SECRET forte \372nico e GEMINI_API_KEY exclusiva definidos apenas no .env do) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 424.39 Td (    servidor.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 409.39 Td (\225  [ ] Papel timbrado, NIF, morada e log\363tipo carregados em DOC-02.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 394.39 Td (\225  [ ] Documentos normativos e SOPs carregados em KNO-01 \(com data de vig\352ncia\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 379.39 Td (\225  [ ] Supervisor humano nomeado para a fila Resultados & Aprova\347\365es \(100 cargos HITL\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 364.39 Td (\225  [ ] Credenciais opcionais activadas conforme a necessidade \(SMTP, WhatsApp Cloud,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 351.39 Td (    Twilio, ERP em leitura primeiro\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 336.39 Td (\225  [ ] GitHub Actions verde no commit de produ\347\343o \(verificado no PR #2: npm audit) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 323.39 Td (    --omit=dev com 0 vulnerabilidades\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 308.39 Td (Documento gerado automaticamente pela pr\363pria Plataforma de Funcion\341rios de IA a partir dos) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 46 295.39 Td (dados can\363nicos reais \(500 fun\347\365es, 44 departamentos, 23 tabelas PostgreSQL\).) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 40 m 549.28 40 l S
+0.42 0.47 0.54 rg BT /F1 7.2 Tf 46 28 Td (Manual Completo da Plataforma de Funcion\341rios de IA \(500 Fun\347\365es / 44 Depa) Tj ET
+0.42 0.47 0.54 rg BT /F1 7.0 Tf 46 18 Td (SHA-256: sha256:873ab0f5184cf08...) Tj ET
+0.35 0.40 0.48 rg BT /F2 7.4 Tf 491.28 23 Td (P\341gina 9 de 9) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 21 0 R >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000176 00000 n 
+0000000273 00000 n 
+0000000375 00000 n 
+0000007611 00000 n 
+0000007753 00000 n 
+0000017328 00000 n 
+0000017470 00000 n 
+0000023984 00000 n 
+0000024127 00000 n 
+0000030836 00000 n 
+0000030980 00000 n 
+0000037934 00000 n 
+0000038078 00000 n 
+0000044811 00000 n 
+0000044955 00000 n 
+0000055140 00000 n 
+0000055284 00000 n 
+0000071986 00000 n 
+0000072130 00000 n 
+0000077322 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R >>
+startxref
+77466
+%%EOF

@@ -6,7 +6,6 @@ import { execFileSync } from 'node:child_process';
 import { PDFDocument } from 'pdf-lib';
 import JSZip from 'jszip';
 import * as mammoth from 'mammoth';
-import ExcelJS from 'exceljs';
 import { OperationalPilotMode, PilotDocumentValidationReceipt, PilotDocumentValidationType } from '@ai-employee/shared';
 
 // Standard CRC32 table
@@ -307,34 +306,64 @@ export class PhysicalDocumentValidator {
 
   public static async validateIndependentXlsx(buf: Buffer): Promise<{ isValid: boolean; cellCount?: number; rowCount?: number; error?: string }> {
     try {
-      // 1. Leitor independente real de folhas de cálculo XLSX (ExcelJS)
-      const workbook = new ExcelJS.Workbook();
-      await workbook.xlsx.load(buf as any);
+      // 1. Leitor independente OpenXML de folhas de cálculo XLSX (JSZip)
+      const zip = await JSZip.loadAsync(buf);
+      const fileNames = Object.keys(zip.files);
 
-      if (workbook.worksheets.length === 0) {
+      if (!fileNames.includes('[Content_Types].xml') || !fileNames.includes('xl/workbook.xml')) {
+        return { isValid: false, error: 'Documento XLSX independente rejeitado: [Content_Types].xml ou xl/workbook.xml ausente.' };
+      }
+
+      const wbXml = await zip.files['xl/workbook.xml'].async('string');
+      if (!wbXml.includes('<sheets') || !wbXml.includes('<sheet')) {
+        return { isValid: false, error: 'Documento XLSX independente rejeitado: 0 folhas de cálculo declaradas no workbook.' };
+      }
+
+      if (zip.files['xl/sharedStrings.xml']) {
+        const sharedXml = await zip.files['xl/sharedStrings.xml'].async('string');
+        const siBlocks = sharedXml.match(/<si\b[^>]*>[\s\S]*?<\/si>/g) || [];
+        for (const si of siBlocks) {
+          const tMatches = si.match(/<t\b[^>]*>([\s\S]*?)<\/t>/g) || [];
+          for (const tTag of tMatches) {
+            const inner = tTag.replace(/^<t\b[^>]*>|<\/t>$/g, '');
+            this.checkPlaceholders(inner);
+          }
+        }
+      }
+
+      const sheetFiles = fileNames
+        .filter((f) => /^xl\/worksheets\/sheet\d+\.xml$/i.test(f) && !zip.files[f].dir)
+        .sort();
+
+      if (sheetFiles.length === 0) {
         return { isValid: false, error: 'Documento XLSX independente rejeitado: 0 folhas de cálculo encontradas.' };
       }
 
       let totalCells = 0;
       let totalRows = 0;
-      for (const sheet of workbook.worksheets) {
-        totalRows += sheet.rowCount;
-        sheet.eachRow((row) => {
-          row.eachCell((cell) => {
-            totalCells++;
-            const textVal = cell.text || String(cell.value ?? '');
-            this.checkPlaceholders(textVal);
-          });
-        });
+      for (const sf of sheetFiles) {
+        const sheetXml = await zip.files[sf].async('string');
+        const rowMatches = sheetXml.match(/<row\b[^>]*>/g) || [];
+        totalRows += rowMatches.length;
+
+        const cellMatches = sheetXml.match(/<c\b[^>]*>[\s\S]*?<\/c>/g) || [];
+        totalCells += cellMatches.length;
+        for (const cXml of cellMatches) {
+          const valMatches = cXml.match(/<(?:v|t)\b[^>]*>([\s\S]*?)<\/(?:v|t)>/g) || [];
+          for (const vm of valMatches) {
+            const inner = vm.replace(/^<(?:v|t)\b[^>]*>|<\/(?:v|t)>$/g, '');
+            this.checkPlaceholders(inner);
+          }
+        }
       }
 
       if (totalCells === 0) {
-        return { isValid: false, error: 'Documento XLSX independente rejeitado: nenhuma célula preenchida encontrada pelo ExcelJS.' };
+        return { isValid: false, error: 'Documento XLSX independente rejeitado: nenhuma célula preenchida encontrada pelo parser JSZip OOXML.' };
       }
 
       return { isValid: true, cellCount: totalCells, rowCount: totalRows };
     } catch (err: any) {
-      return { isValid: false, error: `Falha no leitor independente exceljs para XLSX: ${err.message}` };
+      return { isValid: false, error: `Falha no leitor independente jszip-ooxml para XLSX: ${err.message}` };
     }
   }
 
@@ -572,12 +601,12 @@ export class PhysicalDocumentValidator {
           error = docxRes.error || 'Falha no leitor independente mammoth.';
         }
       } else if (format === 'XLSX') {
-        parserName = 'exceljs';
-        parserVersion = '4.4.0';
+        parserName = 'jszip-ooxml';
+        parserVersion = '3.10.1';
         const xlsxRes = await this.validateIndependentXlsx(buf);
         if (!xlsxRes.isValid) {
           result = 'FAIL';
-          error = xlsxRes.error || 'Falha no leitor independente exceljs.';
+          error = xlsxRes.error || 'Falha no leitor independente jszip-ooxml.';
         } else {
           pageOrCellCount = xlsxRes.cellCount;
         }
@@ -697,24 +726,36 @@ export class PhysicalDocumentValidator {
           error = parsed.error || 'Falha no leitor independente mammoth.';
         }
       } else if (format === 'XLSX') {
-        parserName = 'exceljs';
-        parserVersion = '4.4.0';
+        parserName = 'jszip-ooxml';
+        parserVersion = '3.10.1';
         const runnerScript = `
-          const ExcelJS = require('exceljs');
+          const JSZip = require('jszip');
           const chunks = [];
           process.stdin.on('data', c => chunks.push(c));
           process.stdin.on('end', async () => {
             try {
-              const wb = new ExcelJS.Workbook();
-              await wb.xlsx.load(Buffer.concat(chunks));
-              if (wb.worksheets.length === 0) {
+              const zip = await JSZip.loadAsync(Buffer.concat(chunks));
+              const names = Object.keys(zip.files);
+              if (!names.includes('[Content_Types].xml') || !names.includes('xl/workbook.xml')) {
+                process.stdout.write(JSON.stringify({ isValid: false, error: '[Content_Types].xml ou xl/workbook.xml ausente no XLSX.' }));
+                return;
+              }
+              const wbXml = await zip.files['xl/workbook.xml'].async('string');
+              if (!wbXml.includes('<sheets') || !wbXml.includes('<sheet')) {
+                process.stdout.write(JSON.stringify({ isValid: false, error: '0 folhas declaradas no workbook XLSX.' }));
+                return;
+              }
+              const sheetFiles = names.filter(f => /^xl\\/worksheets\\/sheet\\d+\\.xml$/i.test(f) && !zip.files[f].dir);
+              if (sheetFiles.length === 0) {
                 process.stdout.write(JSON.stringify({ isValid: false, error: '0 folhas encontradas no XLSX.' }));
                 return;
               }
               let totalCells = 0;
-              wb.worksheets.forEach(ws => {
-                ws.eachRow(r => r.eachCell(() => totalCells++));
-              });
+              for (const sf of sheetFiles) {
+                const xml = await zip.files[sf].async('string');
+                const cells = xml.match(/<c\\b[^>]*>[\\s\\S]*?<\\/c>/g) || [];
+                totalCells += cells.length;
+              }
               if (totalCells === 0) {
                 process.stdout.write(JSON.stringify({ isValid: false, error: 'XLSX sem células de dados.' }));
               } else {
@@ -729,7 +770,7 @@ export class PhysicalDocumentValidator {
         const parsed = JSON.parse(res);
         if (!parsed.isValid) {
           result = 'FAIL';
-          error = parsed.error || 'Falha no leitor independente exceljs.';
+          error = parsed.error || 'Falha no leitor independente jszip-ooxml.';
         } else {
           pageOrCellCount = parsed.cellCount;
         }
