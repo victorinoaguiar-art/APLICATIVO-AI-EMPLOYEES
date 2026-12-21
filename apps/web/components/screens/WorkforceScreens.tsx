@@ -366,7 +366,7 @@ export const WorkforceCommandCenterScreen: React.FC = () => {
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
                   <div style={{ padding: '16px', borderRadius: '12px', background: isDark ? 'rgba(30, 41, 59, 0.6)' : '#ffffff', border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #e2e8f0' }}>
-                    <div style={{ fontWeight: 800, fontSize: '0.85rem', marginBottom: '10px' }}>Top 5 Employees com Maior Consumo de Tokens</div>
+                    <div style={{ fontWeight: 800, fontSize: '0.85rem', marginBottom: '10px' }}>Top 5 Funcionários com Maior Consumo de Tokens</div>
                     {activeEmployees.slice(0, 4).map((e, idx) => (
                       <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 0', borderBottom: isDark ? '1px solid rgba(255,255,255,0.05)' : '1px solid #f1f5f9', fontSize: '0.8rem' }}>
                         <span>{e.name}</span>
@@ -1347,7 +1347,7 @@ export const MarketplaceScreen: React.FC = () => {
         onSelectTab={setActiveTab}
         boxes={getBoxesForMarketplace()}
         promptsBase={['MPR-026', 'MPR-027', 'MPR-031']}
-        inventoryButtons={['01 Ver Employee', '02 Comparar', '03 Adicionar à Equipa', '04 Contratar', '05 Iniciar Piloto']}
+        inventoryButtons={['01 Ver Funcionário', '02 Comparar', '03 Adicionar à Equipa', '04 Contratar', '05 Iniciar Piloto']}
         inventoryKpis={['01 500 funções', '02 Áreas', '03 Planos', '04 Pilotos disponíveis']}
         inventoryTabs={['01 Todos', '02 Por Área', '03 Mais usados', '04 Recomendados', '05 Equipas']}
       />

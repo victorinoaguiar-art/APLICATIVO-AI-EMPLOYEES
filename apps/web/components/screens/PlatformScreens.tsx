@@ -381,7 +381,7 @@ function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem', textAlign: 'left' }}>
               <thead>
                 <tr style={{ borderBottom: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1', color: isDark ? '#94a3b8' : '#64748b' }}>
-                  <th style={{ padding: '10px' }}>AI EMPLOYEE / PERFIL</th>
+                  <th style={{ padding: '10px' }}>FUNCIONÁRIO DE IA / PERFIL</th>
                   <th style={{ padding: '10px' }}>NÍVEL DE AUTONOMIA</th>
                   <th style={{ padding: '10px' }}>ÂMBITO AUTÓNOMO</th>
                   <th style={{ padding: '10px' }}>CONTROLO HUMANO</th>
@@ -624,7 +624,7 @@ export const AuditEvidenceReceiptsScreen: React.FC = () => {
       promptsBase={['MPR-013', 'MPR-019', 'MPR-021', 'MPR-032']}
       inventoryButtons={['01 Pesquisar Evidência', '02 Exportar Receipt', '03 Ver Linhagem', '04 Ver Hash', '05 Criar Audit Pack']}
       inventoryKpis={['01 Execuções', '02 Receipts', '03 Hashes', '04 Incidentes']}
-      inventoryTabs={['01 Events', '02 Lineage', '03 Execution Receipts', '04 Knowledge Receipts', '05 Approvals', '06 Delivery']}
+      inventoryTabs={['01 Eventos', '02 Linhagem', '03 Recibos de Execução', '04 Recibos de Conhecimento', '05 Aprovações', '06 Entregas']}
     />
   );
 };
@@ -682,7 +682,7 @@ function getBoxesForAuditEvidence(activeTab: string, isDark: boolean, _nav?: Ret
                 <tr style={{ borderBottom: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1', color: isDark ? '#94a3b8' : '#64748b' }}>
                   <th style={{ padding: '10px' }}>RECEIPT ID</th>
                   <th style={{ padding: '10px' }}>TASK ID</th>
-                  <th style={{ padding: '10px' }}>AI EMPLOYEE</th>
+                  <th style={{ padding: '10px' }}>FUNCIONÁRIO DE IA</th>
                   <th style={{ padding: '10px' }}>DURAÇÃO</th>
                   <th style={{ padding: '10px' }}>TOKENS</th>
                   <th style={{ padding: '10px' }}>HASH SHA-256</th>
@@ -842,7 +842,7 @@ export const SettingsSchedulerScreen: React.FC = () => {
       promptsBase={['MPR-033', 'MPR-008', 'MPR-010']}
       inventoryButtons={['01 Guardar', '02 Testar Notificação', '03 Nova Recorrência', '04 Desactivar', '05 Restaurar Defaults']}
       inventoryKpis={['01 Automações', '02 Notificações activas', '03 Schedules', '04 Falhas']}
-      inventoryTabs={['01 Geral', '02 Notificações', '03 Scheduler', '04 Briefings', '05 SLA', '06 Delivery']}
+      inventoryTabs={['01 Geral', '02 Notificações', '03 Agendador', '04 Briefings', '05 SLA', '06 Entregas']}
     />
   );
 };

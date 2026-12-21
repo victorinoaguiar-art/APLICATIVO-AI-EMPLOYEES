@@ -477,7 +477,7 @@ function getBoxesForWorkCenter(
                 <tr style={{ borderBottom: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1', color: isDark ? '#94a3b8' : '#64748b' }}>
                   <th style={{ padding: '10px' }}>ID</th>
                   <th style={{ padding: '10px' }}>ROUTINE NAME</th>
-                  <th style={{ padding: '10px' }}>AI EMPLOYEE RESPONSÁVEL</th>
+                  <th style={{ padding: '10px' }}>FUNCIONÁRIO DE IA RESPONSÁVEL</th>
                   <th style={{ padding: '10px' }}>PRÓXIMA EXECUÇÃO</th>
                   <th style={{ padding: '10px' }}>PERIODICIDADE</th>
                   <th style={{ padding: '10px' }}>CANAL / DESTINO</th>
@@ -522,7 +522,7 @@ function getBoxesForWorkCenter(
                   <th style={{ padding: '10px' }}>ID</th>
                   <th style={{ padding: '10px' }}>AUTOMAÇÃO RECORRENTE</th>
                   <th style={{ padding: '10px' }}>FREQUÊNCIA CRON</th>
-                  <th style={{ padding: '10px' }}>AI EMPLOYEE</th>
+                  <th style={{ padding: '10px' }}>FUNCIONÁRIO DE IA</th>
                   <th style={{ padding: '10px' }}>SLA ESTIMADO</th>
                   <th style={{ padding: '10px' }}>ESTADO</th>
                 </tr>
@@ -764,7 +764,7 @@ function getBoxesForWorkCenter(
                 <tr style={{ borderBottom: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1', color: isDark ? '#94a3b8' : '#64748b' }}>
                   <th style={{ padding: '10px' }}>ID</th>
                   <th style={{ padding: '10px' }}>TAREFA</th>
-                  <th style={{ padding: '10px' }}>AI EMPLOYEE</th>
+                  <th style={{ padding: '10px' }}>FUNCIONÁRIO DE IA</th>
                   <th style={{ padding: '10px' }}>TEMPO EXECUÇÃO</th>
                   <th style={{ padding: '10px' }}>DATA / HORA</th>
                   <th style={{ padding: '10px' }}>RECIBO SHA-256</th>
@@ -941,7 +941,7 @@ function getBoxesForWorkCenter(
                 <tr style={{ borderBottom: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1', color: isDark ? '#94a3b8' : '#64748b' }}>
                   <th style={{ padding: '8px' }}>ID</th>
                   <th style={{ padding: '8px' }}>TAREFA</th>
-                  <th style={{ padding: '8px' }}>AI EMPLOYEE ATRIBUÍDO</th>
+                  <th style={{ padding: '8px' }}>FUNCIONÁRIO DE IA ATRIBUÍDO</th>
                   <th style={{ padding: '8px' }}>PRIORIDADE</th>
                   <th style={{ padding: '8px' }}>ESTADO</th>
                   <th style={{ padding: '8px' }}>PROGRESSO</th>
@@ -1253,7 +1253,7 @@ function getBoxesForTaskDetail(activeTab: string, isDark: boolean, nav: ReturnTy
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
             <div style={{ padding: '12px', borderRadius: '8px', background: isDark ? 'rgba(30, 41, 59, 0.5)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e2e8f0' }}>
-              <div style={{ fontSize: '0.72rem', color: '#64748b' }}>AI EMPLOYEE RESPONSÁVEL</div>
+              <div style={{ fontSize: '0.72rem', color: '#64748b' }}>FUNCIONÁRIO DE IA RESPONSÁVEL</div>
               <div style={{ fontWeight: 800, fontSize: '0.9rem', marginTop: '2px', color: isDark ? '#60a5fa' : '#1d4ed8' }}>Perito Fiscal & IVA</div>
             </div>
             <div style={{ padding: '12px', borderRadius: '8px', background: isDark ? 'rgba(30, 41, 59, 0.5)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e2e8f0' }}>

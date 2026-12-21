@@ -711,7 +711,7 @@ export const WhatsappOperationsScreen: React.FC = () => {
       promptsBase={['MPR-033', 'MPR-008']}
       inventoryButtons={['01 Enviar Mensagem', '02 Criar Tarefa', '03 Aprovar Comando', '04 Ver Anexos', '05 Responder']}
       inventoryKpis={['01 Mensagens', '02 Comandos', '03 Anexos', '04 Falhas']}
-      inventoryTabs={['01 Inbox', '02 Comandos', '03 Anexos', '04 Tarefas', '05 Aprovações', '06 Delivery']}
+      inventoryTabs={['01 Caixa de Entrada', '02 Comandos', '03 Anexos', '04 Tarefas', '05 Aprovações', '06 Entregas']}
     />
   );
 };

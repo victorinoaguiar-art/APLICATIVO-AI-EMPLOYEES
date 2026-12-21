@@ -514,7 +514,7 @@ export const ExecutiveDashboardScreen: React.FC = () => {
       onSelectTab={setActiveTab}
       boxes={getBoxesForActiveTab()}
       promptsBase={['MPR-001', 'MPR-002', 'MPR-031', 'MPR-033']}
-      inventoryButtons={['01 Novo Pedido', '02 Contratar AI Employee', '03 Adicionar Conhecimento', '04 Ver Aprovações', '05 Gerar Briefing']}
+      inventoryButtons={['01 Novo Pedido', '02 Contratar Funcionário de IA', '03 Adicionar Conhecimento', '04 Ver Aprovações', '05 Gerar Briefing']}
       inventoryKpis={['01 Funcionários activos', '02 Tarefas hoje', '03 Aguardam aprovação', '04 Alertas críticos']}
       inventoryTabs={['01 Resumo', '02 Força de Trabalho', '03 Operações', '04 Custos', '05 Riscos']}
     />
