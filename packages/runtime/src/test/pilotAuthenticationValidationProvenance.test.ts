@@ -505,9 +505,9 @@ test('Pilot Authentication, Validation and Provenance — 22 Mandatory Verificat
   });
 
   // -------------------------------------------------------------
-  // Test 9: Leitor independente de XLSX (exceljs) valida XLSX e rejeita inválido
+  // Test 9: Leitor independente de XLSX (jszip-ooxml) valida XLSX e rejeita inválido
   // -------------------------------------------------------------
-  await t.test('9. Leitor independente de XLSX (exceljs) valida com sucesso pasta gerada com folhas e células reais e rejeita ficheiro sem workbook válido', async () => {
+  await t.test('9. Leitor independente de XLSX (jszip-ooxml) valida com sucesso pasta gerada com folhas e células reais e rejeita ficheiro sem workbook válido', async () => {
     const validXlsx = PhysicalDocumentValidator.buildRealBinaryXlsx('Balancete 2026', [
       ['Conta', 'Descricao', 'Saldo'],
       ['11', 'Caixa Geral', 500000],
@@ -515,7 +515,7 @@ test('Pilot Authentication, Validation and Provenance — 22 Mandatory Verificat
     ]);
     const receipt = await PhysicalDocumentValidator.createIndependentReceipt(validXlsx, 'XLSX', 'T_XLSX', 1);
     assert.strictEqual(receipt.result, 'PASS');
-    assert.strictEqual(receipt.parser_name, 'exceljs');
+    assert.strictEqual(receipt.parser_name, 'jszip-ooxml');
     assert.ok((receipt.page_or_cell_count || 0) > 0);
 
     const corruptXlsx = Buffer.from('PK\x03\x04ficheiro_xlsx_danificado_sem_workbook');
@@ -1089,7 +1089,7 @@ test('Pilot Authentication, Validation and Provenance — 22 Mandatory Verificat
   // -------------------------------------------------------------
   // Test 22: Todos os outputs físicos exportados em task-outputs/ são lidos pelas bibliotecas independentes
   // -------------------------------------------------------------
-  await t.test('22. Todos os outputs físicos exportados em task-outputs/ são lidos com sucesso pelas bibliotecas independentes (mammoth, exceljs, pdf-lib) durante a geração de evidência', () => {
+  await t.test('22. Todos os outputs físicos exportados em task-outputs/ são lidos com sucesso pelas bibliotecas independentes (mammoth, jszip-ooxml, pdf-lib) durante a geração de evidência', () => {
     const { eng } = createTestEngine(undefined, undefined, 'SIMULATION');
 
     const formats: ('PDF' | 'DOCX' | 'XLSX')[] = ['PDF', 'DOCX', 'XLSX'];
