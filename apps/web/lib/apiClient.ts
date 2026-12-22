@@ -722,10 +722,15 @@ export interface ApiApprovalItem {
   createdAt?: string;
 }
 
+const RAW_API_URL =
+  typeof process !== 'undefined' ? (process.env.NEXT_PUBLIC_API_URL || '').trim() : '';
+
 const DEFAULT_API_BASE_URL =
-  typeof process !== 'undefined' && process.env.NEXT_PUBLIC_API_URL
-    ? process.env.NEXT_PUBLIC_API_URL
-    : 'http://localhost:4000';
+  RAW_API_URL === 'SAME_ORIGIN' || RAW_API_URL === '/'
+    ? ''
+    : RAW_API_URL
+      ? RAW_API_URL.replace(/\/+$/, '')
+      : 'http://localhost:4000';
 
 const TOKEN_STORAGE_KEY = 'ai_employee_api_token';
 
