@@ -251,14 +251,28 @@ export class ModelGateway {
         ? { ...body, tools: [{ google_search: {} }] }
         : body;
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey
-        },
-        body: JSON.stringify(requestBody)
-      });
+      const timeoutMs = Math.max(5000, Number(process.env.LLM_FETCH_TIMEOUT_MS || 30000));
+      let res: Response;
+      try {
+        res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          signal: AbortSignal.timeout(timeoutMs),
+          body: JSON.stringify(requestBody)
+        });
+      } catch (err: any) {
+        return {
+          ok: false,
+          status: 504,
+          error: `Gemini model '${model}' timed out or failed (${err?.message || 'network error'})`,
+          retryable: true,
+          rateLimited: false,
+          groundingRejected: withWebSearch
+        };
+      }
 
       if (!res.ok) {
         const errPayload = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
@@ -399,6 +413,7 @@ export class ModelGateway {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${apiKey}`
       },
+      signal: AbortSignal.timeout(Math.max(5000, Number(process.env.LLM_FETCH_TIMEOUT_MS || 30000))),
       body: JSON.stringify(body)
     });
 
@@ -443,6 +458,7 @@ export class ModelGateway {
         'x-api-key': apiKey,
         'anthropic-version': '2023-06-01'
       },
+      signal: AbortSignal.timeout(Math.max(5000, Number(process.env.LLM_FETCH_TIMEOUT_MS || 30000))),
       body: JSON.stringify(body)
     });
 

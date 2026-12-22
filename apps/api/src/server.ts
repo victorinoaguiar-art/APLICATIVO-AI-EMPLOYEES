@@ -10,7 +10,7 @@ import { enforceStartupConfigGate } from './config/envValidator.js';
 import { tokenService } from './auth/tokenService.js';
 import { createRateLimiter } from './middleware/rateLimiter.js';
 import { structuredLoggerMiddleware } from './middleware/structuredLogger.js';
-import { createAuthRouter } from './routes/authRoutes.js';
+import { createAuthRouter, createPublicAuthRouter } from './routes/authRoutes.js';
 import { createCompanyRouter } from './routes/companyRoutes.js';
 import { createEmployeeRouter } from './routes/employeeRoutes.js';
 import { createApprovalRouter } from './routes/approvalRoutes.js';
@@ -22,6 +22,8 @@ import { createTelephonyRouter } from './routes/telephonyRoutes.js';
 import { createEngineeringRouter } from './routes/engineeringRoutes.js';
 import { createRegulatoryRouter } from './routes/regulatoryRoutes.js';
 import { createFeasibilityRouter } from './routes/feasibilityRoutes.js';
+import { createGrowthRouter, createPublicWhatsAppWebhookRouter } from './routes/growthRoutes.js';
+import { startRoutineScheduler } from './services/routineSchedulerService.js';
 import { getDeliveryChannelsStatus } from './services/taskDeliveryService.js';
 import { getMultimodalChannelsStatus } from './services/multimodalIntakeService.js';
 import { getTelephonyStatus } from './services/telephonyService.js';
@@ -102,6 +104,12 @@ const PUBLIC_PATHS = [
   '/api/v1/security/threat-report',
   '/api/v1/auth/sso/config',
   '/api/v1/auth/sso/exchange',
+  '/api/v1/auth/register',
+  '/api/v1/auth/login',
+  '/api/v1/auth/password/reset-request',
+  '/api/v1/auth/password/reset',
+  '/api/v1/auth/accept-invite',
+  '/api/v1/webhooks/whatsapp',
   '/api/v1/billing/webhook',
   '/api/v1/intake/phone/webhook',
   '/api/v1/telephony/inbound',
@@ -130,12 +138,13 @@ app.use('/api/v1/billing/webhook', webhookRateLimiter);
 app.use('/api/v1/intake/phone/webhook', webhookRateLimiter);
 app.use('/api/v1/telephony/inbound', webhookRateLimiter);
 app.use('/api/v1/telephony/gather', webhookRateLimiter);
+app.use('/api/v1/webhooks/whatsapp', webhookRateLimiter);
 app.use('/api/v1', generalRateLimiter);
 
-// Router público de SSO (config + exchange) — montado antes do middleware JWT
+// Routers públicos (SSO, Auth email/senha, Convites, WhatsApp-First Webhook) — montados antes do middleware JWT
+app.use(createPublicAuthRouter());
+app.use(createPublicWhatsAppWebhookRouter());
 const authRouter = createAuthRouter();
-app.get('/api/v1/auth/sso/config', authRouter);
-app.post('/api/v1/auth/sso/exchange', authRouter);
 
 // Endpoint público de emissão arbitrária: ELIMINADO (Rejeita com 403)
 app.post('/api/v1/auth/token', (_req, res) => {
@@ -377,6 +386,7 @@ app.use(createTelephonyRouter());
 app.use(createEngineeringRouter());
 app.use(createRegulatoryRouter());
 app.use(createFeasibilityRouter());
+app.use(createGrowthRouter());
 app.use(createLegacyEnginesRouter());
 
 const PORT = process.env.PORT || 4000;
@@ -386,5 +396,6 @@ export { app };
 if (process.env.NODE_ENV !== 'test' && !process.env.SKIP_SERVER_LISTEN) {
   app.listen(PORT, () => {
     console.log(`AI Employee Platform API Server listening on port ${PORT}`);
+    startRoutineScheduler();
   });
 }

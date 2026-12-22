@@ -558,6 +558,13 @@ export function createEmployeeRouter(): Router {
 
     const branding = await loadTenantBrandingForExport(db, effectiveTenant);
 
+    const ctxMeta = (stored.data.contextMetadata && typeof stored.data.contextMetadata === 'object')
+      ? stored.data.contextMetadata as Record<string, any>
+      : {};
+    const knowledgeList = Array.isArray(ctxMeta.knowledgeSourcesUsed)
+      ? ctxMeta.knowledgeSourcesUsed.map((k: any) => (typeof k === 'string' ? k : String(k?.title || ''))).filter(Boolean)
+      : [];
+
     const exported = exportTaskDocument(
       {
         id: String(stored.data.id || stored.id),
@@ -568,7 +575,17 @@ export function createEmployeeRouter(): Router {
         department: stored.data.department ? String(stored.data.department) : undefined,
         output: String(stored.data.output || ''),
         completedAt: stored.data.completedAt ? String(stored.data.completedAt) : undefined,
-        preferredOutputFormat: stored.data.preferredOutputFormat ? String(stored.data.preferredOutputFormat) : undefined
+        preferredOutputFormat: stored.data.preferredOutputFormat ? String(stored.data.preferredOutputFormat) : undefined,
+        traceability: {
+          executionMode: String(ctxMeta.executionMode || (stored.data.provider === 'GOOGLE_GEMINI' ? 'LIVE_AI_VERIFIED' : 'PLATFORM_EXECUTION')),
+          deterministicEngine: typeof ctxMeta.deterministicEngine === 'string' ? ctxMeta.deterministicEngine : null,
+          modelProvider: stored.data.provider ? String(stored.data.provider) : null,
+          modelName: stored.data.model ? String(stored.data.model) : null,
+          knowledgeSources: knowledgeList,
+          verificationNote: typeof ctxMeta.verificationNote === 'string'
+            ? ctxMeta.verificationNote
+            : 'Documento auditado com integridade SHA-256 e supervisão humana configurável (HITL).'
+        }
       },
       rawFormat,
       branding

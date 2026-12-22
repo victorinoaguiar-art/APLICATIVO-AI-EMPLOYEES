@@ -4,6 +4,9 @@ import { useNavigation } from '../NavigationContext';
 import { useToast, emitToast, requestConfirm, requestPrompt } from '../ui/ToastContext';
 import { apiClient, ApiErpConnector, ApiHealthResponse } from '../../lib/apiClient';
 import { BrandingLetterheadPanel } from '../ui/BrandingLetterheadPanel';
+import { ScheduledRoutinesPanel } from '../ui/ScheduledRoutinesPanel';
+import { TeamAccessPanel } from '../ui/TeamAccessPanel';
+import { WhiteLabelPartnerPanel } from '../ui/WhiteLabelPartnerPanel';
 
 export const IntegrationsConnectorsScreen: React.FC = () => {
   const [activeTab, setActiveTab] = useState('Todos');
@@ -267,7 +270,7 @@ export const SecurityPermissionsScreen: React.FC = () => {
         { label: 'Acções bloqueadas', value: '12', change: 'Bloqueadas por política', statusColor: COLORS.sucesso },
         { label: 'Alertas de segurança', value: '0', change: 'Zero violações', statusColor: COLORS.sucesso }
       ]}
-      tabs={['Permissões', 'Políticas', 'Risco', 'Autonomia', 'Aprovações', 'Isolamento de Organizações', 'Paragem de Emergência']}
+      tabs={['Permissões', 'Equipa & Convites', 'Políticas', 'Risco', 'Autonomia', 'Aprovações', 'Isolamento de Organizações', 'Paragem de Emergência']}
       activeTab={activeTab}
       onSelectTab={setActiveTab}
       boxes={getBoxesForSecurityPermissions(activeTab, isDark, nav)}
@@ -280,6 +283,16 @@ export const SecurityPermissionsScreen: React.FC = () => {
 };
 
 function getBoxesForSecurityPermissions(activeTab: string, isDark: boolean, _nav?: ReturnType<typeof useNavigation>) {
+  if (activeTab === 'Equipa & Convites') {
+    return [
+      {
+        code: 'BOX-SEC-TEAM-01',
+        title: 'Gestão Multi-Utilizador, Convites & Papéis RBAC',
+        tag: 'Persistido no PostgreSQL',
+        content: <TeamAccessPanel isDark={isDark} />
+      }
+    ];
+  }
   if (activeTab === 'Políticas') {
     const policies = [
       { id: 'POL-001', name: 'Dupla Aprovação Financeira', scope: 'Transacções > Kz 500.000', enforcement: 'Obrigatória', status: 'Ativa' },
@@ -835,7 +848,7 @@ export const SettingsSchedulerScreen: React.FC = () => {
         { label: 'Agendamentos', value: '24', change: 'Resumos e tarefas periódicas', statusColor: COLORS.ia },
         { label: 'Falhas', value: '0', change: 'Zero erros de disparo', statusColor: COLORS.sucesso }
       ]}
-      tabs={['Geral', 'Papel Timbrado', 'Notificações', 'Agendador', 'Resumos', 'SLA', 'Entrega', 'Preferências']}
+      tabs={['Geral', 'Papel Timbrado', 'White-Label', 'Notificações', 'Agendador', 'Resumos', 'SLA', 'Entrega', 'Preferências']}
       activeTab={activeTab}
       onSelectTab={setActiveTab}
       boxes={getBoxesForSettingsScheduler(activeTab, isDark, nav)}
@@ -858,52 +871,23 @@ function getBoxesForSettingsScheduler(activeTab: string, isDark: boolean, _nav?:
       }
     ];
   }
-  if (activeTab === 'Agendador') {
-    const schedules = [
-      { id: 'CRON-01', task: 'Fecho Diário de Caixa & Facturação', cron: '0 18 * * 1-5', freq: 'Dias úteis às 18:00', nextRun: 'Hoje 18:00', status: 'Activo' },
-      { id: 'CRON-02', task: 'Reconciliação Bancária Matinal (EMIS/BAI)', cron: '30 7 * * 1-5', freq: 'Dias úteis às 07:30', nextRun: 'Amanhã 07:30', status: 'Activo' },
-      { id: 'CRON-03', task: 'Auditoria de Conformidade Fiscal SAF-T', cron: '0 8 * * 1', freq: 'Segundas-feiras às 08:00', nextRun: 'Segunda 08:00', status: 'Activo' },
-      { id: 'CRON-04', task: 'Backup Criptográfico Imutável de Evidências', cron: '0 23 * * *', freq: 'Diariamente às 23:00', nextRun: 'Hoje 23:00', status: 'Activo' }
+  if (activeTab === 'White-Label') {
+    return [
+      {
+        code: 'BOX-SET-WL-01',
+        title: 'Identidade White-Label para Parceiros (B2B2B)',
+        tag: 'Persistido no PostgreSQL',
+        content: <WhiteLabelPartnerPanel isDark={isDark} />
+      }
     ];
+  }
+  if (activeTab === 'Agendador') {
     return [
       {
         code: 'BOX-SET-SCH-01',
-        title: 'Agendador de Tarefas Periódicas (Cron Engine)',
-        tag: `${schedules.length} Tarefas Agendadas`,
-        content: (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem', textAlign: 'left' }}>
-              <thead>
-                <tr style={{ borderBottom: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1', color: isDark ? '#94a3b8' : '#64748b' }}>
-                  <th style={{ padding: '10px' }}>ID</th>
-                  <th style={{ padding: '10px' }}>TAREFA AUTOMATIZADA</th>
-                  <th style={{ padding: '10px' }}>CRON EXPRESSION</th>
-                  <th style={{ padding: '10px' }}>FREQUÊNCIA</th>
-                  <th style={{ padding: '10px' }}>PRÓXIMA EXECUÇÃO</th>
-                  <th style={{ padding: '10px' }}>ESTADO</th>
-                  <th style={{ padding: '10px' }}>ACÇÃO</th>
-                </tr>
-              </thead>
-              <tbody>
-                {schedules.map((s) => (
-                  <tr key={s.id} style={{ borderBottom: isDark ? '1px solid rgba(255,255,255,0.05)' : '1px solid #f1f5f9' }}>
-                    <td style={{ padding: '10px', fontFamily: 'monospace', fontWeight: 700 }}>{s.id}</td>
-                    <td style={{ padding: '10px', fontWeight: 600 }}>{s.task}</td>
-                    <td style={{ padding: '10px', fontFamily: 'monospace', color: '#38bdf8' }}>{s.cron}</td>
-                    <td style={{ padding: '10px' }}>{s.freq}</td>
-                    <td style={{ padding: '10px', fontSize: '0.78rem', color: '#94a3b8' }}>{s.nextRun}</td>
-                    <td style={{ padding: '10px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(34, 197, 94, 0.15)', color: '#4ade80', fontWeight: 700 }}>● {s.status}</span></td>
-                    <td style={{ padding: '10px' }}>
-                      <button onClick={() => emitToast(`Tarefa ${s.id} executada manualmente com sucesso.`)} style={{ padding: '4px 8px', borderRadius: '4px', background: isDark ? 'rgba(59, 130, 246, 0.2)' : '#dbeafe', border: 'none', color: isDark ? '#60a5fa' : '#1d4ed8', fontSize: '0.72rem', cursor: 'pointer' }}>
-                        Executar Agora
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )
+        title: 'Rotinas Agendadas dos Funcionários de IA (Motor Persistente)',
+        tag: 'PostgreSQL Scheduler',
+        content: <ScheduledRoutinesPanel isDark={isDark} />
       }
     ];
   }

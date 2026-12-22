@@ -1385,5 +1385,198 @@ export const apiClient = {
   getEmployeesCatalogAudit: () =>
     fetchJson<Record<string, unknown>>('/api/v1/employees/audit/catalog'),
   getEmployeePlaybook: (roleKey: string) =>
-    fetchJson<Record<string, unknown>>(`/api/v1/employees/${encodeURIComponent(roleKey)}/playbook`)
+    fetchJson<Record<string, unknown>>(`/api/v1/employees/${encodeURIComponent(roleKey)}/playbook`),
+
+  // ===== Produção Multi-Utilizador, Convites RBAC =====
+  registerAccount: async (payload: { email: string; password: string; fullName: string; companyName: string }) => {
+    const res = await fetchJson<{ token: string; user: ApiUserProfile; company?: { companyId: string; tenantId: string; name: string } }>('/api/v1/auth/register', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+    if (res.token) apiClient.setToken(res.token);
+    return res;
+  },
+  loginWithPassword: async (payload: { email: string; password: string }) => {
+    const res = await fetchJson<{ token: string; user: ApiUserProfile }>('/api/v1/auth/login', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+    if (res.token) apiClient.setToken(res.token);
+    return res;
+  },
+  acceptTeamInvite: async (payload: { inviteCode: string; password: string; fullName: string }) => {
+    const res = await fetchJson<{ token: string; user: ApiUserProfile }>('/api/v1/auth/accept-invite', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+    if (res.token) apiClient.setToken(res.token);
+    return res;
+  },
+  listTeamMembers: () =>
+    fetchJson<{
+      tenantId: string;
+      membersCount: number;
+      invitesCount: number;
+      members: Array<{ user_id: string; email: string; fullName: string; roles: string[]; status: string; lastLoginAt?: string | null }>;
+      invites: Array<{ id: string; email: string; role: string; inviteCode: string; status: string; expiresAt: string; createdAt: string }>;
+    }>('/api/v1/team/members'),
+  createTeamInvite: (payload: { email: string; role: 'ADMIN' | 'APPROVER' | 'OPERATOR' | 'AUDITOR' }) =>
+    fetchJson<{ id: string; email: string; role: string; inviteCode: string; status: string; expiresAt: string }>('/api/v1/team/invites', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  updateTeamMemberRole: (userId: string, payload: { role?: string; status?: 'ACTIVE' | 'SUSPENDED' }) =>
+    fetchJson<{ user_id: string; roles: string[]; status: string }>(`/api/v1/team/members/${encodeURIComponent(userId)}/role`, {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    }),
+
+  // ===== Pacotes Sectoriais, Pack Angola/CPLP & Demo 60s =====
+  listSectorPacks: () =>
+    fetchJson<{
+      count: number;
+      packs: Array<{
+        id: string;
+        name: string;
+        shortName: string;
+        sector: string;
+        description: string;
+        idealFor: string;
+        estimatedMonthlyHoursSaved: number;
+        recommendedTier: string;
+        accentColor: string;
+        badge: string;
+        roleKeys: string[];
+        totalRoles: number;
+        hiredCount: number;
+        fullyActivated: boolean;
+        roles: Array<{ roleKey: string; displayName: string; department: string; riskLevel: string; approvalPolicy: string; hired: boolean }>;
+      }>;
+      angolaKnowledgePack: { totalDocs: number; seededDocs: number; fullySeeded: boolean };
+    }>('/api/v1/packs'),
+  activateSectorPack: (packId: string, payload?: { companyId?: string; seedKnowledge?: boolean }) =>
+    fetchJson<{ packId: string; packName: string; hiredCount: number; alreadyHiredCount: number; knowledgePack?: { createdCount: number } }>(`/api/v1/packs/${encodeURIComponent(packId)}/activate`, {
+      method: 'POST',
+      body: JSON.stringify(payload || {})
+    }),
+  seedAngolaKnowledgePack: () =>
+    fetchJson<{ totalInPack: number; createdCount: number; skippedCount: number }>('/api/v1/packs/knowledge/angola-cplp/seed', {
+      method: 'POST'
+    }),
+  seedDemoShowcase: () =>
+    fetchJson<{ companyId: string; companyName: string; hiredCount: number; knowledgeSeededCount: number; demoTasksCreated: number; primaryDemoTaskId: string; demoTaskIds: string[] }>('/api/v1/demo/seed-showcase', {
+      method: 'POST'
+    }),
+
+  // ===== Rotinas Agendadas =====
+  listRoutines: () =>
+    fetchJson<{
+      count: number;
+      routines: Array<{
+        id: string;
+        title: string;
+        roleKey: string;
+        displayName: string;
+        department: string;
+        instruction: string;
+        cadence: 'DAILY' | 'WEEKDAYS' | 'WEEKLY' | 'MONTHLY';
+        hourUtc: number;
+        minuteUtc: number;
+        dayOfWeek?: number | null;
+        dayOfMonth?: number | null;
+        outputFormat: 'PDF' | 'DOCX' | 'XLSX' | 'TXT';
+        deliveryChannel?: 'IN_APP' | 'EMAIL' | 'WHATSAPP';
+        deliveryRecipient?: string | null;
+        active: boolean;
+        nextRunAt: string;
+        lastRunAt?: string | null;
+        lastTaskId?: string | null;
+        lastStatus?: string | null;
+        runCount: number;
+      }>;
+      runs: Array<{
+        id: string;
+        routineId: string;
+        title: string;
+        roleKey: string;
+        triggerType: string;
+        status: string;
+        taskId?: string | null;
+        approvalId?: string | null;
+        provider?: string | null;
+        executedAt: string;
+      }>;
+    }>('/api/v1/routines'),
+  createRoutine: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/routines', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  updateRoutine: (id: string, payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/routines/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    }),
+  deleteRoutine: (id: string) =>
+    fetchJson<{ deleted: boolean; id: string }>(`/api/v1/routines/${encodeURIComponent(id)}`, {
+      method: 'DELETE'
+    }),
+  runRoutineNow: (id: string) =>
+    fetchJson<{ id: string; status: string; taskId?: string | null; approvalId?: string | null; error?: string | null }>(`/api/v1/routines/${encodeURIComponent(id)}/run-now`, {
+      method: 'POST'
+    }, 90000),
+
+  // ===== Dashboard de ROI Real =====
+  getRoiAnalytics: () =>
+    fetchJson<{
+      tenantId: string;
+      generatedAt: string;
+      fxRateUsdAoa: number;
+      tasksTotal: number;
+      tasksCompleted: number;
+      liveGeminiTasks: number;
+      hiredEmployees: number;
+      pendingApprovals: number;
+      approvedApprovals: number;
+      activeRoutines: number;
+      knowledgeSources: number;
+      totalTokens: number;
+      totalLlmCostUsd: number;
+      totalLlmCostAoa: number;
+      estimatedHumanHoursSaved: number;
+      equivalentHumanCostUsd: number;
+      equivalentHumanCostAoa: number;
+      netSavingsUsd: number;
+      netSavingsAoa: number;
+      savingsPercent: number;
+      roiMultiple: number;
+      avgLatencyMs: number;
+      topEmployees: Array<{ roleKey: string; displayName: string; department: string; tasks: number; hoursSaved: number; costUsd: number }>;
+      topDepartments: Array<{ department: string; tasks: number; hoursSaved: number; costUsd: number }>;
+      providerBreakdown: Array<{ provider: string; count: number; costUsd: number; tokens: number }>;
+    }>('/api/v1/analytics/roi'),
+
+  // ===== White-Label Parceiros (B2B2B) =====
+  getWhiteLabelConfig: () =>
+    fetchJson<{
+      configured: boolean;
+      config: {
+        tenantId: string;
+        brandName: string;
+        tagline: string;
+        customDomain: string;
+        primaryColor: string;
+        accentColor: string;
+        logoBase64: string | null;
+        logoMimeType: string | null;
+        supportEmail: string;
+        hidePlatformWatermark: boolean;
+        partnerTier: string;
+      };
+    }>('/api/v1/whitelabel/config'),
+  saveWhiteLabelConfig: (payload: Record<string, unknown>) =>
+    fetchJson<{ configured: boolean; config: Record<string, unknown> }>('/api/v1/whitelabel/config', {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    })
 };

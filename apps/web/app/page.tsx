@@ -202,6 +202,14 @@ export default function PlatformMasterPage() {
   const [authUser, setAuthUser] = useState<ApiUserProfile | null>(null);
   const [authInput, setAuthInput] = useState<string>('');
   const [authError, setAuthError] = useState<string | null>(null);
+  const [authMode, setAuthMode] = useState<'login' | 'register' | 'invite' | 'sso'>('login');
+  const [authEmail, setAuthEmail] = useState<string>('');
+  const [authPassword, setAuthPassword] = useState<string>('');
+  const [authFullName, setAuthFullName] = useState<string>('');
+  const [authCompanyName, setAuthCompanyName] = useState<string>('');
+  const [authInviteCode, setAuthInviteCode] = useState<string>('');
+  const [authBusy, setAuthBusy] = useState<boolean>(false);
+  const [whiteLabel, setWhiteLabel] = useState<{ brandName: string; tagline: string; primaryColor: string; accentColor: string } | null>(null);
   const [pendingApprovals, setPendingApprovals] = useState<ApiApprovalItem[]>([]);
   const [selectedRoleKey, setSelectedRoleKey] = useState<string>(CANONICAL_500_ROLES[0]?.role_key || 'ceo_assistant');
   const [selectedChatRoleKey, setSelectedChatRoleKey] = useState<string>(CANONICAL_500_ROLES[0]?.role_key || 'ceo_assistant');
@@ -247,6 +255,16 @@ export default function PlatformMasterPage() {
       if (!apiClient.getToken()) return;
       apiClient.getMe().then(u => active && setAuthUser(u)).catch(() => active && setAuthUser(null));
       apiClient.listApprovals().then(r => active && setPendingApprovals(r.approvals || [])).catch(() => {});
+      apiClient.getWhiteLabelConfig().then(wl => {
+        if (active && wl?.configured && wl.config) {
+          setWhiteLabel({
+            brandName: wl.config.brandName,
+            tagline: wl.config.tagline,
+            primaryColor: wl.config.primaryColor,
+            accentColor: wl.config.accentColor
+          });
+        }
+      }).catch(() => {});
       apiClient.listCompanies().then(r => {
         if (!active) return;
         const list = r.companies || [];
@@ -677,34 +695,188 @@ export default function PlatformMasterPage() {
         </div>
       )}
 
-      {/* SSO / API AUTH MODAL */}
+      {/* PRODUCTION MULTI-USER / SSO / INVITE AUTH MODAL */}
       {activeTopModal === 'auth' && (
         <div className="modal-overlay" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 1000, background: 'rgba(15, 23, 42, 0.55)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-          <div style={{ background: isDark ? '#0f172a' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', borderRadius: '16px', padding: '24px', maxWidth: '480px', width: '100%', boxShadow: '0 20px 40px rgba(0,0,0,0.5)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div style={{ background: isDark ? '#0f172a' : '#ffffff', color: isDark ? '#f8fafc' : '#0f172a', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', borderRadius: '16px', padding: '24px', maxWidth: '500px', width: '100%', boxShadow: '0 20px 40px rgba(0,0,0,0.5)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div style={{ fontSize: '1.05rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '8px' }}><Lock size={18} color="#3b82f6" /> Autenticação SSO / API</div>
+              <div style={{ fontSize: '1.05rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '8px' }}><Lock size={18} color="#3b82f6" /> Acesso à Plataforma</div>
               <button type="button" onClick={() => setActiveTopModal(null)} style={{ background: 'transparent', border: 'none', color: isDark ? '#94a3b8' : '#64748b', cursor: 'pointer' }}><X size={18} /></button>
             </div>
             {authUser && (
-              <div style={{ padding: '10px', borderRadius: '8px', background: 'rgba(34, 197, 94, 0.14)', border: '1px solid rgba(34, 197, 94, 0.35)', fontSize: '0.8rem' }}>
+              <div style={{ padding: '10px', borderRadius: '8px', background: 'rgba(34, 197, 94, 0.14)', border: '1px solid rgba(34, 197, 94, 0.35)', fontSize: '0.78rem' }}>
                 Sessão activa: <b>{authUser.user_id}</b> · Organização: <b>{authUser.tenant_id}</b> · Perfis: {authUser.roles.join(', ')}
               </div>
             )}
-            <div style={{ fontSize: '0.74rem', padding: '8px 10px', borderRadius: '8px', background: isDark ? 'rgba(30,41,59,0.7)' : '#f1f5f9', color: isDark ? '#cbd5e1' : '#334155', display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
-              <span>Google OAuth: <b>{ssoConfig?.google.configured ? 'Configurado' : 'Pendente (.env)'}</b></span>
-              <span>OIDC: <b>{ssoConfig?.oidc.configured ? 'Configurado' : 'Pendente (.env)'}</b></span>
+
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              {[
+                { key: 'login', label: 'Entrar' },
+                { key: 'register', label: 'Criar Conta' },
+                { key: 'invite', label: 'Aceitar Convite' },
+                { key: 'sso', label: 'SSO / Token' }
+              ].map(t => (
+                <button
+                  key={t.key}
+                  type="button"
+                  onClick={() => { setAuthMode(t.key as 'login' | 'register' | 'invite' | 'sso'); setAuthError(null); }}
+                  style={{
+                    flex: 1,
+                    padding: '7px 8px',
+                    borderRadius: '8px',
+                    border: authMode === t.key ? '1px solid #3b82f6' : (isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid #cbd5e1'),
+                    background: authMode === t.key ? 'rgba(59,130,246,0.18)' : 'transparent',
+                    color: authMode === t.key ? '#60a5fa' : (isDark ? '#cbd5e1' : '#334155'),
+                    fontWeight: 700,
+                    fontSize: '0.74rem',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {t.label}
+                </button>
+              ))}
             </div>
-            {ssoConfig?.oidc.configured && ssoConfig.oidc.authorizeUrl && (
-              <button
-                type="button"
-                onClick={() => {
-                  window.location.href = ssoConfig.oidc.authorizeUrl || '';
-                }}
-                style={{ padding: '9px 14px', borderRadius: '8px', border: '1px solid #3b82f6', background: 'rgba(59,130,246,0.12)', color: isDark ? '#93c5fd' : '#1d4ed8', fontWeight: 700, cursor: 'pointer', fontSize: '0.8rem' }}
-              >
-                Continuar com SSO Corporativo (OIDC)
-              </button>
+
+            {authMode === 'login' && (
+              <form onSubmit={async e => {
+                e.preventDefault();
+                setAuthError(null);
+                setAuthBusy(true);
+                try {
+                  const res = await apiClient.loginWithPassword({ email: authEmail, password: authPassword });
+                  setAuthUser(res.user);
+                  const compResp = await apiClient.listCompanies().catch(() => ({ count: 0, companies: [] as ApiCompanyRecord[] }));
+                  setCompanies(compResp.companies || []);
+                  if (compResp.companies.length > 0) setTenant(getCompanyLabel(compResp.companies[0]));
+                  const apprResp = await apiClient.listApprovals().catch(() => ({ count: 0, approvals: [] as ApiApprovalItem[] }));
+                  setPendingApprovals(apprResp.approvals || []);
+                  emitToast({ title: 'Sessão iniciada com sucesso', description: res.user.user_id, variant: 'success' });
+                  setActiveTopModal(null);
+                } catch (err: unknown) {
+                  setAuthError(err instanceof Error ? err.message : 'Credenciais inválidas');
+                } finally {
+                  setAuthBusy(false);
+                }
+              }} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <input type="email" required value={authEmail} onChange={e => setAuthEmail(e.target.value)} placeholder="email@empresa.ao" style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem' }} />
+                <input type="password" required value={authPassword} onChange={e => setAuthPassword(e.target.value)} placeholder="Palavra-passe" style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem' }} />
+                <button type="submit" disabled={authBusy} style={{ padding: '9px 14px', borderRadius: '8px', border: 'none', background: '#2563eb', color: '#fff', fontWeight: 700, cursor: 'pointer', fontSize: '0.8rem' }}>
+                  {authBusy ? 'A entrar...' : 'Entrar'}
+                </button>
+              </form>
             )}
+
+            {authMode === 'register' && (
+              <form onSubmit={async e => {
+                e.preventDefault();
+                setAuthError(null);
+                setAuthBusy(true);
+                try {
+                  const res = await apiClient.registerAccount({ email: authEmail, password: authPassword, fullName: authFullName, companyName: authCompanyName });
+                  setAuthUser(res.user);
+                  setTenant(authCompanyName);
+                  emitToast({ title: 'Conta e empresa criadas com sucesso', description: res.user.tenant_id, variant: 'success' });
+                  setActiveTopModal(null);
+                } catch (err: unknown) {
+                  setAuthError(err instanceof Error ? err.message : 'Erro ao criar conta');
+                } finally {
+                  setAuthBusy(false);
+                }
+              }} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <input required value={authFullName} onChange={e => setAuthFullName(e.target.value)} placeholder="Nome completo" style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem' }} />
+                <input required value={authCompanyName} onChange={e => setAuthCompanyName(e.target.value)} placeholder="Nome da empresa" style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem' }} />
+                <input type="email" required value={authEmail} onChange={e => setAuthEmail(e.target.value)} placeholder="email@empresa.ao" style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem' }} />
+                <input type="password" minLength={8} required value={authPassword} onChange={e => setAuthPassword(e.target.value)} placeholder="Palavra-passe (mín. 8 caracteres)" style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem' }} />
+                <button type="submit" disabled={authBusy} style={{ padding: '9px 14px', borderRadius: '8px', border: 'none', background: '#16a34a', color: '#fff', fontWeight: 700, cursor: 'pointer', fontSize: '0.8rem' }}>
+                  {authBusy ? 'A criar...' : 'Criar Conta e Empresa'}
+                </button>
+              </form>
+            )}
+
+            {authMode === 'invite' && (
+              <form onSubmit={async e => {
+                e.preventDefault();
+                setAuthError(null);
+                setAuthBusy(true);
+                try {
+                  const res = await apiClient.acceptTeamInvite({ inviteCode: authInviteCode, fullName: authFullName, password: authPassword });
+                  setAuthUser(res.user);
+                  emitToast({ title: 'Convite aceite com sucesso', description: `${res.user.user_id} (${res.user.roles.join(', ')})`, variant: 'success' });
+                  setActiveTopModal(null);
+                } catch (err: unknown) {
+                  setAuthError(err instanceof Error ? err.message : 'Convite inválido');
+                } finally {
+                  setAuthBusy(false);
+                }
+              }} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <input required value={authInviteCode} onChange={e => setAuthInviteCode(e.target.value)} placeholder="Código do Convite (Ex: INV-A1B2C3D4)" style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem', fontFamily: 'monospace' }} />
+                <input required value={authFullName} onChange={e => setAuthFullName(e.target.value)} placeholder="Nome completo" style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem' }} />
+                <input type="password" minLength={8} required value={authPassword} onChange={e => setAuthPassword(e.target.value)} placeholder="Definir palavra-passe (mín. 8 caracteres)" style={{ width: '100%', padding: '9px 12px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.82rem' }} />
+                <button type="submit" disabled={authBusy} style={{ padding: '9px 14px', borderRadius: '8px', border: 'none', background: '#6366f1', color: '#fff', fontWeight: 700, cursor: 'pointer', fontSize: '0.8rem' }}>
+                  {authBusy ? 'A validar...' : 'Activar Acesso'}
+                </button>
+              </form>
+            )}
+
+            {authMode === 'sso' && (
+              <>
+                <div style={{ fontSize: '0.74rem', padding: '8px 10px', borderRadius: '8px', background: isDark ? 'rgba(30,41,59,0.7)' : '#f1f5f9', color: isDark ? '#cbd5e1' : '#334155', display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
+                  <span>Google OAuth: <b>{ssoConfig?.google.configured ? 'Configurado' : 'Pendente (.env)'}</b></span>
+                  <span>OIDC: <b>{ssoConfig?.oidc.configured ? 'Configurado' : 'Pendente (.env)'}</b></span>
+                </div>
+                {ssoConfig?.oidc.configured && ssoConfig.oidc.authorizeUrl && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      window.location.href = ssoConfig.oidc.authorizeUrl || '';
+                    }}
+                    style={{ padding: '9px 14px', borderRadius: '8px', border: '1px solid #3b82f6', background: 'rgba(59,130,246,0.12)', color: isDark ? '#93c5fd' : '#1d4ed8', fontWeight: 700, cursor: 'pointer', fontSize: '0.8rem' }}
+                  >
+                    Continuar com SSO Corporativo (OIDC)
+                  </button>
+                )}
+                <textarea
+                  rows={3}
+                  value={authInput}
+                  onChange={e => setAuthInput(e.target.value)}
+                  placeholder="Cole um Google/OIDC idToken para troca SSO ou um Bearer JWT emitido pelo IdP..."
+                  style={{ width: '100%', padding: '10px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.8rem' }}
+                />
+                <button
+                  type="button"
+                  onClick={async () => {
+                    setAuthError(null);
+                    try {
+                      apiClient.setToken(authInput);
+                      const me = await apiClient.getMe();
+                      setAuthUser(me);
+                      const compResp = await apiClient.listCompanies().catch(() => ({ count: 0, companies: [] as ApiCompanyRecord[] }));
+                      setCompanies(compResp.companies || []);
+                      if (compResp.companies.length > 0) setTenant(getCompanyLabel(compResp.companies[0]));
+                      const apprResp = await apiClient.listApprovals().catch(() => ({ count: 0, approvals: [] as ApiApprovalItem[] }));
+                      setPendingApprovals(apprResp.approvals || []);
+                      setActiveTopModal(null);
+                    } catch {
+                      try {
+                        const sso = await apiClient.ssoExchange(authInput, 'google');
+                        setAuthUser(sso.user);
+                        const compResp = await apiClient.listCompanies().catch(() => ({ count: 0, companies: [] as ApiCompanyRecord[] }));
+                        setCompanies(compResp.companies || []);
+                        if (compResp.companies.length > 0) setTenant(getCompanyLabel(compResp.companies[0]));
+                        setActiveTopModal(null);
+                      } catch (err: unknown) {
+                        apiClient.clearToken();
+                        setAuthError(err instanceof Error ? err.message : 'Token inválido');
+                      }
+                    }
+                  }}
+                  style={{ padding: '8px 14px', borderRadius: '8px', border: 'none', background: '#2563eb', color: '#fff', fontWeight: 700, cursor: 'pointer', fontSize: '0.78rem' }}
+                >
+                  Validar & Entrar com Token
+                </button>
+              </>
+            )}
+
             {ssoConfig?.devTestLoginAvailable && (
               <button
                 type="button"
@@ -730,65 +902,27 @@ export default function PlatformMasterPage() {
                     setAuthError(err instanceof Error ? err.message : 'Falha ao emitir token de teste local');
                   }
                 }}
-                style={{ padding: '9px 14px', borderRadius: '8px', border: '1px solid #16a34a', background: 'rgba(22,163,74,0.15)', color: isDark ? '#86efac' : '#15803d', fontWeight: 700, cursor: 'pointer', fontSize: '0.8rem' }}
+                style={{ padding: '8px 14px', borderRadius: '8px', border: '1px solid #16a34a', background: 'rgba(22,163,74,0.12)', color: isDark ? '#86efac' : '#15803d', fontWeight: 700, cursor: 'pointer', fontSize: '0.76rem' }}
               >
                 Entrar em Modo de Teste Local (ADMIN)
               </button>
             )}
-            <textarea
-              rows={3}
-              value={authInput}
-              onChange={e => setAuthInput(e.target.value)}
-              placeholder="Cole um Google/OIDC idToken para troca SSO ou um Bearer JWT emitido pelo IdP..."
-              style={{ width: '100%', padding: '10px', borderRadius: '8px', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', background: isDark ? '#1e293b' : '#f8fafc', color: isDark ? '#f8fafc' : '#0f172a', fontSize: '0.8rem' }}
-            />
+
             {authError && <div style={{ color: '#fca5a5', fontSize: '0.78rem' }}>{authError}</div>}
-            <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
-              {authUser && (
+            {authUser && (
+              <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                 <button
                   type="button"
                   onClick={() => {
                     apiClient.clearToken();
                     setAuthUser(null);
                   }}
-                  style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #ef4444', background: 'transparent', color: '#ef4444', fontWeight: 700, cursor: 'pointer', fontSize: '0.78rem' }}
+                  style={{ padding: '7px 12px', borderRadius: '8px', border: '1px solid #ef4444', background: 'transparent', color: '#ef4444', fontWeight: 700, cursor: 'pointer', fontSize: '0.76rem' }}
                 >
                   Terminar Sessão
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={async () => {
-                  setAuthError(null);
-                  try {
-                    apiClient.setToken(authInput);
-                    const me = await apiClient.getMe();
-                    setAuthUser(me);
-                    const compResp = await apiClient.listCompanies().catch(() => ({ count: 0, companies: [] as ApiCompanyRecord[] }));
-                    setCompanies(compResp.companies || []);
-                    if (compResp.companies.length > 0) setTenant(getCompanyLabel(compResp.companies[0]));
-                    const apprResp = await apiClient.listApprovals().catch(() => ({ count: 0, approvals: [] as ApiApprovalItem[] }));
-                    setPendingApprovals(apprResp.approvals || []);
-                    setActiveTopModal(null);
-                  } catch {
-                    try {
-                      const sso = await apiClient.ssoExchange(authInput, 'google');
-                      setAuthUser(sso.user);
-                      const compResp = await apiClient.listCompanies().catch(() => ({ count: 0, companies: [] as ApiCompanyRecord[] }));
-                      setCompanies(compResp.companies || []);
-                      if (compResp.companies.length > 0) setTenant(getCompanyLabel(compResp.companies[0]));
-                      setActiveTopModal(null);
-                    } catch (err: unknown) {
-                      apiClient.clearToken();
-                      setAuthError(err instanceof Error ? err.message : 'Token inválido');
-                    }
-                  }
-                }}
-                style={{ padding: '8px 14px', borderRadius: '8px', border: 'none', background: '#2563eb', color: '#fff', fontWeight: 700, cursor: 'pointer', fontSize: '0.78rem' }}
-              >
-                Validar & Entrar
-              </button>
-            </div>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -816,7 +950,7 @@ export default function PlatformMasterPage() {
             width: '38px',
             height: '38px',
             borderRadius: '12px',
-            background: 'linear-gradient(135deg, #0ea5e9 0%, #6366f1 55%, #7c3aed 100%)',
+            background: whiteLabel ? `linear-gradient(135deg, ${whiteLabel.primaryColor} 0%, ${whiteLabel.accentColor} 100%)` : 'linear-gradient(135deg, #0ea5e9 0%, #6366f1 55%, #7c3aed 100%)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -827,8 +961,8 @@ export default function PlatformMasterPage() {
             <Cpu size={21} />
           </div>
           <div>
-            <div style={{ fontFamily: "'Space Grotesk', 'Outfit', sans-serif", fontSize: '0.98rem', fontWeight: 700, color: isDark ? '#f8fafc' : '#0b1120', letterSpacing: '-0.02em' }}>FUNCIONÁRIOS IA</div>
-            <div style={{ fontSize: '0.67rem', color: isDark ? '#38bdf8' : '#4f46e5', fontWeight: 700, letterSpacing: '0.02em' }}>Força de Trabalho Digital</div>
+            <div style={{ fontFamily: "'Space Grotesk', 'Outfit', sans-serif", fontSize: '0.98rem', fontWeight: 700, color: isDark ? '#f8fafc' : '#0b1120', letterSpacing: '-0.02em' }}>{whiteLabel ? whiteLabel.brandName.toUpperCase() : 'FUNCIONÁRIOS IA'}</div>
+            <div style={{ fontSize: '0.67rem', color: isDark ? (whiteLabel?.primaryColor || '#38bdf8') : '#4f46e5', fontWeight: 700, letterSpacing: '0.02em' }}>{whiteLabel?.tagline || 'Força de Trabalho Digital'}</div>
           </div>
         </div>
 

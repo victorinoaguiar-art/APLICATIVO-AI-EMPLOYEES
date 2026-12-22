@@ -1,0 +1,66 @@
+# Render Blueprint — AI Employee Platform (Digital Workforce OS)
+# Region: Frankfurt (low latency for Angola / Africa & Europe)
+# Deploy directly from GitHub via Render Dashboard -> Blueprints
+
+services:
+  - type: web
+    name: ai-employee-api
+    runtime: docker
+    region: frankfurt
+    plan: standard
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: ALLOW_TEST_TOKEN_ISSUER
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ai-employee-postgres
+          property: connectionString
+      - key: AUTH_SECRET
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+
+  - type: web
+    name: ai-employee-web
+    runtime: docker
+    region: frankfurt
+    plan: standard
+    dockerfilePath: ./Dockerfile
+    dockerCommand: npm run start --workspace=apps/web
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3001"
+      - key: NEXT_PUBLIC_API_URL
+        sync: false
+
+databases:
+  - name: ai-employee-postgres
+    region: frankfurt
+    plan: basic-1gb
+    postgresMajorVersion: "16"
+    databaseName: ai_employee_db
+    user: ai_employee

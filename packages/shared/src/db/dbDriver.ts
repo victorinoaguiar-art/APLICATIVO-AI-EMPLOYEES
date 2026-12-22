@@ -72,7 +72,12 @@ const DEFAULT_TABLES = [
   'fiscal_validations',
   'engineering_cpus',
   'engineering_schedules',
-  'feasibility_studies'
+  'feasibility_studies',
+  'scheduled_routines',
+  'routine_runs',
+  'users',
+  'user_invites',
+  'whitelabel_configs'
 ];
 
 const PG_SCHEMA_SQL = `

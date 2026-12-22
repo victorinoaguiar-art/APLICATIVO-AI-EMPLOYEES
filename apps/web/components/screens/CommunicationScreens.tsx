@@ -941,7 +941,7 @@ export const EmailIntelligenceScreen: React.FC = () => {
       promptsBase={['MPR-033']}
       inventoryButtons={['01 Responder', '02 Criar Draft', '03 Converter em Tarefa', '04 Aprovar Envio', '05 Marcar Suspeito']}
       inventoryKpis={['01 Recebidos', '02 Aguardam resposta', '03 Aguardam aprovação', '04 Suspeitos']}
-      inventoryTabs={['01 Inbox', '02 Threads', '03 Tasks', '04 Attachments', '05 Approvals', '06 Security']}
+      inventoryTabs={['01 Caixa de Entrada', '02 Conversas', '03 Tarefas', '04 Anexos', '05 Aprovações', '06 Segurança']}
     />
   );
 };

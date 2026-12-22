@@ -170,6 +170,13 @@ async function buildBrandedTaskAttachment(
     };
   }
 
+  const ctxMeta = (task.contextMetadata && typeof task.contextMetadata === 'object')
+    ? task.contextMetadata as Record<string, any>
+    : {};
+  const knowledgeList = Array.isArray(ctxMeta.knowledgeSourcesUsed)
+    ? ctxMeta.knowledgeSourcesUsed.map((k: any) => (typeof k === 'string' ? k : String(k?.title || ''))).filter(Boolean)
+    : [];
+
   return exportTaskDocument(
     {
       id: task.id,
@@ -180,7 +187,17 @@ async function buildBrandedTaskAttachment(
       department: task.department ? String(task.department) : undefined,
       output: String(task.output || ''),
       completedAt: task.completedAt ? String(task.completedAt) : undefined,
-      preferredOutputFormat: fmt
+      preferredOutputFormat: fmt,
+      traceability: {
+        executionMode: String(ctxMeta.executionMode || (task.provider === 'GOOGLE_GEMINI' ? 'LIVE_AI_VERIFIED' : 'PLATFORM_EXECUTION')),
+        deterministicEngine: typeof ctxMeta.deterministicEngine === 'string' ? ctxMeta.deterministicEngine : null,
+        modelProvider: task.provider ? String(task.provider) : null,
+        modelName: task.model ? String(task.model) : null,
+        knowledgeSources: knowledgeList,
+        verificationNote: typeof ctxMeta.verificationNote === 'string'
+          ? ctxMeta.verificationNote
+          : 'Documento auditado com integridade SHA-256 e supervisão humana configurável (HITL).'
+      }
     },
     fmt,
     branding
