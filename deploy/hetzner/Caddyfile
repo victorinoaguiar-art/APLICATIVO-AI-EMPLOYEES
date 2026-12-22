@@ -1,0 +1,22 @@
+{$APP_DOMAIN} {
+  encode zstd gzip
+
+  request_body {
+    max_size 30MB
+  }
+
+  # Same-origin API routing eliminates cross-origin (CORS) issues in browsers
+  handle /api/* {
+    reverse_proxy api:4000
+  }
+
+  handle {
+    reverse_proxy web:3001
+  }
+
+  header {
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "strict-origin-when-cross-origin"
+  }
+}
