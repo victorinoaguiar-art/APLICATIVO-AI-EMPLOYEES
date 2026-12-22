@@ -10,6 +10,7 @@ import { translateRoleName, translateDepartment, translateRoleMission, translate
 import { getClientRolePlaybook } from '../../lib/rolePlaybook';
 import { emitToast, requestConfirm, requestPrompt } from '../ui/ToastContext';
 import { apiClient, ApiCompanyInstanceRecord, ApiEmployeeEvaluationResponse } from '../../lib/apiClient';
+import { SectorPacksPanel } from '../ui/SectorPacksPanel';
 
 function formatReadinessTier(tier?: string): { label: string; color: string } {
   switch (tier) {
@@ -1862,12 +1863,21 @@ export const EmployeeDetailScreen: React.FC = () => {
 };
 
 export const RolePackSopScreen: React.FC = () => {
-  const [activeTab, setActiveTab] = useState('Perfil da Função');
+  const [activeTab, setActiveTab] = useState('Equipas Prontas');
   const nav = useNavigation();
   const isDark = useIsDark();
 
   const getBoxesForRolePack = () => {
     switch (activeTab) {
+      case 'Equipas Prontas':
+        return [
+          {
+            code: 'BOX-WF-04-PACKS',
+            title: 'Equipas Verticais Prontas em 1 Clique (Pack Legal Angola & CPLP incluído)',
+            tag: '6 Pacotes Sectoriais',
+            content: <SectorPacksPanel isDark={isDark} />
+          }
+        ];
       case 'Tarefas':
         return [
           {
@@ -2019,7 +2029,7 @@ export const RolePackSopScreen: React.FC = () => {
         { label: 'Excepções', value: '14', change: 'Mapeadas', statusColor: COLORS.revisao },
         { label: 'Condições de paragem', value: '38', change: 'Regras de segurança', statusColor: COLORS.risco }
       ]}
-      tabs={['Perfil da Função', 'Tarefas', 'SOPs', 'Entradas', 'Saídas', 'Qualidade', 'Escalação', 'Versões']}
+      tabs={['Equipas Prontas', 'Perfil da Função', 'Tarefas', 'SOPs', 'Entradas', 'Saídas', 'Qualidade', 'Escalação', 'Versões']}
       activeTab={activeTab}
       onSelectTab={setActiveTab}
       boxes={getBoxesForRolePack()}

@@ -5,6 +5,7 @@ import { emitToast, requestPrompt } from '../ui/ToastContext';
 import { ModuleWorkspacePanel, ModuleRecord, exportRecordsCsv } from '../ui/ModuleWorkspacePanel';
 import { apiClient } from '../../lib/apiClient';
 import { BrandingLetterheadPanel } from '../ui/BrandingLetterheadPanel';
+import { WhiteLabelPartnerPanel } from '../ui/WhiteLabelPartnerPanel';
 import { EngineeringBoqPanel } from '../ui/EngineeringBoqPanel';
 import { DocumentPreviewModal, DocumentPreviewSource } from '../ui/DocumentPreviewModal';
 import { FeasibilityStudyPanel } from '../ui/FeasibilityStudyPanel';
@@ -398,16 +399,18 @@ export const BrandStationeryScreen: React.FC = () => {
         { label: 'Pendentes', value: records.filter(r => r.status === 'PENDENTE').length, change: 'A validar', statusColor: COLORS.revisao },
         { label: 'Modelos', value: 'PDF / DOCX', change: 'Sincronizado', statusColor: COLORS.ia }
       ]}
-      tabs={['Logótipos', 'Paleta', 'Tipografia', 'Papel Timbrado', 'Assinaturas']}
+      tabs={['Logótipos', 'Paleta', 'Tipografia', 'Papel Timbrado', 'White-Label Parceiro', 'Assinaturas']}
       activeTab={activeTab}
       onSelectTab={setActiveTab}
       boxes={[
         {
           code: 'BOX-BRD-01-01',
           title: `Marca e Papelaria — ${activeTab}`,
-          content: activeTab === 'Papel Timbrado' || activeTab === 'Logótipos'
-            ? <BrandingLetterheadPanel isDark={isDark} />
-            : (
+          content: activeTab === 'White-Label Parceiro'
+            ? <WhiteLabelPartnerPanel isDark={isDark} />
+            : activeTab === 'Papel Timbrado' || activeTab === 'Logótipos'
+              ? <BrandingLetterheadPanel isDark={isDark} />
+              : (
               <ModuleWorkspacePanel
                 activeTab={activeTab}
                 records={records}

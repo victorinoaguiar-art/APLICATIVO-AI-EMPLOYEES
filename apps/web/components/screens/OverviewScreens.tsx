@@ -4,6 +4,7 @@ import { useNavigation } from '../NavigationContext';
 import { CANONICAL_500_ROLES } from '@ai-employee/rolepack';
 import { translateRoleName, translateDepartment, translateRoleMission } from '../../lib/roleTranslations';
 import { apiClient } from '../../lib/apiClient';
+import { SectorPacksPanel } from '../ui/SectorPacksPanel';
 import { Search, MessageSquare, TrendingUp, ShieldCheck, Layers, Eye, Globe, ArrowRight } from 'lucide-react';
 
 const CANONICAL_44_AREAS = [
@@ -57,30 +58,54 @@ export const ExecutiveDashboardScreen: React.FC = () => {
   const [activeTab, setActiveTab] = useState('Resumo');
   const [employeeSearch, setEmployeeSearch] = useState('');
   const [liveStats, setLiveStats] = useState<{ hired: number; tasks: number; approvals: number; knowledge: number } | null>(null);
+  const [roi, setRoi] = useState<{
+    tasksTotal: number;
+    tasksCompleted: number;
+    liveGeminiTasks: number;
+    hiredEmployees: number;
+    pendingApprovals: number;
+    activeRoutines: number;
+    knowledgeSources: number;
+    totalTokens: number;
+    totalLlmCostUsd: number;
+    totalLlmCostAoa: number;
+    estimatedHumanHoursSaved: number;
+    equivalentHumanCostUsd: number;
+    equivalentHumanCostAoa: number;
+    netSavingsUsd: number;
+    netSavingsAoa: number;
+    savingsPercent: number;
+    roiMultiple: number;
+    avgLatencyMs: number;
+    topEmployees: Array<{ roleKey: string; displayName: string; department: string; tasks: number; hoursSaved: number; costUsd: number }>;
+    topDepartments: Array<{ department: string; tasks: number; hoursSaved: number; costUsd: number }>;
+    providerBreakdown: Array<{ provider: string; count: number; costUsd: number; tokens: number }>;
+  } | null>(null);
   const isDark = useIsDark();
   const nav = useNavigation();
 
-  useEffect(() => {
+  const refreshDashboard = React.useCallback(() => {
     if (!apiClient.getToken()) return;
-    let active = true;
     Promise.all([
       apiClient.listHiredEmployees().catch(() => ({ count: 0 })),
       apiClient.listTasks().catch(() => ({ count: 0 })),
       apiClient.listApprovals().catch(() => ({ count: 0 })),
-      apiClient.listKnowledgeSources().catch(() => ({ count: 0 }))
-    ]).then(([h, t, a, k]) => {
-      if (!active) return;
+      apiClient.listKnowledgeSources().catch(() => ({ count: 0 })),
+      apiClient.getRoiAnalytics().catch(() => null)
+    ]).then(([h, t, a, k, roiData]) => {
       setLiveStats({
         hired: Number(h.count || 0),
         tasks: Number(t.count || 0),
         approvals: Number(a.count || 0),
         knowledge: Number(k.count || 0)
       });
+      if (roiData) setRoi(roiData);
     });
-    return () => {
-      active = false;
-    };
   }, []);
+
+  useEffect(() => {
+    refreshDashboard();
+  }, [refreshDashboard]);
 
   const filteredRoles = CANONICAL_500_ROLES.filter(r => {
     const q = employeeSearch.toLowerCase();
@@ -226,54 +251,66 @@ export const ExecutiveDashboardScreen: React.FC = () => {
         return [
           {
             code: 'BOX-APP-01-COSTS',
-            title: 'Unit Economics, Consumo de Modelos & Economia Gerada',
-            tag: '97% Poupança Financeira',
+            title: 'Dashboard de ROI, Economia Gerada & Unit Economics (Dados Reais PostgreSQL)',
+            tag: roi ? `${roi.savingsPercent.toFixed(1)}% Poupança · ${roi.roiMultiple}x ROI` : 'Aguardando Sessão',
             content: (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '14px' }}>
-                  <div style={{ padding: '16px', borderRadius: '12px', background: isDark ? 'rgba(30, 41, 59, 0.6)' : '#ffffff', border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #e2e8f0' }}>
-                    <div style={{ fontSize: '0.75rem', color: isDark ? '#94a3b8' : '#64748b' }}>Custo Total AI no Mês</div>
-                    <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#38bdf8', marginTop: '4px' }}>$142.50</div>
-                    <div style={{ fontSize: '0.72rem', color: '#4ade80', marginTop: '4px' }}>1.8M tokens consumidos</div>
+                {!roi ? (
+                  <div style={{ padding: '18px', borderRadius: '10px', border: isDark ? '1px dashed rgba(148,163,184,0.3)' : '1px dashed #cbd5e1', fontSize: '0.82rem', color: isDark ? '#94a3b8' : '#64748b' }}>
+                    Inicie sessão para calcular em tempo real o custo LLM (USD/AOA), horas humanas poupadas e retorno financeiro da sua equipa de IA.
                   </div>
-                  <div style={{ padding: '16px', borderRadius: '12px', background: isDark ? 'rgba(30, 41, 59, 0.6)' : '#ffffff', border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #e2e8f0' }}>
-                    <div style={{ fontSize: '0.75rem', color: isDark ? '#94a3b8' : '#64748b' }}>Custo Humano Equivalente</div>
-                    <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#f87171', marginTop: '4px' }}>$4,800.00</div>
-                    <div style={{ fontSize: '0.72rem', color: isDark ? '#94a3b8' : '#64748b', marginTop: '4px' }}>Base 6 funções dedicadas</div>
-                  </div>
-                  <div style={{ padding: '16px', borderRadius: '12px', background: isDark ? 'rgba(30, 41, 59, 0.6)' : '#ffffff', border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #e2e8f0' }}>
-                    <div style={{ fontSize: '0.75rem', color: isDark ? '#94a3b8' : '#64748b' }}>Economia Líquida Gerada</div>
-                    <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#4ade80', marginTop: '4px' }}>$4,657.50</div>
-                    <div style={{ fontSize: '0.72rem', color: '#4ade80', marginTop: '4px' }}>Poupança de 97.0%</div>
-                  </div>
-                </div>
-
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
-                  <div style={{ padding: '14px', borderRadius: '10px', background: isDark ? 'rgba(15, 23, 42, 0.6)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #cbd5e1' }}>
-                    <div style={{ fontWeight: 800, fontSize: '0.85rem', marginBottom: '8px' }}>Consumo por Provedor LLM</div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.8rem' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <span>Gemini 2.5 Flash (Tarefas & Documentos Complexos)</span>
-                        <strong style={{ color: '#60a5fa' }}>$94.20</strong>
+                ) : (
+                  <>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '14px' }}>
+                      <div style={{ padding: '16px', borderRadius: '12px', background: isDark ? 'rgba(30, 41, 59, 0.6)' : '#ffffff', border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #e2e8f0' }}>
+                        <div style={{ fontSize: '0.75rem', color: isDark ? '#94a3b8' : '#64748b' }}>Custo Real IA (Acumulado)</div>
+                        <div style={{ fontSize: '1.38rem', fontWeight: 900, color: '#38bdf8', marginTop: '4px' }}>${roi.totalLlmCostUsd.toFixed(4)}</div>
+                        <div style={{ fontSize: '0.72rem', color: '#4ade80', marginTop: '4px' }}>{roi.totalLlmCostAoa.toLocaleString('pt-PT')} AOA · {roi.totalTokens.toLocaleString('pt-PT')} tokens</div>
                       </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <span>Gemini 2.5 Flash (Classificação & Chat Rápido)</span>
-                        <strong style={{ color: '#60a5fa' }}>$38.40</strong>
+                      <div style={{ padding: '16px', borderRadius: '12px', background: isDark ? 'rgba(30, 41, 59, 0.6)' : '#ffffff', border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #e2e8f0' }}>
+                        <div style={{ fontSize: '0.75rem', color: isDark ? '#94a3b8' : '#64748b' }}>Horas Humanas Poupadas</div>
+                        <div style={{ fontSize: '1.38rem', fontWeight: 900, color: '#a78bfa', marginTop: '4px' }}>{roi.estimatedHumanHoursSaved.toLocaleString('pt-PT')} h</div>
+                        <div style={{ fontSize: '0.72rem', color: isDark ? '#94a3b8' : '#64748b', marginTop: '4px' }}>Equiv. ${roi.equivalentHumanCostUsd.toLocaleString('pt-PT')} ({roi.tasksCompleted} entregas)</div>
                       </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                        <span>Modelos Locais & MNCA</span>
-                        <strong style={{ color: '#4ade80' }}>$9.90</strong>
+                      <div style={{ padding: '16px', borderRadius: '12px', background: isDark ? 'rgba(30, 41, 59, 0.6)' : '#ffffff', border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #e2e8f0' }}>
+                        <div style={{ fontSize: '0.75rem', color: isDark ? '#94a3b8' : '#64748b' }}>Economia Líquida Estimada</div>
+                        <div style={{ fontSize: '1.38rem', fontWeight: 900, color: '#4ade80', marginTop: '4px' }}>${roi.netSavingsUsd.toLocaleString('pt-PT')}</div>
+                        <div style={{ fontSize: '0.72rem', color: '#4ade80', marginTop: '4px' }}>{roi.netSavingsAoa.toLocaleString('pt-PT')} AOA ({roi.savingsPercent.toFixed(1)}% poupança)</div>
+                      </div>
+                      <div style={{ padding: '16px', borderRadius: '12px', background: isDark ? 'rgba(30, 41, 59, 0.6)' : '#ffffff', border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #e2e8f0' }}>
+                        <div style={{ fontSize: '0.75rem', color: isDark ? '#94a3b8' : '#64748b' }}>Latência Média & Rotinas</div>
+                        <div style={{ fontSize: '1.38rem', fontWeight: 900, color: '#fbbf24', marginTop: '4px' }}>{roi.avgLatencyMs ? `${(roi.avgLatencyMs / 1000).toFixed(1)} s` : '—'}</div>
+                        <div style={{ fontSize: '0.72rem', color: isDark ? '#94a3b8' : '#64748b', marginTop: '4px' }}>{roi.activeRoutines} rotinas activas · {roi.hiredEmployees} contratados</div>
                       </div>
                     </div>
-                  </div>
 
-                  <div style={{ padding: '14px', borderRadius: '10px', background: isDark ? 'rgba(15, 23, 42, 0.6)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #cbd5e1' }}>
-                    <div style={{ fontWeight: 800, fontSize: '0.85rem', marginBottom: '8px' }}>Projeção de Faturação Mensal</div>
-                    <div style={{ fontSize: '0.82rem', color: isDark ? '#cbd5e1' : '#475569', lineHeight: 1.6 }}>
-                      O consumo corrente prevê uma fatura de <strong>$168.00</strong> no final do ciclo, correspondendo a menos de <strong>3.5%</strong> do orçamento operacional tradicional.
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
+                      <div style={{ padding: '14px', borderRadius: '10px', background: isDark ? 'rgba(15, 23, 42, 0.6)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #cbd5e1' }}>
+                        <div style={{ fontWeight: 800, fontSize: '0.84rem', marginBottom: '8px' }}>Top Funcionários por Entrega</div>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '7px', fontSize: '0.78rem' }}>
+                          {roi.topEmployees.length === 0 ? <span style={{ color: '#94a3b8' }}>Sem tarefas concluídas ainda.</span> : roi.topEmployees.map(e => (
+                            <div key={e.roleKey} style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+                              <span>{translateRoleName(e.displayName)}</span>
+                              <strong style={{ color: '#38bdf8' }}>{e.tasks} ({e.hoursSaved}h)</strong>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div style={{ padding: '14px', borderRadius: '10px', background: isDark ? 'rgba(15, 23, 42, 0.6)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #cbd5e1' }}>
+                        <div style={{ fontWeight: 800, fontSize: '0.84rem', marginBottom: '8px' }}>Consumo por Provedor LLM</div>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '7px', fontSize: '0.78rem' }}>
+                          {roi.providerBreakdown.length === 0 ? <span style={{ color: '#94a3b8' }}>Sem execuções registadas.</span> : roi.providerBreakdown.map(p => (
+                            <div key={p.provider} style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+                              <span>{p.provider} ({p.count}x)</span>
+                              <strong style={{ color: '#4ade80' }}>${p.costUsd.toFixed(4)}</strong>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
+                  </>
+                )}
               </div>
             )
           }
@@ -327,6 +364,25 @@ export const ExecutiveDashboardScreen: React.FC = () => {
       case 'Resumo':
       default:
         return [
+          {
+            code: 'BOX-APP-01-PACKS',
+            title: 'Equipas Prontas por Sector — Activar em 1 Clique & Modo Demonstração (60s)',
+            tag: 'Onboarding Rápido · Angola & CPLP',
+            content: (
+              <SectorPacksPanel
+                isDark={isDark}
+                onPackActivated={refreshDashboard}
+                onDemoSeeded={() => {
+                  refreshDashboard();
+                  if (nav?.openDocumentStudioTab) {
+                    nav.openDocumentStudioTab('Pré-visualização');
+                  } else {
+                    nav?.setActiveTab('document_studio');
+                  }
+                }}
+              />
+            )
+          },
           {
             code: 'BOX-APP-01-GUIDE',
             title: 'Guia Rápido — Como Trabalhar em 3 Passos',
@@ -504,10 +560,10 @@ export const ExecutiveDashboardScreen: React.FC = () => {
         { label: 'Gerar Resumo', onClick: () => nav?.setActiveTab('daily_briefing') }
       ]}
       kpis={[
-        { label: 'Funcionários de IA activos', value: '500 / 500', change: 'Catálogo Integral', statusColor: COLORS.sucesso },
-        { label: 'Áreas de Negócio', value: '44 / 44', change: '100% Operacional', statusColor: COLORS.sucesso },
-        { label: 'Tarefas em fila', value: '142', change: '98% taxa sucesso', statusColor: COLORS.operacao },
-        { label: 'Alertas críticos', value: '0', change: 'Zero bloqueios', statusColor: COLORS.sucesso }
+        { label: 'Funcionários de IA', value: roi ? `${roi.hiredEmployees} / 500` : '500 / 500', change: roi ? 'Contratados na empresa' : 'Catálogo Integral', statusColor: COLORS.sucesso },
+        { label: 'Entregas concluídas', value: roi ? String(roi.tasksCompleted) : '—', change: roi ? `${roi.liveGeminiTasks} Gemini live` : 'Inicie sessão p/ dados reais', statusColor: COLORS.operacao },
+        { label: 'Poupança estimada (ROI)', value: roi ? `$${roi.netSavingsUsd.toLocaleString('pt-PT')}` : '—', change: roi ? `${roi.estimatedHumanHoursSaved}h poupadas (${roi.savingsPercent}%)` : 'Ver aba Custos', statusColor: COLORS.sucesso },
+        { label: 'Aprovações / Rotinas', value: roi ? `${roi.pendingApprovals} / ${roi.activeRoutines}` : (liveStats ? `${liveStats.approvals} / 0` : '—'), change: roi ? 'HITL pendentes / rotinas activas' : 'Controlo humano activo', statusColor: roi && roi.pendingApprovals > 0 ? COLORS.revisao : COLORS.sucesso }
       ]}
       tabs={['Resumo', 'Equipa Digital', 'Operações', 'Custos', 'Riscos']}
       activeTab={activeTab}

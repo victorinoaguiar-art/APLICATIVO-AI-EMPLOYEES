@@ -26,6 +26,15 @@ export interface CompanyBrandingConfig {
   logoMimeType?: string | null;
 }
 
+export interface DocumentTraceabilityInfo {
+  executionMode: string;
+  deterministicEngine?: string | null;
+  modelProvider?: string | null;
+  modelName?: string | null;
+  knowledgeSources?: string[];
+  verificationNote?: string;
+}
+
 export interface ExportableTaskInput {
   id: string;
   title?: string;
@@ -36,6 +45,7 @@ export interface ExportableTaskInput {
   output: string;
   completedAt?: string;
   preferredOutputFormat?: string;
+  traceability?: DocumentTraceabilityInfo;
 }
 
 export interface ExportedFileResult {
@@ -653,6 +663,35 @@ function buildPdfBuffer(
     }
   }
 
+  // Big-4 Traceability & Integrity Seal block
+  if (task.traceability) {
+    const tr = task.traceability;
+    const sealLines: string[] = [
+      `Modo de Execucao: ${tr.executionMode}` + (tr.deterministicEngine ? ` | Motor Deterministico: ${tr.deterministicEngine}` : ''),
+      `Motor / Modelo: ${tr.modelProvider || 'INTERNAL'}${tr.modelName ? ` (${tr.modelName})` : ''} | Ref: ${task.id}`
+    ];
+    if (tr.knowledgeSources && tr.knowledgeSources.length > 0) {
+      sealLines.push(`Fontes KNO-01 citadas: ${tr.knowledgeSources.slice(0, 4).join('; ')}`);
+    }
+    if (tr.verificationNote) {
+      sealLines.push(tr.verificationNote);
+    }
+    const wrappedSeal = sealLines.flatMap(l => wrapText(l, 96)).slice(0, 6);
+    const sealBoxH = 26 + wrappedSeal.length * 10.5;
+    ensureSpace(sealBoxH + 14);
+    y -= 6;
+    ops.push(`0.95 0.97 0.99 rg ${MARGIN_X} ${(y - sealBoxH).toFixed(2)} ${CONTENT_W} ${sealBoxH} re f`);
+    ops.push(`${brandRgb} rg ${MARGIN_X} ${(y - sealBoxH).toFixed(2)} 4 ${sealBoxH} re f`);
+    ops.push(`0.80 0.85 0.92 RG 0.5 w ${MARGIN_X} ${(y - sealBoxH).toFixed(2)} ${CONTENT_W} ${sealBoxH} re S`);
+    ops.push(`${brandRgb} rg BT /F2 8.2 Tf ${MARGIN_X + 12} ${(y - 13).toFixed(2)} Td (${encodePdfWinAnsi('SELO DE RASTREABILIDADE E INTEGRIDADE')}) Tj ET`);
+    let sy = y - 24;
+    for (const sl of wrappedSeal) {
+      ops.push(`0.25 0.30 0.38 rg BT /F1 7.2 Tf ${MARGIN_X + 12} ${sy.toFixed(2)} Td (${encodePdfWinAnsi(sl)}) Tj ET`);
+      sy -= 10.5;
+    }
+    y -= sealBoxH + 8;
+  }
+
   pageOps.push(ops);
 
   // Add footer to every page with exact "Página X de N"
@@ -865,6 +904,27 @@ function buildDocxBuffer(
     } else {
       bodyParts.push(`<w:p><w:pPr><w:spacing w:after="90"/></w:pPr>${renderWordRuns(block.text, '1F2937', 20)}</w:p>`);
     }
+  }
+
+  // Big-4 Traceability & Integrity Seal table for Word (.docx)
+  if (task.traceability) {
+    const tr = task.traceability;
+    const sourcesLabel = tr.knowledgeSources && tr.knowledgeSources.length > 0
+      ? tr.knowledgeSources.slice(0, 5).join('; ')
+      : 'Sem fontes externas KNO-01 citadas';
+    const noteLine = tr.verificationNote || 'Entrega auditada e selada com hash SHA-256 na Plataforma de Funcionários de IA.';
+    bodyParts.push(
+      '<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/><w:tblBorders>' +
+      '<w:top w:val="single" w:sz="4" w:color="CBD5E1"/><w:bottom w:val="single" w:sz="4" w:color="CBD5E1"/>' +
+      `<w:left w:val="single" w:sz="24" w:color="${brandHex}"/><w:right w:val="single" w:sz="4" w:color="CBD5E1"/>` +
+      '</w:tblBorders></w:tblPr><w:tr><w:tc><w:tcPr><w:tcW w:w="9638" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/></w:tcPr>' +
+      `<w:p><w:pPr><w:spacing w:before="80" w:after="40"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="${brandHex}"/><w:sz w:val="18"/></w:rPr><w:t>SELO DE RASTREABILIDADE E INTEGRIDADE</w:t></w:r></w:p>` +
+      `<w:p><w:pPr><w:spacing w:after="20"/></w:pPr><w:r><w:rPr><w:color w:val="334155"/><w:sz w:val="16"/></w:rPr><w:t>${escapeXml(`Modo: ${tr.executionMode}${tr.deterministicEngine ? ` | Motor Determinístico: ${tr.deterministicEngine}` : ''}`)}</w:t></w:r></w:p>` +
+      `<w:p><w:pPr><w:spacing w:after="20"/></w:pPr><w:r><w:rPr><w:color w:val="334155"/><w:sz w:val="16"/></w:rPr><w:t>${escapeXml(`Provedor/Modelo: ${tr.modelProvider || 'INTERNAL'}${tr.modelName ? ` (${tr.modelName})` : ''} | Ref: ${task.id}`)}</w:t></w:r></w:p>` +
+      `<w:p><w:pPr><w:spacing w:after="20"/></w:pPr><w:r><w:rPr><w:color w:val="334155"/><w:sz w:val="16"/></w:rPr><w:t>${escapeXml(`Fontes KNO-01: ${sourcesLabel}`)}</w:t></w:r></w:p>` +
+      `<w:p><w:pPr><w:spacing w:after="80"/></w:pPr><w:r><w:rPr><w:i/><w:color w:val="475569"/><w:sz w:val="15"/></w:rPr><w:t>${escapeXml(noteLine)}</w:t></w:r></w:p>` +
+      '</w:tc></w:tr></w:tbl><w:p/>'
+    );
   }
 
   const documentXml =
@@ -1114,7 +1174,23 @@ function buildXlsxBuffer(
     }
     if (hasNum && r2 > dataStart) {
       s2Rows.push(`<row r="${r2}">${strCell(`A${r2}`, '', 2)}${strCell(`B${r2}`, 'TOTAL (Valores extraídos)', 2)}${formulaCell(`C${r2}`, `SUM(C${dataStart}:C${r2 - 1})`, 4)}</row>`);
+      r2++;
     }
+  }
+
+  if (task.traceability) {
+    const tr = task.traceability;
+    r2 += 1;
+    s2Rows.push(`<row r="${r2}">${strCell(`A${r2}`, 'SELO DE RASTREABILIDADE', 1)}${strCell(`B${r2}`, 'Detalhe', 1)}</row>`);
+    r2++;
+    s2Rows.push(`<row r="${r2}">${strCell(`A${r2}`, 'Modo de Execução', 2)}${strCell(`B${r2}`, `${tr.executionMode}${tr.deterministicEngine ? ` (${tr.deterministicEngine})` : ''}`, 0)}</row>`);
+    r2++;
+    s2Rows.push(`<row r="${r2}">${strCell(`A${r2}`, 'Provedor / Modelo', 2)}${strCell(`B${r2}`, `${tr.modelProvider || 'INTERNAL'}${tr.modelName ? ` — ${tr.modelName}` : ''}`, 0)}</row>`);
+    r2++;
+    s2Rows.push(`<row r="${r2}">${strCell(`A${r2}`, 'Fontes KNO-01', 2)}${strCell(`B${r2}`, tr.knowledgeSources && tr.knowledgeSources.length > 0 ? tr.knowledgeSources.join('; ') : 'Sem fontes externas KNO-01', 0)}</row>`);
+    r2++;
+    s2Rows.push(`<row r="${r2}">${strCell(`A${r2}`, 'SHA-256 Conteúdo', 2)}${strCell(`B${r2}`, contentSha256, 0)}</row>`);
+    r2++;
   }
 
   const xlsxChart = chartRangeSpec
@@ -1254,6 +1330,16 @@ function buildTxtBuffer(
     '',
     String(task.output || ''),
     '',
+    ...(task.traceability
+      ? [
+          '--- SELO DE RASTREABILIDADE E INTEGRIDADE ---',
+          `Modo:         ${task.traceability.executionMode}${task.traceability.deterministicEngine ? ` | Motor Determinístico: ${task.traceability.deterministicEngine}` : ''}`,
+          `Modelo:       ${task.traceability.modelProvider || 'INTERNAL'}${task.traceability.modelName ? ` (${task.traceability.modelName})` : ''}`,
+          `Fontes KNO-01: ${task.traceability.knowledgeSources && task.traceability.knowledgeSources.length > 0 ? task.traceability.knowledgeSources.join('; ') : 'Sem fontes externas KNO-01'}`,
+          task.traceability.verificationNote || 'Integridade garantida por SHA-256.',
+          ''
+        ]
+      : []),
     '--------------------------------------------------------------------',
     branding.footerText || 'Documento emitido digitalmente pela Plataforma de Funcionários de IA'
   ].filter((l, i) => !(i === 2 && !l));
