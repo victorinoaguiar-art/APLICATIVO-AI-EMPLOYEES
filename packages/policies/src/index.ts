@@ -1,3 +1,4 @@
+export * from './AutonomyModel.js';
 export * from './SnapshotHasher.js';
 export * from './PolicyEngine.js';
 export * from './PromptSanitizer.js';
