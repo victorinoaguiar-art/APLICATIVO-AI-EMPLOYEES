@@ -5,7 +5,13 @@ import { randomUUID } from 'node:crypto';
 import { RolePackRegistry } from '@ai-employee/rolepack';
 import { ModelGateway, RedisQueueProvider } from '@ai-employee/runtime';
 import { ConnectorRegistry } from '@ai-employee/tool-sdk';
-import { DatabaseDriver } from '@ai-employee/shared';
+import { DatabaseDriver, runWithDbContext } from '@ai-employee/shared';
+import {
+  isTokenRevokedPg,
+  verifyActiveMembershipPg,
+  registerAuthSessionPg,
+  revokeTokenPg
+} from './services/pgAuthRevocationService.js';
 import { enforceStartupConfigGate } from './config/envValidator.js';
 import { tokenService } from './auth/tokenService.js';
 import { createRateLimiter } from './middleware/rateLimiter.js';
@@ -25,6 +31,7 @@ import { createFeasibilityRouter } from './routes/feasibilityRoutes.js';
 import { createGrowthRouter, createPublicWhatsAppWebhookRouter } from './routes/growthRoutes.js';
 import { createSecurityControlRouter, ensureSecurityControlReady } from './routes/securityControlRoutes.js';
 import { createDataAdminRouter } from './routes/dataAdminRoutes.js';
+import { createDocumentRouter } from './routes/documentRoutes.js';
 import { startRoutineScheduler } from './services/routineSchedulerService.js';
 import { getDeliveryChannelsStatus } from './services/taskDeliveryService.js';
 import { getMultimodalChannelsStatus } from './services/multimodalIntakeService.js';
@@ -82,7 +89,7 @@ app.use(cors({
   },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'x-tenant-id', 'x-correlation-id', 'x-idempotency-key'],
-  exposedHeaders: ['Content-Disposition', 'X-Export-Sha256', 'X-Export-Format'],
+  exposedHeaders: ['Content-Disposition', 'X-Export-Sha256', 'X-Export-Format', 'X-Document-Sha256', 'X-Document-Version', 'X-Document-Tenant'],
   credentials: true
 }));
 
@@ -144,6 +151,15 @@ app.use('/api/v1/webhooks/whatsapp', webhookRateLimiter);
 app.use('/api/v1', generalRateLimiter);
 
 // Routers públicos (SSO, Auth email/senha, Convites, WhatsApp-First Webhook) — montados antes do middleware JWT
+app.use('/api/v1/auth/login', (req, _res, next) => {
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : null;
+  runWithDbContext({ userId: email, isPlatformAdmin: false }, () => next());
+});
+app.use('/api/v1/auth/register', (req, _res, next) => {
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : null;
+  const tenantHint = typeof req.body?.companyName === 'string' ? null : null;
+  runWithDbContext({ userId: email, tenantId: tenantHint, isPlatformAdmin: false }, () => next());
+});
 app.use(createPublicAuthRouter());
 app.use(createPublicWhatsAppWebhookRouter());
 const authRouter = createAuthRouter();
@@ -198,6 +214,23 @@ if (process.env.NODE_ENV !== 'production') {
       roles: requestedRoles,
       permissions: permissions || ['READ']
     });
+    const pgPool = DatabaseDriver.getInstance().getPgPool();
+    if (pgPool) {
+      const dec = tokenService.verifyToken(token);
+      if (dec.valid && dec.payload?.jti) {
+        const expIso = new Date((dec.payload.exp || (Math.floor(Date.now() / 1000) + 3600)) * 1000).toISOString();
+        void runWithDbContext({ tenantId, userId, isPlatformAdmin: requestedRoles.includes('SUPER_ADMIN') }, () =>
+          registerAuthSessionPg(pgPool, {
+            jti: dec.payload!.jti!,
+            userId,
+            tenantId,
+            roles: requestedRoles,
+            permissions: permissions || ['READ'],
+            expiresAt: expIso
+          })
+        ).catch(() => {});
+      }
+    }
     res.json({ token, token_type: 'Bearer', expires_in: 3600 });
   });
 }
@@ -231,44 +264,103 @@ app.use(async (req, res, next) => {
   }
 
   const payload = verifyResult.payload;
+  const pgPool = DatabaseDriver.getInstance().getPgPool();
 
-  let account: any = null;
-  try {
-    account = tokenService.getAccount(payload.user_id);
-  } catch {
-    return res.status(503).json({
-      error: 'IDENTITY_STORE_UNAVAILABLE: Identity verification service is temporarily unavailable.',
-      code: 'IDENTITY_STORE_UNAVAILABLE',
-      correlationId: (req as any).correlationId
-    });
-  }
-
-  if (process.env.NODE_ENV === 'production' && !account) {
-    return res.status(401).json({
-      error: `UNAUTHORIZED: User '${payload.user_id}' does not exist in persistent identity store.`,
-      code: 'USER_NOT_REGISTERED',
-      correlationId: (req as any).correlationId
-    });
+  // AE-01.2.1: Centralized PostgreSQL revocation check (eliminates operational SQLite dependency)
+  if (pgPool && payload.jti) {
+    try {
+      const pgRev = await isTokenRevokedPg(pgPool, payload.jti);
+      if (pgRev.revoked) {
+        return res.status(401).json({
+          error: `UNAUTHORIZED: Token revogado centralmente (${pgRev.reason || 'REVOKED'}).`,
+          code: 'TOKEN_REVOKED',
+          correlationId: (req as any).correlationId
+        });
+      }
+    } catch {
+      return res.status(503).json({
+        error: 'REVOCATION_CHECK_UNAVAILABLE: Verificação centralizada de revogação em PostgreSQL indisponível.',
+        code: 'REVOCATION_CHECK_UNAVAILABLE',
+        correlationId: (req as any).correlationId
+      });
+    }
   }
 
   let effectiveRoles = payload.roles;
+  let effectivePermissions = payload.permissions || [];
+  let pgVerifiedActive = false;
 
-  if (account) {
-    if (account.status !== 'ACTIVE') {
-      return res.status(403).json({
-        error: `FORBIDDEN: Account for user '${payload.user_id}' is ${account.status}.`,
-        code: 'ACCOUNT_DISABLED',
+  // AE-01.2.1: Multi-company membership & user status checked directly in PostgreSQL
+  if (pgPool && payload.user_id && payload.tenant_id) {
+    try {
+      const memCheck = await runWithDbContext(
+        { tenantId: String(payload.tenant_id), userId: String(payload.user_id).toLowerCase(), isPlatformAdmin: payload.roles.includes('SUPER_ADMIN') || payload.roles.includes('PLATFORM_ADMIN') },
+        () => verifyActiveMembershipPg(pgPool, String(payload.user_id), String(payload.tenant_id))
+      );
+      if (memCheck.userFound && memCheck.globalStatus !== 'ACTIVE') {
+        return res.status(403).json({
+          error: `FORBIDDEN: Conta '${payload.user_id}' encontra-se ${memCheck.globalStatus}.`,
+          code: 'ACCOUNT_DISABLED',
+          correlationId: (req as any).correlationId
+        });
+      }
+      if (memCheck.membershipFound) {
+        if (memCheck.membershipStatus !== 'ACTIVE') {
+          return res.status(403).json({
+            error: `FORBIDDEN: Associação do utilizador '${payload.user_id}' à empresa '${payload.tenant_id}' está ${memCheck.membershipStatus}.`,
+            code: 'MEMBERSHIP_REVOKED',
+            correlationId: (req as any).correlationId
+          });
+        }
+        effectiveRoles = memCheck.roles;
+        if (memCheck.permissions.length > 0) {
+          effectivePermissions = memCheck.permissions;
+        }
+        pgVerifiedActive = true;
+      }
+    } catch {
+      // Allow fallback before migration 003/005 is applied
+    }
+  }
+
+  // Fallback to local SQLite account store ONLY when PostgreSQL did not authoritatively verify the membership
+  if (!pgVerifiedActive) {
+    let account: any = null;
+    try {
+      account = tokenService.getAccount(payload.user_id);
+    } catch {
+      return res.status(503).json({
+        error: 'IDENTITY_STORE_UNAVAILABLE: Identity verification service is temporarily unavailable.',
+        code: 'IDENTITY_STORE_UNAVAILABLE',
         correlationId: (req as any).correlationId
       });
     }
-    if (account.tenant_id !== payload.tenant_id) {
-      return res.status(403).json({
-        error: `CROSS_TENANT_ACCESS_FORBIDDEN: Authenticated account belongs to '${account.tenant_id}', but token requested '${payload.tenant_id}'.`,
-        code: 'TENANT_MISMATCH',
+
+    if (process.env.NODE_ENV === 'production' && !account && !pgPool) {
+      return res.status(401).json({
+        error: `UNAUTHORIZED: User '${payload.user_id}' does not exist in persistent identity store.`,
+        code: 'USER_NOT_REGISTERED',
         correlationId: (req as any).correlationId
       });
     }
-    effectiveRoles = account.roles;
+
+    if (account) {
+      if (account.status !== 'ACTIVE') {
+        return res.status(403).json({
+          error: `FORBIDDEN: Account for user '${payload.user_id}' is ${account.status}.`,
+          code: 'ACCOUNT_DISABLED',
+          correlationId: (req as any).correlationId
+        });
+      }
+      if (account.tenant_id !== payload.tenant_id) {
+        return res.status(403).json({
+          error: `CROSS_TENANT_ACCESS_FORBIDDEN: Authenticated account belongs to '${account.tenant_id}', but token requested '${payload.tenant_id}'.`,
+          code: 'TENANT_MISMATCH',
+          correlationId: (req as any).correlationId
+        });
+      }
+      effectiveRoles = account.roles;
+    }
   }
 
   const headerTenantId = req.headers['x-tenant-id'] as string;
@@ -300,32 +392,20 @@ app.use(async (req, res, next) => {
     }
   }
 
-  // Verificação de associação multiempresa activa em PostgreSQL (AE-01.2 D21–D23)
-  const pgPool = DatabaseDriver.getInstance().getPgPool();
-  if (pgPool && payload.user_id && payload.tenant_id) {
-    try {
-      const memRes = await pgPool.query(
-        `SELECT status, role FROM user_tenant_memberships
-         WHERE LOWER(user_id) = $1 AND tenant_id = $2
-         LIMIT 1`,
-        [String(payload.user_id).toLowerCase(), String(payload.tenant_id)]
-      );
-      if (memRes.rows.length > 0 && String(memRes.rows[0].status) !== 'ACTIVE') {
-        return res.status(403).json({
-          error: `FORBIDDEN: Associação do utilizador '${payload.user_id}' à empresa '${payload.tenant_id}' está ${memRes.rows[0].status}.`,
-          code: 'MEMBERSHIP_REVOKED',
-          correlationId: (req as any).correlationId
-        });
-      }
-    } catch {
-      // Table may not exist before migration 003; defer gracefully
-    }
-  }
-
-  (req as any).auth = payload;
+  const enrichedAuth = { ...payload, roles: effectiveRoles, permissions: effectivePermissions };
+  (req as any).auth = enrichedAuth;
   (req as any).tenantId = payload.tenant_id;
   (req as any).userId = payload.user_id;
-  next();
+
+  const isPlatformAdmin = effectiveRoles.includes('SUPER_ADMIN') || effectiveRoles.includes('PLATFORM_ADMIN');
+  return runWithDbContext(
+    {
+      tenantId: String(payload.tenant_id),
+      userId: String(payload.user_id).toLowerCase(),
+      isPlatformAdmin
+    },
+    () => next()
+  );
 });
 
 const registry = RolePackRegistry.getInstance();
@@ -413,6 +493,7 @@ app.use(createFeasibilityRouter());
 app.use(createGrowthRouter());
 app.use(createSecurityControlRouter());
 app.use(createDataAdminRouter());
+app.use(createDocumentRouter());
 app.use(createLegacyEnginesRouter());
 
 const PORT = process.env.PORT || 4000;
