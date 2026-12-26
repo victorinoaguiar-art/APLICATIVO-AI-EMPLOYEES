@@ -186,6 +186,7 @@ import {
   SettingsSchedulerScreen,
   MasterPromptRegistryScreen
 } from '../components/screens/PlatformScreens';
+import { SecurityControlCenterPanel } from '../components/ui/SecurityControlCenterPanel';
 
 export default function PlatformMasterPage() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
@@ -1125,6 +1126,9 @@ export default function PlatformMasterPage() {
               <button onClick={() => setActiveTab('security_permissions')} style={navItemStyle('security_permissions')}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Shield size={15} /> Utilizadores & Permissões</span>
               </button>
+              <button onClick={() => setActiveTab('security_control_center')} style={navItemStyle('security_control_center')}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><ShieldCheck size={15} color="#3b82f6" /> Centro de Controlo & Segurança</span>
+              </button>
               <button onClick={() => setActiveTab('plans_subscriptions')} style={navItemStyle('plans_subscriptions')}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Coins size={15} /> Plano & Facturação</span>
               </button>
@@ -1368,6 +1372,7 @@ export default function PlatformMasterPage() {
           {activeTab === 'company_detail' && <CompanyDetail360Screen />}
           {activeTab === 'company_provisioning' && <ProvisioningWizardScreen />}
           {activeTab === 'security_permissions' && <SecurityPermissionsScreen />}
+          {activeTab === 'security_control_center' && <SecurityControlCenterPanel isDark={isDark} />}
           {activeTab === 'plans_subscriptions' && <PlansSubscriptionsScreen />}
           {activeTab === 'billing_payments' && <BillingPaymentsScreen />}
           {activeTab === 'discovery_expansion' && <DiscoveryExpansionScreen />}

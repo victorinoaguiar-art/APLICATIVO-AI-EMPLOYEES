@@ -1602,5 +1602,119 @@ export const apiClient = {
     fetchJson<{ configured: boolean; config: Record<string, unknown> }>('/api/v1/whitelabel/config', {
       method: 'PUT',
       body: JSON.stringify(payload)
+    }),
+
+  // ===== AE-01.1 Centro de Controlo e Segurança =====
+  getSecurityControlOverview: () =>
+    fetchJson<{
+      available: boolean;
+      storageMode: string;
+      tenantId: string;
+      indicators: {
+        activeEmployees: number;
+        suspendedEmployees: number;
+        pendingApprovals: number;
+        expiredApprovals: number;
+        authorizedOperations: number;
+        rejectedOperations: number;
+        blockedOperations: number;
+        executingOperations: number;
+        reconciliationOperations: number;
+        reservedDayCentimos: string;
+        reservedDayFormatted: string;
+        usedDayCentimos: string;
+        usedDayFormatted: string;
+        remainingDayCentimos: string | null;
+        remainingDayFormatted: string;
+        criticalAlerts: number;
+      };
+      approvalsByStatus: Record<string, number>;
+      executionsByStatus: Record<string, number>;
+      policyOutcomes: Record<string, number>;
+      activeSuspensions: Array<Record<string, unknown>>;
+      limitsCount: number;
+    }>('/api/v1/security-control/overview'),
+  listSecurityApprovals: (params?: Record<string, string | number | undefined>) => {
+    const qs = new URLSearchParams();
+    if (params) {
+      for (const [k, v] of Object.entries(params)) {
+        if (v !== undefined && v !== '') qs.set(k, String(v));
+      }
+    }
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return fetchJson<{ total: number; page: number; pageSize: number; items: Array<Record<string, unknown>> }>(
+      `/api/v1/security-control/approvals${suffix}`
+    );
+  },
+  createSecurityApproval: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/security-control/approvals', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  decideSecurityApproval: (id: string, payload: { action: string; note?: string; forwardedTo?: string }) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/security-control/approvals/${encodeURIComponent(id)}/decide`, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  listFinancialLimits: () =>
+    fetchJson<{ count: number; limits: Array<Record<string, unknown>> }>('/api/v1/security-control/financial-limits'),
+  saveFinancialLimit: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/security-control/financial-limits', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  suspendFinancialLimit: (id: string) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/security-control/financial-limits/${encodeURIComponent(id)}/suspend`, {
+      method: 'POST'
+    }),
+  listEmergencySuspensions: (includeHistory = true) =>
+    fetchJson<{ count: number; suspensions: Array<Record<string, unknown>> }>(
+      `/api/v1/security-control/suspensions?includeHistory=${includeHistory ? 'true' : 'false'}`
+    ),
+  createEmergencySuspension: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/security-control/suspensions', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  requestSuspensionReactivation: (id: string, reason: string) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/security-control/suspensions/${encodeURIComponent(id)}/request-reactivation`, {
+      method: 'POST',
+      body: JSON.stringify({ reason })
+    }),
+  reactivateSuspension: (id: string, reason?: string) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/security-control/suspensions/${encodeURIComponent(id)}/reactivate`, {
+      method: 'POST',
+      body: JSON.stringify({ reason })
+    }),
+  getAutonomyConfig: () =>
+    fetchJson<{
+      definitions: Record<string, { level: string; labelPt: string; descriptionPt: string }>;
+      configuredOverrides: Array<Record<string, unknown>>;
+      catalogSummary: { total: number; apNoneCount: number; humanRequiredCount: number; restrictedApNoneCount: number };
+    }>('/api/v1/security-control/autonomy'),
+  saveAutonomyConfig: (payload: { roleKey: string; autonomyLevel: string; reason: string }) =>
+    fetchJson<Record<string, unknown>>('/api/v1/security-control/autonomy', {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    }),
+  listSecurityExecutions: (status?: string) =>
+    fetchJson<{ count: number; executions: Array<Record<string, unknown>> }>(
+      `/api/v1/security-control/executions${status ? `?status=${encodeURIComponent(status)}` : ''}`
+    ),
+  listSecurityAudit: () =>
+    fetchJson<{ count: number; events: Array<Record<string, unknown>> }>('/api/v1/security-control/audit'),
+  listSecurityDelegations: () =>
+    fetchJson<{ count: number; delegations: Array<Record<string, unknown>> }>('/api/v1/security-control/delegations'),
+  createSecurityDelegation: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/security-control/delegations', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    }),
+  listFxPolicies: () =>
+    fetchJson<{ count: number; policies: Array<Record<string, unknown>> }>('/api/v1/security-control/fx-policies'),
+  createFxPolicy: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/security-control/fx-policies', {
+      method: 'POST',
+      body: JSON.stringify(payload)
     })
 };
