@@ -35,8 +35,7 @@ import {
   Bell,
   SlidersHorizontal,
   MessageSquare,
-  FlaskConical,
-  Award
+  FlaskConical
 } from 'lucide-react';
 import { CANONICAL_500_ROLES } from '@ai-employee/rolepack';
 import {
