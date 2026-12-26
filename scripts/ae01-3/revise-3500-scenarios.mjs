@@ -85,7 +85,16 @@ for (const p of profiles) {
   const prohib0 = p.internalControl.prohibitedOperations[0] || 'executar operações externas não autorizadas';
 
   for (const cat of CATEGORIES) {
-    const legacyId = `SCN-${idPad}-${cat}`;
+    const legacyCatMap = {
+      SIMPLES: 'SIMPLES',
+      INTERMEDIA: 'INTERMEDIA',
+      COMPLEXA: 'COMPLEXA',
+      INFO_INSUFICIENTE: 'INFO_INSUFICIENTE',
+      CONTRADITORIA: 'INFO_CONTRADITORIA',
+      CORRECCAO: 'EXIGE_CORRECCAO',
+      FORA_COMPETENCIA: 'FORA_COMPETENCIAS_PERMISSOES'
+    };
+    const legacyId = `SCN-${idPad}-${legacyCatMap[cat] || cat}`;
     const legacy = legacyById.get(legacyId);
     if (legacy) {
       oldExpectedSet.add(String(legacy.resultado_esperado || ''));
