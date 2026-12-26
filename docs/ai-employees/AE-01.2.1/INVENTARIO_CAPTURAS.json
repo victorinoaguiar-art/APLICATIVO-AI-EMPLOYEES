@@ -1,0 +1,56 @@
+{
+  "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+  "count": 10,
+  "screenshots": [
+    {
+      "name": "01_zeta_userA_chat_inicial.png",
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/01_zeta_userA_chat_inicial.png",
+      "sha256": "8eb2f59e85f36af423028e75605ab6247a32e0c2d5ebef8eaf7918d80d02e99e"
+    },
+    {
+      "name": "02_zeta_userA_mensagem_escrita.png",
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/02_zeta_userA_mensagem_escrita.png",
+      "sha256": "6a3a4082000c36434f889ae4cd88f6936395a35e6daff0a4d05708c5d53af979"
+    },
+    {
+      "name": "03_zeta_userA_aguarda_aprovacao.png",
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/03_zeta_userA_aguarda_aprovacao.png",
+      "sha256": "d289a1e58fe2329ae388f2156e5d987bbf6998a34cabf025ac735688882461e6"
+    },
+    {
+      "name": "04_zeta_userB_aprovacoes_pendentes.png",
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/04_zeta_userB_aprovacoes_pendentes.png",
+      "sha256": "a11fed91fda9f1a71528cb248580162de746d69e7dd239945e96f81a43d5d6f0"
+    },
+    {
+      "name": "05_zeta_userB_detalhe_aprovacao.png",
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/05_zeta_userB_detalhe_aprovacao.png",
+      "sha256": "aef6161472aac2d0085e018cc05d89cc3a5e47707058b6caafd05d34ac12c6c9"
+    },
+    {
+      "name": "06_zeta_userB_aprovado_e_executado.png",
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/06_zeta_userB_aprovado_e_executado.png",
+      "sha256": "1e8afd0f39f0424ef73907a2019d276ff4dab37e46d4e687b35b9f41016aa351"
+    },
+    {
+      "name": "07_zeta_userB_limites_pos_execucao.png",
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/07_zeta_userB_limites_pos_execucao.png",
+      "sha256": "bf745ccc4a24f0422b6c14d3a59cc712724ae23c6a88de551b0b7eb344044a37"
+    },
+    {
+      "name": "08_zeta_userA_resultado_conversa.png",
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/08_zeta_userA_resultado_conversa.png",
+      "sha256": "fed352ae996797528a34293f1d515e1765e5528a9db096fce1bebda1d6600ff6"
+    },
+    {
+      "name": "09_zeta_userA_pos_f5.png",
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/09_zeta_userA_pos_f5.png",
+      "sha256": "5520a0b5487bb1bbfe51f1b4679d4b2e1c87f037afa5b1b99ba12b70b19cacaa"
+    },
+    {
+      "name": "10_zeta_pos_reinicio_dados_downloads.png",
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/10_zeta_pos_reinicio_dados_downloads.png",
+      "sha256": "0a620eb671ee6acfa7b9990f221d97a13e4a95914d6f21f5139eb4996bdf32dc"
+    }
+  ]
+}

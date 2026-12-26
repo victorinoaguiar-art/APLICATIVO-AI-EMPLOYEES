@@ -1,0 +1,36 @@
+{
+  "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+  "T91": {
+    "id": "T91",
+    "category": "REGRESSAO",
+    "description": "Chat real no navegador Chrome (next start) processa mensagem e persiste aprovação",
+    "status": "APROVADO",
+    "passed": true,
+    "executed": true,
+    "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+    "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/browser_e2e_results.json",
+    "origin": "REVALIDADO_AE01_2_1"
+  },
+  "T100": {
+    "id": "T100",
+    "category": "REGRESSAO",
+    "description": "Build integrado limpo apps/web (fora do OneDrive) e regressão",
+    "status": "APROVADO",
+    "passed": true,
+    "executed": true,
+    "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+    "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/clean_build_web.txt",
+    "origin": "REVALIDADO_AE01_2_1"
+  },
+  "I25": {
+    "id": "I25",
+    "category": "AE-01.1.1",
+    "description": "Evidência sanitizada de build limpo e verificação integrada rastreada no Git (.txt, não .log)",
+    "status": "APROVADO",
+    "passed": true,
+    "executed": true,
+    "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+    "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/clean_build_web.txt",
+    "origin": "REVALIDADO_AE01_2_1"
+  }
+}

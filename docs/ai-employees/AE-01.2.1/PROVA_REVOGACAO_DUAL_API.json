@@ -1,0 +1,19 @@
+{
+  "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+  "beforeA": 200,
+  "beforeB": 200,
+  "revokeCallStatus": 200,
+  "store": "postgresql",
+  "afterA": 401,
+  "afterB": 401,
+  "propagationMs": 110,
+  "oldPidA": 29452,
+  "newPidA": 13808,
+  "afterRestartA": 401,
+  "oldPidB": 5432,
+  "newPidB": 28220,
+  "afterRestartB": 401,
+  "oldWorkerPid": 24432,
+  "newWorkerPid": 10532,
+  "freshLoginStatusOnApiB": 200
+}

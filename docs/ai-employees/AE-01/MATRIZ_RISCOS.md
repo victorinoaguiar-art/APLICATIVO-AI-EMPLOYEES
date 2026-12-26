@@ -16,3 +16,5 @@
 | **RSK-12** | **P2** | Ausência de app móvel / PWA e optimização `360×800` | `apps/web/` | Auditoria UI | Baixa adopção por gestores móveis | Média | PWA + Web Push + CSS responsivo | **AE-10** | Sem overflow em `360×800` |
 | **RSK-13** | **P2** | Ecrãs `daily_briefing` e organograma com dados estáticos | `OverviewScreens.tsx`, `OrganizationScreens.tsx` | Auditoria funcional | Confusão entre demo e real | Média | Ligar a endpoints reais PostgreSQL | **AE-03 / AE-06** | Zero placeholders enganosos |
 | **RSK-14** | **P3** | Documentação antiga / relatórios dispersos e falta de auto-deploy CI | `.github/workflows/` | Inventário repo | Atrito operacional | Baixa | Workflow deploy Coolify pós-CI | **AE-12 / Ops** | Merge `master` → deploy automático |
+
+> Actualização AE-01.2.1 (commit `b21a7a359f64bb50897bed5e7193f08a6a20e1f9`): RSK-03 mitigado em ambiente local isolado (`ae_app_runtime`, `ae_worker_runtime`, `ae_auditor_ro`, `ae_backup_role`, revogações JWT em PostgreSQL, 150 docs, B01–B10, restauro A→B→C e PITR local PG16). Pendente de activação de bucket S3/B2 remoto em produção.

@@ -1,0 +1,12 @@
+{
+  "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+  "script": "scripts/ae01-2-1/test-generator-integrity.mjs",
+  "cases": [
+    "GEN-01",
+    "GEN-02",
+    "GEN-03",
+    "GEN-04",
+    "GEN-05"
+  ],
+  "status": "APROVADO"
+}

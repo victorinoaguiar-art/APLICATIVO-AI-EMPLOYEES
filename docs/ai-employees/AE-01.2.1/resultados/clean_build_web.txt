@@ -1,0 +1,33 @@
+
+> ai-employee-platform@1.0.0 build:web
+> npm run build --workspace=apps/web
+
+
+> @ai-employee/web@1.0.0 build
+> node -e "const fs = require('fs'); try { if (fs.existsSync('.next')) fs.rmSync('.next', { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch (e) {}" && next build
+
+   ▲ Next.js 15.5.31
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 21.8s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/4) ...
+   Generating static pages (1/4) 
+   Generating static pages (2/4) 
+   Generating static pages (3/4) 
+ ✓ Generating static pages (4/4)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                     384 kB         487 kB
+└ ○ /_not-found                            986 B         104 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/18-82ef1e77762519df.js        46.6 kB
+  ├ chunks/87c73c54-24122e7b92478d00.js  54.2 kB
+  └ other shared chunks (total)          1.96 kB
+
+
+○  (Static)  prerendered as static content
+

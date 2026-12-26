@@ -1,0 +1,21 @@
+{
+  "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+  "B01_scheduled": "MISSED_RECOVERED",
+  "B01_error": null,
+  "B01_backupStatus": "BACKUP_COMPLETO",
+  "B02_persisted_across_restart": true,
+  "B03_orphan_status": "BACKUP_FALHOU",
+  "B03_next_run": "COMPLETED",
+  "B04_missed_recovered": "MISSED_RECOVERED",
+  "B05_temp_failure": "FAILED",
+  "B06_retry_recovered": "COMPLETED",
+  "B07_post_restore_verified": "COMPLETED",
+  "B08_concurrent_lock": {
+    "a": "COMPLETED",
+    "b": "SKIPPED_LOCKED",
+    "preventedOverlap": true
+  },
+  "B09_missing_doc_partial": "BACKUP_PARCIAL",
+  "B09_error": null,
+  "B10_retention_preserved_last": true
+}

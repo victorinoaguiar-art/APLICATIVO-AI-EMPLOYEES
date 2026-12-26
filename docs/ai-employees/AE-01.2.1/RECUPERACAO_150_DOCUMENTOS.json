@@ -1,0 +1,87 @@
+{
+  "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+  "totalSeeded": 150,
+  "totalOpenedAndVerified": 150,
+  "byFormat": {
+    "PDF": {
+      "total": 50,
+      "ok": 50
+    },
+    "DOCX": {
+      "total": 40,
+      "ok": 40
+    },
+    "XLSX": {
+      "total": 40,
+      "ok": 40
+    },
+    "TXT": {
+      "total": 20,
+      "ok": 20
+    }
+  },
+  "apiDownloadVerified": true,
+  "sampleDocId": "doc_mig_001",
+  "browserDownloads": [
+    {
+      "docId": "doc_dl_pdf",
+      "fmt": "PDF",
+      "filename": "doc_dl_pdf_v1.pdf",
+      "sha256": "0f03e86aee2841d60c6f7fd6ea5a22dac0cb6610a4a5d81029d3cd81ca161ef3",
+      "sizeBytes": 5588,
+      "downloaded": {
+        "ok": true,
+        "status": 200,
+        "size": 5588,
+        "sha": "0f03e86aee2841d60c6f7fd6ea5a22dac0cb6610a4a5d81029d3cd81ca161ef3",
+        "headerSha": "0f03e86aee2841d60c6f7fd6ea5a22dac0cb6610a4a5d81029d3cd81ca161ef3"
+      },
+      "byteExactMatch": true
+    },
+    {
+      "docId": "doc_dl_docx",
+      "fmt": "DOCX",
+      "filename": "doc_dl_docx_v1.docx",
+      "sha256": "1e5df1744d926cc65321dfc70af0e391ef325e5ec47bf1c3cf5c291e7871cf6b",
+      "sizeBytes": 6225,
+      "downloaded": {
+        "ok": true,
+        "status": 200,
+        "size": 6225,
+        "sha": "1e5df1744d926cc65321dfc70af0e391ef325e5ec47bf1c3cf5c291e7871cf6b",
+        "headerSha": "1e5df1744d926cc65321dfc70af0e391ef325e5ec47bf1c3cf5c291e7871cf6b"
+      },
+      "byteExactMatch": true
+    },
+    {
+      "docId": "doc_dl_xlsx",
+      "fmt": "XLSX",
+      "filename": "doc_dl_xlsx_v1.xlsx",
+      "sha256": "cf76dac6e0543779e0c735602514d17fe90df32d3cfcc85987c4ebb60ca02d81",
+      "sizeBytes": 6103,
+      "downloaded": {
+        "ok": true,
+        "status": 200,
+        "size": 6103,
+        "sha": "cf76dac6e0543779e0c735602514d17fe90df32d3cfcc85987c4ebb60ca02d81",
+        "headerSha": "cf76dac6e0543779e0c735602514d17fe90df32d3cfcc85987c4ebb60ca02d81"
+      },
+      "byteExactMatch": true
+    },
+    {
+      "docId": "doc_dl_txt",
+      "fmt": "TXT",
+      "filename": "doc_dl_txt_v1.txt",
+      "sha256": "ebf383d618fd825fe162184a1714e85342f403d55d73f2f768ecf2c8151048f9",
+      "sizeBytes": 1688,
+      "downloaded": {
+        "ok": true,
+        "status": 200,
+        "size": 1688,
+        "sha": "ebf383d618fd825fe162184a1714e85342f403d55d73f2f768ecf2c8151048f9",
+        "headerSha": "ebf383d618fd825fe162184a1714e85342f403d55d73f2f768ecf2c8151048f9"
+      },
+      "byteExactMatch": true
+    }
+  ]
+}

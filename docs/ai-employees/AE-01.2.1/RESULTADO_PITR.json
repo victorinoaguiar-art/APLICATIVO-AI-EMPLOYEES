@@ -1,0 +1,80 @@
+{
+  "executedAt": "2026-12-26T19:17:08.043Z",
+  "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+  "environment": "LOCAL_DOCKER_POSTGRES_16_ISOLATED",
+  "productionWarning": "Este teste comprova PITR local em contentor Docker isolado. NÃO comprova cópia geograficamente independente em produção (Hetzner + S3/B2).",
+  "moments": {
+    "A_basebackup": {
+      "completedAt": "2026-12-26T19:17:24.384Z",
+      "durationMs": 7902,
+      "format": "tar.gz (pg_basebackup -Ft -z -X fetch)",
+      "initialLimitKz": "2 000 000,00 Kz",
+      "initialUsedKz": "0,00 Kz",
+      "initialReservedKz": "0,00 Kz"
+    },
+    "B_pending_reservation": {
+      "timestamp": "2026-12-26T19:17:24.407Z",
+      "taskId": "task_b_1",
+      "documentId": "doc_b_1",
+      "approvalId": "appr_b_1",
+      "reservedKz": "500 000,00 Kz"
+    },
+    "C_approved_executed": {
+      "recoveryTargetTime": "2026-12-26 19:17:24.459935+00",
+      "walLsnAtC": "0/5000148",
+      "usedKz": "500 000,00 Kz",
+      "reservedKz": "0,00 Kz",
+      "availableKz": "1 500 000,00 Kz"
+    },
+    "D_destructive_mutation": {
+      "timestamp": "2026-12-26 19:17:29.02061+00",
+      "deletedTask": "task_b_1",
+      "deletedDoc": "doc_b_1",
+      "corruptedLedgerUsedKz": "0,00 Kz",
+      "markerTask": "task_d_bad_delete_marker"
+    }
+  },
+  "metrics": {
+    "walFilesArchived": 7,
+    "walVolumeBytes": 100667730,
+    "baseBackupDurationMs": 7902,
+    "archiveSyncWaitMs": 2522,
+    "recoveryDurationMs": 4890,
+    "totalTestDurationMs": 29622,
+    "effectiveDataLossAtTargetC": "0 registos perdidos até Momento C"
+  },
+  "passed": true,
+  "verification": {
+    "promotedOutOfRecovery": true,
+    "recoveredTasks": [
+      {
+        "id": "task_b_1",
+        "status": "CONCLUIDA"
+      },
+      {
+        "id": "task_base_1",
+        "status": "CONCLUIDA"
+      }
+    ],
+    "recoveredDocuments": [
+      {
+        "id": "doc_b_1",
+        "filename": "factura_pitr_001.pdf"
+      }
+    ],
+    "recoveredApprovals": [
+      {
+        "id": "appr_b_1",
+        "status": "EXECUTED",
+        "amt": "50000000"
+      }
+    ],
+    "recoveredLedger": {
+      "used": "50000000",
+      "reserved": "0",
+      "lim": "200000000"
+    },
+    "momentCIntact": true,
+    "momentDAbsent": true
+  }
+}

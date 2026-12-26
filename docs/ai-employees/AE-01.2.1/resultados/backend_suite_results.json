@@ -1,0 +1,1427 @@
+{
+  "executedAt": "2026-12-26T19:14:44.948Z",
+  "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+  "tests": [
+    {
+      "id": "V16",
+      "name": "Volume representativo semeado antes da migração 003 (150 docs)",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "preMigDocCount": 150
+      }
+    },
+    {
+      "id": "V17",
+      "name": "Migração relacional preservou 10 empresas, 500 tarefas, 1 000 msgs e 150 docs",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "tenants": 10,
+        "users": 37,
+        "memberships": 40,
+        "hired": 100,
+        "convs": 100,
+        "msgs": 1000,
+        "tasks": 500,
+        "docs": 150,
+        "approvals": 100,
+        "decisions": 50,
+        "reservations": 30,
+        "executions": 20,
+        "suspensions": 10,
+        "audits": 1000
+      }
+    },
+    {
+      "id": "V18",
+      "name": "Re-execução idempotente da migração sem duplicações",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "tasksPass1": 500,
+        "tasksPass2": 500,
+        "msgsPass1": 1000,
+        "msgsPass2": 1000,
+        "idempotent": true
+      }
+    },
+    {
+      "id": "V19",
+      "name": "Reconciliação inicial das 5 empresas totaliza 19 500 000,00 Kz",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "limitCentimos": "1950000000",
+        "usedCentimos": "677500000",
+        "reservedCentimos": "482500000",
+        "availableCentimos": "790000000",
+        "limitKz": "19 500 000,00 Kz",
+        "usedKz": "6 775 000,00 Kz",
+        "reservedKz": "4 825 000,00 Kz",
+        "availableKz": "7 900 000,00 Kz",
+        "equationOk": true
+      }
+    },
+    {
+      "id": "V01",
+      "name": "API utiliza ae_app_runtime (NOSUPERUSER NOBYPASSRLS)",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "usr": "ae_app_runtime",
+        "rolsuper": false,
+        "rolbypassrls": false
+      }
+    },
+    {
+      "id": "V02",
+      "name": "Worker utiliza ae_worker_runtime (NOSUPERUSER NOBYPASSRLS)",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "usr": "ae_worker_runtime",
+        "rolsuper": false,
+        "rolbypassrls": false
+      }
+    },
+    {
+      "id": "V03",
+      "name": "ae_auditor_ro é read-only e fail-closed sem contexto RLS",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "usr": "ae_auditor_ro",
+        "rolsuper": false,
+        "rolbypassrls": false,
+        "writeBlocked": true,
+        "rowsVisibleWithoutTenantContext": 0
+      }
+    },
+    {
+      "id": "V04",
+      "name": "API A e API B arrancam saudáveis sob ae_app_runtime sem privilégios DDL",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "pidA": 29452,
+        "pidB": 5432,
+        "workerPid": 24432
+      }
+    },
+    {
+      "id": "V05",
+      "name": "Isolamento RLS nas 5 empresas (Alfa só vê Alfa, Beta só vê Beta)",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "alfaDocs": 15,
+        "betaDocs": 15,
+        "alfaAllOwn": true,
+        "betaAllOwn": true,
+        "crossTenantDownloadStatus": 404,
+        "revokedUserStatus": 403,
+        "multiCompanyCount": 3,
+        "switchBetaRole": [
+          "AUDITOR"
+        ],
+        "switchBetaVisibleOnApiB": true,
+        "switchUnauthorizedDeltaStatus": 403
+      }
+    },
+    {
+      "id": "V06",
+      "name": "Utilizador com associação REVOKED bloqueado (403 MEMBERSHIP_REVOKED)",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "status": 403
+      }
+    },
+    {
+      "id": "V07",
+      "name": "Contabilista multiempresa alterna Alfa→Beta sem herdar permissões e bloqueia Delta",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "alfaDocs": 15,
+        "betaDocs": 15,
+        "alfaAllOwn": true,
+        "betaAllOwn": true,
+        "crossTenantDownloadStatus": 404,
+        "revokedUserStatus": 403,
+        "multiCompanyCount": 3,
+        "switchBetaRole": [
+          "AUDITOR"
+        ],
+        "switchBetaVisibleOnApiB": true,
+        "switchUnauthorizedDeltaStatus": 403
+      }
+    },
+    {
+      "id": "V11",
+      "name": "Token aceite em API A e API B antes da revogação",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "beforeA": 200,
+        "beforeB": 200,
+        "revokeCallStatus": 200,
+        "store": "postgresql",
+        "afterA": 401,
+        "afterB": 401,
+        "propagationMs": 110,
+        "oldPidA": 29452,
+        "newPidA": 13808,
+        "afterRestartA": 401,
+        "oldPidB": 5432,
+        "newPidB": 28220,
+        "afterRestartB": 401,
+        "oldWorkerPid": 24432,
+        "newWorkerPid": 10532,
+        "freshLoginStatusOnApiB": 200
+      }
+    },
+    {
+      "id": "V12",
+      "name": "Revogação persistida em PostgreSQL rejeita imediatamente em API A e API B",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "beforeA": 200,
+        "beforeB": 200,
+        "revokeCallStatus": 200,
+        "store": "postgresql",
+        "afterA": 401,
+        "afterB": 401,
+        "propagationMs": 110,
+        "oldPidA": 29452,
+        "newPidA": 13808,
+        "afterRestartA": 401,
+        "oldPidB": 5432,
+        "newPidB": 28220,
+        "afterRestartB": 401,
+        "oldWorkerPid": 24432,
+        "newWorkerPid": 10532,
+        "freshLoginStatusOnApiB": 200
+      }
+    },
+    {
+      "id": "V13",
+      "name": "Revogação persiste após reinício de API A, API B e Worker (PIDs distintos)",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "beforeA": 200,
+        "beforeB": 200,
+        "revokeCallStatus": 200,
+        "store": "postgresql",
+        "afterA": 401,
+        "afterB": 401,
+        "propagationMs": 110,
+        "oldPidA": 29452,
+        "newPidA": 13808,
+        "afterRestartA": 401,
+        "oldPidB": 5432,
+        "newPidB": 28220,
+        "afterRestartB": 401,
+        "oldWorkerPid": 24432,
+        "newWorkerPid": 10532,
+        "freshLoginStatusOnApiB": 200
+      }
+    },
+    {
+      "id": "V14",
+      "name": "Novo início de sessão autorizado funciona normalmente após reinício",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "freshLoginStatusOnApiB": 200
+      }
+    },
+    {
+      "id": "V26",
+      "name": "B01–B04 Agendador persistente, recuperação de órfão e execução perdida",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "B01_scheduled": "MISSED_RECOVERED",
+        "B01_error": null,
+        "B01_backupStatus": "BACKUP_COMPLETO",
+        "B02_persisted_across_restart": true,
+        "B03_orphan_status": "BACKUP_FALHOU",
+        "B03_next_run": "COMPLETED",
+        "B04_missed_recovered": "MISSED_RECOVERED",
+        "B05_temp_failure": "FAILED",
+        "B06_retry_recovered": "COMPLETED",
+        "B07_post_restore_verified": "COMPLETED",
+        "B08_concurrent_lock": {
+          "a": "COMPLETED",
+          "b": "SKIPPED_LOCKED",
+          "preventedOverlap": true
+        },
+        "B09_missing_doc_partial": "BACKUP_PARCIAL",
+        "B09_error": null,
+        "B10_retention_preserved_last": true
+      }
+    },
+    {
+      "id": "V27",
+      "name": "B05–B06 Falha temporária controlada e recuperação na tentativa seguinte",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "b05Fail": "FAILED",
+        "b06Retry": "BACKUP_COMPLETO"
+      }
+    },
+    {
+      "id": "V28",
+      "name": "B08 Advisory lock impede execução sobreposta em 2 instâncias",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "a": "COMPLETED",
+        "b": "SKIPPED_LOCKED",
+        "preventedOverlap": true
+      }
+    },
+    {
+      "id": "V29",
+      "name": "B09 Documento em falta marca BACKUP_PARCIAL (nunca COMPLETO)",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "status": "BACKUP_PARCIAL"
+      }
+    },
+    {
+      "id": "V30",
+      "name": "B10 Retenção preserva sempre a última cópia recuperável",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "deletedCount": 5,
+        "keptCount": 1,
+        "deletedIds": [
+          "bkp_20261226191653_d0a8eb",
+          "bkp_20261226191651_77a04f",
+          "bkp_20261226191650_40aad4",
+          "bkp_20261226191648_944704",
+          "bkp_20261226191646_b54b17"
+        ],
+        "preservedLastRecoverable": true
+      }
+    },
+    {
+      "id": "V31",
+      "name": "Restauro independente A → B → C com ae_backup_role concluído",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "backupId": "bkp_20261226191656_26bc17",
+        "backupSizeBytes": 3733020,
+        "dbPrepMs": 100,
+        "pgAndDocsRestoreMs": 4647,
+        "appStartupAndVerifyMs": 3733,
+        "totalRtoMs": 8922,
+        "totalRtoSeconds": 8.92,
+        "restoreStatus": "BACKUP_RESTAURADO_E_VALIDADO",
+        "documentsRestored": 150,
+        "documentsVerified": 150,
+        "databaseOk": true,
+        "divergenceCount": 0
+      }
+    },
+    {
+      "id": "V32",
+      "name": "Reconciliação financeira das 5 empresas pós-restauro = 19 500 000,00 Kz",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "limitCentimos": "1950000000",
+        "usedCentimos": "677500000",
+        "reservedCentimos": "482500000",
+        "availableCentimos": "790000000",
+        "limitKz": "19 500 000,00 Kz",
+        "usedKz": "6 775 000,00 Kz",
+        "reservedKz": "4 825 000,00 Kz",
+        "availableKz": "7 900 000,00 Kz",
+        "equationOk": true
+      }
+    },
+    {
+      "id": "V33",
+      "name": "Abertura e verificação de integridade dos 150 documentos recuperados (50 PDF, 40 DOCX, 40 XLSX, 20 TXT)",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "totalSeeded": 150,
+        "totalOpenedAndVerified": 150,
+        "byFormat": {
+          "PDF": {
+            "total": 50,
+            "ok": 50
+          },
+          "DOCX": {
+            "total": 40,
+            "ok": 40
+          },
+          "XLSX": {
+            "total": 40,
+            "ok": 40
+          },
+          "TXT": {
+            "total": 20,
+            "ok": 20
+          }
+        },
+        "apiDownloadVerified": true,
+        "sampleDocId": "doc_mig_001"
+      }
+    },
+    {
+      "id": "V35",
+      "name": "PITR local PostgreSQL 16 (Momento C preservado, Momento D ausente)",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "walFilesArchived": 7,
+        "walVolumeBytes": 100667730,
+        "baseBackupDurationMs": 7902,
+        "archiveSyncWaitMs": 2522,
+        "recoveryDurationMs": 4890,
+        "totalTestDurationMs": 29622,
+        "effectiveDataLossAtTargetC": "0 registos perdidos até Momento C"
+      }
+    }
+  ],
+  "identities": {
+    "ae_app_runtime": {
+      "usr": "ae_app_runtime",
+      "rolsuper": false,
+      "rolbypassrls": false
+    },
+    "ae_worker_runtime": {
+      "usr": "ae_worker_runtime",
+      "rolsuper": false,
+      "rolbypassrls": false
+    },
+    "ae_auditor_ro": {
+      "usr": "ae_auditor_ro",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "writeBlocked": true,
+      "rowsVisibleWithoutTenantContext": 0
+    }
+  },
+  "isolation5Companies": {
+    "alfaDocs": 15,
+    "betaDocs": 15,
+    "alfaAllOwn": true,
+    "betaAllOwn": true,
+    "crossTenantDownloadStatus": 404,
+    "revokedUserStatus": 403,
+    "multiCompanyCount": 3,
+    "switchBetaRole": [
+      "AUDITOR"
+    ],
+    "switchBetaVisibleOnApiB": true,
+    "switchUnauthorizedDeltaStatus": 403
+  },
+  "dualApiRevocation": {
+    "beforeA": 200,
+    "beforeB": 200,
+    "revokeCallStatus": 200,
+    "store": "postgresql",
+    "afterA": 401,
+    "afterB": 401,
+    "propagationMs": 110,
+    "oldPidA": 29452,
+    "newPidA": 13808,
+    "afterRestartA": 401,
+    "oldPidB": 5432,
+    "newPidB": 28220,
+    "afterRestartB": 401,
+    "oldWorkerPid": 24432,
+    "newWorkerPid": 10532,
+    "freshLoginStatusOnApiB": 200
+  },
+  "migrationReconciliation": {
+    "preMigrationDocsInPlatformRecords": 150,
+    "postMigrationCounts": {
+      "tenants": 10,
+      "users": 37,
+      "memberships": 40,
+      "hired": 100,
+      "convs": 100,
+      "msgs": 1000,
+      "tasks": 500,
+      "docs": 150,
+      "approvals": 100,
+      "decisions": 50,
+      "reservations": 30,
+      "executions": 20,
+      "suspensions": 10,
+      "audits": 1000
+    },
+    "idempotencyCheck": {
+      "tasksPass1": 500,
+      "tasksPass2": 500,
+      "msgsPass1": 1000,
+      "msgsPass2": 1000,
+      "idempotent": true
+    },
+    "migrationRun1": {
+      "id": "mrec_c1ac6bc1-0ef0-4092-b7d2-48415fbed056",
+      "migrationVersion": "003_ae01_2_relational_core",
+      "executedAt": "2026-12-26T19:15:46.276Z",
+      "executedBy": {
+        "executedBy": "ae0121_migration_test"
+      },
+      "status": "RECONCILED",
+      "totalDivergence": 0,
+      "entities": [
+        {
+          "entity": "Empresas (tenants)",
+          "sourceTable": "platform_records[companies]",
+          "targetTable": "tenants",
+          "sourceCount": 10,
+          "targetCount": 10,
+          "migratedCount": 10,
+          "updatedCount": 0,
+          "skippedCount": 0,
+          "duplicateCount": 0,
+          "inconsistentCount": 0,
+          "orphanCount": 0,
+          "divergence": 0
+        },
+        {
+          "entity": "Utilizadores (users_rel)",
+          "sourceTable": "platform_records[users]",
+          "targetTable": "users_rel",
+          "sourceCount": 30,
+          "targetCount": 30,
+          "migratedCount": 30,
+          "updatedCount": 0,
+          "skippedCount": 0,
+          "duplicateCount": 0,
+          "inconsistentCount": 0,
+          "orphanCount": 0,
+          "divergence": 0
+        },
+        {
+          "entity": "Associações Multiempresa",
+          "sourceTable": "platform_records[users.tenantId]",
+          "targetTable": "user_tenant_memberships",
+          "sourceCount": 30,
+          "targetCount": 30,
+          "migratedCount": 30,
+          "updatedCount": 0,
+          "skippedCount": 0,
+          "duplicateCount": 0,
+          "inconsistentCount": 0,
+          "orphanCount": 0,
+          "divergence": 0
+        },
+        {
+          "entity": "Funcionários Contratados",
+          "sourceTable": "platform_records[company_instances]",
+          "targetTable": "hired_employees",
+          "sourceCount": 100,
+          "targetCount": 100,
+          "migratedCount": 100,
+          "updatedCount": 0,
+          "skippedCount": 0,
+          "duplicateCount": 0,
+          "inconsistentCount": 0,
+          "orphanCount": 0,
+          "divergence": 0
+        },
+        {
+          "entity": "Tarefas (tasks_rel)",
+          "sourceTable": "platform_records[tasks]",
+          "targetTable": "tasks_rel",
+          "sourceCount": 500,
+          "targetCount": 500,
+          "migratedCount": 500,
+          "updatedCount": 0,
+          "skippedCount": 0,
+          "duplicateCount": 0,
+          "inconsistentCount": 0,
+          "orphanCount": 0,
+          "divergence": 0
+        },
+        {
+          "entity": "Mensagens de Chat",
+          "sourceTable": "platform_records[chat_messages]",
+          "targetTable": "chat_messages_rel",
+          "sourceCount": 1000,
+          "targetCount": 1000,
+          "migratedCount": 1000,
+          "updatedCount": 0,
+          "skippedCount": 0,
+          "duplicateCount": 0,
+          "inconsistentCount": 0,
+          "orphanCount": 0,
+          "divergence": 0
+        },
+        {
+          "entity": "Documentos",
+          "sourceTable": "platform_records[uploaded_documents]",
+          "targetTable": "documents",
+          "sourceCount": 150,
+          "targetCount": 150,
+          "migratedCount": 150,
+          "updatedCount": 0,
+          "skippedCount": 0,
+          "duplicateCount": 0,
+          "inconsistentCount": 0,
+          "orphanCount": 0,
+          "divergence": 0
+        },
+        {
+          "entity": "Eventos de Auditoria",
+          "sourceTable": "platform_records[audit_events]",
+          "targetTable": "audit_events_rel",
+          "sourceCount": 1000,
+          "targetCount": 1000,
+          "migratedCount": 1000,
+          "updatedCount": 0,
+          "skippedCount": 0,
+          "duplicateCount": 0,
+          "inconsistentCount": 0,
+          "orphanCount": 0,
+          "divergence": 0
+        }
+      ],
+      "financialSummary": {
+        "totalLimitCentimos": "0",
+        "totalUsedCentimos": "0",
+        "totalReservedCentimos": "0",
+        "totalAvailableCentimos": "0",
+        "equationBalanced": true
+      }
+    },
+    "totalDivergence": 0
+  },
+  "documentsRecovery": {
+    "totalSeeded": 150,
+    "totalOpenedAndVerified": 150,
+    "byFormat": {
+      "PDF": {
+        "total": 50,
+        "ok": 50
+      },
+      "DOCX": {
+        "total": 40,
+        "ok": 40
+      },
+      "XLSX": {
+        "total": 40,
+        "ok": 40
+      },
+      "TXT": {
+        "total": 20,
+        "ok": 20
+      }
+    },
+    "apiDownloadVerified": true,
+    "sampleDocId": "doc_mig_001"
+  },
+  "backupSchedulerB01B10": {
+    "B01_scheduled": "MISSED_RECOVERED",
+    "B01_error": null,
+    "B01_backupStatus": "BACKUP_COMPLETO",
+    "B02_persisted_across_restart": true,
+    "B03_orphan_status": "BACKUP_FALHOU",
+    "B03_next_run": "COMPLETED",
+    "B04_missed_recovered": "MISSED_RECOVERED",
+    "B05_temp_failure": "FAILED",
+    "B06_retry_recovered": "COMPLETED",
+    "B07_post_restore_verified": "COMPLETED",
+    "B08_concurrent_lock": {
+      "a": "COMPLETED",
+      "b": "SKIPPED_LOCKED",
+      "preventedOverlap": true
+    },
+    "B09_missing_doc_partial": "BACKUP_PARCIAL",
+    "B09_error": null,
+    "B10_retention_preserved_last": true
+  },
+  "financialReconciliation6Stages": {
+    "stage1_origin_initial": {
+      "perCompany": [
+        {
+          "tenantId": "tenant_alfa",
+          "name": "EMPRESA TESTE ALFA",
+          "limitCentimos": "200000000",
+          "usedCentimos": "75000000",
+          "reservedCentimos": "50000000",
+          "availableCentimos": "75000000",
+          "limitKz": "2 000 000,00 Kz",
+          "usedKz": "750 000,00 Kz",
+          "reservedKz": "500 000,00 Kz",
+          "availableKz": "750 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_beta",
+          "name": "EMPRESA TESTE BETA",
+          "limitCentimos": "500000000",
+          "usedCentimos": "125000000",
+          "reservedCentimos": "175000000",
+          "availableCentimos": "200000000",
+          "limitKz": "5 000 000,00 Kz",
+          "usedKz": "1 250 000,00 Kz",
+          "reservedKz": "1 750 000,00 Kz",
+          "availableKz": "2 000 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_gama",
+          "name": "EMPRESA TESTE GAMA",
+          "limitCentimos": "150000000",
+          "usedCentimos": "35000000",
+          "reservedCentimos": "0",
+          "availableCentimos": "115000000",
+          "limitKz": "1 500 000,00 Kz",
+          "usedKz": "350 000,00 Kz",
+          "reservedKz": "0,00 Kz",
+          "availableKz": "1 150 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_delta",
+          "name": "EMPRESA TESTE DELTA",
+          "limitCentimos": "350000000",
+          "usedCentimos": "117500000",
+          "reservedCentimos": "82500000",
+          "availableCentimos": "150000000",
+          "limitKz": "3 500 000,00 Kz",
+          "usedKz": "1 175 000,00 Kz",
+          "reservedKz": "825 000,00 Kz",
+          "availableKz": "1 500 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_epsilon",
+          "name": "EMPRESA TESTE ÉPSILON",
+          "limitCentimos": "750000000",
+          "usedCentimos": "325000000",
+          "reservedCentimos": "175000000",
+          "availableCentimos": "250000000",
+          "limitKz": "7 500 000,00 Kz",
+          "usedKz": "3 250 000,00 Kz",
+          "reservedKz": "1 750 000,00 Kz",
+          "availableKz": "2 500 000,00 Kz",
+          "equationOk": true
+        }
+      ],
+      "totals": {
+        "limitCentimos": "1950000000",
+        "usedCentimos": "677500000",
+        "reservedCentimos": "482500000",
+        "availableCentimos": "790000000",
+        "limitKz": "19 500 000,00 Kz",
+        "usedKz": "6 775 000,00 Kz",
+        "reservedKz": "4 825 000,00 Kz",
+        "availableKz": "7 900 000,00 Kz",
+        "equationOk": true
+      }
+    },
+    "stage2_pre_backup": {
+      "perCompany": [
+        {
+          "tenantId": "tenant_alfa",
+          "name": "EMPRESA TESTE ALFA",
+          "limitCentimos": "200000000",
+          "usedCentimos": "75000000",
+          "reservedCentimos": "50000000",
+          "availableCentimos": "75000000",
+          "limitKz": "2 000 000,00 Kz",
+          "usedKz": "750 000,00 Kz",
+          "reservedKz": "500 000,00 Kz",
+          "availableKz": "750 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_beta",
+          "name": "EMPRESA TESTE BETA",
+          "limitCentimos": "500000000",
+          "usedCentimos": "125000000",
+          "reservedCentimos": "175000000",
+          "availableCentimos": "200000000",
+          "limitKz": "5 000 000,00 Kz",
+          "usedKz": "1 250 000,00 Kz",
+          "reservedKz": "1 750 000,00 Kz",
+          "availableKz": "2 000 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_gama",
+          "name": "EMPRESA TESTE GAMA",
+          "limitCentimos": "150000000",
+          "usedCentimos": "35000000",
+          "reservedCentimos": "0",
+          "availableCentimos": "115000000",
+          "limitKz": "1 500 000,00 Kz",
+          "usedKz": "350 000,00 Kz",
+          "reservedKz": "0,00 Kz",
+          "availableKz": "1 150 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_delta",
+          "name": "EMPRESA TESTE DELTA",
+          "limitCentimos": "350000000",
+          "usedCentimos": "117500000",
+          "reservedCentimos": "82500000",
+          "availableCentimos": "150000000",
+          "limitKz": "3 500 000,00 Kz",
+          "usedKz": "1 175 000,00 Kz",
+          "reservedKz": "825 000,00 Kz",
+          "availableKz": "1 500 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_epsilon",
+          "name": "EMPRESA TESTE ÉPSILON",
+          "limitCentimos": "750000000",
+          "usedCentimos": "325000000",
+          "reservedCentimos": "175000000",
+          "availableCentimos": "250000000",
+          "limitKz": "7 500 000,00 Kz",
+          "usedKz": "3 250 000,00 Kz",
+          "reservedKz": "1 750 000,00 Kz",
+          "availableKz": "2 500 000,00 Kz",
+          "equationOk": true
+        }
+      ],
+      "totals": {
+        "limitCentimos": "1950000000",
+        "usedCentimos": "677500000",
+        "reservedCentimos": "482500000",
+        "availableCentimos": "790000000",
+        "limitKz": "19 500 000,00 Kz",
+        "usedKz": "6 775 000,00 Kz",
+        "reservedKz": "4 825 000,00 Kz",
+        "availableKz": "7 900 000,00 Kz",
+        "equationOk": true
+      }
+    },
+    "stage3_backup_manifest": {
+      "perCompany": [
+        {
+          "tenantId": "tenant_alfa",
+          "name": "EMPRESA TESTE ALFA",
+          "limitCentimos": "200000000",
+          "usedCentimos": "75000000",
+          "reservedCentimos": "50000000",
+          "availableCentimos": "75000000",
+          "limitKz": "2 000 000,00 Kz",
+          "usedKz": "750 000,00 Kz",
+          "reservedKz": "500 000,00 Kz",
+          "availableKz": "750 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_beta",
+          "name": "EMPRESA TESTE BETA",
+          "limitCentimos": "500000000",
+          "usedCentimos": "125000000",
+          "reservedCentimos": "175000000",
+          "availableCentimos": "200000000",
+          "limitKz": "5 000 000,00 Kz",
+          "usedKz": "1 250 000,00 Kz",
+          "reservedKz": "1 750 000,00 Kz",
+          "availableKz": "2 000 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_gama",
+          "name": "EMPRESA TESTE GAMA",
+          "limitCentimos": "150000000",
+          "usedCentimos": "35000000",
+          "reservedCentimos": "0",
+          "availableCentimos": "115000000",
+          "limitKz": "1 500 000,00 Kz",
+          "usedKz": "350 000,00 Kz",
+          "reservedKz": "0,00 Kz",
+          "availableKz": "1 150 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_delta",
+          "name": "EMPRESA TESTE DELTA",
+          "limitCentimos": "350000000",
+          "usedCentimos": "117500000",
+          "reservedCentimos": "82500000",
+          "availableCentimos": "150000000",
+          "limitKz": "3 500 000,00 Kz",
+          "usedKz": "1 175 000,00 Kz",
+          "reservedKz": "825 000,00 Kz",
+          "availableKz": "1 500 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_epsilon",
+          "name": "EMPRESA TESTE ÉPSILON",
+          "limitCentimos": "750000000",
+          "usedCentimos": "325000000",
+          "reservedCentimos": "175000000",
+          "availableCentimos": "250000000",
+          "limitKz": "7 500 000,00 Kz",
+          "usedKz": "3 250 000,00 Kz",
+          "reservedKz": "1 750 000,00 Kz",
+          "availableKz": "2 500 000,00 Kz",
+          "equationOk": true
+        }
+      ],
+      "totals": {
+        "limitCentimos": "1950000000",
+        "usedCentimos": "677500000",
+        "reservedCentimos": "482500000",
+        "availableCentimos": "790000000",
+        "limitKz": "19 500 000,00 Kz",
+        "usedKz": "6 775 000,00 Kz",
+        "reservedKz": "4 825 000,00 Kz",
+        "availableKz": "7 900 000,00 Kz",
+        "equationOk": true
+      }
+    },
+    "stage4_restored_db": {
+      "perCompany": [
+        {
+          "tenantId": "tenant_alfa",
+          "name": "EMPRESA TESTE ALFA",
+          "limitCentimos": "200000000",
+          "usedCentimos": "75000000",
+          "reservedCentimos": "50000000",
+          "availableCentimos": "75000000",
+          "limitKz": "2 000 000,00 Kz",
+          "usedKz": "750 000,00 Kz",
+          "reservedKz": "500 000,00 Kz",
+          "availableKz": "750 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_beta",
+          "name": "EMPRESA TESTE BETA",
+          "limitCentimos": "500000000",
+          "usedCentimos": "125000000",
+          "reservedCentimos": "175000000",
+          "availableCentimos": "200000000",
+          "limitKz": "5 000 000,00 Kz",
+          "usedKz": "1 250 000,00 Kz",
+          "reservedKz": "1 750 000,00 Kz",
+          "availableKz": "2 000 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_gama",
+          "name": "EMPRESA TESTE GAMA",
+          "limitCentimos": "150000000",
+          "usedCentimos": "35000000",
+          "reservedCentimos": "0",
+          "availableCentimos": "115000000",
+          "limitKz": "1 500 000,00 Kz",
+          "usedKz": "350 000,00 Kz",
+          "reservedKz": "0,00 Kz",
+          "availableKz": "1 150 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_delta",
+          "name": "EMPRESA TESTE DELTA",
+          "limitCentimos": "350000000",
+          "usedCentimos": "117500000",
+          "reservedCentimos": "82500000",
+          "availableCentimos": "150000000",
+          "limitKz": "3 500 000,00 Kz",
+          "usedKz": "1 175 000,00 Kz",
+          "reservedKz": "825 000,00 Kz",
+          "availableKz": "1 500 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_epsilon",
+          "name": "EMPRESA TESTE ÉPSILON",
+          "limitCentimos": "750000000",
+          "usedCentimos": "325000000",
+          "reservedCentimos": "175000000",
+          "availableCentimos": "250000000",
+          "limitKz": "7 500 000,00 Kz",
+          "usedKz": "3 250 000,00 Kz",
+          "reservedKz": "1 750 000,00 Kz",
+          "availableKz": "2 500 000,00 Kz",
+          "equationOk": true
+        }
+      ],
+      "totals": {
+        "limitCentimos": "1950000000",
+        "usedCentimos": "677500000",
+        "reservedCentimos": "482500000",
+        "availableCentimos": "790000000",
+        "limitKz": "19 500 000,00 Kz",
+        "usedKz": "6 775 000,00 Kz",
+        "reservedKz": "4 825 000,00 Kz",
+        "availableKz": "7 900 000,00 Kz",
+        "equationOk": true
+      }
+    },
+    "stage5_post_app_startup": {
+      "perCompany": [
+        {
+          "tenantId": "tenant_alfa",
+          "name": "EMPRESA TESTE ALFA",
+          "limitCentimos": "200000000",
+          "usedCentimos": "75000000",
+          "reservedCentimos": "50000000",
+          "availableCentimos": "75000000",
+          "limitKz": "2 000 000,00 Kz",
+          "usedKz": "750 000,00 Kz",
+          "reservedKz": "500 000,00 Kz",
+          "availableKz": "750 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_beta",
+          "name": "EMPRESA TESTE BETA",
+          "limitCentimos": "500000000",
+          "usedCentimos": "125000000",
+          "reservedCentimos": "175000000",
+          "availableCentimos": "200000000",
+          "limitKz": "5 000 000,00 Kz",
+          "usedKz": "1 250 000,00 Kz",
+          "reservedKz": "1 750 000,00 Kz",
+          "availableKz": "2 000 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_gama",
+          "name": "EMPRESA TESTE GAMA",
+          "limitCentimos": "150000000",
+          "usedCentimos": "35000000",
+          "reservedCentimos": "0",
+          "availableCentimos": "115000000",
+          "limitKz": "1 500 000,00 Kz",
+          "usedKz": "350 000,00 Kz",
+          "reservedKz": "0,00 Kz",
+          "availableKz": "1 150 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_delta",
+          "name": "EMPRESA TESTE DELTA",
+          "limitCentimos": "350000000",
+          "usedCentimos": "117500000",
+          "reservedCentimos": "82500000",
+          "availableCentimos": "150000000",
+          "limitKz": "3 500 000,00 Kz",
+          "usedKz": "1 175 000,00 Kz",
+          "reservedKz": "825 000,00 Kz",
+          "availableKz": "1 500 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_epsilon",
+          "name": "EMPRESA TESTE ÉPSILON",
+          "limitCentimos": "750000000",
+          "usedCentimos": "325000000",
+          "reservedCentimos": "175000000",
+          "availableCentimos": "250000000",
+          "limitKz": "7 500 000,00 Kz",
+          "usedKz": "3 250 000,00 Kz",
+          "reservedKz": "1 750 000,00 Kz",
+          "availableKz": "2 500 000,00 Kz",
+          "equationOk": true
+        }
+      ],
+      "totals": {
+        "limitCentimos": "1950000000",
+        "usedCentimos": "677500000",
+        "reservedCentimos": "482500000",
+        "availableCentimos": "790000000",
+        "limitKz": "19 500 000,00 Kz",
+        "usedKz": "6 775 000,00 Kz",
+        "reservedKz": "4 825 000,00 Kz",
+        "availableKz": "7 900 000,00 Kz",
+        "equationOk": true
+      }
+    },
+    "stage6_post_browser_verification": {
+      "perCompany": [
+        {
+          "tenantId": "tenant_alfa",
+          "name": "EMPRESA TESTE ALFA",
+          "limitCentimos": "200000000",
+          "usedCentimos": "75000000",
+          "reservedCentimos": "50000000",
+          "availableCentimos": "75000000",
+          "limitKz": "2 000 000,00 Kz",
+          "usedKz": "750 000,00 Kz",
+          "reservedKz": "500 000,00 Kz",
+          "availableKz": "750 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_beta",
+          "name": "EMPRESA TESTE BETA",
+          "limitCentimos": "500000000",
+          "usedCentimos": "125000000",
+          "reservedCentimos": "175000000",
+          "availableCentimos": "200000000",
+          "limitKz": "5 000 000,00 Kz",
+          "usedKz": "1 250 000,00 Kz",
+          "reservedKz": "1 750 000,00 Kz",
+          "availableKz": "2 000 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_gama",
+          "name": "EMPRESA TESTE GAMA",
+          "limitCentimos": "150000000",
+          "usedCentimos": "35000000",
+          "reservedCentimos": "0",
+          "availableCentimos": "115000000",
+          "limitKz": "1 500 000,00 Kz",
+          "usedKz": "350 000,00 Kz",
+          "reservedKz": "0,00 Kz",
+          "availableKz": "1 150 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_delta",
+          "name": "EMPRESA TESTE DELTA",
+          "limitCentimos": "350000000",
+          "usedCentimos": "117500000",
+          "reservedCentimos": "82500000",
+          "availableCentimos": "150000000",
+          "limitKz": "3 500 000,00 Kz",
+          "usedKz": "1 175 000,00 Kz",
+          "reservedKz": "825 000,00 Kz",
+          "availableKz": "1 500 000,00 Kz",
+          "equationOk": true
+        },
+        {
+          "tenantId": "tenant_epsilon",
+          "name": "EMPRESA TESTE ÉPSILON",
+          "limitCentimos": "750000000",
+          "usedCentimos": "325000000",
+          "reservedCentimos": "175000000",
+          "availableCentimos": "250000000",
+          "limitKz": "7 500 000,00 Kz",
+          "usedKz": "3 250 000,00 Kz",
+          "reservedKz": "1 750 000,00 Kz",
+          "availableKz": "2 500 000,00 Kz",
+          "equationOk": true
+        }
+      ],
+      "totals": {
+        "limitCentimos": "1950000000",
+        "usedCentimos": "677500000",
+        "reservedCentimos": "482500000",
+        "availableCentimos": "790000000",
+        "limitKz": "19 500 000,00 Kz",
+        "usedKz": "6 775 000,00 Kz",
+        "reservedKz": "4 825 000,00 Kz",
+        "availableKz": "7 900 000,00 Kz",
+        "equationOk": true
+      }
+    }
+  },
+  "restoreMetrics": {
+    "backupId": "bkp_20261226191656_26bc17",
+    "backupSizeBytes": 3733020,
+    "dbPrepMs": 100,
+    "pgAndDocsRestoreMs": 4647,
+    "appStartupAndVerifyMs": 3733,
+    "totalRtoMs": 8922,
+    "totalRtoSeconds": 8.92,
+    "restoreStatus": "BACKUP_RESTAURADO_E_VALIDADO",
+    "documentsRestored": 150,
+    "documentsVerified": 150,
+    "databaseOk": true,
+    "divergenceCount": 0
+  },
+  "chatScenariosC01C15": [
+    {
+      "id": "C01",
+      "description": "Pedido de baixo risco sem necessidade de aprovação",
+      "passed": true,
+      "status": "APROVADO",
+      "info": {
+        "http": 200,
+        "err": null
+      }
+    },
+    {
+      "id": "C02",
+      "description": "Pedido acima do limite financeiro bloqueado (409 LIMIT_EXCEEDED)",
+      "passed": true,
+      "status": "APROVADO",
+      "info": {
+        "http": 409,
+        "code": "LIMIT_EXCEEDED"
+      }
+    },
+    {
+      "id": "C03",
+      "description": "Pedido em moeda estrangeira (USD) sem política cambial retido/bloqueado",
+      "passed": true,
+      "status": "APROVADO",
+      "info": {
+        "http": 409,
+        "code": "LIMIT_EXCEEDED"
+      }
+    },
+    {
+      "id": "C04",
+      "description": "Informação insuficiente gera AGUARDA_INFORMACAO sem reserva",
+      "passed": true,
+      "status": "APROVADO",
+      "info": {
+        "http": 200,
+        "op": "AGUARDA_INFORMACAO"
+      }
+    },
+    {
+      "id": "C05",
+      "description": "Informação contraditória bloqueia reserva e solicita confirmação",
+      "passed": true,
+      "status": "APROVADO",
+      "info": {
+        "http": 200,
+        "code": "CONTRADICTORY_INFO"
+      }
+    },
+    {
+      "id": "C06",
+      "description": "Rejeição humana liberta reserva financeira",
+      "passed": true,
+      "status": "APROVADO",
+      "info": {
+        "resStatus": "RELEASED"
+      }
+    },
+    {
+      "id": "C07",
+      "description": "Cancelamento liberta reserva financeira",
+      "passed": true,
+      "status": "APROVADO",
+      "info": {
+        "resStatus": "RELEASED"
+      }
+    },
+    {
+      "id": "C08",
+      "description": "Aprovação expirada recusa execução e liberta reserva",
+      "passed": true,
+      "status": "APROVADO",
+      "info": {
+        "http": 400,
+        "resStatus": "RESERVED"
+      }
+    },
+    {
+      "id": "C09",
+      "description": "Revogação antes da execução impede execução e liberta reserva",
+      "passed": true,
+      "status": "APROVADO",
+      "info": {
+        "status": "REVOKED",
+        "resStatus": "RELEASED"
+      }
+    },
+    {
+      "id": "C10",
+      "description": "Aprovação dupla exige 2 aprovadores distintos e executa após a 2.ª aprovação",
+      "passed": true,
+      "status": "APROVADO",
+      "info": {
+        "d1": "PARTIALLY_APPROVED",
+        "d2AutoExec": true
+      }
+    },
+    {
+      "id": "C11",
+      "description": "Tentativa de auto-aprovação bloqueada (segregação de funções)",
+      "passed": true,
+      "status": "APROVADO",
+      "info": {
+        "http": 403
+      }
+    },
+    {
+      "id": "C12",
+      "description": "Suspensão de emergência impede execução automática após aprovação",
+      "passed": true,
+      "status": "APROVADO",
+      "info": {
+        "autoExecuted": false
+      }
+    },
+    {
+      "id": "C13",
+      "description": "Reinício da API entre pedido e aprovação preserva contexto e executa",
+      "passed": true,
+      "status": "APROVADO",
+      "info": {
+        "http": 200,
+        "status": "APPROVED",
+        "error": null,
+        "autoExec": true
+      }
+    },
+    {
+      "id": "C14",
+      "description": "Duas ordens concorrentes nunca ultrapassam o limite (1 aceite, 1 bloqueada)",
+      "passed": true,
+      "status": "APROVADO",
+      "info": {
+        "statuses": [
+          202,
+          409
+        ]
+      }
+    },
+    {
+      "id": "C15",
+      "description": "Pedido fora de competência / perfil AUDITOR recusado (403)",
+      "passed": true,
+      "status": "APROVADO",
+      "info": {
+        "http": 403
+      }
+    }
+  ],
+  "pitr": {
+    "executedAt": "2026-12-26T19:17:08.043Z",
+    "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+    "environment": "LOCAL_DOCKER_POSTGRES_16_ISOLATED",
+    "productionWarning": "Este teste comprova PITR local em contentor Docker isolado. NÃO comprova cópia geograficamente independente em produção (Hetzner + S3/B2).",
+    "moments": {
+      "A_basebackup": {
+        "completedAt": "2026-12-26T19:17:24.384Z",
+        "durationMs": 7902,
+        "format": "tar.gz (pg_basebackup -Ft -z -X fetch)",
+        "initialLimitKz": "2 000 000,00 Kz",
+        "initialUsedKz": "0,00 Kz",
+        "initialReservedKz": "0,00 Kz"
+      },
+      "B_pending_reservation": {
+        "timestamp": "2026-12-26T19:17:24.407Z",
+        "taskId": "task_b_1",
+        "documentId": "doc_b_1",
+        "approvalId": "appr_b_1",
+        "reservedKz": "500 000,00 Kz"
+      },
+      "C_approved_executed": {
+        "recoveryTargetTime": "2026-12-26 19:17:24.459935+00",
+        "walLsnAtC": "0/5000148",
+        "usedKz": "500 000,00 Kz",
+        "reservedKz": "0,00 Kz",
+        "availableKz": "1 500 000,00 Kz"
+      },
+      "D_destructive_mutation": {
+        "timestamp": "2026-12-26 19:17:29.02061+00",
+        "deletedTask": "task_b_1",
+        "deletedDoc": "doc_b_1",
+        "corruptedLedgerUsedKz": "0,00 Kz",
+        "markerTask": "task_d_bad_delete_marker"
+      }
+    },
+    "metrics": {
+      "walFilesArchived": 7,
+      "walVolumeBytes": 100667730,
+      "baseBackupDurationMs": 7902,
+      "archiveSyncWaitMs": 2522,
+      "recoveryDurationMs": 4890,
+      "totalTestDurationMs": 29622,
+      "effectiveDataLossAtTargetC": "0 registos perdidos até Momento C"
+    },
+    "passed": true,
+    "verification": {
+      "promotedOutOfRecovery": true,
+      "recoveredTasks": [
+        {
+          "id": "task_b_1",
+          "status": "CONCLUIDA"
+        },
+        {
+          "id": "task_base_1",
+          "status": "CONCLUIDA"
+        }
+      ],
+      "recoveredDocuments": [
+        {
+          "id": "doc_b_1",
+          "filename": "factura_pitr_001.pdf"
+        }
+      ],
+      "recoveredApprovals": [
+        {
+          "id": "appr_b_1",
+          "status": "EXECUTED",
+          "amt": "50000000"
+        }
+      ],
+      "recoveredLedger": {
+        "used": "50000000",
+        "reserved": "0",
+        "lim": "200000000"
+      },
+      "momentCIntact": true,
+      "momentDAbsent": true
+    }
+  }
+}
