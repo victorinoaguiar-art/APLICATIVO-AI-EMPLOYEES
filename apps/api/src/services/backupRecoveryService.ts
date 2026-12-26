@@ -137,7 +137,7 @@ function assertSafeIsolatedRestoreTarget(opts: RestoreOptions): void {
 async function runPgDumpSql(opts: RunBackupOptions): Promise<Buffer> {
   const db = opts.pgDatabase || 'postgres';
   const user = opts.pgUser || 'postgres';
-  const dumpArgs = ['-U', user, '-d', db, '--clean', '--if-exists', '--no-owner', '--no-privileges'];
+  const dumpArgs = ['-U', user, '-d', db, '--clean', '--if-exists', '--no-owner', '--no-privileges', '--enable-row-security'];
 
   if (opts.pgContainerName) {
     const dockerArgs = opts.pgPassword

@@ -481,6 +481,7 @@ app.get('/api/v1/health', async (_req, res) => {
 // Modular Domain Routers
 app.use(authRouter);
 app.use(createConnectorRouter());
+app.use(createDocumentRouter());
 app.use(createEmployeeRouter());
 app.use(createApprovalRouter());
 app.use(createBillingRouter());
@@ -493,7 +494,6 @@ app.use(createFeasibilityRouter());
 app.use(createGrowthRouter());
 app.use(createSecurityControlRouter());
 app.use(createDataAdminRouter());
-app.use(createDocumentRouter());
 app.use(createLegacyEnginesRouter());
 
 const PORT = process.env.PORT || 4000;

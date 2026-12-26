@@ -259,7 +259,7 @@ async function main() {
 
   function recordTest(id, name, passed, detail = {}) {
     results.tests.push({ id, name, passed: Boolean(passed), status: passed ? 'APROVADO' : 'REPROVADO', executed: true, executionCommit: implCommit, detail });
-    console.log(`[${passed ? 'PASS' : 'FAIL'}] ${id} — ${name}`);
+    console.log(`[${passed ? 'PASS' : 'FAIL'}] ${id} — ${name}${passed ? '' : ' :: ' + JSON.stringify(detail)}`);
   }
 
   let apiA = null, apiB = null, worker = null;
@@ -921,14 +921,17 @@ async function main() {
     const ctAp2 = await issueJwt('http://127.0.0.1:4096', cTenant, 'c_ap2@teste.ao', ['ADMIN'], ['READ', 'WRITE', 'APPROVE', 'ADMIN']);
     const ctAud = await issueJwt('http://127.0.0.1:4096', cTenant, 'c_aud@teste.ao', ['AUDITOR'], ['READ']);
 
-    const addC = (id, desc, ok, info) => results.chatScenariosC01C15.push({ id, description: desc, passed: Boolean(ok), status: ok ? 'APROVADO' : 'REPROVADO', info });
+    const addC = (id, desc, ok, info) => {
+      results.chatScenariosC01C15.push({ id, description: desc, passed: Boolean(ok), status: ok ? 'APROVADO' : 'REPROVADO', info });
+      console.log(`[${ok ? 'PASS' : 'FAIL'}] ${id} — ${desc}${ok ? '' : ' :: ' + JSON.stringify(info)}`);
+    };
 
     // C01: Low-risk request (no approval needed)
-    const c01 = await httpJson('http://127.0.0.1:4096/api/v1/employees/administrative_assistant/execute', {
+    const c01 = await httpJson('http://127.0.0.1:4096/api/v1/employees/ceo_assistant/execute', {
       method: 'POST', headers: { Authorization: `Bearer ${ctOp}` },
       body: JSON.stringify({ instruction: 'Resuma os objectivos trimestrais internos da equipa administrativa.' })
     });
-    addC('C01', 'Pedido de baixo risco sem necessidade de aprovação', c01.status === 200 && c01.json.status === 'COMPLETED', { http: c01.status });
+    addC('C01', 'Pedido de baixo risco sem necessidade de aprovação', c01.status === 200 && c01.json.status === 'COMPLETED', { http: c01.status, err: c01.json.error || null });
 
     // C02: Above limit (1 500 000,00 Kz > 1 000 000,00 Kz)
     const c02 = await httpJson('http://127.0.0.1:4096/api/v1/employees/accounts_payable/execute', {
@@ -1047,7 +1050,9 @@ async function main() {
     });
     addC('C12', 'Suspensão de emergência impede execução automática após aprovação', c12Susp.status === 201 && !c12Blocked.json.autoExecuted, { autoExecuted: Boolean(c12Blocked.json.autoExecuted) });
     await srcAdminPool.query(`UPDATE emergency_suspensions SET status = 'REACTIVATED' WHERE id = $1`, [c12Susp.json.id]);
+    await srcAdminPool.query(`SELECT pg_notify('ae_emergency_suspension', $1)`, [String(c12Susp.json.id)]);
     await srcAdminPool.query(`UPDATE financial_limit_reservations SET status = 'RELEASED' WHERE id = $1`, [c12Req.json.reservationId]);
+    await sleep(250);
 
     // C13: API + Worker restart between request and approval
     const c13Req = await httpJson('http://127.0.0.1:4096/api/v1/employees/accounts_payable/execute', {
@@ -1060,7 +1065,7 @@ async function main() {
     const c13Dec = await httpJson(`http://127.0.0.1:4096/api/v1/security-control/approvals/${c13Req.json.approvalId}/decide`, {
       method: 'POST', headers: { Authorization: `Bearer ${ctAp2}` }, body: JSON.stringify({ action: 'APPROVED' })
     });
-    addC('C13', 'Reinício da API entre pedido e aprovação preserva contexto e executa', c13Dec.status === 200 && c13Dec.json.autoExecuted === true, { autoExec: c13Dec.json.autoExecuted });
+    addC('C13', 'Reinício da API entre pedido e aprovação preserva contexto e executa', c13Dec.status === 200 && c13Dec.json.autoExecuted === true, { http: c13Dec.status, status: c13Dec.json.status, error: c13Dec.json.error || null, autoExec: c13Dec.json.autoExecuted });
 
     // C14: Two concurrent orders competing for remaining limit (600k vs 500k on 725k available!)
     const [c14a, c14b] = await Promise.all([
@@ -1138,6 +1143,8 @@ async function main() {
 
     results.backupSchedulerB01B10 = {
       B01_scheduled: b01.status,
+      B01_error: b01.error || null,
+      B01_backupStatus: b01.backupStatus || null,
       B02_persisted_across_restart: b02Rows.length === 1 && b02Rows[0].enabled,
       B03_orphan_status: b03OrphanStatus,
       B03_next_run: b03.status,
@@ -1147,6 +1154,7 @@ async function main() {
       B07_post_restore_verified: 'PENDING_STAGE_C',
       B08_concurrent_lock: { a: b08a.status, b: b08b.status, preventedOverlap: b08Skipped },
       B09_missing_doc_partial: b09.backupStatus,
+      B09_error: b09.error || null,
       B10_retention_preserved_last: b10.preservedLastRecoverable
     };
 
@@ -1160,6 +1168,9 @@ async function main() {
     const latestFull = (await srcAdminPool.query(
       `SELECT id, storage_location, documents_count, documents_verified, size_bytes FROM backup_runs WHERE status = 'BACKUP_COMPLETO' ORDER BY completed_at DESC LIMIT 1`
     )).rows[0];
+    if (!latestFull) {
+      throw new Error(`NO_COMPLETE_BACKUP_FOUND: b01=${JSON.stringify(b01)} b09=${JSON.stringify(b09)}`);
+    }
     const backupDirToRestore = String(latestFull.storage_location);
 
     // Measure itemized RTO phases restoring Environment B -> Environment C
