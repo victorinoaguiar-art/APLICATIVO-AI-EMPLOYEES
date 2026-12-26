@@ -89,6 +89,16 @@ export const DataBackupRecoveryPanel: React.FC<{ isDark?: boolean }> = ({ isDark
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [previewDoc, setPreviewDoc] = useState<{
+    id: string;
+    filename: string;
+    format: string;
+    sizeBytes: number;
+    version: number;
+    sha256: string;
+    createdAt: string;
+    status: string;
+  } | null>(null);
 
   const [dailyDays, setDailyDays] = useState(14);
   const [weeklyWeeks, setWeeklyWeeks] = useState(8);
@@ -443,12 +453,32 @@ export const DataBackupRecoveryPanel: React.FC<{ isDark?: boolean }> = ({ isDark
                         <td style={{ padding: '6px', whiteSpace: 'nowrap' }}>{formatBytes(doc.size_bytes)}</td>
                         <td style={{ padding: '6px' }}>v{String(doc.current_version || 1)}</td>
                         <td style={{ padding: '6px', fontFamily: 'monospace', fontSize: '0.68rem' }}>{String(doc.sha256 || '').slice(0, 12)}…</td>
-                        <td style={{ padding: '6px' }}>
+                        <td style={{ padding: '6px', display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                           <button
                             type="button"
+                            data-testid={`doc-preview-${String(doc.id)}`}
+                            onClick={() => {
+                              setPreviewDoc({
+                                id: String(doc.id),
+                                filename: String(doc.filename || `doc_${String(doc.id)}`),
+                                format: String(doc.format || '—'),
+                                sizeBytes: Number(doc.size_bytes || 0),
+                                version: Number(doc.current_version || 1),
+                                sha256: String(doc.sha256 || ''),
+                                createdAt: formatDatePt(doc.created_at),
+                                status: String(doc.status || 'ACTIVO')
+                              });
+                            }}
+                            style={{ padding: '4px 10px', borderRadius: '6px', border: borderCol, background: 'transparent', color: textMain, fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }}
+                          >
+                            Pré-visualizar
+                          </button>
+                          <button
+                            type="button"
+                            data-testid={`doc-download-${String(doc.id)}`}
                             onClick={() => {
                               void apiClient
-                                .downloadCompanyDocument(String(doc.id), String(doc.filename || `doc_${doc.id}`))
+                                .downloadCompanyDocument(String(doc.id), String(doc.filename || `doc_${String(doc.id)}`))
                                 .then(r => setFeedback(`Download concluído: ${String(doc.filename)} (${r.size} bytes · SHA-256 ${r.sha256.slice(0, 12)}…)`))
                                 .catch(e => setErrorMsg(e instanceof Error ? e.message : 'Erro no download.'));
                             }}
@@ -464,6 +494,85 @@ export const DataBackupRecoveryPanel: React.FC<{ isDark?: boolean }> = ({ isDark
               </div>
             )}
           </div>
+
+          {previewDoc && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Pré-visualização de ${previewDoc.filename}`}
+              data-testid="doc-preview-modal"
+              style={{
+                position: 'fixed',
+                inset: 0,
+                background: 'rgba(2, 6, 23, 0.72)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                zIndex: 9999,
+                padding: '20px'
+              }}
+            >
+              <div
+                style={{
+                  width: '100%',
+                  maxWidth: '560px',
+                  borderRadius: '14px',
+                  background: isDark ? '#0f172a' : '#ffffff',
+                  border: borderCol,
+                  padding: '20px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '12px',
+                  color: textMain
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+                  <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800 }}>Pré-visualização do Documento</h3>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewDoc(null)}
+                    style={{ padding: '4px 10px', borderRadius: '6px', border: borderCol, background: 'transparent', color: textMain, cursor: 'pointer', fontSize: '0.75rem' }}
+                  >
+                    Fechar
+                  </button>
+                </div>
+                <div style={{ fontSize: '0.82rem', display: 'grid', gridTemplateColumns: '130px 1fr', gap: '6px 10px' }}>
+                  <span style={{ color: textSub }}>Ficheiro:</span><strong>{previewDoc.filename}</strong>
+                  <span style={{ color: textSub }}>Identificador:</span><code>{previewDoc.id}</code>
+                  <span style={{ color: textSub }}>Formato:</span><span>{previewDoc.format}</span>
+                  <span style={{ color: textSub }}>Tamanho:</span><span>{formatBytes(previewDoc.sizeBytes)}</span>
+                  <span style={{ color: textSub }}>Versão / Estado:</span><span>v{previewDoc.version} · {previewDoc.status}</span>
+                  <span style={{ color: textSub }}>Criado em:</span><span>{previewDoc.createdAt}</span>
+                  <span style={{ color: textSub }}>SHA-256:</span><code style={{ wordBreak: 'break-all', fontSize: '0.72rem' }}>{previewDoc.sha256}</code>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '6px' }}>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewDoc(null)}
+                    style={{ padding: '7px 14px', borderRadius: '8px', border: borderCol, background: 'transparent', color: textMain, fontWeight: 600, fontSize: '0.78rem', cursor: 'pointer' }}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="doc-preview-modal-download"
+                    onClick={() => {
+                      void apiClient
+                        .downloadCompanyDocument(previewDoc.id, previewDoc.filename)
+                        .then(r => {
+                          setFeedback(`Download concluído: ${previewDoc.filename} (${r.size} bytes · SHA-256 ${r.sha256.slice(0, 12)}…)`);
+                          setPreviewDoc(null);
+                        })
+                        .catch(e => setErrorMsg(e instanceof Error ? e.message : 'Erro no download.'));
+                    }}
+                    style={{ padding: '7px 14px', borderRadius: '8px', border: 'none', background: '#2563eb', color: '#fff', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer' }}
+                  >
+                    Descarregar Ficheiro
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </>
       )}
     </div>

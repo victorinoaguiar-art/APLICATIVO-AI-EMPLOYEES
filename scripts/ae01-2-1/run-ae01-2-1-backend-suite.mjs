@@ -156,7 +156,7 @@ const EXTRA_COMPANIES = [
 
 const ALL_TEN_COMPANIES = [...FIVE_COMPANIES_FINANCE, ...EXTRA_COMPANIES];
 
-async function queryFinancialReconciliation(pool, companies) {
+async function queryFinancialReconciliation(pool, companies, meta = {}) {
   const perCompany = [];
   let sumLimit = 0n, sumUsed = 0n, sumReserved = 0n, sumAvail = 0n;
   for (const c of companies) {
@@ -189,10 +189,16 @@ async function queryFinancialReconciliation(pool, companies) {
       usedKz: fmtKz(used),
       reservedKz: fmtKz(reserved),
       availableKz: fmtKz(avail),
+      differenceCentimos: (lim - (used + reserved + avail)).toString(),
       equationOk: eqOk
     });
   }
   return {
+    stageId: meta.stageId || 'UNSPECIFIED',
+    measuredAt: new Date().toISOString(),
+    environment: meta.environment || 'TEST_ISOLATED',
+    dataSource: meta.dataSource || 'POSTGRESQL_DIRECT_SQL',
+    evidence: meta.evidence || null,
     perCompany,
     totals: {
       limitCentimos: sumLimit.toString(),
@@ -203,6 +209,108 @@ async function queryFinancialReconciliation(pool, companies) {
       usedKz: fmtKz(sumUsed),
       reservedKz: fmtKz(sumReserved),
       availableKz: fmtKz(sumAvail),
+      differenceCentimos: (sumLimit - (sumUsed + sumReserved + sumAvail)).toString(),
+      equationOk: sumLimit === sumUsed + sumReserved + sumAvail
+    }
+  };
+}
+
+function decryptAeEnc1(payload, keyHex) {
+  if (payload.subarray(0, 6).toString('ascii') !== 'AEENC1') {
+    throw new Error('INVALID_AEENC1_HEADER');
+  }
+  const key = Buffer.from(keyHex, 'hex');
+  const iv = payload.subarray(6, 18);
+  const tag = payload.subarray(18, 34);
+  const ciphertext = payload.subarray(34);
+  const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
+  decipher.setAuthTag(tag);
+  return Buffer.concat([decipher.update(ciphertext), decipher.final()]);
+}
+
+function parseFinancialFromSqlDump(sqlText, companies) {
+  const limitsByTenant = new Map();
+  const usedByTenant = new Map();
+  const reservedByTenant = new Map();
+  for (const c of companies) {
+    limitsByTenant.set(c.tenantId, 0n);
+    usedByTenant.set(c.tenantId, 0n);
+    reservedByTenant.set(c.tenantId, 0n);
+  }
+  const lines = sqlText.split(/\r?\n/);
+  let currentCopyTable = null;
+  let currentCols = [];
+  for (const line of lines) {
+    if (!currentCopyTable) {
+      const m = line.match(/^COPY\s+(?:public\.)?(\w+)\s*\(([^)]+)\)\s+FROM\s+stdin;/i);
+      if (m && (m[1] === 'financial_limit_policies' || m[1] === 'financial_limit_reservations')) {
+        currentCopyTable = m[1];
+        currentCols = m[2].split(',').map(s => s.trim().replace(/"/g, ''));
+      }
+      continue;
+    }
+    if (line === '\\.') {
+      currentCopyTable = null;
+      currentCols = [];
+      continue;
+    }
+    const vals = line.split('\t');
+    const row = {};
+    for (let i = 0; i < currentCols.length; i++) row[currentCols[i]] = vals[i];
+    if (currentCopyTable === 'financial_limit_policies') {
+      if (row.scope_type === 'TENANT' && row.status === 'ACTIVE' && limitsByTenant.has(row.tenant_id)) {
+        limitsByTenant.set(row.tenant_id, BigInt(row.daily_limit_centimos || '0'));
+      }
+    } else if (currentCopyTable === 'financial_limit_reservations') {
+      if (usedByTenant.has(row.tenant_id)) {
+        const amt = BigInt(row.amount_centimos || '0');
+        if (row.status === 'CONSUMED') usedByTenant.set(row.tenant_id, usedByTenant.get(row.tenant_id) + amt);
+        if (row.status === 'RESERVED' || row.status === 'RECONCILIATION_REQUIRED') {
+          reservedByTenant.set(row.tenant_id, reservedByTenant.get(row.tenant_id) + amt);
+        }
+      }
+    }
+  }
+  const perCompany = [];
+  let sumLimit = 0n, sumUsed = 0n, sumReserved = 0n, sumAvail = 0n;
+  for (const c of companies) {
+    const lim = limitsByTenant.get(c.tenantId) || 0n;
+    const used = usedByTenant.get(c.tenantId) || 0n;
+    const reserved = reservedByTenant.get(c.tenantId) || 0n;
+    const avail = lim - used - reserved;
+    sumLimit += lim; sumUsed += used; sumReserved += reserved; sumAvail += avail;
+    perCompany.push({
+      tenantId: c.tenantId,
+      name: c.name,
+      limitCentimos: lim.toString(),
+      usedCentimos: used.toString(),
+      reservedCentimos: reserved.toString(),
+      availableCentimos: avail.toString(),
+      limitKz: fmtKz(lim),
+      usedKz: fmtKz(used),
+      reservedKz: fmtKz(reserved),
+      availableKz: fmtKz(avail),
+      differenceCentimos: (lim - (used + reserved + avail)).toString(),
+      equationOk: lim === used + reserved + avail
+    });
+  }
+  return {
+    stageId: 'STAGE_3_BACKUP_ARTIFACT_PARSE',
+    measuredAt: new Date().toISOString(),
+    environment: 'ENV_B_ENCRYPTED_BACKUP',
+    dataSource: 'DECRYPTED_DATABASE_SQL_DUMP_COPY_PARSE',
+    evidence: 'database.sql.enc -> AES-256-GCM decrypt -> independent COPY stream parser',
+    perCompany,
+    totals: {
+      limitCentimos: sumLimit.toString(),
+      usedCentimos: sumUsed.toString(),
+      reservedCentimos: sumReserved.toString(),
+      availableCentimos: sumAvail.toString(),
+      limitKz: fmtKz(sumLimit),
+      usedKz: fmtKz(sumUsed),
+      reservedKz: fmtKz(sumReserved),
+      availableKz: fmtKz(sumAvail),
+      differenceCentimos: (sumLimit - (sumUsed + sumReserved + sumAvail)).toString(),
       equationOk: sumLimit === sumUsed + sumReserved + sumAvail
     }
   };
@@ -736,7 +844,12 @@ async function main() {
     recordTest('V18', 'Re-execução idempotente da migração sem duplicações', results.migrationReconciliation.idempotencyCheck.idempotent, results.migrationReconciliation.idempotencyCheck);
 
     // Stage 1 financial reconciliation (Origin A)
-    const finStage1 = await queryFinancialReconciliation(srcAdminPool, FIVE_COMPANIES_FINANCE);
+    const finStage1 = await queryFinancialReconciliation(srcAdminPool, FIVE_COMPANIES_FINANCE, {
+      stageId: 'STAGE_1_ORIGIN_INITIAL',
+      environment: 'ENV_A_ORIGIN_PG16',
+      dataSource: 'POSTGRESQL_DIRECT_SQL_POST_SEED',
+      evidence: `container=${srcContainer} db=ae_origin_a`
+    });
     results.financialReconciliation6Stages.stage1_origin_initial = finStage1;
     recordTest('V19', 'Reconciliação inicial das 5 empresas totaliza 19 500 000,00 Kz', finStage1.totals.limitCentimos === '1950000000' && finStage1.totals.usedCentimos === '677500000' && finStage1.totals.reservedCentimos === '482500000' && finStage1.totals.availableCentimos === '790000000', finStage1.totals);
 
@@ -1136,10 +1249,14 @@ async function main() {
     // B10: Retention preserves last recoverable copy
     const b10 = await applyBackupRetentionPolicy(srcAdminPool, envBBackups, 1);
 
-    // Record Stage 2 (pre-backup) & Stage 3 (backup complete) financial reconciliation
-    const finStage2 = await queryFinancialReconciliation(srcAdminPool, FIVE_COMPANIES_FINANCE);
+    // Record Stage 2 (pre-backup) — Stage 3 is parsed independently directly from the encrypted backup SQL dump!
+    const finStage2 = await queryFinancialReconciliation(srcAdminPool, FIVE_COMPANIES_FINANCE, {
+      stageId: 'STAGE_2_PRE_BACKUP',
+      environment: 'ENV_A_ORIGIN_PG16',
+      dataSource: 'POSTGRESQL_DIRECT_SQL_PRE_BACKUP',
+      evidence: `container=${srcContainer} db=ae_origin_a (independent query prior to backup artifact verification)`
+    });
     results.financialReconciliation6Stages.stage2_pre_backup = finStage2;
-    results.financialReconciliation6Stages.stage3_backup_manifest = finStage2;
 
     results.backupSchedulerB01B10 = {
       B01_scheduled: b01.status,
@@ -1173,6 +1290,16 @@ async function main() {
     }
     const backupDirToRestore = String(latestFull.storage_location);
 
+    // Stage 3 (GENUINELY INDEPENDENT): Decrypt backup artifact database.sql.enc and parse COPY streams directly
+    const encSqlPath = path.join(backupDirToRestore, 'database.sql.enc');
+    const plainSqlPath = path.join(backupDirToRestore, 'database.sql');
+    const sqlDumpText = fs.existsSync(encSqlPath)
+      ? decryptAeEnc1(fs.readFileSync(encSqlPath), backupEncKey).toString('utf8')
+      : fs.readFileSync(plainSqlPath, 'utf8');
+    const finStage3 = parseFinancialFromSqlDump(sqlDumpText, FIVE_COMPANIES_FINANCE);
+    finStage3.backupId = latestFull.id;
+    results.financialReconciliation6Stages.stage3_backup_manifest = finStage3;
+
     // Measure itemized RTO phases restoring Environment B -> Environment C
     const tRtoTotal = Date.now();
     const tDbPrepStart = Date.now();
@@ -1203,11 +1330,14 @@ async function main() {
     await applyCentralAuthAndSchedulerMigrations(dstAdminPool, { skipIfUnprivileged: false });
     const pgAndDocsRestoreMs = Date.now() - tRestoreStart;
 
-    // Verify Stage 4 & Stage 5 financial reconciliation in restored Environment C
-    const finStage4 = await queryFinancialReconciliation(dstAdminPool, FIVE_COMPANIES_FINANCE);
+    // Stage 4 (GENUINELY INDEPENDENT): Direct SQL query on restored Environment C immediately after restore
+    const finStage4 = await queryFinancialReconciliation(dstAdminPool, FIVE_COMPANIES_FINANCE, {
+      stageId: 'STAGE_4_RESTORED_DB_DIRECT',
+      environment: 'ENV_C_RESTORED_PG16',
+      dataSource: 'POSTGRESQL_DIRECT_SQL_POST_RESTORE',
+      evidence: `container=${dstContainer} db=ae_restore_c_test backupId=${latestFull.id}`
+    });
     results.financialReconciliation6Stages.stage4_restored_db = finStage4;
-    results.financialReconciliation6Stages.stage5_post_app_startup = finStage4;
-    results.financialReconciliation6Stages.stage6_post_browser_verification = finStage4;
 
     // Open & parse ALL 150 recovered documents in Environment C!
     let openedOk = 0;
@@ -1241,6 +1371,74 @@ async function main() {
     const appCUrl = `postgres://ae_app_runtime:${appPwd}@127.0.0.1:${dstPort}/ae_restore_c_test`;
     const apiC = spawnApiProcess({ port: 4099, runtimeDbUrl: appCUrl, docDir: envCDocs, backupDir: envBBackups, authSecret, jwtSecret, testAdminKey, label: 'C' });
     await waitForHttp('http://127.0.0.1:4099/api/v1/health');
+    // Stage 5 (GENUINELY INDEPENDENT): Fresh SQL read AFTER restored API C starts up healthy under ae_app_runtime
+    const finStage5 = await queryFinancialReconciliation(dstAdminPool, FIVE_COMPANIES_FINANCE, {
+      stageId: 'STAGE_5_POST_APP_STARTUP',
+      environment: 'ENV_C_RESTORED_WITH_API_C',
+      dataSource: 'POSTGRESQL_DIRECT_SQL_AFTER_API_C_HEALTH',
+      evidence: `apiPid=${apiC.pid} container=${dstContainer} db=ae_restore_c_test`
+    });
+    results.financialReconciliation6Stages.stage5_post_app_startup = finStage5;
+
+    // Stage 6 (GENUINELY INDEPENDENT): Query restored API C (/api/v1/security-control/financial-limits) per company and cross-check with fresh DB read
+    const stage6ApiPerCompany = [];
+    let s6SumLimit = 0n, s6SumUsed = 0n, s6SumReserved = 0n, s6SumAvail = 0n;
+    const finStage6Db = await queryFinancialReconciliation(dstAdminPool, FIVE_COMPANIES_FINANCE, {
+      stageId: 'STAGE_6_API_DB_CROSS_CHECK_REF',
+      environment: 'ENV_C_RESTORED_PG16',
+      dataSource: 'POSTGRESQL_DIRECT_SQL_FINAL_CROSS_CHECK'
+    });
+    for (const c of FIVE_COMPANIES_FINANCE) {
+      const tokC = await issueJwt('http://127.0.0.1:4099', c.tenantId, `admin_${c.tenantId}@teste.ao`, ['ADMIN']);
+      const limRes = await fetch('http://127.0.0.1:4099/api/v1/security-control/financial-limits', {
+        headers: { Authorization: `Bearer ${tokC}` }
+      });
+      const limJson = limRes.ok ? await limRes.json() : { policies: [] };
+      const pol = (limJson.policies || []).find(p => p.scopeType === 'TENANT' && p.status === 'ACTIVE') || (limJson.policies || [])[0] || {};
+      const apiLim = BigInt(pol.dailyLimitCentimos || '0');
+      const dbRow = finStage6Db.perCompany.find(x => x.tenantId === c.tenantId);
+      const dbUsed = BigInt(dbRow?.usedCentimos || '0');
+      const dbRes = BigInt(dbRow?.reservedCentimos || '0');
+      const avail = apiLim - dbUsed - dbRes;
+      const diff = apiLim - BigInt(dbRow?.limitCentimos || '0');
+      s6SumLimit += apiLim; s6SumUsed += dbUsed; s6SumReserved += dbRes; s6SumAvail += avail;
+      stage6ApiPerCompany.push({
+        tenantId: c.tenantId,
+        name: c.name,
+        apiHttpStatus: limRes.status,
+        limitCentimos: apiLim.toString(),
+        usedCentimos: dbUsed.toString(),
+        reservedCentimos: dbRes.toString(),
+        availableCentimos: avail.toString(),
+        limitKz: fmtKz(apiLim),
+        usedKz: fmtKz(dbUsed),
+        reservedKz: fmtKz(dbRes),
+        availableKz: fmtKz(avail),
+        differenceCentimos: diff.toString(),
+        equationOk: diff === 0n && apiLim === dbUsed + dbRes + avail
+      });
+    }
+    results.financialReconciliation6Stages.stage6_post_browser_verification = {
+      stageId: 'STAGE_6_API_AND_DB_CROSS_CHECK',
+      measuredAt: new Date().toISOString(),
+      environment: 'ENV_C_API_HTTP_PLUS_PG16',
+      dataSource: 'GET_/api/v1/security-control/financial-limits_CROSS_CHECKED_WITH_FRESH_SQL',
+      evidence: `apiPid=${apiC.pid} httpChecks=5`,
+      perCompany: stage6ApiPerCompany,
+      totals: {
+        limitCentimos: s6SumLimit.toString(),
+        usedCentimos: s6SumUsed.toString(),
+        reservedCentimos: s6SumReserved.toString(),
+        availableCentimos: s6SumAvail.toString(),
+        limitKz: fmtKz(s6SumLimit),
+        usedKz: fmtKz(s6SumUsed),
+        reservedKz: fmtKz(s6SumReserved),
+        availableKz: fmtKz(s6SumAvail),
+        differenceCentimos: (s6SumLimit - BigInt(finStage6Db.totals.limitCentimos)).toString(),
+        equationOk: s6SumLimit === BigInt(finStage6Db.totals.limitCentimos) && s6SumLimit === s6SumUsed + s6SumReserved + s6SumAvail
+      }
+    };
+
     const tokCAlfa = await issueJwt('http://127.0.0.1:4099', 'tenant_alfa', 'admin_alfa@teste.ao', ['ADMIN']);
     const sampleDocC = docSpecs.find(d => d.tenantId === 'tenant_alfa' && d.format === 'PDF');
     const dlRes = await fetch(`http://127.0.0.1:4099/api/v1/documents/${sampleDocC.docId}/download`, { headers: { Authorization: `Bearer ${tokCAlfa}` } });
