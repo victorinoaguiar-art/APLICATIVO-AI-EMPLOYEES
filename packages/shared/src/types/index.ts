@@ -25,6 +25,120 @@ export type TaskStatus =
   | 'CANCELLED'
   | 'PAUSED_GLOBAL';
 
+export type OperationalTaskStatus =
+  | 'RECEBIDA'
+  | 'EM_ANALISE'
+  | 'EM_PROCESSAMENTO'
+  | 'AGUARDA_INFORMACAO'
+  | 'AGUARDA_APROVACAO'
+  | 'PARCIALMENTE_APROVADA'
+  | 'APROVADA'
+  | 'EM_EXECUCAO'
+  | 'SUSPENSA'
+  | 'REJEITADA'
+  | 'CANCELADA'
+  | 'EXPIRADA'
+  | 'CONCLUIDA'
+  | 'FALHOU'
+  | 'AGUARDA_RECONCILIACAO';
+
+export function mapToOperationalTaskStatus(status: string | undefined | null): OperationalTaskStatus {
+  switch (String(status || '').toUpperCase()) {
+    case 'CREATED':
+    case 'QUEUED':
+    case 'RECEBIDA':
+      return 'RECEBIDA';
+    case 'RESOLVING_ROLE':
+    case 'LOADING_CONTEXT':
+    case 'AUTHORIZING':
+    case 'EM_ANALISE':
+      return 'EM_ANALISE';
+    case 'ROUTING_MODEL':
+    case 'PLANNING':
+    case 'FINALIZING':
+    case 'EM_PROCESSAMENTO':
+      return 'EM_PROCESSAMENTO';
+    case 'WAITING_DATA':
+    case 'WAITING_TOOL':
+    case 'AGUARDA_INFORMACAO':
+      return 'AGUARDA_INFORMACAO';
+    case 'WAITING_APPROVAL':
+    case 'PENDING':
+    case 'PENDING_HUMAN_APPROVAL':
+    case 'AGUARDA_APROVACAO':
+      return 'AGUARDA_APROVACAO';
+    case 'PARTIALLY_APPROVED':
+    case 'PARCIALMENTE_APROVADA':
+      return 'PARCIALMENTE_APROVADA';
+    case 'APPROVED':
+    case 'APROVADA':
+      return 'APROVADA';
+    case 'EXECUTING':
+    case 'EXECUTING_TOOLS':
+    case 'EM_EXECUCAO':
+      return 'EM_EXECUCAO';
+    case 'SUSPENDED':
+    case 'PAUSED_GLOBAL':
+    case 'SUSPENSA':
+      return 'SUSPENSA';
+    case 'REJECTED':
+    case 'BLOCKED':
+    case 'REJEITADA':
+      return 'REJEITADA';
+    case 'CANCELLED':
+    case 'REVOKED':
+    case 'CANCELADA':
+      return 'CANCELADA';
+    case 'EXPIRED':
+    case 'EXPIRADA':
+      return 'EXPIRADA';
+    case 'COMPLETED':
+    case 'EXECUTED':
+    case 'CONCLUIDA':
+      return 'CONCLUIDA';
+    case 'RECONCILIATION_REQUIRED':
+    case 'AGUARDA_RECONCILIACAO':
+      return 'AGUARDA_RECONCILIACAO';
+    default:
+      return 'FALHOU';
+  }
+}
+
+export function formatOperationalStatusMessagePt(status: OperationalTaskStatus, detail?: string): string {
+  switch (status) {
+    case 'RECEBIDA':
+      return 'A tarefa foi recebida e encontra-se em fila de processamento.';
+    case 'EM_ANALISE':
+      return 'A tarefa está em análise de permissões e políticas.';
+    case 'EM_PROCESSAMENTO':
+      return 'A tarefa está em processamento.';
+    case 'AGUARDA_INFORMACAO':
+      return detail || 'A tarefa aguarda informação adicional para prosseguir.';
+    case 'AGUARDA_APROVACAO':
+      return 'A tarefa foi preparada e aguarda aprovação.';
+    case 'PARCIALMENTE_APROVADA':
+      return 'A tarefa recebeu aprovação parcial e aguarda aprovações adicionais.';
+    case 'APROVADA':
+      return 'A operação foi aprovada e está em processamento.';
+    case 'EM_EXECUCAO':
+      return 'A operação aprovada está em execução.';
+    case 'SUSPENSA':
+      return 'A operação foi suspensa pelo administrador.';
+    case 'REJEITADA':
+      return detail || 'A operação foi rejeitada e não será executada.';
+    case 'CANCELADA':
+      return detail || 'A operação foi cancelada antes da execução.';
+    case 'EXPIRADA':
+      return 'A aprovação expirou. É necessária uma nova autorização.';
+    case 'CONCLUIDA':
+      return 'A tarefa foi concluída com sucesso.';
+    case 'AGUARDA_RECONCILIACAO':
+      return 'A operação aguarda confirmação do resultado.';
+    case 'FALHOU':
+      return detail || 'A execução da tarefa falhou.';
+  }
+}
+
 export type ApprovalStatus =
   | 'DRAFT'
   | 'PENDING'
@@ -209,6 +323,14 @@ export interface TaskRecord {
   workflowVersion: string;
   policyVersion: string;
   parentTaskId?: string;
+  correlationId?: string;
+  conversationId?: string;
+  operationalStatus?: OperationalTaskStatus;
+  approvalId?: string;
+  reservationId?: string;
+  amountCentimos?: string;
+  currency?: string;
+  beneficiary?: string;
   title: string;
   instruction: string;
   priority: 'LOW' | 'NORMAL' | 'HIGH' | 'URGENT';
