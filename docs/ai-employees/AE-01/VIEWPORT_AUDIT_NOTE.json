@@ -1,0 +1,44 @@
+{
+  "auditado_em": "2026-12-26T12:12:57Z",
+  "url": "https://app.178.105.123.147.sslip.io/",
+  "build_em_producao": "2970adc (PR #5; PR #6 34caf51 ainda aguarda Redeploy)",
+  "api_status_badge": "API LIGADA",
+  "erro_console_detectado": "Uncaught Error: Minified React error #418 (hydration mismatch no carregamento inicial; nenhum erro adicional ao redimensionar)",
+  "viewports": [
+    {
+      "size": "360 × 800",
+      "scrollWidth": ">= ~543–604px",
+      "clientWidth": "360px",
+      "overflow": true,
+      "notes": "Sidebar fixa 276px deixa apenas 84px para <main>; cabeçalho e KPIs severamente recortados à direita."
+    },
+    {
+      "size": "390 × 844",
+      "scrollWidth": ">= ~543–604px",
+      "clientWidth": "390px",
+      "overflow": true,
+      "notes": "Sidebar fixa 276px deixa apenas 114,4px para <main>; overflow severo e corte à direita."
+    },
+    {
+      "size": "768 × 1024",
+      "scrollWidth": "<= 762px",
+      "clientWidth": "768px",
+      "overflow": false,
+      "notes": "Sem overflow horizontal. Sidebar 276px (36%); cabeçalho quebra em 2 linhas; 4 KPIs empilhados legíveis."
+    },
+    {
+      "size": "1366 × 768",
+      "scrollWidth": "<= 1360px",
+      "clientWidth": "1366px",
+      "overflow": false,
+      "notes": "Sem overflow. <main> 1090,4px; 4 KPIs em grelha de 4 colunas; excelente legibilidade."
+    },
+    {
+      "size": "1920 × 1080",
+      "scrollWidth": "<= 1914px",
+      "clientWidth": "1920px",
+      "overflow": false,
+      "notes": "Sem overflow. Cabeçalho numa única linha (58,4px); layout amplo e nítido."
+    }
+  ]
+}

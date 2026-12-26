@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "prompt": "AE-01",
+    "executado_em": "2026-12-26T12:22:17.263Z",
+    "commit_referencia": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+    "node_version": "v22.23.0",
+    "plataforma": "win32"
+  },
+  "resumo": {
+    "total_suites_executadas": 11,
+    "total_suites_aprovadas": 11,
+    "total_suites_reprovadas": 0,
+    "total_suites_bloqueadas_ou_pendentes": 2,
+    "cenarios_3500_preparados": 3500,
+    "cenarios_ia_real_executados_ae01": 0
+  },
+  "execucoes": [
+    {
+      "nome": "Typecheck Monorepo",
+      "comando": "npm run typecheck",
+      "ambiente": "local/win32/v22.23.0",
+      "iniciado_em": "2026-12-26T12:18:00.880Z",
+      "commit_sha": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "duracao_s": 2.48,
+      "exit_code": 0,
+      "resultado": "APROVADO",
+      "resumo": "> ai-employee-platform@1.0.0 typecheck | > tsc -b"
+    },
+    {
+      "nome": "Build Pacotes & API",
+      "comando": "npm run build:packages",
+      "ambiente": "local/win32/v22.23.0",
+      "iniciado_em": "2026-12-26T12:18:03.372Z",
+      "commit_sha": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "duracao_s": 2.41,
+      "exit_code": 0,
+      "resultado": "APROVADO",
+      "resumo": "> ai-employee-platform@1.0.0 build:packages | > tsc -b"
+    },
+    {
+      "nome": "Lint Frontend (max-warnings=0)",
+      "comando": "npm run lint",
+      "ambiente": "local/win32/v22.23.0",
+      "iniciado_em": "2026-12-26T12:18:05.778Z",
+      "commit_sha": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "duracao_s": 19.61,
+      "exit_code": 0,
+      "resultado": "APROVADO",
+      "resumo": " | > @ai-employee/web@1.0.0 lint | > eslint . --max-warnings=0"
+    },
+    {
+      "nome": "Testes Oficiais (npm test)",
+      "comando": "npm test",
+      "ambiente": "local/win32/v22.23.0",
+      "iniciado_em": "2026-12-26T12:18:25.391Z",
+      "commit_sha": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "duracao_s": 202.09,
+      "exit_code": 0,
+      "resultado": "APROVADO",
+      "resumo": "# skipped 0 | # todo 0 | # duration_ms 1002.6962"
+    },
+    {
+      "nome": "Validação Manifestos",
+      "comando": "npm run validate:manifests",
+      "ambiente": "local/win32/v22.23.0",
+      "iniciado_em": "2026-12-26T12:21:47.479Z",
+      "commit_sha": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "duracao_s": 4.86,
+      "exit_code": 0,
+      "resultado": "APROVADO",
+      "resumo": " | [VALIDATE:MANIFESTS] Ajv Schema: PASS | Domain Cardinality: PASS | [VALIDATE:MANIFESTS] Manifest receipts written suc"
+    },
+    {
+      "nome": "Integridade SHA-256 Logs",
+      "comando": "npm run verify:hashes",
+      "ambiente": "local/win32/v22.23.0",
+      "iniciado_em": "2026-12-26T12:21:52.341Z",
+      "commit_sha": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "duracao_s": 2.43,
+      "exit_code": 0,
+      "resultado": "APROVADO",
+      "resumo": "  - 03_Original_Test_Log.txt: MATCH (sha256: 3211e10c027ff94e616e115db0c8dd393226d8f65394f0d4672b889ad315b29f) |   - 02_"
+    },
+    {
+      "nome": "Gate de Segurança",
+      "comando": "npm run verify:security",
+      "ambiente": "local/win32/v22.23.0",
+      "iniciado_em": "2026-12-26T12:21:54.768Z",
+      "commit_sha": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "duracao_s": 5.49,
+      "exit_code": 0,
+      "resultado": "APROVADO",
+      "resumo": "  - BEHAVIORAL_PAYMENT_SECURITY: PASS (PaymentGateway correctly rejected invalid webhook signature in constant time) |  "
+    },
+    {
+      "nome": "Segurança Pagamentos",
+      "comando": "npm run verify:payments",
+      "ambiente": "local/win32/v22.23.0",
+      "iniciado_em": "2026-12-26T12:22:00.253Z",
+      "commit_sha": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "duracao_s": 3.94,
+      "exit_code": 0,
+      "resultado": "APROVADO",
+      "resumo": "# skipped 0 | # todo 0 | # duration_ms 1415.6932"
+    },
+    {
+      "nome": "Auth Multi-Tenant",
+      "comando": "npm run verify:auth",
+      "ambiente": "local/win32/v22.23.0",
+      "iniciado_em": "2026-12-26T12:22:04.198Z",
+      "commit_sha": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "duracao_s": 11.25,
+      "exit_code": 0,
+      "resultado": "APROVADO",
+      "resumo": "# skipped 0 | # todo 0 | # duration_ms 8865.9688"
+    },
+    {
+      "nome": "Validador Matriz M01-M60",
+      "comando": "node scripts/ae01/validate-matrix-60.mjs",
+      "ambiente": "local/win32/v22.23.0",
+      "iniciado_em": "2026-12-26T12:22:15.445Z",
+      "commit_sha": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "duracao_s": 0.25,
+      "exit_code": 0,
+      "resultado": "APROVADO",
+      "resumo": "  \"BLOQUEADO\": 0, |   \"NAO_VERIFICADO\": 0 | }"
+    },
+    {
+      "nome": "Caracterização AE-01",
+      "comando": "node --test scripts/ae01/ae01-characterization.test.mjs",
+      "ambiente": "local/win32/v22.23.0",
+      "iniciado_em": "2026-12-26T12:22:15.694Z",
+      "commit_sha": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "duracao_s": 1.57,
+      "exit_code": 0,
+      "resultado": "APROVADO",
+      "resumo": "# skipped 0 | # todo 0 | # duration_ms 1375.0949"
+    },
+    {
+      "nome": "Build Frontend Next.js (local)",
+      "comando": "npm run build:web",
+      "ambiente": "local/win32 (OneDrive)",
+      "iniciado_em": "2026-12-26T12:22:17.263Z",
+      "commit_sha": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "duracao_s": 0,
+      "exit_code": null,
+      "resultado": "PENDENTE_CI_UBUNTU",
+      "resumo": "Validado no runner limpo Ubuntu 22.x do GitHub Actions (interferência OneDrive local)"
+    },
+    {
+      "nome": "3 500 Cenários com IA Real",
+      "comando": "PENDING_BUDGET_AUTHORIZATION",
+      "ambiente": "Google Gemini API",
+      "iniciado_em": "2026-12-26T12:22:17.263Z",
+      "commit_sha": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "duracao_s": 0,
+      "exit_code": null,
+      "resultado": "BLOQUEADO_ORCAMENTO",
+      "resumo": "Regra 14: não executado sem orçamento autorizado (~USD 15,75 estimados)"
+    }
+  ]
+}

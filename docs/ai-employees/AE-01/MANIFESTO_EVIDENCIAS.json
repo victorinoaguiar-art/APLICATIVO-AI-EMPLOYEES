@@ -1,0 +1,175 @@
+{
+  "metadata": {
+    "prompt": "AE-01",
+    "gerado_em": "2026-12-26T12:22:18.439Z",
+    "commit_referencia": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+    "total_ficheiros": 33
+  },
+  "evidencias": [
+    {
+      "ficheiro": "docs/ai-employees/AE-01/ARQUITECTURA_ACTUAL.md",
+      "tamanho_bytes": 1866,
+      "sha256": "f2f4e9065e88ba4d8a0bcb0835b28aa1e90adad49302886d851ff093bc01caec"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/ARQUITECTURA_PROPOSTA.md",
+      "tamanho_bytes": 8562,
+      "sha256": "700dbfb6b09491a15b00a638838c8f9c8409a86cb639d48a3e701acfd202ad7e"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/AUDITORIA_BASE_DADOS.md",
+      "tamanho_bytes": 2316,
+      "sha256": "cd3d2d38a3af586bcca7c09fc1de4570708e825e869e939ffda3a2ea95890961"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/AUDITORIA_CUSTOS.md",
+      "tamanho_bytes": 2363,
+      "sha256": "e08868c2bd05a2ae0612b09a8253464df90f5e77444165942713f138cdcc775e"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/AUDITORIA_DESEMPENHO.md",
+      "tamanho_bytes": 1789,
+      "sha256": "ca71e64f0aadd6d888dce0346a8e7656b2347c91176dfe1a0fae6da70c3cbefa"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/AUDITORIA_DOCUMENTOS.md",
+      "tamanho_bytes": 1617,
+      "sha256": "f721d83e931825a5d681692f763a6fe514b64525f82c76e5cfa54de6a5e7e048"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/AUDITORIA_FUNCIONAL.md",
+      "tamanho_bytes": 2698,
+      "sha256": "380fb14c45a44e4237292318e15402e0bda07018cc4625a13b55da5ba9a8c377"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/AUDITORIA_INFRAESTRUTURA.md",
+      "tamanho_bytes": 1964,
+      "sha256": "db9c5fc09367a46a8cc372b7d01eb1420ed9801735a63e5046373ac72b76b04c"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/AUDITORIA_INTEGRACOES.md",
+      "tamanho_bytes": 2965,
+      "sha256": "cfc6f00cbebf53c275f60cfacee53733ae352142236fc1e4de1e17b01d0a5204"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/AUDITORIA_INTERFACE.md",
+      "tamanho_bytes": 2437,
+      "sha256": "660824f14596fa7a3579324224d9d181f98931193c88876e797ccdab6d9ca1ad"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/AUDITORIA_MEMORIA.md",
+      "tamanho_bytes": 1982,
+      "sha256": "2a6d9effa7dbf3c4d7ba32f1ba923a3f79ab980e12cc452ef0326b80f1c4a3c0"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/AUDITORIA_MULTIAGENTE.md",
+      "tamanho_bytes": 2053,
+      "sha256": "685cf887aa72626b6e648a9ccd6fb17f6420b74f1d6587d3fcaca628b3b40c6d"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/AUDITORIA_SEGURANCA.md",
+      "tamanho_bytes": 3760,
+      "sha256": "a89498e325fb7bcf451ae0ddb009e1ca2783706e76660e3cd3d82003c2917fe1"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/AUDITORIA_TECNICA.md",
+      "tamanho_bytes": 6549,
+      "sha256": "3746858c3df58a68fbf143d2dfb1810d5942d6170a868fc5e0ee34e58d0aa8b7"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/BLOQUEIOS_E_PENDENCIAS.md",
+      "tamanho_bytes": 1809,
+      "sha256": "eec0850d2fe573a1245eb87076b204de6ce35d5ca9b882cb364463ddec857011"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/CASOS_15_PRIORITARIOS_ANGOLA.json",
+      "tamanho_bytes": 24160,
+      "sha256": "21951301439f4fd541c8eda3830eb767d920c1556f1e7f10d5ae4c31fc3129d0"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/CENARIOS_3500_FUNCIONARIOS.json",
+      "tamanho_bytes": 4914836,
+      "sha256": "071afb782fee2beca78b4dd90a7ec9df0374bb3e95d87adc36e7c3b698781d0c"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/DECISAO_PRONTIDAO.md",
+      "tamanho_bytes": 1601,
+      "sha256": "36691fd3d43444f45cf71b809c73910ff0ac761beb10b04b6bbbbe130b4f291a"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/DIAGNOSTICO_500_FUNCIONARIOS.md",
+      "tamanho_bytes": 5264,
+      "sha256": "4ba3b14d3c21b224c32da412a337a421297b5acbd5bdd46487a1308918b87229"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/INVENTARIO_FUNCIONARIOS.csv",
+      "tamanho_bytes": 151735,
+      "sha256": "b694f1b441f4fe8384efc191f16f80f73b518948c5720bd4f6645917ed4c8fab"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/INVENTARIO_FUNCIONARIOS.json",
+      "tamanho_bytes": 2307294,
+      "sha256": "03156c3e1093bfa4cc4bf7d39fa377356d5d93891a6536895843f8ec3fcad5c6"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/INVENTARIO_FUNCIONARIOS.xlsx",
+      "tamanho_bytes": 61948,
+      "sha256": "70f747c3a140a41e4e8b6ae90a1f3b2ea6e0ce48e5eb29c92ccb81e9147d27f3"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/MATRIZ_60_MELHORIAS.json",
+      "tamanho_bytes": 123006,
+      "sha256": "af9d99b66b6ad7f16a43b721a6acd78d116a617dd6bfc096c938282e912ed9a0"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/MATRIZ_60_MELHORIAS.md",
+      "tamanho_bytes": 107484,
+      "sha256": "7fb7f67c1299c12963d9cfe905880aaf326bb0aaa55ef9e707287df1db9e9dee"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/MATRIZ_60_MELHORIAS.xlsx",
+      "tamanho_bytes": 22624,
+      "sha256": "eec9e690f06b9d51fabd9100489530592de29afbda2015e92370ef01dcf3d6a0"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/MATRIZ_DEPENDENCIAS.md",
+      "tamanho_bytes": 1533,
+      "sha256": "045880513cef60d0e3256128e608ab1a8474135a783130fc1f9547a13536abe3"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/MATRIZ_RISCOS.md",
+      "tamanho_bytes": 4237,
+      "sha256": "cd9f16639c23667a4a0261282198d955f87aa326a9fb4494e158b1be107d2959"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/MODELO_AVALIACAO_QUALIDADE.json",
+      "tamanho_bytes": 2962,
+      "sha256": "210b9aed2f0acee1cbe98e785c34eb5c806251752f8dc2b49d64658af1cbf4f4"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/PLANO_AE02_A_AE12.md",
+      "tamanho_bytes": 3866,
+      "sha256": "3f917ed2b3c21a382f097086971c2f00d3fe76494fde92e48a0c11d42f819ad5"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/RELATORIO_EXECUTIVO.md",
+      "tamanho_bytes": 3775,
+      "sha256": "181e3d7d145fd08fb6fd4d3dd8cc24b59270844e63f8e326bfade61c93eee2db"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/RELATORIO_EXECUTIVO.pdf",
+      "tamanho_bytes": 27644,
+      "sha256": "8d3d4e2977b048dbaabebc24e924ed4c6c415efc3c59333a8548ee4603084066"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/RELATORIO_TESTES.md",
+      "tamanho_bytes": 3198,
+      "sha256": "23ae2c482b92bddf8f4056590bdcbf5befc3c913e9633f104781faf59ca96e4b"
+    },
+    {
+      "ficheiro": "docs/ai-employees/AE-01/RESULTADOS_TESTES.json",
+      "tamanho_bytes": 6001,
+      "sha256": "dd6d1d1d50f3a4f175f72513a39a9748bc4dddb4d3bd647191cc3167ba17054f"
+    }
+  ]
+}

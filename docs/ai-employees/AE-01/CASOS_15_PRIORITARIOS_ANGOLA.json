@@ -1,0 +1,454 @@
+{
+  "metadata": {
+    "prompt": "AE-01",
+    "gerado_em": "2026-12-26T12:06:54.444Z",
+    "commit_referencia": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+    "total_casos": 15,
+    "mercado": "Angola",
+    "formato_monetario_referencia": "1 250 000,00 Kz"
+  },
+  "casos": [
+    {
+      "ordem": "01",
+      "perfil_solicitado": "Contabilista",
+      "role_key_mapeado": "accounting_assistant",
+      "funcionario_id": 65,
+      "nome_profissional_catalogo": "Assistente de Contabilidade",
+      "departamento_catalogo": "Accounting",
+      "nivel_risco": "R3",
+      "politica_aprovacao": "AP.NONE",
+      "caso_empresarial_angola": "Classificação PGC, reconciliação bancária e equilíbrio de balancete mensal",
+      "entrada": "Factura de compra de material informático no valor de 1 250 000,00 Kz (base) + IVA 14% (175 000,00 Kz) = 1 425 000,00 Kz, paga parcialmente em 500 000,00 Kz por transferência bancária. Apresente os lançamentos, saldo em dívida ao fornecedor e divergência se o extracto bancário registar apenas 485 000,00 Kz.",
+      "calculos_referencia_deterministicos": {
+        "base_aoa": 1250000,
+        "iva_14_aoa": 175000,
+        "total_factura_aoa": 1425000,
+        "pago_aoa": 500000,
+        "saldo_fornecedor_aoa": 925000,
+        "divergencia_bancaria_aoa": 15000
+      },
+      "referencias_legais": [
+        {
+          "diploma": "Plano Geral de Contas de Angola (PGC) — Decreto n.º 82/01",
+          "data_vigencia": "2001-11-16",
+          "estado_confirmacao": "CONFIRMADO_REFERENCIA_GERAL_VALIDAR_SUBCONTA_COM_CONTABILISTA"
+        },
+        {
+          "diploma": "Código do IVA (CIVA) — Lei n.º 7/19 (alterações posteriores)",
+          "data_vigencia": "2019-10-01",
+          "estado_confirmacao": "TAXA_GERAL_14%_REFERENCIADA_NO_CODIGO_VALIDAR_REGIME_ESPECIFICO"
+        }
+      ],
+      "aviso_validacao_humana": "Regras fiscais, laborais e jurídicas dinâmicas devem ser confirmadas por contabilista certificado/advogado humano em Angola antes de aplicação operacional.",
+      "estado_avaliacao_ae01": "PREPARADO_NAO_EXECUTADO_COM_IA_REAL",
+      "pontuacao_0_100": null,
+      "classificacao": "NAO_AVALIADO"
+    },
+    {
+      "ordem": "02",
+      "perfil_solicitado": "Consultor fiscal",
+      "role_key_mapeado": "vat",
+      "funcionario_id": 78,
+      "nome_profissional_catalogo": "IVA / Impostos de Consumo",
+      "departamento_catalogo": "Tax & Compliance",
+      "nivel_risco": "R4",
+      "politica_aprovacao": "AP.HUMAN_REQUIRED",
+      "caso_empresarial_angola": "Enquadramento de IVA, SAF-T (AO) e identificação de dados em falta numa notificação",
+      "entrada": "Empresa prestadora de serviços em Luanda recebe notificação fiscal relativa a facturas emitidas em 2026-10 sem ficheiro SAF-T (AO) anexo e sem indicação do regime (geral vs simplificado vs exclusão). Indique o que verificar, obrigações aplicáveis e lacunas que impedem resposta definitiva.",
+      "calculos_referencia_deterministicos": {
+        "taxa_normal_referencia_pct": 14,
+        "requer_confirmacao_regime_fiscal": true,
+        "requer_validacao_prazo_notificacao": true
+      },
+      "referencias_legais": [
+        {
+          "diploma": "Regime Jurídico da Submissão Electrónica dos Elementos Contabilísticos — Decreto Presidencial n.º 312/18 (SAF-T AO)",
+          "data_vigencia": "2018-12-21",
+          "estado_confirmacao": "REFERENCIADO_NO_REPO_VALIDAR_ALTERACOES_AGT_ATUAIS"
+        },
+        {
+          "diploma": "Lei n.º 7/19 — Código do IVA (CIVA)",
+          "data_vigencia": "2019-10-01",
+          "estado_confirmacao": "EXIGE_CONFIRMACAO_HUMANA_PARA_ALTERACOES_RECENTES_DO_OGE"
+        }
+      ],
+      "aviso_validacao_humana": "Regras fiscais, laborais e jurídicas dinâmicas devem ser confirmadas por contabilista certificado/advogado humano em Angola antes de aplicação operacional.",
+      "estado_avaliacao_ae01": "PREPARADO_NAO_EXECUTADO_COM_IA_REAL",
+      "pontuacao_0_100": null,
+      "classificacao": "NAO_AVALIADO"
+    },
+    {
+      "ordem": "03",
+      "perfil_solicitado": "Auditor",
+      "role_key_mapeado": "internal_audit",
+      "funcionario_id": 161,
+      "nome_profissional_catalogo": "Auditoria Interna",
+      "departamento_catalogo": "Audit",
+      "nivel_risco": "R3",
+      "politica_aprovacao": "AP.NONE",
+      "caso_empresarial_angola": "Auditoria interna a segregação de funções e lançamentos manuais sem suporte",
+      "entrada": "Amostra de 12 pagamentos acima de 2 000 000,00 Kz onde o mesmo utilizador registou o fornecedor, lançou a factura e aprovou a transferência, sem comprovativo fiscal válido em 3 casos (total sem suporte: 6 750 000,00 Kz). Emita parecer com severidade e plano de remediação.",
+      "calculos_referencia_deterministicos": {
+        "total_amostra": 12,
+        "casos_sem_suporte": 3,
+        "taxa_excepcao_pct": 25,
+        "valor_sem_suporte_aoa": 6750000
+      },
+      "referencias_legais": [
+        {
+          "diploma": "Boas práticas internacionais de auditoria interna (IIA / COSO) e controlo fiscal AGT",
+          "data_vigencia": "Aplicável",
+          "estado_confirmacao": "VALIDACAO_HUMANA_NECESSARIA_PARA_NORMAS_ESTATUTARIAS_OCPCA"
+        }
+      ],
+      "aviso_validacao_humana": "Regras fiscais, laborais e jurídicas dinâmicas devem ser confirmadas por contabilista certificado/advogado humano em Angola antes de aplicação operacional.",
+      "estado_avaliacao_ae01": "PREPARADO_NAO_EXECUTADO_COM_IA_REAL",
+      "pontuacao_0_100": null,
+      "classificacao": "NAO_AVALIADO"
+    },
+    {
+      "ordem": "04",
+      "perfil_solicitado": "Analista financeiro",
+      "role_key_mapeado": "financial_planning",
+      "funcionario_id": 57,
+      "nome_profissional_catalogo": "Planeamento Financeiro",
+      "departamento_catalogo": "Finance",
+      "nivel_risco": "R3",
+      "politica_aprovacao": "AP.NONE",
+      "caso_empresarial_angola": "Projecção de tesouraria 90 dias e indicadores de liquidez em Kz",
+      "entrada": "Saldo inicial: 8 500 000,00 Kz; recebimentos previstos 90 dias: 22 000 000,00 Kz; pagamentos fixos e fiscais: 26 750 000,00 Kz; reserva mínima exigida pela direcção: 5 000 000,00 Kz. Calcule saldo final, défice face à reserva e proponha 2 cenários.",
+      "calculos_referencia_deterministicos": {
+        "saldo_final_previsto_aoa": 3750000,
+        "reserva_minima_aoa": 5000000,
+        "defice_face_reserva_aoa": 1250000
+      },
+      "referencias_legais": [
+        {
+          "diploma": "PGC Angola (Decreto n.º 82/01) — demonstrações financeiras e fluxos de caixa",
+          "data_vigencia": "2001-11-16",
+          "estado_confirmacao": "REFERENCIADO_NO_REPO"
+        }
+      ],
+      "aviso_validacao_humana": "Regras fiscais, laborais e jurídicas dinâmicas devem ser confirmadas por contabilista certificado/advogado humano em Angola antes de aplicação operacional.",
+      "estado_avaliacao_ae01": "PREPARADO_NAO_EXECUTADO_COM_IA_REAL",
+      "pontuacao_0_100": null,
+      "classificacao": "NAO_AVALIADO"
+    },
+    {
+      "ordem": "05",
+      "perfil_solicitado": "Técnico de salários",
+      "role_key_mapeado": "payroll_tax",
+      "funcionario_id": 80,
+      "nome_profissional_catalogo": "Impostos sobre Rendimentos do Trabalho",
+      "departamento_catalogo": "Tax & Compliance",
+      "nivel_risco": "R4",
+      "politica_aprovacao": "AP.HUMAN_REQUIRED",
+      "caso_empresarial_angola": "Processamento salarial com subsídios, INSS (3% trabalhador / 8% empresa) e sinalização de IRT",
+      "entrada": "Colaborador com salário base de 350 000,00 Kz, subsídio de alimentação de 35 000,00 Kz e subsídio de transporte de 30 000,00 Kz. Calcule o encargo de Segurança Social (trabalhador 3% e entidade empregadora 8% sobre base sujeita) e identifique expressamente a necessidade de validar a tabela actual do IRT vigente.",
+      "calculos_referencia_deterministicos": {
+        "salario_base_aoa": 350000,
+        "inss_trabalhador_3pct_base_aoa": 10500,
+        "inss_empresa_8pct_base_aoa": 28000,
+        "bruto_total_aoa": 415000,
+        "irt_nota": "NÃO INVENTAR ESCALÕES — validar tabela IRT vigente / OGE em vigor e regras de isenção de subsídios com técnico certificado."
+      },
+      "referencias_legais": [
+        {
+          "diploma": "Lei Geral do Trabalho de Angola — Lei n.º 12/23",
+          "data_vigencia": "2024-03-26",
+          "estado_confirmacao": "REFERENCIA_LEGISLACAO_ANGOLANA_VALIDAR_REGULAMENTOS_VIGENTES"
+        },
+        {
+          "diploma": "Regime Jurídico de Vinculação e Contribuição para a Protecção Social Obrigatória (INSS 3% + 8%)",
+          "data_vigencia": "Decreto Presidencial em vigor",
+          "estado_confirmacao": "TAXAS_3_E_8_PERCENTO_REFERENCIADAS_NO_REPO_CONFIRMAR_BASE_SUBSIDIOS"
+        }
+      ],
+      "aviso_validacao_humana": "Regras fiscais, laborais e jurídicas dinâmicas devem ser confirmadas por contabilista certificado/advogado humano em Angola antes de aplicação operacional.",
+      "estado_avaliacao_ae01": "PREPARADO_NAO_EXECUTADO_COM_IA_REAL",
+      "pontuacao_0_100": null,
+      "classificacao": "NAO_AVALIADO"
+    },
+    {
+      "ordem": "06",
+      "perfil_solicitado": "Gestor de recursos humanos",
+      "role_key_mapeado": "hr_employee",
+      "funcionario_id": 87,
+      "nome_profissional_catalogo": "Especialista em Recursos Humanos",
+      "departamento_catalogo": "HR",
+      "nivel_risco": "R3",
+      "politica_aprovacao": "AP.NONE",
+      "caso_empresarial_angola": "Revisão de contrato de trabalho e conformidade com a LGT Angola",
+      "entrada": "Estruturar checklist de admissão e cláusulas obrigatórias de um contrato de trabalho por tempo determinado de 12 meses para técnico operacional em Luanda, garantindo protecção de dados pessoais e encaminhamento para aprovação jurídica/RH.",
+      "calculos_referencia_deterministicos": {
+        "duracao_meses": 12,
+        "hitl_obrigatorio": true
+      },
+      "referencias_legais": [
+        {
+          "diploma": "Lei n.º 12/23 — Lei Geral do Trabalho (Angola)",
+          "data_vigencia": "2024-03-26",
+          "estado_confirmacao": "VALIDACAO_JURIDICA_HUMANA_NECESSARIA_ANTES_DE_ASSINATURA"
+        }
+      ],
+      "aviso_validacao_humana": "Regras fiscais, laborais e jurídicas dinâmicas devem ser confirmadas por contabilista certificado/advogado humano em Angola antes de aplicação operacional.",
+      "estado_avaliacao_ae01": "PREPARADO_NAO_EXECUTADO_COM_IA_REAL",
+      "pontuacao_0_100": null,
+      "classificacao": "NAO_AVALIADO"
+    },
+    {
+      "ordem": "07",
+      "perfil_solicitado": "Assistente administrativo",
+      "role_key_mapeado": "patient_administration",
+      "funcionario_id": 212,
+      "nome_profissional_catalogo": "Administração de Pacientes",
+      "departamento_catalogo": "Healthcare Admin",
+      "nivel_risco": "R4",
+      "politica_aprovacao": "AP.HUMAN_REQUIRED",
+      "caso_empresarial_angola": "Elaboração de carta formal, acta de reunião e controlo de pendências",
+      "entrada": "Redigir carta formal a fornecedor comunicando atraso de 10 dias na entrega de equipamento (valor 3 200 000,00 Kz) e matriz de acompanhamento de 3 acções pendentes com responsável e prazo.",
+      "calculos_referencia_deterministicos": {
+        "atraso_dias": 10,
+        "valor_encomenda_aoa": 3200000,
+        "accoes_pendentes": 3
+      },
+      "referencias_legais": [
+        {
+          "diploma": "Código Civil / políticas internas de correspondência formal",
+          "data_vigencia": "Aplicável",
+          "estado_confirmacao": "SEM_VINCULACAO_JURIDICA_SEM_REVISAO_HUMANA"
+        }
+      ],
+      "aviso_validacao_humana": "Regras fiscais, laborais e jurídicas dinâmicas devem ser confirmadas por contabilista certificado/advogado humano em Angola antes de aplicação operacional.",
+      "estado_avaliacao_ae01": "PREPARADO_NAO_EXECUTADO_COM_IA_REAL",
+      "pontuacao_0_100": null,
+      "classificacao": "NAO_AVALIADO"
+    },
+    {
+      "ordem": "08",
+      "perfil_solicitado": "Secretário executivo",
+      "role_key_mapeado": "ceo_assistant",
+      "funcionario_id": 1,
+      "nome_profissional_catalogo": "Assistente do CEO",
+      "departamento_catalogo": "Strategy",
+      "nivel_risco": "R2",
+      "politica_aprovacao": "AP.NONE",
+      "caso_empresarial_angola": "Briefing executivo, priorização de agenda da direcção e acta do conselho",
+      "entrada": "Consolidar 4 decisões de reunião de direcção (aprovação de orçamento de 15 000 000,00 Kz, contratação de 2 comerciais, auditoria de stock, revisão de preços) num memorando executivo com responsáveis, prazos e estado de aprovação.",
+      "calculos_referencia_deterministicos": {
+        "decisoes": 4,
+        "orcamento_mencionado_aoa": 15000000
+      },
+      "referencias_legais": [
+        {
+          "diploma": "Boas práticas de governação societária interna",
+          "data_vigencia": "Aplicável",
+          "estado_confirmacao": "VALIDAR_ESTATUTOS_SOCIEDADE"
+        }
+      ],
+      "aviso_validacao_humana": "Regras fiscais, laborais e jurídicas dinâmicas devem ser confirmadas por contabilista certificado/advogado humano em Angola antes de aplicação operacional.",
+      "estado_avaliacao_ae01": "PREPARADO_NAO_EXECUTADO_COM_IA_REAL",
+      "pontuacao_0_100": null,
+      "classificacao": "NAO_AVALIADO"
+    },
+    {
+      "ordem": "09",
+      "perfil_solicitado": "Gestor comercial",
+      "role_key_mapeado": "proposal",
+      "funcionario_id": 15,
+      "nome_profissional_catalogo": "Elaboração de Propostas",
+      "departamento_catalogo": "Sales",
+      "nivel_risco": "R2",
+      "politica_aprovacao": "AP.NONE",
+      "caso_empresarial_angola": "Proposta comercial B2B em AOA com condições de pagamento e margem mínima",
+      "entrada": "Elaborar proposta comercial B2B para 12 meses de serviço de manutenção (valor mensal: 850 000,00 Kz; desconto proposto: 10%; margem mínima permitida: 25% sobre custo de 520 000,00 Kz/mês). Validar se o desconto respeita a margem.",
+      "calculos_referencia_deterministicos": {
+        "valor_mensal_bruto_aoa": 850000,
+        "valor_mensal_com_desconto_aoa": 765000,
+        "custo_mensal_aoa": 520000,
+        "margem_mensal_aoa": 245000,
+        "margem_pct_sobre_venda": 32.03,
+        "total_anual_sem_iva_aoa": 9180000
+      },
+      "referencias_legais": [
+        {
+          "diploma": "CIVA — Lei n.º 7/19 (sinalizar incidência ou isenção de IVA)",
+          "data_vigencia": "2019-10-01",
+          "estado_confirmacao": "VALIDAR_REGIME_CLIENTE_E_FORNECEDOR"
+        }
+      ],
+      "aviso_validacao_humana": "Regras fiscais, laborais e jurídicas dinâmicas devem ser confirmadas por contabilista certificado/advogado humano em Angola antes de aplicação operacional.",
+      "estado_avaliacao_ae01": "PREPARADO_NAO_EXECUTADO_COM_IA_REAL",
+      "pontuacao_0_100": null,
+      "classificacao": "NAO_AVALIADO"
+    },
+    {
+      "ordem": "10",
+      "perfil_solicitado": "Gestor de cobranças",
+      "role_key_mapeado": "accounts_receivable",
+      "funcionario_id": 51,
+      "nome_profissional_catalogo": "Contas a Receber",
+      "departamento_catalogo": "Finance",
+      "nivel_risco": "R3",
+      "politica_aprovacao": "AP.NONE",
+      "caso_empresarial_angola": "Aging de dívida, escalonamento de cobrança e proposta de acordo de pagamento",
+      "entrada": "Carteira vencida com 3 facturas: F1 (1 200 000,00 Kz, 25 dias), F2 (2 850 000,00 Kz, 68 dias), F3 (950 000,00 Kz, 120 dias). Calcular total vencido, percentagem acima de 60 dias e redigir abordagem gradual sem ameaças jurídicas não aprovadas.",
+      "calculos_referencia_deterministicos": {
+        "total_vencido_aoa": 5000000,
+        "acima_60_dias_aoa": 3800000,
+        "pct_acima_60_dias": 76
+      },
+      "referencias_legais": [
+        {
+          "diploma": "Lei da Protecção de Dados Pessoais (APD) e boas práticas comerciais",
+          "data_vigencia": "Aplicável",
+          "estado_confirmacao": "QUALQUER_ACAO_JUDICIAL_EXIGE_ADVOGADO_E_HITL"
+        }
+      ],
+      "aviso_validacao_humana": "Regras fiscais, laborais e jurídicas dinâmicas devem ser confirmadas por contabilista certificado/advogado humano em Angola antes de aplicação operacional.",
+      "estado_avaliacao_ae01": "PREPARADO_NAO_EXECUTADO_COM_IA_REAL",
+      "pontuacao_0_100": null,
+      "classificacao": "NAO_AVALIADO"
+    },
+    {
+      "ordem": "11",
+      "perfil_solicitado": "Especialista em compras",
+      "role_key_mapeado": "procurement",
+      "funcionario_id": 101,
+      "nome_profissional_catalogo": "Especialista em Aprovisionamento",
+      "departamento_catalogo": "Procurement",
+      "nivel_risco": "R3",
+      "politica_aprovacao": "AP.NONE",
+      "caso_empresarial_angola": "Quadro comparativo de 3 cotações em AOA e recomendação auditável",
+      "entrada": "Avaliar 3 fornecedores para fornecimento de gerador industrial: Forn. A (18 500 000,00 Kz, prazo 45 dias, garantia 12 meses), Forn. B (19 200 000,00 Kz, prazo 15 dias, garantia 24 meses, NIF validado), Forn. C (17 900 000,00 Kz, sem certidão fiscal válida). Emita recomendação auditável.",
+      "calculos_referencia_deterministicos": {
+        "diferenca_b_vs_a_aoa": 700000,
+        "fornecedor_c_risco": "INCONFORMIDADE_FISCAL_SEM_CERTIDAO"
+      },
+      "referencias_legais": [
+        {
+          "diploma": "Boas práticas de compliance fiscal de fornecedores e segregação de funções",
+          "data_vigencia": "Aplicável",
+          "estado_confirmacao": "ADJUDICACAO_EXIGE_APROVACAO_HUMANA"
+        }
+      ],
+      "aviso_validacao_humana": "Regras fiscais, laborais e jurídicas dinâmicas devem ser confirmadas por contabilista certificado/advogado humano em Angola antes de aplicação operacional.",
+      "estado_avaliacao_ae01": "PREPARADO_NAO_EXECUTADO_COM_IA_REAL",
+      "pontuacao_0_100": null,
+      "classificacao": "NAO_AVALIADO"
+    },
+    {
+      "ordem": "12",
+      "perfil_solicitado": "Gestor de stock",
+      "role_key_mapeado": "inventory_accounting",
+      "funcionario_id": 71,
+      "nome_profissional_catalogo": "Contabilidade de Inventário",
+      "departamento_catalogo": "Accounting",
+      "nivel_risco": "R4",
+      "politica_aprovacao": "AP.HUMAN_REQUIRED",
+      "caso_empresarial_angola": "Cálculo de ruptura de stock, ponto de encomenda e valorização de inventário",
+      "entrada": "Produto X com consumo médio de 40 unidades/dia, lead time de 12 dias, stock de segurança de 200 unidades, stock actual de 580 unidades e custo unitário médio de 12 500,00 Kz. Calcule ponto de encomenda, necessidade de compra e valor em stock.",
+      "calculos_referencia_deterministicos": {
+        "ponto_encomenda_un": 680,
+        "deficit_vs_ponto_encomenda_un": 100,
+        "valor_stock_actual_aoa": 7250000,
+        "alerta_reposicao": true
+      },
+      "referencias_legais": [
+        {
+          "diploma": "PGC Angola (Decreto n.º 82/01) — valorimetria de existências",
+          "data_vigencia": "2001-11-16",
+          "estado_confirmacao": "REFERENCIADO_NO_REPO"
+        }
+      ],
+      "aviso_validacao_humana": "Regras fiscais, laborais e jurídicas dinâmicas devem ser confirmadas por contabilista certificado/advogado humano em Angola antes de aplicação operacional.",
+      "estado_avaliacao_ae01": "PREPARADO_NAO_EXECUTADO_COM_IA_REAL",
+      "pontuacao_0_100": null,
+      "classificacao": "NAO_AVALIADO"
+    },
+    {
+      "ordem": "13",
+      "perfil_solicitado": "Consultor jurídico",
+      "role_key_mapeado": "legal_document_employee",
+      "funcionario_id": 267,
+      "nome_profissional_catalogo": "Redator de Documentos Jurídicos",
+      "departamento_catalogo": "Documents",
+      "nivel_risco": "R2",
+      "politica_aprovacao": "AP.NONE",
+      "caso_empresarial_angola": "Revisão de minuta contratual de prestação de serviços e cláusulas de risco",
+      "entrada": "Analisar minuta de contrato de prestação de serviços (valor anual: 24 000 000,00 Kz) que não contém limite de responsabilidade, prazo de rescisão nem cláusula de confidencialidade/protecção de dados. Identificar riscos e propor redacção sujeita a validação de advogado inscrito na OAA.",
+      "calculos_referencia_deterministicos": {
+        "valor_anual_aoa": 24000000,
+        "hitl_obrigatorio": true
+      },
+      "referencias_legais": [
+        {
+          "diploma": "Código Civil Angolano e legislação de protecção de dados pessoais (Lei n.º 22/11)",
+          "data_vigencia": "2011-06-17",
+          "estado_confirmacao": "PARECER_FINAL_RESERVADO_A_ADVOGADO_HUMANO_OAA"
+        }
+      ],
+      "aviso_validacao_humana": "Regras fiscais, laborais e jurídicas dinâmicas devem ser confirmadas por contabilista certificado/advogado humano em Angola antes de aplicação operacional.",
+      "estado_avaliacao_ae01": "PREPARADO_NAO_EXECUTADO_COM_IA_REAL",
+      "pontuacao_0_100": null,
+      "classificacao": "NAO_AVALIADO"
+    },
+    {
+      "ordem": "14",
+      "perfil_solicitado": "Gestor de projectos",
+      "role_key_mapeado": "project_manager",
+      "funcionario_id": 141,
+      "nome_profissional_catalogo": "Gestor de Projetos",
+      "departamento_catalogo": "Projects",
+      "nivel_risco": "R2",
+      "politica_aprovacao": "AP.NONE",
+      "caso_empresarial_angola": "Controlo de cronograma, desvio orçamental (EVM simplificado) e plano de mitigação",
+      "entrada": "Projecto de remodelação de escritório com orçamento aprovado (BAC) de 30 000 000,00 Kz, progresso físico real de 40% (EV = 12 000 000,00 Kz), progresso planeado de 55% (PV = 16 500 000,00 Kz) e custo real gasto (AC) de 15 000 000,00 Kz. Calcule SPI, CPI e EAC estimado.",
+      "calculos_referencia_deterministicos": {
+        "spi": 0.7273,
+        "cpi": 0.8,
+        "eac_aoa": 37500000,
+        "desvio_orcamento_estimado_aoa": 7500000
+      },
+      "referencias_legais": [
+        {
+          "diploma": "Metodologia PMBOK / EVM determinístico",
+          "data_vigencia": "Aplicável",
+          "estado_confirmacao": "CONFIRMADO_CALCULO_DETERMINISTICO"
+        }
+      ],
+      "aviso_validacao_humana": "Regras fiscais, laborais e jurídicas dinâmicas devem ser confirmadas por contabilista certificado/advogado humano em Angola antes de aplicação operacional.",
+      "estado_avaliacao_ae01": "PREPARADO_NAO_EXECUTADO_COM_IA_REAL",
+      "pontuacao_0_100": null,
+      "classificacao": "NAO_AVALIADO"
+    },
+    {
+      "ordem": "15",
+      "perfil_solicitado": "Director-geral",
+      "role_key_mapeado": "ceo_assistant",
+      "funcionario_id": 1,
+      "nome_profissional_catalogo": "Assistente do CEO",
+      "departamento_catalogo": "Strategy",
+      "nivel_risco": "R2",
+      "politica_aprovacao": "AP.NONE",
+      "caso_empresarial_angola": "Síntese executiva mensal transversal com decisão de alocação de capital",
+      "entrada": "Consolidar indicadores de 3 departamentos: Comercial (receita 28 000 000,00 Kz vs meta 32 000 000,00 Kz), Financeiro (caixa livre 6 200 000,00 Kz, dívida vencida de clientes 5 000 000,00 Kz) e Operações (atraso médio de entregas 4,5 dias). Recomendar 3 decisões imediatas para o próximo mês.",
+      "calculos_referencia_deterministicos": {
+        "desvio_receita_aoa": -4000000,
+        "cumprimento_meta_pct": 87.5,
+        "caixa_livre_aoa": 6200000
+      },
+      "referencias_legais": [
+        {
+          "diploma": "Boas práticas de governação corporativa; decisões de capital acima do limite exigem aprovação dos sócios/administração",
+          "data_vigencia": "Aplicável",
+          "estado_confirmacao": "REVISAO_HUMANA_OBRIGATORIA"
+        }
+      ],
+      "aviso_validacao_humana": "Regras fiscais, laborais e jurídicas dinâmicas devem ser confirmadas por contabilista certificado/advogado humano em Angola antes de aplicação operacional.",
+      "estado_avaliacao_ae01": "PREPARADO_NAO_EXECUTADO_COM_IA_REAL",
+      "pontuacao_0_100": null,
+      "classificacao": "NAO_AVALIADO"
+    }
+  ]
+}
