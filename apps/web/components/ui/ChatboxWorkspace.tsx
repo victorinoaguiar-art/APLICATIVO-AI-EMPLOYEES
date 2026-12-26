@@ -206,7 +206,7 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
   const [roleSearch, setRoleSearch] = useState<string>('');
   const [hiredTeam, setHiredTeam] = useState<ApiCompanyInstanceRecord[]>([]);
   const [evalData, setEvalData] = useState<ApiEmployeeEvaluationResponse | null>(null);
-  const [showInspector, setShowInspector] = useState<boolean>(true);
+  const [showInspector, setShowInspector] = useState<boolean>(false);
   const [previewTask, setPreviewTask] = useState<{ taskId: string; title?: string; text: string } | null>(null);
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -425,7 +425,7 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
       const welcomeMsg: ChatMessage = {
         id: `welcome_${activeRoleKey}`,
         sender: 'system',
-        text: `[sistema] Sessão ligada à API (${apiClient.baseUrl}) para "${displayEmployeeName}" (${activeRole?.risk.level || 'R2'} / ${translateApprovalPolicy(activeRole?.approval_policy || 'AP.NONE')}).`,
+        text: `[sistema] Sessão ligada à API (${apiClient.baseUrl}) para "${displayEmployeeName}" (${activeRole?.risk?.level || 'R2'} / ${translateApprovalPolicy(activeRole?.approval_policy || 'AP.NONE')}).`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         type: 'event'
       };
@@ -471,7 +471,7 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
   return () => {
       mounted = false;
     };
-  }, [activeRoleKey, displayEmployeeName, activeRole?.risk.level, activeRole?.approval_policy]);
+  }, [activeRoleKey, displayEmployeeName, activeRole?.risk?.level, activeRole?.approval_policy]);
 
   const processSelectedFiles = async (fileList: FileList | File[]) => {
     const files = Array.from(fileList).slice(0, 5);
@@ -1392,7 +1392,7 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
                 </button>
               )}
               <span style={{ fontSize: '0.7rem', padding: '2px 8px', borderRadius: '6px', background: isDark ? 'rgba(59, 130, 246, 0.2)' : '#dbeafe', color: isDark ? '#60a5fa' : '#1d4ed8', fontWeight: 700 }}>
-                {activeRole ? `#${activeRole.id}` : employeeCode} · {activeRole?.risk.level || 'R2'}
+                {activeRole ? `#${activeRole.id}` : employeeCode} · {activeRole?.risk?.level || 'R2'}
               </span>
               {activeRole?.approval_policy === 'AP.HUMAN_REQUIRED' && (
                 <span style={{ fontSize: '0.67rem', padding: '2px 8px', borderRadius: '6px', background: 'rgba(234,179,8,0.2)', color: isDark ? '#fef08a' : '#854d0e', fontWeight: 700 }}>
@@ -2606,7 +2606,7 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
               </div>
             )}
 
-            <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-end' }}>
+            <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-end', flexWrap: 'wrap' }}>
               <textarea
                 value={inputMessage}
                 onChange={e => setInputMessage(e.target.value)}
@@ -2619,7 +2619,10 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
                 placeholder={`Escreva a instrução para ${displayEmployeeName}...`}
                 rows={2}
                 style={{
-                  flex: 1,
+                  flex: '1 1 220px',
+                  minWidth: '200px',
+                  width: '100%',
+                  boxSizing: 'border-box',
                   padding: '10px 14px',
                   borderRadius: '10px',
                   border: isDark ? '1px solid rgba(255, 255, 255, 0.15)' : '1px solid #cbd5e1',
@@ -2647,7 +2650,8 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
                   gap: '6px',
                   boxShadow: '0 4px 12px rgba(37, 99, 235, 0.3)',
                   fontSize: '0.82rem',
-                  whiteSpace: 'nowrap'
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0
                 }}
               >
                 <Send size={15} /> {isSending ? 'A enviar...' : 'Enviar'}
@@ -2659,8 +2663,8 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
         {/* COLUNA DIREITA: CONTEXTO DO ROLEPACK ACTIVO (RECOLHÍVEL) */}
         {showInspector && (
           <div style={{
-            width: '300px',
-            minWidth: '280px',
+            width: '250px',
+            minWidth: '220px',
             flexShrink: 0,
             background: isDark ? 'rgba(30, 41, 59, 0.4)' : '#f8fafc',
             padding: '14px',
@@ -2677,8 +2681,8 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
               <div style={{ padding: '10px', borderRadius: '10px', background: isDark ? '#0f172a' : '#ffffff', border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 <div style={{ fontWeight: 700, color: isDark ? '#f8fafc' : '#0f172a' }}>{selectedTask}</div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4px', color: isDark ? '#94a3b8' : '#64748b', fontSize: '0.73rem' }}>
-                  <span>Risco: <b style={{ color: '#eab308' }}>{activeRole?.risk.level || 'R2'}</b></span>
-                  <span>Autonomia: <b>{activeRole?.autonomy.default || 'L3'}</b></span>
+                  <span>Risco: <b style={{ color: '#eab308' }}>{activeRole?.risk?.level || 'R2'}</b></span>
+                  <span>Autonomia: <b>{activeRole?.autonomy?.default || 'L3'}</b></span>
                 </div>
                 {evalData?.sop && (
                   <div style={{ borderTop: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid #f1f5f9', paddingTop: '6px', fontSize: '0.71rem', color: isDark ? '#cbd5e1' : '#334155', lineHeight: 1.4 }}>
@@ -2719,8 +2723,8 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
                       <input type="checkbox" checked={sendByEmail} onChange={e => setSendByEmail(e.target.checked)} />
                       <Mail size={12} color="#60a5fa" /> Email
                     </span>
-                    <span style={{ fontSize: '0.65rem', fontWeight: 700, whiteSpace: 'nowrap', color: channelsStatus?.EMAIL.configured ? '#4ade80' : '#f59e0b' }}>
-                      {channelsStatus?.EMAIL.configured ? 'API Live' : 'Fila (.env)'}
+                    <span style={{ fontSize: '0.65rem', fontWeight: 700, whiteSpace: 'nowrap', color: channelsStatus?.EMAIL?.configured ? '#4ade80' : '#f59e0b' }}>
+                      {channelsStatus?.EMAIL?.configured ? 'API Live' : 'Fila (.env)'}
                     </span>
                   </label>
                   {sendByEmail && (
@@ -2740,8 +2744,8 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
                       <input type="checkbox" checked={sendByWhatsapp} onChange={e => setSendByWhatsapp(e.target.checked)} />
                       <MessageCircle size={12} color="#4ade80" /> WhatsApp
                     </span>
-                    <span style={{ fontSize: '0.65rem', fontWeight: 700, whiteSpace: 'nowrap', color: channelsStatus?.WHATSAPP.configured ? '#4ade80' : '#f59e0b' }}>
-                      {channelsStatus?.WHATSAPP.configured ? 'API Live' : 'Fila (.env)'}
+                    <span style={{ fontSize: '0.65rem', fontWeight: 700, whiteSpace: 'nowrap', color: channelsStatus?.WHATSAPP?.configured ? '#4ade80' : '#f59e0b' }}>
+                      {channelsStatus?.WHATSAPP?.configured ? 'API Live' : 'Fila (.env)'}
                     </span>
                   </label>
                   {sendByWhatsapp && (
@@ -2833,7 +2837,7 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
 
             <div>
               <label style={{ fontSize: '0.75rem', fontWeight: 700, color: isDark ? '#cbd5e1' : '#334155', display: 'block', marginBottom: '5px' }}>
-                Instrução / Notas do Vídeo {mmStatus?.VIDEO.configured ? '(opcional com GEMINI_API_KEY)' : '*'}
+                Instrução / Notas do Vídeo {mmStatus?.VIDEO?.configured ? '(opcional com GEMINI_API_KEY)' : '*'}
               </label>
               <textarea
                 rows={3}
@@ -2952,8 +2956,8 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
                   <code style={{ fontSize: '0.74rem', color: '#60a5fa', wordBreak: 'break-all' }}>
                     POST {apiClient.baseUrl}/api/v1/intake/phone/webhook
                   </code>
-                  <div style={{ marginTop: '6px', color: mmStatus?.PHONE_CALL.configured ? '#4ade80' : '#f59e0b', fontWeight: 700 }}>
-                    Estado: {mmStatus?.PHONE_CALL.configured ? `Configurado (${mmStatus.PHONE_CALL.provider})` : 'Em espera — defina TELEPHONY_WEBHOOK_SECRET no .env'}
+                  <div style={{ marginTop: '6px', color: mmStatus?.PHONE_CALL?.configured ? '#4ade80' : '#f59e0b', fontWeight: 700 }}>
+                    Estado: {mmStatus?.PHONE_CALL?.configured ? `Configurado (${mmStatus?.PHONE_CALL?.provider || 'webhook'})` : 'Em espera — defina TELEPHONY_WEBHOOK_SECRET no .env'}
                   </div>
                 </div>
                 <div style={{ padding: '10px', borderRadius: '8px', background: isDark ? 'rgba(59,130,246,0.12)' : '#eff6ff', fontSize: '0.74rem', color: isDark ? '#bfdbfe' : '#1e3a8a' }}>
