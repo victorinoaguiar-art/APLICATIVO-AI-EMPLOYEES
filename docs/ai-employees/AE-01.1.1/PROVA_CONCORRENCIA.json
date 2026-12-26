@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "prompt": "AE-01.1.1",
+    "gerado_em": "2026-12-26T15:22:20.478Z",
+    "api_ports": [
+      4093,
+      4094
+    ]
+  },
+  "disputa_600k_500k_vs_1M": {
+    "statuses": [
+      202,
+      409
+    ],
+    "total_reservado_nunca_excede_1M": true
+  },
+  "aprovacao_vs_cancelamento_concorrentes": {
+    "status_aprovacao": 200,
+    "status_cancelamento": 200
+  },
+  "reenvio_concorrente_idempotente": {
+    "registros_criados_bd": 1,
+    "duplicacoes": 0
+  },
+  "libertacoes_sec9": [
+    {
+      "mode": "REJECTED",
+      "released_once": true,
+      "available_after": "1 000 000,00 Kz",
+      "ok": true
+    },
+    {
+      "mode": "CANCELLED",
+      "released_once": true,
+      "available_after": "1 000 000,00 Kz",
+      "ok": true
+    },
+    {
+      "mode": "REVOKED",
+      "released_once": true,
+      "available_after": "1 000 000,00 Kz",
+      "ok": true
+    },
+    {
+      "mode": "EXPIRED",
+      "released_once": true,
+      "available_after": "1 000 000,00 Kz",
+      "ok": true
+    }
+  ],
+  "ok": true
+}

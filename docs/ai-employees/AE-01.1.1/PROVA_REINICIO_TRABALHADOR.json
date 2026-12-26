@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "prompt": "AE-01.1.1",
+    "gerado_em": "2026-12-26T15:22:24.064Z",
+    "api_pid": 11852
+  },
+  "worker_pid_anterior": 10532,
+  "worker_pid_posterior": 28536,
+  "estado_antes_reinicio": {
+    "status": "SUSPENDED",
+    "worker_pid": 10532,
+    "attempts": 0
+  },
+  "estado_apos_reinicio_suspenso": {
+    "status": "SUSPENDED",
+    "worker_pid": 28536,
+    "attempts": 0
+  },
+  "estado_apos_reactivacao": {
+    "status": "EXECUTED",
+    "worker_pid": 28536,
+    "attempts": 1
+  },
+  "execucoes_totais": 1,
+  "ok": true
+}

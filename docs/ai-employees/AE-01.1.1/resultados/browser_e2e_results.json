@@ -1,0 +1,130 @@
+{
+  "gerado_em": "2026-12-26T15:40:59.773Z",
+  "chrome_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "t37_f5_real": {
+    "ok": true,
+    "approvalId": "appr_6a790564-f69f-47d3-9ca7-9bc1ae436d27",
+    "valor": "400 000,00 Kz",
+    "ocorrencias_apos_f5": 1,
+    "capturas": [
+      "capturas/t37_antes_f5.png",
+      "capturas/t37_depois_f5.png"
+    ]
+  },
+  "t91_chat_real": {
+    "ok": true,
+    "modo_ia": "TEST_DETERMINISTIC_CONTROLLED (sem IA externa paga)",
+    "contexto_mensagens_msg2": 2,
+    "estado_aprovacao_no_chat": true,
+    "capturas": [
+      "capturas/t91_chat_fluxo.png",
+      "capturas/t91_chat_aprovado.png"
+    ]
+  },
+  "i23_11_separadores": {
+    "ok": true,
+    "total": 11,
+    "detalhes": [
+      {
+        "tab": "overview",
+        "ok": true
+      },
+      {
+        "tab": "pending",
+        "ok": true
+      },
+      {
+        "tab": "history",
+        "ok": true
+      },
+      {
+        "tab": "autonomy",
+        "ok": true
+      },
+      {
+        "tab": "limits",
+        "ok": true
+      },
+      {
+        "tab": "executing",
+        "ok": true
+      },
+      {
+        "tab": "blocked",
+        "ok": true
+      },
+      {
+        "tab": "reconciliation",
+        "ok": true
+      },
+      {
+        "tab": "emergency",
+        "ok": true
+      },
+      {
+        "tab": "audit",
+        "ok": true
+      },
+      {
+        "tab": "settings",
+        "ok": true
+      }
+    ],
+    "operator_403_bloqueado": true
+  },
+  "multiempresa_ui": {
+    "ok": true,
+    "beta_ve_apenas_beta": true,
+    "alfa_sem_vazamento_em_beta": true
+  },
+  "resolucoes": [
+    {
+      "resolucao": "360x800",
+      "modulo": "Centro de Controlo",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflowPx": 0,
+      "captura": "capturas/resp_cc_360x800.png"
+    },
+    {
+      "resolucao": "390x844",
+      "modulo": "Centro de Controlo",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowPx": 0,
+      "captura": "capturas/resp_cc_390x844.png"
+    },
+    {
+      "resolucao": "768x1024",
+      "modulo": "Centro de Controlo",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflowPx": 0,
+      "captura": "capturas/resp_cc_768x1024.png"
+    },
+    {
+      "resolucao": "1366x768",
+      "modulo": "Centro de Controlo",
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "overflowPx": 0,
+      "captura": "capturas/resp_cc_1366x768.png"
+    },
+    {
+      "resolucao": "1920x1080",
+      "modulo": "Centro de Controlo",
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflowPx": 0,
+      "captura": "capturas/resp_cc_1920x1080.png"
+    }
+  ],
+  "react_418_errors": [
+    "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at rD (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:35056)\n    at rA (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:36424)\n    at http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:118071\n    at ix (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:122949)\n    at ik (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:114737)\n    at http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:110724\n    at iu (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:110825)\n    at iX (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:132928)\n    at MessagePort.w (http://127.0.0.1:3091/_next/static/chunks/18-82ef1e77762519df.js:1:141430)",
+    "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at rD (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:35056)\n    at rA (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:36424)\n    at http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:118071\n    at ix (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:122949)\n    at ik (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:114737)\n    at http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:110724\n    at iu (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:110825)\n    at iX (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:132928)\n    at MessagePort.w (http://127.0.0.1:3091/_next/static/chunks/18-82ef1e77762519df.js:1:141430)",
+    "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at rD (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:35056)\n    at rA (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:36424)\n    at http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:118071\n    at ix (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:122949)\n    at ik (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:114737)\n    at http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:110724\n    at iu (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:110825)\n    at iX (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:132928)\n    at MessagePort.w (http://127.0.0.1:3091/_next/static/chunks/18-82ef1e77762519df.js:1:141430)",
+    "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n    at rD (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:35056)\n    at rA (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:36424)\n    at http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:118071\n    at ix (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:122949)\n    at ik (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:114737)\n    at http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:110724\n    at iu (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:110825)\n    at iX (http://127.0.0.1:3091/_next/static/chunks/87c73c54-24122e7b92478d00.js:1:132928)\n    at MessagePort.w (http://127.0.0.1:3091/_next/static/chunks/18-82ef1e77762519df.js:1:141430)"
+  ],
+  "console_errors_count": 0,
+  "page_errors_count": 4
+}

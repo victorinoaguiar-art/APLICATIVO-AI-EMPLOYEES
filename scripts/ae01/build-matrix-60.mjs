@@ -951,7 +951,8 @@ const ITEMS = [
     complexity: 'MEDIA', priority: 'P0', prompt: 'AE-08',
     history: [
       { fase: 'AE-01', commit: 'dd1e26d', estado: 'PARCIAL', nota: 'Tipos L0–L4; PolicyEngine fail-open em política desconhecida (RSK-01).' },
-      { fase: 'AE-01.1', commit: commitSha, data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'PolicyEngine fail-closed (9 outcomes), L0–L5, AP.NONE delimitado, employee_autonomy_configs PG, T01–T20 PASS.' }
+      { fase: 'AE-01.1', commit: '8af11c8', data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'PolicyEngine fail-closed (9 outcomes), L0–L5, AP.NONE delimitado, employee_autonomy_configs PG, T01–T20 PASS.' },
+      { fase: 'AE-01.1.1', commit: commitSha, data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'Formulário funcional L0–L5 no separador D validado em Chrome real + integração no Orchestrator.' }
     ]
   }),
   makeItem({
@@ -976,7 +977,8 @@ const ITEMS = [
     complexity: 'MEDIA', priority: 'P0', prompt: 'AE-08',
     history: [
       { fase: 'AE-01', commit: 'dd1e26d', estado: 'PARCIAL', nota: 'Limite fixo hardcoded EUR 1 000 sem persistência nem reservas (RSK-04).' },
-      { fase: 'AE-01.1', commit: commitSha, data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'FinancialLimitEngine BigInt cêntimos AOA, Africa/Luanda, SELECT FOR UPDATE, T41–T60 PASS.' }
+      { fase: 'AE-01.1', commit: '8af11c8', data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'FinancialLimitEngine BigInt cêntimos AOA, Africa/Luanda, SELECT FOR UPDATE, T41–T60 PASS.' },
+      { fase: 'AE-01.1.1', commit: commitSha, data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'Validado pelo fluxo operacional normal (/employees/accounts_payable/execute) + bug parseAmountToCentimos corrigido + concorrência 2 APIs.' }
     ]
   }),
   makeItem({
@@ -1001,7 +1003,8 @@ const ITEMS = [
     complexity: 'MEDIA', priority: 'P0', prompt: 'AE-08',
     history: [
       { fase: 'AE-01', commit: 'dd1e26d', estado: 'PARCIAL', nota: 'ApprovalGateway armazenava aprovações em Map RAM (RSK-02).' },
-      { fase: 'AE-01.1', commit: commitSha, data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'PersistentApprovalService PostgreSQL, 13 estados, SoD, idempotência, PID restart 25/25 PASS.' }
+      { fase: 'AE-01.1', commit: '8af11c8', data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'PersistentApprovalService PostgreSQL, 13 estados, SoD, idempotência, PID restart 25/25 PASS.' },
+      { fase: 'AE-01.1.1', commit: commitSha, data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'Orchestrator + 6 módulos API migrados de ApprovalGateway RAM para ponte persistente PG + T37 F5 real no Chrome.' }
     ]
   }),
   makeItem({
@@ -1026,7 +1029,8 @@ const ITEMS = [
     complexity: 'MEDIA', priority: 'P1', prompt: 'AE-08',
     history: [
       { fase: 'AE-01', commit: 'dd1e26d', estado: 'VALIDADO_LOCALMENTE', nota: 'structuredLogger + audit_events + verify:security 5/5.' },
-      { fase: 'AE-01.1', commit: commitSha, data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'Adicionadas tabelas relacionais policy_decisions_audit e approval_events + UI Centro de Controlo; hash-chain permanece para AE-08.' }
+      { fase: 'AE-01.1', commit: '8af11c8', data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'Adicionadas tabelas relacionais policy_decisions_audit e approval_events + UI Centro de Controlo; hash-chain permanece para AE-08.' },
+      { fase: 'AE-01.1.1', commit: commitSha, data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'Rastreabilidade ponta-a-ponta via correlationId entre conversa, tarefa, aprovação, reserva, execução e auditoria.' }
     ]
   }),
   makeItem({
@@ -1051,7 +1055,8 @@ const ITEMS = [
     complexity: 'BAIXA', priority: 'P0', prompt: 'AE-08',
     history: [
       { fase: 'AE-01', commit: 'dd1e26d', estado: 'PARCIAL', nota: 'Apenas pausa individual de funcionário sem kill-switch global (RSK-04).' },
-      { fase: 'AE-01.1', commit: commitSha, data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'EmergencySuspensionService 8 âmbitos, LISTEN/NOTIFY entre 2 instâncias API, T61–T80 PASS.' }
+      { fase: 'AE-01.1', commit: '8af11c8', data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'EmergencySuspensionService 8 âmbitos, LISTEN/NOTIFY entre 2 instâncias API, T61–T80 PASS.' },
+      { fase: 'AE-01.1.1', commit: commitSha, data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'T73 validado com trabalhador independente real (operationalWorker.js, PID1->PID2) + 15 amostras LISTEN/NOTIFY (p95=59 ms, 0 falhas).' }
     ]
   }),
   makeItem({
@@ -1126,7 +1131,8 @@ const ITEMS = [
     complexity: 'ALTA', priority: 'P0', prompt: 'AE-08',
     history: [
       { fase: 'AE-01', commit: 'dd1e26d', estado: 'VALIDADO_LOCALMENTE', nota: 'Controles HTTP/JS verificados localmente; RSK-03 aberto.' },
-      { fase: 'AE-01.1', commit: commitSha, data: today, estado: 'PARCIAL', nota: 'Reclassificada para PARCIAL (AE-01.1 §27) até implementação de RLS PostgreSQL e isolamento completo em todas as camadas no AE-01.2 (RSK-03).' }
+      { fase: 'AE-01.1', commit: '8af11c8', data: today, estado: 'PARCIAL', nota: 'Reclassificada para PARCIAL (AE-01.1 §27) até implementação de RLS PostgreSQL e isolamento completo em todas as camadas no AE-01.2 (RSK-03).' },
+      { fase: 'AE-01.1.1', commit: commitSha, data: today, estado: 'PARCIAL', nota: 'Isolamento Alfa/Beta confirmado também em UI real Chrome; mantida PARCIAL até RLS nativo PostgreSQL no AE-01.2 (RSK-03).' }
     ]
   }),
 

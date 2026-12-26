@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "prompt": "AE-01.1.1",
+    "gerado_em": "2026-12-26T15:22:08.568Z",
+    "commit": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+    "database": "PostgreSQL 16-alpine"
+  },
+  "migracoes": {
+    "security": "001_ae01_1_operational_security",
+    "worker_queue": "002_ae01_1_1_worker_queue",
+    "ciclo_reversibilidade": "UP -> DOWN -> UP PASS",
+    "up1_applied": true,
+    "up2_applied": true
+  },
+  "tabelas_encontradas": [
+    "approval_decisions",
+    "approval_delegations",
+    "approval_events",
+    "approval_policies",
+    "approval_requests",
+    "emergency_suspensions",
+    "employee_autonomy_configs",
+    "financial_limit_policies",
+    "financial_limit_reservations",
+    "fx_conversion_policies",
+    "operation_executions",
+    "platform_records",
+    "platform_task_dlq",
+    "platform_task_queue",
+    "policy_decisions_audit",
+    "schema_migrations",
+    "worker_queue_jobs"
+  ],
+  "total_tabelas": 17
+}

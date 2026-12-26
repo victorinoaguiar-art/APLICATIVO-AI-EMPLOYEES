@@ -1,0 +1,27 @@
+====================================================================
+EMPRESA TESTE ALFA, LDA
+NIF: 5400000001  |  Luanda, Angola
+====================================================================
+Tarefa:       Mapa de Serviços e Valores — Teste AE-01.1.1
+Funcionário:  Accounts Payable
+Departamento: Geral
+Data:         26/12/2026
+Referência:   doc_ref_ae0111
+SHA-256:      sha256:890be42bdadba00d44a9309c658671cdc1e0f5b2e16aa9fc196e2dbd22c2ec75
+--------------------------------------------------------------------
+
+# Relatório Financeiro de Referência — Angola
+
+Empresa sintética: **EMPRESA TESTE ALFA, LDA** · Luanda, Angola.
+Descrição com acentuação portuguesa: validação de facturação, prestação de serviços, reconciliação e retenção.
+
+| Descrição do Serviço | Quantidade | Valor Unitário (Kz) | Total (Kz) |
+| --- | ---: | ---: | ---: |
+| Serviço A — Consultoria Fiscal | 1 | 450 000,00 | 450 000,00 |
+| Serviço B — Auditoria Interna | 1 | 325 000,00 | 325 000,00 |
+| Serviço C — Gestão Documental | 1 | 475 000,00 | 475 000,00 |
+
+Total esperado: **1 250 000,00 Kz**.
+
+--------------------------------------------------------------------
+Documento emitido digitalmente pela Plataforma de Funcionários de IA
