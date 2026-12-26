@@ -4,6 +4,12 @@ import { DatabaseDriver, safeUUID } from '@ai-employee/shared';
 import { getAuthenticatedRoles, getAuthenticatedTenantId } from '../middleware/rbacGuard.js';
 import { ensureSecurityControlReady, getSecurityControlServices } from './securityControlRoutes.js';
 import { runBackup, verifyAndUpdateBackupRun, recoverInterruptedBackups } from '../services/backupRecoveryService.js';
+import {
+  listBackupSchedules,
+  listScheduleRuns,
+  upsertBackupSchedule,
+  executeScheduleTick
+} from '../services/backupSchedulerService.js';
 
 function isPlatformAdminRole(roles: string[]): boolean {
   return roles.includes('SUPER_ADMIN') || roles.includes('PLATFORM_ADMIN');
@@ -305,6 +311,69 @@ export function createDataAdminRouter(): Router {
     ).catch(() => {});
 
     return res.json({ policy: up.rows[0] });
+  });
+
+  // AE-01.2.1 Persistent Backup Schedules (SUPER_ADMIN only)
+  router.get('/api/v1/data-admin/schedules', async (req, res) => {
+    if (!(await requirePg(req, res))) return;
+    const roles = getAuthenticatedRoles(req);
+    if (!isPlatformAdminRole(roles)) return res.status(403).json({ error: 'FORBIDDEN' });
+    const { pool } = getSecurityControlServices();
+    const [schedules, runs] = await Promise.all([
+      listBackupSchedules(pool!),
+      listScheduleRuns(pool!, undefined, 50)
+    ]);
+    return res.json({ schedules, runs });
+  });
+
+  router.post('/api/v1/data-admin/schedules', async (req, res) => {
+    if (!(await requirePg(req, res))) return;
+    const roles = getAuthenticatedRoles(req);
+    if (!isPlatformAdminRole(roles)) return res.status(403).json({ error: 'FORBIDDEN' });
+    const auth = (req as any).auth;
+    const b = req.body || {};
+    const { pool } = getSecurityControlServices();
+    const created = await upsertBackupSchedule(pool!, {
+      id: b.id ? String(b.id) : undefined,
+      name: String(b.name || 'Backup Automático Diário'),
+      scope: b.scope === 'TENANT' ? 'TENANT' : 'PLATFORM',
+      tenantId: b.tenantId ? String(b.tenantId) : null,
+      cronExpr: b.cronExpr ? String(b.cronExpr) : '0 2 * * *',
+      timezone: b.timezone ? String(b.timezone) : 'Africa/Luanda',
+      intervalSeconds: b.intervalSeconds ? Number(b.intervalSeconds) : null,
+      enabled: b.enabled ?? true,
+      maxRetries: b.maxRetries !== undefined ? Number(b.maxRetries) : 2,
+      retryDelaySeconds: b.retryDelaySeconds !== undefined ? Number(b.retryDelaySeconds) : 5,
+      retentionKeepLast: b.retentionKeepLast !== undefined ? Number(b.retentionKeepLast) : 3,
+      createdBy: auth?.user_id || 'super_admin'
+    });
+    return res.status(201).json(created);
+  });
+
+  router.post('/api/v1/data-admin/schedules/:id/tick', async (req, res) => {
+    if (!(await requirePg(req, res))) return;
+    const roles = getAuthenticatedRoles(req);
+    if (!isPlatformAdminRole(roles)) return res.status(403).json({ error: 'FORBIDDEN' });
+    const { pool } = getSecurityControlServices();
+    const backupRootDir = process.env.BACKUP_ROOT_DIR || path.resolve(process.cwd(), 'data', 'backups');
+    const documentStorageDir = process.env.DOCUMENT_STORAGE_DIR || path.resolve(process.cwd(), 'data', 'documents');
+    const result = await executeScheduleTick(
+      pool!,
+      req.params.id,
+      {
+        backupRootDir,
+        documentStorageDir,
+        pgContainerName: process.env.BACKUP_PG_CONTAINER || undefined,
+        pgHost: process.env.PGHOST || '127.0.0.1',
+        pgPort: Number(process.env.PGPORT || 5432),
+        pgUser: process.env.PGUSER || 'postgres',
+        pgDatabase: process.env.PGDATABASE || 'postgres',
+        pgPassword: process.env.PGPASSWORD || undefined,
+        encryptionKeyHex: process.env.BACKUP_ENCRYPTION_KEY || undefined
+      },
+      { force: Boolean(req.body?.force) }
+    );
+    return res.json(result);
   });
 
   // Migrations & reconciliations history

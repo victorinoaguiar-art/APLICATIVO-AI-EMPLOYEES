@@ -84,6 +84,7 @@ export const DataBackupRecoveryPanel: React.FC<{ isDark?: boolean }> = ({ isDark
   const [restores, setRestores] = useState<Array<Record<string, unknown>>>([]);
   const [migrations, setMigrations] = useState<Array<Record<string, unknown>>>([]);
   const [reconciliations, setReconciliations] = useState<Array<Record<string, unknown>>>([]);
+  const [documents, setDocuments] = useState<Array<Record<string, unknown>>>([]);
   const [loading, setLoading] = useState(false);
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -124,9 +125,13 @@ export const DataBackupRecoveryPanel: React.FC<{ isDark?: boolean }> = ({ isDark
         setRpoTarget(Number(ov.retention.rpo_target_minutes || 15));
         setRtoTarget(Number(ov.retention.rto_target_minutes || 60));
       }
-      const migData = await apiClient.getDataAdminMigrations().catch(() => ({ migrations: [], reconciliations: [] }));
+      const [migData, docsData] = await Promise.all([
+        apiClient.getDataAdminMigrations().catch(() => ({ migrations: [], reconciliations: [] })),
+        apiClient.listCompanyDocuments().catch(() => ({ tenantId: '', count: 0, documents: [] }))
+      ]);
       setMigrations(migData.migrations || []);
       setReconciliations(migData.reconciliations || []);
+      setDocuments(docsData.documents || []);
 
       if (ov.scope === 'PLATFORM') {
         const [bRes, rRes] = await Promise.all([
@@ -409,6 +414,53 @@ export const DataBackupRecoveryPanel: React.FC<{ isDark?: boolean }> = ({ isDark
             {reconciliations.length > 0 && (
               <div style={{ marginTop: '10px', fontSize: '0.74rem', color: textSub }}>
                 Última reconciliação: <strong>{String(reconciliations[0].status)}</strong> (divergências: {String(reconciliations[0].total_divergence)})
+              </div>
+            )}
+          </div>
+
+          <div style={{ padding: '14px', borderRadius: '12px', background: cardBg, border: borderCol }}>
+            <h2 style={{ margin: '0 0 8px', fontSize: '0.92rem', fontWeight: 800 }}>L. Documentos da Empresa — Download Autorizado ({documents.length})</h2>
+            {documents.length === 0 ? (
+              <div style={{ fontSize: '0.78rem', color: textSub }}>Nenhum documento registado para a empresa activa.</div>
+            ) : (
+              <div style={{ overflowX: 'auto', width: '100%' }}>
+                <table style={{ width: '100%', minWidth: '600px', borderCollapse: 'collapse', fontSize: '0.76rem', textAlign: 'left' }}>
+                  <thead>
+                    <tr style={{ borderBottom: borderCol, color: textSub }}>
+                      <th style={{ padding: '6px' }}>Ficheiro</th>
+                      <th style={{ padding: '6px' }}>Formato</th>
+                      <th style={{ padding: '6px' }}>Tamanho</th>
+                      <th style={{ padding: '6px' }}>Versão</th>
+                      <th style={{ padding: '6px' }}>SHA-256</th>
+                      <th style={{ padding: '6px' }}>Acção</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {documents.slice(0, 30).map(doc => (
+                      <tr key={String(doc.id)} style={{ borderBottom: borderCol }}>
+                        <td style={{ padding: '6px', fontWeight: 600 }}>{String(doc.filename || doc.id)}</td>
+                        <td style={{ padding: '6px' }}>{String(doc.format || '—')}</td>
+                        <td style={{ padding: '6px', whiteSpace: 'nowrap' }}>{formatBytes(doc.size_bytes)}</td>
+                        <td style={{ padding: '6px' }}>v{String(doc.current_version || 1)}</td>
+                        <td style={{ padding: '6px', fontFamily: 'monospace', fontSize: '0.68rem' }}>{String(doc.sha256 || '').slice(0, 12)}…</td>
+                        <td style={{ padding: '6px' }}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              void apiClient
+                                .downloadCompanyDocument(String(doc.id), String(doc.filename || `doc_${doc.id}`))
+                                .then(r => setFeedback(`Download concluído: ${String(doc.filename)} (${r.size} bytes · SHA-256 ${r.sha256.slice(0, 12)}…)`))
+                                .catch(e => setErrorMsg(e instanceof Error ? e.message : 'Erro no download.'));
+                            }}
+                            style={{ padding: '4px 10px', borderRadius: '6px', border: 'none', background: '#2563eb', color: '#fff', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }}
+                          >
+                            Descarregar
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             )}
           </div>

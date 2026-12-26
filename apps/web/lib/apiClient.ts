@@ -1769,5 +1769,44 @@ export const apiClient = {
     fetchJson<{ policy: Record<string, unknown> }>('/api/v1/data-admin/retention', {
       method: 'PUT',
       body: JSON.stringify(payload)
+    }),
+  listDataAdminSchedules: () =>
+    fetchJson<{ schedules: Array<Record<string, unknown>>; runs: Array<Record<string, unknown>> }>('/api/v1/data-admin/schedules'),
+  listCompanyDocuments: (format?: string) =>
+    fetchJson<{ tenantId: string; count: number; documents: Array<Record<string, unknown>> }>(
+      `/api/v1/documents${format ? `?format=${encodeURIComponent(format)}` : ''}`
+    ),
+  downloadCompanyDocument: async (docId: string, filename: string, version?: number) => {
+    const token = getStoredToken();
+    const qs = version && version >= 1 ? `?version=${version}` : '';
+    const res = await fetch(`${getApiBaseUrl()}/api/v1/documents/${encodeURIComponent(docId)}/download${qs}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
+    if (!res.ok) {
+      const errData = (await res.json().catch(() => ({}))) as { error?: string };
+      throw new Error(errData?.error || `HTTP ${res.status}`);
+    }
+    const sha256 = res.headers.get('x-document-sha256') || '';
+    const blob = await res.blob();
+    if (typeof window !== 'undefined') {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    return { size: blob.size, sha256 };
+  },
+  logoutSession: () =>
+    fetchJson<{ ok: boolean; jti: string; store: string }>('/api/v1/auth/logout', { method: 'POST' }),
+  listAuthSessions: () =>
+    fetchJson<{ count: number; sessions: Array<Record<string, unknown>> }>('/api/v1/auth/sessions'),
+  revokeAuthSession: (jti: string, reason?: string) =>
+    fetchJson<{ ok: boolean; jti: string; store: string }>(`/api/v1/auth/sessions/${encodeURIComponent(jti)}/revoke`, {
+      method: 'POST',
+      body: JSON.stringify({ reason: reason || 'ADMIN_REVOCATION' })
     })
 };

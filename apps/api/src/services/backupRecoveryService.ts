@@ -20,6 +20,7 @@ export interface BackupDocumentEntry {
   tenantId: string;
   filename: string;
   relativePath: string;
+  storageRef?: string;
   expectedSha256: string;
   backupSha256: string | null;
   sizeBytes: number;
@@ -139,7 +140,10 @@ async function runPgDumpSql(opts: RunBackupOptions): Promise<Buffer> {
   const dumpArgs = ['-U', user, '-d', db, '--clean', '--if-exists', '--no-owner', '--no-privileges'];
 
   if (opts.pgContainerName) {
-    const res = await execFileAsync('docker', ['exec', opts.pgContainerName, 'pg_dump', ...dumpArgs], {
+    const dockerArgs = opts.pgPassword
+      ? ['exec', '-e', `PGPASSWORD=${opts.pgPassword}`, opts.pgContainerName, 'pg_dump', ...dumpArgs]
+      : ['exec', opts.pgContainerName, 'pg_dump', ...dumpArgs];
+    const res = await execFileAsync('docker', dockerArgs, {
       maxBuffer: 256 * 1024 * 1024,
       encoding: 'buffer'
     });
@@ -335,6 +339,7 @@ export async function runBackup(pool: PgPoolLike, opts: RunBackupOptions): Promi
           tenantId: String(row.tenant_id),
           filename: String(row.filename),
           relativePath: `documents/${safeRel}`,
+          storageRef: rel.replace(/\\/g, '/'),
           expectedSha256: String(row.sha256 || ''),
           backupSha256: null,
           sizeBytes: Number(row.size_bytes || 0),
@@ -358,6 +363,7 @@ export async function runBackup(pool: PgPoolLike, opts: RunBackupOptions): Promi
         tenantId: String(row.tenant_id),
         filename: String(row.filename),
         relativePath: `documents/${safeRel}`,
+        storageRef: rel.replace(/\\/g, '/'),
         expectedSha256: expectedSha || actualSha,
         backupSha256: actualSha,
         sizeBytes: fileBuf.length,
@@ -570,7 +576,8 @@ export async function restoreBackupToIsolatedTarget(opts: RestoreOptions): Promi
     const src = path.join(opts.backupDir, doc.relativePath);
     if (!fs.existsSync(src)) continue;
     const relNoPrefix = doc.relativePath.replace(/^documents\//, '');
-    const dst = path.join(opts.targetDocumentStorageDir, relNoPrefix);
+    const targetRel = doc.storageRef ? doc.storageRef.replace(/^file:\/\//i, '').replace(/^[\\/]+/, '') : relNoPrefix;
+    const dst = path.join(opts.targetDocumentStorageDir, targetRel);
     fs.mkdirSync(path.dirname(dst), { recursive: true });
     const buf = fs.readFileSync(src);
     fs.writeFileSync(dst, buf);
