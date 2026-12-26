@@ -88,6 +88,43 @@ export class Orchestrator {
       externalRecipient
     });
 
+    // Fail-closed block when PolicyEngine denies, suspends, or reports invalid/insufficient policy
+    if (!policyEval.allowed && !policyEval.requiresApproval) {
+      TaskStateMachine.transition(task, 'BLOCKED');
+      const decisionTrace: DecisionTrace = {
+        traceId: `tr_${randomUUID()}`,
+        taskId: task.id,
+        organizationId: task.organizationId,
+        employeeId: task.employeeId,
+        roleKey,
+        stepName: `POLICY_${policyEval.outcome}`,
+        inputSnapshot: toolIntent,
+        outputSnapshot: { outcome: policyEval.outcome, policyName: policyEval.policyName, reason: policyEval.policyReason },
+        permissionCheckResult: true,
+        policyCheckResult: false,
+        executionTimeMs: Date.now() - startTime,
+        timestamp: new Date().toISOString()
+      };
+      const auditEvent: AuditEvent = {
+        eventId: `aud_${randomUUID()}`,
+        organizationId: task.organizationId,
+        actorId: task.employeeId,
+        actorType: 'AI_EMPLOYEE',
+        eventType: 'SECURITY_BLOCK',
+        resourceId: task.id,
+        resourceType: 'TASK',
+        details: { outcome: policyEval.outcome, policyReason: policyEval.policyReason, policyName: policyEval.policyName },
+        timestamp: new Date().toISOString()
+      };
+      return {
+        task,
+        success: false,
+        approvalRequired: false,
+        decisionTrace,
+        auditEvent
+      };
+    }
+
     // If Approval Required, halt execution and register in Approval Gateway
     if (policyEval.requiresApproval) {
       TaskStateMachine.transition(task, 'WAITING_APPROVAL');

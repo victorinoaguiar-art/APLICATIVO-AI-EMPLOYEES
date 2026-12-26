@@ -23,6 +23,7 @@ import { createEngineeringRouter } from './routes/engineeringRoutes.js';
 import { createRegulatoryRouter } from './routes/regulatoryRoutes.js';
 import { createFeasibilityRouter } from './routes/feasibilityRoutes.js';
 import { createGrowthRouter, createPublicWhatsAppWebhookRouter } from './routes/growthRoutes.js';
+import { createSecurityControlRouter, ensureSecurityControlReady } from './routes/securityControlRoutes.js';
 import { startRoutineScheduler } from './services/routineSchedulerService.js';
 import { getDeliveryChannelsStatus } from './services/taskDeliveryService.js';
 import { getMultimodalChannelsStatus } from './services/multimodalIntakeService.js';
@@ -387,6 +388,7 @@ app.use(createEngineeringRouter());
 app.use(createRegulatoryRouter());
 app.use(createFeasibilityRouter());
 app.use(createGrowthRouter());
+app.use(createSecurityControlRouter());
 app.use(createLegacyEnginesRouter());
 
 const PORT = process.env.PORT || 4000;
@@ -396,6 +398,11 @@ export { app };
 if (process.env.NODE_ENV !== 'test' && !process.env.SKIP_SERVER_LISTEN) {
   app.listen(PORT, () => {
     console.log(`AI Employee Platform API Server listening on port ${PORT}`);
+    if (DatabaseDriver.getInstance().getPgPool()) {
+      void ensureSecurityControlReady().catch(err => {
+        console.error('[AE-01.1] Operational security migration failed:', err?.message || err);
+      });
+    }
     startRoutineScheduler();
   });
 }

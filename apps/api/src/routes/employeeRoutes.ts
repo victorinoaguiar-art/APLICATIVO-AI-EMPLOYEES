@@ -7,6 +7,7 @@ import { EvaluationRunner } from '@ai-employee/evaluation-sdk';
 import { ConnectorRegistry } from '@ai-employee/tool-sdk';
 import { DatabaseDriver } from '@ai-employee/shared';
 import { getAuthenticatedTenantId } from '../middleware/rbacGuard.js';
+import { checkEmergencyBlock, getSecurityControlServices } from './securityControlRoutes.js';
 import {
   buildEmployeeExecutionContext,
   computeKnowledgeValidityStatus,
@@ -1209,9 +1210,32 @@ export function createEmployeeRouter(): Router {
       createdAt: new Date().toISOString()
     });
 
+    // AE-01.1 Emergency Suspension Enforcement before execution
+    const emerg = await checkEmergencyBlock({
+      tenantId,
+      roleKey: role.role_key,
+      department: role.department,
+      toolKey: role.tools?.required?.[0],
+      operationType: 'employee_execute'
+    });
+    if (emerg.blocked) {
+      return res.status(423).json({
+        error: `SUSPENDED (${emerg.scope}): ${emerg.reason || 'Execução suspensa por medida de emergência.'}`,
+        code: 'SUSPENDED',
+        suspensionId: emerg.suspensionId
+      });
+    }
+
     if (role.approval_policy === 'AP.HUMAN_REQUIRED') {
       let approved = false;
       if (approvalId && typeof approvalId === 'string') {
+        const pgSvc = getSecurityControlServices();
+        if (pgSvc.available && pgSvc.approvals) {
+          const detail = await pgSvc.approvals.getRequestWithHistory(approvalId, tenantId).catch(() => null);
+          if (detail && detail.request.roleKey === role.role_key && detail.request.status === 'APPROVED') {
+            approved = true;
+          }
+        }
         const storedApproval = await db.findById('approvals', approvalId);
         if (
           storedApproval &&
