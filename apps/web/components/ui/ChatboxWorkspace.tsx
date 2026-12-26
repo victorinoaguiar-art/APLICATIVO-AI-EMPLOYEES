@@ -1325,8 +1325,8 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
     <div style={{
       display: 'flex',
       flexDirection: 'column',
-      height: 'calc(100vh - 140px)',
-      minHeight: '620px',
+      height: 'clamp(480px, 66vh, 640px)',
+      minHeight: '480px',
       background: isDark ? 'rgba(8, 13, 28, 0.84)' : '#ffffff',
       backdropFilter: 'blur(20px)',
       WebkitBackdropFilter: 'blur(20px)',
