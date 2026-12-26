@@ -1,0 +1,182 @@
+{
+  "metadata": {
+    "prompt": "AE-01.1",
+    "gerado_em": "2026-12-26T14:25:36.999Z",
+    "commit_referencia": "dd1e26d09e8148cf337d98a518b81fa5e266b376",
+    "database": "PostgreSQL 16 (docker ephemeral ae01-1-test-pg)",
+    "migration_version": "001_ae01_1_operational_security",
+    "pid_anterior": 5108,
+    "pid_posterior": 10812,
+    "propagacao_entre_instancias_ms": 70
+  },
+  "resumo": {
+    "total_passos": 25,
+    "todos_aprovados": true,
+    "aprovacao_recuperada": true,
+    "valor_aprovado": "750 000,00 Kz",
+    "limite_configurado": "1 000 000,00 Kz",
+    "saldo_remanescente_pre_execucao": "250 000,00 Kz",
+    "duplicacoes_detectadas": 0,
+    "suspensao_persistida": true,
+    "isolamento_cross_tenant_comprovado": true
+  },
+  "passos": [
+    {
+      "step": 1,
+      "action": "PostgreSQL 16 test container active",
+      "ok": true
+    },
+    {
+      "step": 2,
+      "action": "Migrations applied",
+      "version": "001_ae01_1_operational_security",
+      "ok": true
+    },
+    {
+      "step": 3,
+      "action": "API started",
+      "port": 4091,
+      "ok": true
+    },
+    {
+      "step": 4,
+      "action": "Initial PID recorded",
+      "pid_anterior": 5108,
+      "ok": true
+    },
+    {
+      "step": 5,
+      "action": "Two synthetic tenants created",
+      "tenants": [
+        "tenant_proof_a",
+        "tenant_proof_b"
+      ],
+      "ok": true
+    },
+    {
+      "step": 6,
+      "action": "Users with distinct roles created",
+      "roles": [
+        "ADMIN",
+        "APPROVER"
+      ],
+      "ok": true
+    },
+    {
+      "step": 7,
+      "action": "Approval 750 000,00 Kz created",
+      "approvalId": "appr_35b06233-da12-4bb6-801f-2af9145d8ab2",
+      "ok": true
+    },
+    {
+      "step": 8,
+      "action": "Financial limit 1 000 000,00 Kz created",
+      "limitId": "flim_169fb52d-cdc5-4574-a841-e6e15eaa7861",
+      "ok": true
+    },
+    {
+      "step": 9,
+      "action": "Atomic financial reservation recorded",
+      "reservationId": "fres_5f78dc5b-ba7a-4dc2-8f78-44cc5a52e8ba",
+      "ok": true
+    },
+    {
+      "step": 10,
+      "action": "Approved by distinct user",
+      "actor": "proof_appr_a",
+      "ok": true
+    },
+    {
+      "step": 11,
+      "action": "Employee temporarily suspended",
+      "suspensionId": "susp_829a45e2-55af-45b6-ad38-2ded19190177",
+      "ok": true
+    },
+    {
+      "step": 12,
+      "action": "Server process killed",
+      "killed_pid": 5108,
+      "ok": true
+    },
+    {
+      "step": 13,
+      "action": "New server process started",
+      "pid_posterior": 10812,
+      "ok": true
+    },
+    {
+      "step": 14,
+      "action": "New authenticated session established",
+      "ok": true
+    },
+    {
+      "step": 15,
+      "action": "Approved request recovered after restart",
+      "approvalId": "appr_35b06233-da12-4bb6-801f-2af9145d8ab2",
+      "status": "APPROVED",
+      "ok": true
+    },
+    {
+      "step": 16,
+      "action": "Approval history recovered",
+      "eventsCount": 2,
+      "decisionsCount": 1,
+      "ok": true
+    },
+    {
+      "step": 17,
+      "action": "Reserved amount confirmed",
+      "reserved": "750 000,00 Kz",
+      "ok": true
+    },
+    {
+      "step": 18,
+      "action": "Remaining limit confirmed 250 000,00 Kz",
+      "remaining": "250 000,00 Kz",
+      "ok": true
+    },
+    {
+      "step": 19,
+      "action": "Suspension remains active after restart",
+      "blocked": true,
+      "ok": true
+    },
+    {
+      "step": 20,
+      "action": "Second tenant denied access to first tenant approval",
+      "status": 404,
+      "ok": true
+    },
+    {
+      "step": 21,
+      "action": "Authorized reactivation completed",
+      "status": "REACTIVATED",
+      "ok": true
+    },
+    {
+      "step": 22,
+      "action": "Operation requirements revalidated",
+      "ok": true
+    },
+    {
+      "step": 23,
+      "action": "Internal safe execution completed",
+      "executionId": "opex_1f422be7-287b-43af-b23e-351a22939235",
+      "ok": true
+    },
+    {
+      "step": 24,
+      "action": "Duplicate execution prevented (idempotent replay)",
+      "replayed": true,
+      "ok": true
+    },
+    {
+      "step": 25,
+      "action": "Reconciliation complete",
+      "used": "750 000,00 Kz",
+      "reserved": "0,00 Kz",
+      "remaining": "250 000,00 Kz",
+      "ok": true
+    }
+  ]
+}
