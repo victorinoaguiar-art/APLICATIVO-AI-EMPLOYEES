@@ -26,12 +26,75 @@ export type TaskStatus =
   | 'PAUSED_GLOBAL';
 
 export type ApprovalStatus =
+  | 'DRAFT'
   | 'PENDING'
+  | 'PARTIALLY_APPROVED'
   | 'APPROVED'
   | 'REJECTED'
   | 'MODIFIED'
   | 'EXPIRED'
-  | 'CANCELLED';
+  | 'CANCELLED'
+  | 'REVOKED'
+  | 'EXECUTING'
+  | 'EXECUTED'
+  | 'FAILED'
+  | 'SUSPENDED'
+  | 'RECONCILIATION_REQUIRED';
+
+export type PolicyDecisionOutcome =
+  | 'ALLOW'
+  | 'DENY'
+  | 'REQUIRE_APPROVAL'
+  | 'REQUIRE_ADDITIONAL_APPROVAL'
+  | 'SUSPENDED'
+  | 'LIMIT_EXCEEDED'
+  | 'INVALID_POLICY'
+  | 'INSUFFICIENT_CONTEXT'
+  | 'POLICY_UNAVAILABLE';
+
+export type EmergencySuspensionScope =
+  | 'EMPLOYEE'
+  | 'DEPARTMENT'
+  | 'TENANT'
+  | 'TOOL'
+  | 'INTEGRATION'
+  | 'OPERATION_TYPE'
+  | 'AUTOMATION'
+  | 'PLATFORM';
+
+export type FinancialLimitScope =
+  | 'TENANT'
+  | 'DEPARTMENT'
+  | 'EMPLOYEE'
+  | 'USER'
+  | 'OPERATION'
+  | 'BENEFICIARY';
+
+export interface PolicyDecisionRecord {
+  decisionId: string;
+  organizationId: string;
+  userId?: string;
+  employeeId?: string;
+  roleKey?: string;
+  department?: string;
+  operation: string;
+  resource?: string;
+  riskLevel: RiskLevel;
+  autonomyLevel: AutonomyLevel;
+  amount?: number;
+  amountCentimos?: string;
+  currency: string;
+  policyApplied: string;
+  policyVersion: string;
+  outcome: PolicyDecisionOutcome;
+  allowed: boolean;
+  reason: string;
+  decidedAt: string;
+  taskId?: string;
+  correlationId?: string;
+  approvalReference?: string;
+  evidenceRef?: string;
+}
 
 export interface RolePackInputOutput {
   name: string;

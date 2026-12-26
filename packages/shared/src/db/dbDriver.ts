@@ -18,8 +18,14 @@ export interface PgQueryResult {
   rowCount?: number | null;
 }
 
+export interface PgClientLike {
+  query: (text: string, params?: unknown[]) => Promise<PgQueryResult>;
+  release: (err?: Error) => void;
+}
+
 export interface PgPoolLike {
   query: (text: string, params?: unknown[]) => Promise<PgQueryResult>;
+  connect?: () => Promise<PgClientLike>;
   end?: () => Promise<void>;
 }
 
@@ -285,6 +291,18 @@ export class DatabaseDriver {
       mode: this.mode,
       tablesCount: this.inMemoryStore.size
     };
+  }
+
+  public getPgPool(): PgPoolLike | null {
+    return this.pgPool;
+  }
+
+  public getMode(): DatabaseMode {
+    return this.mode;
+  }
+
+  public isPgConfigured(): boolean {
+    return Boolean(this.pgPool || this.connectionString);
   }
 
   public async healthCheck(): Promise<DatabaseHealthStatus> {
