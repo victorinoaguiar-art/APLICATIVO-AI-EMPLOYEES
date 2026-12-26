@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Users,
   CheckCircle2,
@@ -191,6 +191,11 @@ export default function PlatformMasterPage() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const isDark = theme === 'dark';
   const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const mainContentRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    mainContentRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeTab]);
   const [tenant, setTenant] = useState<string>('Empresa Activa');
   const [companies, setCompanies] = useState<ApiCompanyRecord[]>([]);
   const [ssoConfig, setSsoConfig] = useState<ApiSsoConfig | null>(null);
@@ -1158,7 +1163,7 @@ export default function PlatformMasterPage() {
       </aside>
 
       {/* MAIN CONTENT AREA */}
-      <main style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100vh', overflowY: 'auto', minWidth: 0 }}>
+      <main ref={mainContentRef} style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100vh', overflowY: 'auto', minWidth: 0 }}>
 
         {/* TOP GLOBAL BAR */}
         <header style={{

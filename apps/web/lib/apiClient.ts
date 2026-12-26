@@ -725,12 +725,31 @@ export interface ApiApprovalItem {
 const RAW_API_URL =
   typeof process !== 'undefined' ? (process.env.NEXT_PUBLIC_API_URL || '').trim() : '';
 
-const DEFAULT_API_BASE_URL =
-  RAW_API_URL === 'SAME_ORIGIN' || RAW_API_URL === '/'
-    ? ''
-    : RAW_API_URL
-      ? RAW_API_URL.replace(/\/+$/, '')
-      : 'http://localhost:4000';
+export function getApiBaseUrl(): string {
+  if (RAW_API_URL === 'SAME_ORIGIN' || RAW_API_URL === '/') {
+    return '';
+  }
+
+  const normalizedEnvUrl = RAW_API_URL.replace(/\/+$/, '');
+  const isEnvLocalhost = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(normalizedEnvUrl);
+
+  if (normalizedEnvUrl && !isEnvLocalhost) {
+    return normalizedEnvUrl;
+  }
+
+  if (typeof window !== 'undefined' && window.location) {
+    const { protocol, hostname } = window.location;
+    const isBrowserLocal = hostname === 'localhost' || hostname === '127.0.0.1';
+    if (!isBrowserLocal) {
+      if (hostname.startsWith('app.')) {
+        return `${protocol}//${hostname.replace(/^app\./, 'api.')}`;
+      }
+      return '';
+    }
+  }
+
+  return normalizedEnvUrl || 'http://localhost:4000';
+}
 
 const TOKEN_STORAGE_KEY = 'ai_employee_api_token';
 
@@ -748,7 +767,7 @@ async function fetchJson<T>(path: string, init?: RequestInit, timeoutMs = 8000):
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   const token = getStoredToken();
   try {
-    const res = await fetch(`${DEFAULT_API_BASE_URL}${path}`, {
+    const res = await fetch(`${getApiBaseUrl()}${path}`, {
       ...init,
       signal: controller.signal,
       headers: {
@@ -768,7 +787,7 @@ async function fetchJson<T>(path: string, init?: RequestInit, timeoutMs = 8000):
 }
 
 export const apiClient = {
-  baseUrl: DEFAULT_API_BASE_URL,
+  get baseUrl(): string { return getApiBaseUrl(); },
   getToken: getStoredToken,
   setToken: (token: string) => {
     if (typeof window !== 'undefined') {
@@ -891,7 +910,7 @@ export const apiClient = {
     }),
   exportTaskFile: async (taskId: string, format: 'pdf' | 'xlsx' | 'docx' | 'txt') => {
     const token = getStoredToken();
-    const res = await fetch(`${DEFAULT_API_BASE_URL}/api/v1/tasks/${encodeURIComponent(taskId)}/export?format=${encodeURIComponent(format)}`, {
+    const res = await fetch(`${getApiBaseUrl()}/api/v1/tasks/${encodeURIComponent(taskId)}/export?format=${encodeURIComponent(format)}`, {
       method: 'GET',
       headers: token ? { Authorization: `Bearer ${token}` } : {}
     });
@@ -934,7 +953,7 @@ export const apiClient = {
   fetchTaskPdfBlobUrl: async (taskId: string) => {
     const token = getStoredToken();
     const res = await fetch(
-      `${DEFAULT_API_BASE_URL}/api/v1/tasks/${encodeURIComponent(taskId)}/export?format=pdf&inline=1`,
+      `${getApiBaseUrl()}/api/v1/tasks/${encodeURIComponent(taskId)}/export?format=pdf&inline=1`,
       {
         method: 'GET',
         headers: token ? { Authorization: `Bearer ${token}` } : {}
@@ -981,7 +1000,7 @@ export const apiClient = {
   exportEngineeringBoq: async (boqId: string, format: 'xlsx' | 'pdf' | 'docx' | 'txt') => {
     const token = getStoredToken();
     const res = await fetch(
-      `${DEFAULT_API_BASE_URL}/api/v1/engineering/boq/${encodeURIComponent(boqId)}/export?format=${encodeURIComponent(format)}`,
+      `${getApiBaseUrl()}/api/v1/engineering/boq/${encodeURIComponent(boqId)}/export?format=${encodeURIComponent(format)}`,
       { headers: token ? { Authorization: `Bearer ${token}` } : {} }
     );
     if (!res.ok) {
@@ -1006,7 +1025,7 @@ export const apiClient = {
   fetchEngineeringBoqPdfBlobUrl: async (boqId: string) => {
     const token = getStoredToken();
     const res = await fetch(
-      `${DEFAULT_API_BASE_URL}/api/v1/engineering/boq/${encodeURIComponent(boqId)}/export?format=pdf&inline=1`,
+      `${getApiBaseUrl()}/api/v1/engineering/boq/${encodeURIComponent(boqId)}/export?format=pdf&inline=1`,
       {
         method: 'GET',
         headers: token ? { Authorization: `Bearer ${token}` } : {}
@@ -1263,7 +1282,7 @@ export const apiClient = {
     fetchJson<ApiDocumentPreviewResponse>(`/api/v1/fiscal/validations/${encodeURIComponent(id)}/preview`),
   exportFiscalValidation: async (id: string, format: 'xlsx' | 'pdf' | 'docx' | 'txt') => {
     const token = getStoredToken();
-    const res = await fetch(`${DEFAULT_API_BASE_URL}/api/v1/fiscal/validations/${encodeURIComponent(id)}/export?format=${encodeURIComponent(format)}`, {
+    const res = await fetch(`${getApiBaseUrl()}/api/v1/fiscal/validations/${encodeURIComponent(id)}/export?format=${encodeURIComponent(format)}`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {}
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1281,7 +1300,7 @@ export const apiClient = {
   },
   fetchFiscalValidationPdfBlobUrl: async (id: string) => {
     const token = getStoredToken();
-    const res = await fetch(`${DEFAULT_API_BASE_URL}/api/v1/fiscal/validations/${encodeURIComponent(id)}/export?format=pdf&inline=1`, {
+    const res = await fetch(`${getApiBaseUrl()}/api/v1/fiscal/validations/${encodeURIComponent(id)}/export?format=pdf&inline=1`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {}
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1318,7 +1337,7 @@ export const apiClient = {
     fetchJson<ApiDocumentPreviewResponse>(`/api/v1/engineering/schedule/${encodeURIComponent(scheduleId)}/preview`),
   exportEngineeringSchedule: async (scheduleId: string, format: 'xlsx' | 'pdf' | 'docx' | 'txt' | 'svg_gantt' | 'svg_curves') => {
     const token = getStoredToken();
-    const res = await fetch(`${DEFAULT_API_BASE_URL}/api/v1/engineering/schedule/${encodeURIComponent(scheduleId)}/export?format=${encodeURIComponent(format)}`, {
+    const res = await fetch(`${getApiBaseUrl()}/api/v1/engineering/schedule/${encodeURIComponent(scheduleId)}/export?format=${encodeURIComponent(format)}`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {}
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1336,7 +1355,7 @@ export const apiClient = {
   },
   fetchEngineeringSchedulePdfBlobUrl: async (scheduleId: string) => {
     const token = getStoredToken();
-    const res = await fetch(`${DEFAULT_API_BASE_URL}/api/v1/engineering/schedule/${encodeURIComponent(scheduleId)}/export?format=pdf&inline=1`, {
+    const res = await fetch(`${getApiBaseUrl()}/api/v1/engineering/schedule/${encodeURIComponent(scheduleId)}/export?format=pdf&inline=1`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {}
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1357,7 +1376,7 @@ export const apiClient = {
     fetchJson<ApiDocumentPreviewResponse>(`/api/v1/feasibility/${encodeURIComponent(studyId)}/preview`),
   exportFeasibilityStudy: async (studyId: string, format: 'xlsx' | 'pdf' | 'docx' | 'txt') => {
     const token = getStoredToken();
-    const res = await fetch(`${DEFAULT_API_BASE_URL}/api/v1/feasibility/${encodeURIComponent(studyId)}/export?format=${encodeURIComponent(format)}`, {
+    const res = await fetch(`${getApiBaseUrl()}/api/v1/feasibility/${encodeURIComponent(studyId)}/export?format=${encodeURIComponent(format)}`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {}
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1374,7 +1393,7 @@ export const apiClient = {
   },
   fetchFeasibilityStudyPdfBlobUrl: async (studyId: string) => {
     const token = getStoredToken();
-    const res = await fetch(`${DEFAULT_API_BASE_URL}/api/v1/feasibility/${encodeURIComponent(studyId)}/export?format=pdf&inline=1`, {
+    const res = await fetch(`${getApiBaseUrl()}/api/v1/feasibility/${encodeURIComponent(studyId)}/export?format=pdf&inline=1`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {}
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

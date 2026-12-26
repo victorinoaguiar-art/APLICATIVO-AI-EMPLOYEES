@@ -1280,7 +1280,7 @@ export const DocumentPreviewModal: React.FC<DocumentPreviewModalProps> = ({
         )}
 
         {/* ÁREA CENTRAL: FOLHA A4 TIMBRADA OU PDF BINÁRIO */}
-        <main
+        <section
           ref={sheetContainerRef}
           style={{
             flex: 1,
@@ -1557,7 +1557,7 @@ export const DocumentPreviewModal: React.FC<DocumentPreviewModalProps> = ({
               </footer>
             </article>
           ) : null}
-        </main>
+        </section>
 
         {/* PAINEL DIREITO: SOLICITAR ALTERAÇÃO */}
         {source.kind === 'task' && showRevisionPanel && (
