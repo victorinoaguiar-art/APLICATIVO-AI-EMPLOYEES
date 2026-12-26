@@ -2954,7 +2954,7 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
                 <div style={{ padding: '12px', borderRadius: '10px', background: isDark ? '#1e293b' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1' }}>
                   <div style={{ fontWeight: 700, marginBottom: '4px' }}>Endpoint Webhook (Twilio / Central IVR):</div>
                   <code style={{ fontSize: '0.74rem', color: '#60a5fa', wordBreak: 'break-all' }}>
-                    POST {apiClient.baseUrl}/api/v1/intake/phone/webhook
+                    POST /api/v1/intake/phone/webhook
                   </code>
                   <div style={{ marginTop: '6px', color: mmStatus?.PHONE_CALL?.configured ? '#4ade80' : '#f59e0b', fontWeight: 700 }}>
                     Estado: {mmStatus?.PHONE_CALL?.configured ? `Configurado (${mmStatus?.PHONE_CALL?.provider || 'webhook'})` : 'Em espera — defina TELEPHONY_WEBHOOK_SECRET no .env'}

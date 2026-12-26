@@ -82,6 +82,8 @@ export const SecurityControlCenterPanel: React.FC<{ isDark?: boolean }> = ({ isD
 
   const [executions, setExecutions] = useState<Array<Record<string, unknown>>>([]);
   const [auditEvents, setAuditEvents] = useState<Array<Record<string, unknown>>>([]);
+  const [auditSearch, setAuditSearch] = useState('');
+  const [auditOutcomeFilter, setAuditOutcomeFilter] = useState('');
   const [delegations, setDelegations] = useState<Array<Record<string, unknown>>>([]);
   const [fxPolicies, setFxPolicies] = useState<Array<Record<string, unknown>>>([]);
 
@@ -598,6 +600,20 @@ export const SecurityControlCenterPanel: React.FC<{ isDark?: boolean }> = ({ isD
                         <td style={{ padding: '8px', fontWeight: 700, whiteSpace: 'nowrap' }}>{fmtCentimosKz(l.remaining_day_centimos)}</td>
                         <td style={{ padding: '8px', display: 'flex', gap: '6px', alignItems: 'center' }}>
                           <span>{String(l.status)}</span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setLimScope(String(l.scope_type || 'TENANT'));
+                              setLimScopeId(String(l.scope_id || ''));
+                              setLimUnit(l.unit_limit_centimos != null ? (Number(l.unit_limit_centimos) / 100).toFixed(2).replace('.', ',') : '');
+                              setLimDaily(l.daily_limit_centimos != null ? (Number(l.daily_limit_centimos) / 100).toFixed(2).replace('.', ',') : '');
+                              setLimMonthly(l.monthly_limit_centimos != null ? (Number(l.monthly_limit_centimos) / 100).toFixed(2).replace('.', ',') : '');
+                              setFeedback(`Limite ${String(l.id)} carregado para edição acima.`);
+                            }}
+                            style={{ padding: '3px 7px', borderRadius: '6px', border: borderCol, background: 'transparent', color: '#60a5fa', fontSize: '0.68rem', cursor: 'pointer' }}
+                          >
+                            Editar
+                          </button>
                           {l.status === 'ACTIVE' && (
                             <button type="button" onClick={() => { void handleSuspendLimit(String(l.id)); }} style={{ padding: '3px 7px', borderRadius: '6px', border: borderCol, background: 'transparent', color: textSub, fontSize: '0.68rem', cursor: 'pointer' }}>Suspender</button>
                           )}
@@ -668,8 +684,36 @@ export const SecurityControlCenterPanel: React.FC<{ isDark?: boolean }> = ({ isD
             <div style={{ color: textSub, fontSize: '0.82rem' }}>Sem operações neste estado.</div>
           ) : (
             executions.map(ex => (
-              <div key={String(ex.id)} style={{ padding: '8px 0', borderBottom: borderCol, fontSize: '0.78rem', wordBreak: 'break-word' }}>
-                <strong>{String(ex.operation_type)}</strong> · {String(ex.status)} · Chave: <code>{String(ex.idempotency_key)}</code>
+              <div key={String(ex.id)} style={{ padding: '10px 0', borderBottom: borderCol, fontSize: '0.78rem', wordBreak: 'break-word', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                <div>
+                  <strong>{String(ex.operation_type)}</strong> · {String(ex.status)} · Chave: <code>{String(ex.idempotency_key)}</code>
+                </div>
+                {section === 'reconciliation' && (
+                  <div style={{ display: 'flex', gap: '6px' }}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void apiClient.reconcileSecurityExecution(String(ex.id), { resolution: 'CONFIRM_EXECUTED', note: 'Confirmada via Centro de Controlo.' })
+                          .then(() => { setFeedback(`Execução ${String(ex.id)} reconciliada como executada.`); return loadSection(); })
+                          .catch(err => setErrorMsg(err instanceof Error ? err.message : 'Erro ao reconciliar.'));
+                      }}
+                      style={{ padding: '4px 8px', borderRadius: '6px', border: 'none', background: '#16a34a', color: '#fff', fontSize: '0.7rem', cursor: 'pointer' }}
+                    >
+                      Confirmar Executada
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void apiClient.reconcileSecurityExecution(String(ex.id), { resolution: 'MARK_FAILED', note: 'Marcada como falha na reconciliação.' })
+                          .then(() => { setFeedback(`Execução ${String(ex.id)} marcada como falha e reserva libertada.`); return loadSection(); })
+                          .catch(err => setErrorMsg(err instanceof Error ? err.message : 'Erro ao reconciliar.'));
+                      }}
+                      style={{ padding: '4px 8px', borderRadius: '6px', border: 'none', background: '#dc2626', color: '#fff', fontSize: '0.7rem', cursor: 'pointer' }}
+                    >
+                      Marcar Falha
+                    </button>
+                  </div>
+                )}
               </div>
             ))
           )}
@@ -677,38 +721,69 @@ export const SecurityControlCenterPanel: React.FC<{ isDark?: boolean }> = ({ isD
       )}
 
       {/* G & J. BLOQUEADAS & AUDITORIA */}
-      {(section === 'blocked' || section === 'audit') && (
-        <div style={{ padding: '14px', borderRadius: '12px', background: cardBg, border: borderCol }}>
-          {auditEvents.length === 0 ? (
-            <div style={{ color: textSub, fontSize: '0.82rem' }}>Sem eventos de auditoria registados.</div>
-          ) : (
-            <div style={{ overflowX: 'auto', width: '100%' }}>
-              <table style={{ width: '100%', minWidth: '580px', borderCollapse: 'collapse', fontSize: '0.76rem', textAlign: 'left' }}>
-                <thead>
-                  <tr style={{ borderBottom: borderCol, color: textSub }}>
-                    <th style={{ padding: '6px' }}>Resultado</th>
-                    <th style={{ padding: '6px' }}>Política</th>
-                    <th style={{ padding: '6px' }}>Operação</th>
-                    <th style={{ padding: '6px' }}>Funcionário</th>
-                    <th style={{ padding: '6px' }}>Motivo</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {auditEvents.map(ev => (
-                    <tr key={String(ev.decision_id)} style={{ borderBottom: borderCol }}>
-                      <td style={{ padding: '6px', fontWeight: 700, color: ev.allowed ? '#4ade80' : '#f87171', whiteSpace: 'nowrap' }}>{String(ev.outcome)}</td>
-                      <td style={{ padding: '6px' }}>{String(ev.policy_applied)}</td>
-                      <td style={{ padding: '6px' }}>{String(ev.operation)}</td>
-                      <td style={{ padding: '6px' }}>{String(ev.role_key || '—')}</td>
-                      <td style={{ padding: '6px' }}>{String(ev.reason)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+      {(section === 'blocked' || section === 'audit') && (() => {
+        const filteredAudit = auditEvents.filter(ev => {
+          if (auditOutcomeFilter && String(ev.outcome || '').toUpperCase() !== auditOutcomeFilter) return false;
+          if (auditSearch.trim()) {
+            const q = auditSearch.trim().toLowerCase();
+            const hay = `${ev.operation || ''} ${ev.policy_applied || ''} ${ev.role_key || ''} ${ev.reason || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+        return (
+          <div style={{ padding: '14px', borderRadius: '12px', background: cardBg, border: borderCol, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+              <input
+                type="text"
+                value={auditSearch}
+                onChange={e => setAuditSearch(e.target.value)}
+                placeholder="Pesquisar operação, política, motivo..."
+                style={{ ...inputStyle, minWidth: '190px', flex: 1 }}
+              />
+              <select value={auditOutcomeFilter} onChange={e => setAuditOutcomeFilter(e.target.value)} style={inputStyle}>
+                <option value="">Todos os resultados</option>
+                <option value="ALLOW">ALLOW</option>
+                <option value="DENY">DENY</option>
+                <option value="REQUIRE_APPROVAL">REQUIRE_APPROVAL</option>
+                <option value="LIMIT_EXCEEDED">LIMIT_EXCEEDED</option>
+                <option value="SUSPENDED">SUSPENDED</option>
+                <option value="INVALID_POLICY">INVALID_POLICY</option>
+                <option value="INSUFFICIENT_CONTEXT">INSUFFICIENT_CONTEXT</option>
+              </select>
+              <span style={{ fontSize: '0.74rem', color: textSub }}>{filteredAudit.length} registo(s)</span>
             </div>
-          )}
-        </div>
-      )}
+            {filteredAudit.length === 0 ? (
+              <div style={{ color: textSub, fontSize: '0.82rem' }}>Sem eventos de auditoria para este filtro.</div>
+            ) : (
+              <div style={{ overflowX: 'auto', width: '100%' }}>
+                <table style={{ width: '100%', minWidth: '580px', borderCollapse: 'collapse', fontSize: '0.76rem', textAlign: 'left' }}>
+                  <thead>
+                    <tr style={{ borderBottom: borderCol, color: textSub }}>
+                      <th style={{ padding: '6px' }}>Resultado</th>
+                      <th style={{ padding: '6px' }}>Política</th>
+                      <th style={{ padding: '6px' }}>Operação</th>
+                      <th style={{ padding: '6px' }}>Funcionário</th>
+                      <th style={{ padding: '6px' }}>Motivo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredAudit.map(ev => (
+                      <tr key={String(ev.decision_id)} style={{ borderBottom: borderCol }}>
+                        <td style={{ padding: '6px', fontWeight: 700, color: ev.allowed ? '#4ade80' : '#f87171', whiteSpace: 'nowrap' }}>{String(ev.outcome)}</td>
+                        <td style={{ padding: '6px' }}>{String(ev.policy_applied)}</td>
+                        <td style={{ padding: '6px' }}>{String(ev.operation)}</td>
+                        <td style={{ padding: '6px' }}>{String(ev.role_key || '—')}</td>
+                        <td style={{ padding: '6px' }}>{String(ev.reason)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        );
+      })()}
 
       {/* K. CONFIGURAÇÕES (FX & DELEGAÇÕES) */}
       {section === 'settings' && (
