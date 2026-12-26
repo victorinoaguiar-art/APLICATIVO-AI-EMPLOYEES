@@ -536,5 +536,203 @@ export function createAuthRouter(): Router {
     return res.json(sanitizeUser({ ...stored.data, roles, permissions, status: nextStatus }));
   });
 
+  // Listar empresas às quais o utilizador autenticado possui associação ACTIVE (modelo multiempresa AE-01.2)
+  router.get('/api/v1/auth/companies', async (req, res) => {
+    const auth = (req as any).auth;
+    const userId = String(auth?.user_id || '').toLowerCase();
+    const pool = DatabaseDriver.getInstance().getPgPool();
+    if (!pool) {
+      return res.json({
+        activeTenantId: auth?.tenant_id || null,
+        companies: auth?.tenant_id ? [{ tenantId: auth.tenant_id, legalName: auth.tenant_id, role: auth.roles?.[0] || 'OPERATOR', permissions: auth.permissions || ['READ'], status: 'ACTIVE' }] : []
+      });
+    }
+    try {
+      const mems = await pool.query(
+        `SELECT m.id AS membership_id, m.tenant_id, m.role, m.permissions_json, m.department_scope, m.status,
+                t.legal_name, t.trade_name, t.lifecycle_state
+         FROM user_tenant_memberships m
+         JOIN tenants t ON t.id = m.tenant_id
+         WHERE LOWER(m.user_id) = $1 AND m.status = 'ACTIVE'
+         ORDER BY t.legal_name ASC`,
+        [userId]
+      );
+      if (mems.rows.length === 0 && auth?.tenant_id) {
+        return res.json({
+          activeTenantId: auth.tenant_id,
+          companies: [{
+            membershipId: null,
+            tenantId: auth.tenant_id,
+            legalName: auth.tenant_id,
+            tradeName: auth.tenant_id,
+            role: auth.roles?.[0] || 'OPERATOR',
+            permissions: auth.permissions || ['READ'],
+            status: 'ACTIVE'
+          }]
+        });
+      }
+      return res.json({
+        activeTenantId: auth?.tenant_id || null,
+        companies: mems.rows.map(r => ({
+          membershipId: r.membership_id,
+          tenantId: r.tenant_id,
+          legalName: r.legal_name,
+          tradeName: r.trade_name || r.legal_name,
+          lifecycleState: r.lifecycle_state,
+          role: r.role,
+          permissions: Array.isArray(r.permissions_json) ? r.permissions_json : permissionsForRole(String(r.role)),
+          departmentScope: r.department_scope,
+          status: r.status
+        }))
+      });
+    } catch {
+      return res.json({
+        activeTenantId: auth?.tenant_id || null,
+        companies: auth?.tenant_id ? [{ tenantId: auth.tenant_id, legalName: auth.tenant_id, role: auth.roles?.[0] || 'OPERATOR', permissions: auth.permissions || ['READ'], status: 'ACTIVE' }] : []
+      });
+    }
+  });
+
+  // Alternar empresa activa com revalidação estrita de permissões por empresa (nunca herda permissões de outra empresa!)
+  router.post('/api/v1/auth/switch-company', async (req, res) => {
+    const auth = (req as any).auth;
+    const userId = String(auth?.user_id || '').toLowerCase();
+    const targetTenantId = String(req.body?.tenantId || '').trim();
+    if (!targetTenantId) {
+      return res.status(400).json({ error: 'tenantId é obrigatório.', code: 'MISSING_TENANT_ID' });
+    }
+    const pool = DatabaseDriver.getInstance().getPgPool();
+    if (!pool) {
+      return res.status(503).json({ error: 'POSTGRES_UNAVAILABLE: Mudança multiempresa exige PostgreSQL activo.' });
+    }
+    try {
+      const mem = await pool.query(
+        `SELECT m.id, m.tenant_id, m.role, m.permissions_json, m.status, t.legal_name, t.trade_name, t.lifecycle_state
+         FROM user_tenant_memberships m
+         JOIN tenants t ON t.id = m.tenant_id
+         WHERE LOWER(m.user_id) = $1 AND m.tenant_id = $2
+         LIMIT 1`,
+        [userId, targetTenantId]
+      );
+      if (mem.rows.length === 0) {
+        return res.status(403).json({
+          error: `FORBIDDEN: Utilizador '${userId}' não possui associação à empresa '${targetTenantId}'.`,
+          code: 'NO_COMPANY_MEMBERSHIP'
+        });
+      }
+      const row = mem.rows[0];
+      if (String(row.status) !== 'ACTIVE') {
+        return res.status(403).json({
+          error: `FORBIDDEN: Associação à empresa '${targetTenantId}' encontra-se ${row.status}.`,
+          code: 'MEMBERSHIP_REVOKED'
+        });
+      }
+      const targetRole = String(row.role);
+      const targetRoles = [targetRole];
+      const targetPermissions = Array.isArray(row.permissions_json) && row.permissions_json.length > 0
+        ? row.permissions_json.map(String)
+        : permissionsForRole(targetRole);
+
+      tokenService.upsertAccount({
+        user_id: userId,
+        tenant_id: targetTenantId,
+        roles: targetRoles,
+        permissions: targetPermissions,
+        status: 'ACTIVE'
+      });
+
+      const newToken = tokenService.signToken({
+        tenant_id: targetTenantId,
+        user_id: userId,
+        roles: targetRoles,
+        permissions: targetPermissions
+      });
+
+      return res.json({
+        token: newToken,
+        token_type: 'Bearer',
+        expires_in: 3600,
+        user: {
+          user_id: userId,
+          tenant_id: targetTenantId,
+          roles: targetRoles,
+          permissions: targetPermissions
+        },
+        company: {
+          tenantId: targetTenantId,
+          legalName: row.legal_name,
+          tradeName: row.trade_name || row.legal_name
+        }
+      });
+    } catch (err) {
+      return res.status(503).json({ error: err instanceof Error ? err.message : 'Erro ao alternar empresa.' });
+    }
+  });
+
+  // Gerir associações multiempresa (ADMIN / SUPER_ADMIN)
+  router.post('/api/v1/team/memberships', requireRoles('ADMIN', 'SUPER_ADMIN'), async (req, res) => {
+    const auth = (req as any).auth;
+    const callerTenant = getAuthenticatedTenantId(req);
+    const isSuper = getAuthenticatedRoles(req).includes('SUPER_ADMIN') || getAuthenticatedRoles(req).includes('PLATFORM_ADMIN');
+    const targetTenantId = isSuper && req.body?.tenantId ? String(req.body.tenantId).trim() : callerTenant;
+    const targetUserId = String(req.body?.userId || req.body?.email || '').trim().toLowerCase();
+    const fullName = String(req.body?.fullName || targetUserId.split('@')[0]).trim();
+    const requestedRole = String(req.body?.role || 'OPERATOR').toUpperCase();
+    const role = ['ADMIN', 'APPROVER', 'OPERATOR', 'AUDITOR', 'MANAGER', 'ACCOUNTANT'].includes(requestedRole) ? requestedRole : 'OPERATOR';
+    const perms = Array.isArray(req.body?.permissions) ? req.body.permissions.map(String) : permissionsForRole(role);
+
+    if (!targetTenantId || !targetUserId) {
+      return res.status(400).json({ error: 'tenantId e userId/email são obrigatórios.' });
+    }
+    const pool = DatabaseDriver.getInstance().getPgPool();
+    if (!pool) return res.status(503).json({ error: 'POSTGRES_UNAVAILABLE' });
+
+    await pool.query(
+      `INSERT INTO tenants (id, legal_name, trade_name, lifecycle_state) VALUES ($1,$2,$2,'ACTIVE') ON CONFLICT (id) DO NOTHING`,
+      [targetTenantId, String(req.body?.companyName || targetTenantId)]
+    );
+    await pool.query(
+      `INSERT INTO users_rel (id, email, full_name, global_status) VALUES ($1,$2,$3,'ACTIVE') ON CONFLICT (id) DO NOTHING`,
+      [targetUserId, targetUserId, fullName]
+    );
+    const memId = `utm_${randomUUID().slice(0, 12)}`;
+    const up = await pool.query(
+      `INSERT INTO user_tenant_memberships (id, user_id, tenant_id, role, permissions_json, department_scope, status, granted_by)
+       VALUES ($1,$2,$3,$4,$5::jsonb,$6,'ACTIVE',$7)
+       ON CONFLICT (user_id, tenant_id) DO UPDATE SET
+         role = EXCLUDED.role,
+         permissions_json = EXCLUDED.permissions_json,
+         department_scope = EXCLUDED.department_scope,
+         status = 'ACTIVE',
+         revoked_by = NULL,
+         revoked_at = NULL,
+         updated_at = NOW()
+       RETURNING *`,
+      [memId, targetUserId, targetTenantId, role, JSON.stringify(perms), req.body?.departmentScope || null, auth?.user_id || 'admin']
+    );
+    return res.status(201).json(up.rows[0]);
+  });
+
+  router.post('/api/v1/team/memberships/:membershipId/revoke', requireRoles('ADMIN', 'SUPER_ADMIN'), async (req, res) => {
+    const auth = (req as any).auth;
+    const callerTenant = getAuthenticatedTenantId(req);
+    const isSuper = getAuthenticatedRoles(req).includes('SUPER_ADMIN') || getAuthenticatedRoles(req).includes('PLATFORM_ADMIN');
+    const pool = DatabaseDriver.getInstance().getPgPool();
+    if (!pool) return res.status(503).json({ error: 'POSTGRES_UNAVAILABLE' });
+
+    const existing = await pool.query(`SELECT * FROM user_tenant_memberships WHERE id = $1`, [req.params.membershipId]);
+    if (existing.rows.length === 0) return res.status(404).json({ error: 'Associação não encontrada.' });
+    if (!isSuper && existing.rows[0].tenant_id !== callerTenant) {
+      return res.status(403).json({ error: 'CROSS_TENANT_ACCESS_FORBIDDEN' });
+    }
+    const upd = await pool.query(
+      `UPDATE user_tenant_memberships
+       SET status = 'REVOKED', revoked_by = $2, revoked_at = NOW(), updated_at = NOW()
+       WHERE id = $1 RETURNING *`,
+      [req.params.membershipId, auth?.user_id || 'admin']
+    );
+    return res.json(upd.rows[0]);
+  });
+
   return router;
 }

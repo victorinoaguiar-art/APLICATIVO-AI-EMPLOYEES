@@ -24,6 +24,7 @@ import { createRegulatoryRouter } from './routes/regulatoryRoutes.js';
 import { createFeasibilityRouter } from './routes/feasibilityRoutes.js';
 import { createGrowthRouter, createPublicWhatsAppWebhookRouter } from './routes/growthRoutes.js';
 import { createSecurityControlRouter, ensureSecurityControlReady } from './routes/securityControlRoutes.js';
+import { createDataAdminRouter } from './routes/dataAdminRoutes.js';
 import { startRoutineScheduler } from './services/routineSchedulerService.js';
 import { getDeliveryChannelsStatus } from './services/taskDeliveryService.js';
 import { getMultimodalChannelsStatus } from './services/multimodalIntakeService.js';
@@ -202,7 +203,7 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 // Middleware de Autenticação e Autorização Multi-Tenant Rigoroso
-app.use((req, res, next) => {
+app.use(async (req, res, next) => {
   const reqPath = req.path;
   const isPublic = PUBLIC_PATHS.some(p => reqPath === p || reqPath.startsWith(`${p}/`));
   if (isPublic) {
@@ -279,7 +280,7 @@ app.use((req, res, next) => {
     });
   }
 
-  if (req.body && typeof req.body === 'object' && req.body.tenantId && req.body.tenantId !== payload.tenant_id) {
+  if (reqPath !== '/api/v1/auth/switch-company' && req.body && typeof req.body === 'object' && req.body.tenantId && req.body.tenantId !== payload.tenant_id) {
     return res.status(403).json({
       error: `CROSS_TENANT_ACCESS_FORBIDDEN: Body tenantId '${req.body.tenantId}' does not match authenticated token tenant '${payload.tenant_id}'.`,
       code: 'TENANT_MISMATCH',
@@ -296,6 +297,28 @@ app.use((req, res, next) => {
         code: 'INSUFFICIENT_PERMISSIONS',
         correlationId: (req as any).correlationId
       });
+    }
+  }
+
+  // Verificação de associação multiempresa activa em PostgreSQL (AE-01.2 D21–D23)
+  const pgPool = DatabaseDriver.getInstance().getPgPool();
+  if (pgPool && payload.user_id && payload.tenant_id) {
+    try {
+      const memRes = await pgPool.query(
+        `SELECT status, role FROM user_tenant_memberships
+         WHERE LOWER(user_id) = $1 AND tenant_id = $2
+         LIMIT 1`,
+        [String(payload.user_id).toLowerCase(), String(payload.tenant_id)]
+      );
+      if (memRes.rows.length > 0 && String(memRes.rows[0].status) !== 'ACTIVE') {
+        return res.status(403).json({
+          error: `FORBIDDEN: Associação do utilizador '${payload.user_id}' à empresa '${payload.tenant_id}' está ${memRes.rows[0].status}.`,
+          code: 'MEMBERSHIP_REVOKED',
+          correlationId: (req as any).correlationId
+        });
+      }
+    } catch {
+      // Table may not exist before migration 003; defer gracefully
     }
   }
 
@@ -389,6 +412,7 @@ app.use(createRegulatoryRouter());
 app.use(createFeasibilityRouter());
 app.use(createGrowthRouter());
 app.use(createSecurityControlRouter());
+app.use(createDataAdminRouter());
 app.use(createLegacyEnginesRouter());
 
 const PORT = process.env.PORT || 4000;
