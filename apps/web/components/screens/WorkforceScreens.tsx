@@ -1274,14 +1274,38 @@ export const MarketplaceScreen: React.FC = () => {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               <div style={{ padding: '12px', borderRadius: '8px', background: isDark ? 'rgba(255,255,255,0.04)' : '#f1f5f9' }}>
-                <div style={{ fontSize: '0.72rem', color: isDark ? '#94a3b8' : '#64748b' }}>Nível de Autonomia</div>
-                <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#4ade80' }}>Nível L3 (Certificado)</div>
+                <div style={{ fontSize: '0.72rem', color: isDark ? '#94a3b8' : '#64748b' }}>Autonomia / Risco</div>
+                <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#38bdf8' }}>
+                  {selectedRoleForHire.autonomy.default} (máx. {selectedRoleForHire.autonomy.maximum}) · {selectedRoleForHire.risk.level}
+                </div>
               </div>
               <div style={{ padding: '12px', borderRadius: '8px', background: isDark ? 'rgba(255,255,255,0.04)' : '#f1f5f9' }}>
-                <div style={{ fontSize: '0.72rem', color: isDark ? '#94a3b8' : '#64748b' }}>Custo Operacional</div>
-                <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#38bdf8' }}>$35 / mês</div>
+                <div style={{ fontSize: '0.72rem', color: isDark ? '#94a3b8' : '#64748b' }}>Estado de Validação</div>
+                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#f59e0b' }}>
+                  EP2 (Especializado) · Avaliação Prof.: NAO_AVALIADO
+                </div>
               </div>
             </div>
+
+            {(() => {
+              const hirePb = getClientRolePlaybook(selectedRoleForHire);
+              return (
+                <div style={{ padding: '12px', borderRadius: '10px', background: isDark ? 'rgba(15,23,42,0.75)' : '#f8fafc', border: isDark ? '1px solid rgba(148,163,184,0.18)' : '1px solid #e2e8f0', fontSize: '0.76rem', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  <div><strong>Política de aprovação:</strong> {translateApprovalPolicy(selectedRoleForHire.approval_policy)}</div>
+                  <div><strong>Documentos típicos:</strong> {hirePb.deliverables.join(', ')}</div>
+                  <div><strong>Ferramentas / integrações:</strong> {selectedRoleForHire.tools.required.map(translateToolKey).join(', ') || 'Gerador documental interno'}</div>
+                  <div><strong>Limitações:</strong> Operações externas, financeiras ou fiscais exigem aprovação humana; regras legais dinâmicas exigem validação em Angola.</div>
+                  <div>
+                    <strong>Sugestões de tarefas iniciais:</strong>
+                    <ul style={{ margin: '4px 0 0', paddingLeft: '18px', color: isDark ? '#cbd5e1' : '#475569' }}>
+                      {hirePb.quickTasks.slice(0, 3).map((qt, idx) => (
+                        <li key={idx}>{qt}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              );
+            })()}
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '8px' }}>
               <button onClick={() => { setSelectedRoleForHire(null); setHireCustomName(''); }} style={{ padding: '9px 18px', borderRadius: '8px', background: 'transparent', border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1', color: isDark ? '#cbd5e1' : '#475569', fontWeight: 600, cursor: 'pointer' }}>

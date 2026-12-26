@@ -35,7 +35,8 @@ import {
   Bell,
   SlidersHorizontal,
   MessageSquare,
-  FlaskConical
+  FlaskConical,
+  Award
 } from 'lucide-react';
 import { CANONICAL_500_ROLES } from '@ai-employee/rolepack';
 import {
@@ -188,6 +189,7 @@ import {
 } from '../components/screens/PlatformScreens';
 import { SecurityControlCenterPanel } from '../components/ui/SecurityControlCenterPanel';
 import { DataBackupRecoveryPanel } from '../components/ui/DataBackupRecoveryPanel';
+import { ProfessionalCompetencyCenterPanel } from '../components/ui/ProfessionalCompetencyCenterPanel';
 
 export default function PlatformMasterPage() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
@@ -1138,6 +1140,9 @@ export default function PlatformMasterPage() {
               <button onClick={() => setActiveTab('data_backup_recovery')} style={navItemStyle('data_backup_recovery')}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Database size={15} color="#38bdf8" /> Dados, Backups & Recuperação</span>
               </button>
+              <button onClick={() => setActiveTab('competency_center')} style={navItemStyle('competency_center')}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Award size={15} color="#a78bfa" /> Centro de Competências</span>
+              </button>
               <button onClick={() => setActiveTab('plans_subscriptions')} style={navItemStyle('plans_subscriptions')}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Coins size={15} /> Plano & Facturação</span>
               </button>
@@ -1383,6 +1388,7 @@ export default function PlatformMasterPage() {
           {activeTab === 'security_permissions' && <SecurityPermissionsScreen />}
           {activeTab === 'security_control_center' && <SecurityControlCenterPanel isDark={isDark} />}
           {activeTab === 'data_backup_recovery' && <DataBackupRecoveryPanel isDark={isDark} />}
+          {activeTab === 'competency_center' && <ProfessionalCompetencyCenterPanel isDark={isDark} />}
           {activeTab === 'plans_subscriptions' && <PlansSubscriptionsScreen />}
           {activeTab === 'billing_payments' && <BillingPaymentsScreen />}
           {activeTab === 'discovery_expansion' && <DiscoveryExpansionScreen />}

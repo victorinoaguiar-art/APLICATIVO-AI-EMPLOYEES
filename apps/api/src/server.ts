@@ -32,6 +32,7 @@ import { createGrowthRouter, createPublicWhatsAppWebhookRouter } from './routes/
 import { createSecurityControlRouter, ensureSecurityControlReady } from './routes/securityControlRoutes.js';
 import { createDataAdminRouter } from './routes/dataAdminRoutes.js';
 import { createDocumentRouter } from './routes/documentRoutes.js';
+import { createProfessionalCompetencyRouter } from './routes/professionalCompetencyRoutes.js';
 import { startRoutineScheduler } from './services/routineSchedulerService.js';
 import { getDeliveryChannelsStatus } from './services/taskDeliveryService.js';
 import { getMultimodalChannelsStatus } from './services/multimodalIntakeService.js';
@@ -494,6 +495,7 @@ app.use(createFeasibilityRouter());
 app.use(createGrowthRouter());
 app.use(createSecurityControlRouter());
 app.use(createDataAdminRouter());
+app.use(createProfessionalCompetencyRouter());
 app.use(createLegacyEnginesRouter());
 
 const PORT = process.env.PORT || 4000;

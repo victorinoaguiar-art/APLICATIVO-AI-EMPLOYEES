@@ -1092,8 +1092,12 @@ function buildXlsxBuffer(
   const sheet1Xml =
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
     '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
     '<cols><col min="1" max="1" width="32" customWidth="1"/><col min="2" max="2" width="110" customWidth="1"/></cols>' +
-    `<sheetData>${s1Rows.join('')}</sheetData></worksheet>`;
+    `<sheetData>${s1Rows.join('')}</sheetData>` +
+    '<autoFilter ref="A1:B1"/>' +
+    '<pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/>' +
+    '</worksheet>';
 
   // Sheet 2: Tabelas_e_Dados (with real numeric cells & SUM formulas!)
   const tables = blocks.filter((b): b is Extract<DocBlock, { type: 'table' }> => b.type === 'table');
@@ -1210,8 +1214,12 @@ function buildXlsxBuffer(
   const sheet2Xml =
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
     '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
-    '<cols><col min="1" max="1" width="22" customWidth="1"/><col min="2" max="2" width="46" customWidth="1"/><col min="3" max="8" width="20" customWidth="1"/></cols>' +
-    `<sheetData>${s2Rows.join('')}</sheetData>${xlsxChart ? '<drawing r:id="rId1"/>' : ''}</worksheet>`;
+    '<sheetViews><sheetView workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+    '<cols><col min="1" max="1" width="24" customWidth="1"/><col min="2" max="2" width="46" customWidth="1"/><col min="3" max="8" width="22" customWidth="1"/></cols>' +
+    `<sheetData>${s2Rows.join('')}</sheetData>` +
+    `<autoFilter ref="A3:C${Math.max(3, r2 - 1)}"/>` +
+    '<pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/>' +
+    `${xlsxChart ? '<drawing r:id="rId1"/>' : ''}</worksheet>`;
 
   const stylesXml =
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
@@ -1394,4 +1402,191 @@ export function exportTaskDocument(
     sha256: fileSha256,
     sizeBytes: buffer.length
   };
+}
+
+export interface WorkbookSheetSpec {
+  name: string;
+  headers: string[];
+  rows: Array<Array<string | number | boolean | null | undefined>>;
+  columnWidths?: number[];
+  /** Optional formula summary row placed directly below the data rows */
+  summaryFormulaRow?: Array<{ type: 'text' | 'formula'; value: string }>;
+}
+
+/**
+ * Pure-Node multi-sheet corporate XLSX writer with real numeric cells (`t="n"`),
+ * live Excel formulas (`<f>...</f>`), autoFilter, frozen header pane, readable
+ * column widths, landscape print setup, and UTF-8 Portuguese diacritics preserved.
+ */
+export function buildStructuredWorkbookXlsx(sheets: WorkbookSheetSpec[]): Buffer {
+  const shared: string[] = [];
+  const sharedIdx = new Map<string, number>();
+  const addStr = (val: string): number => {
+    const clean = String(val ?? '');
+    if (sharedIdx.has(clean)) return sharedIdx.get(clean)!;
+    const idx = shared.length;
+    shared.push(clean);
+    sharedIdx.set(clean, idx);
+    return idx;
+  };
+  const colLetter = (n: number): string => {
+    let s = '';
+    let x = n + 1;
+    while (x > 0) {
+      const m = (x - 1) % 26;
+      s = String.fromCharCode(65 + m) + s;
+      x = Math.floor((x - 1) / 26);
+    }
+    return s;
+  };
+
+  const stylesXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="3">' +
+    '<font><sz val="10"/><name val="Calibri"/></font>' +
+    '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>' +
+    '<font><b/><sz val="10"/><color rgb="FF0F172A"/><name val="Calibri"/></font>' +
+    '</fonts>' +
+    '<fills count="4">' +
+    '<fill><patternFill patternType="none"/></fill>' +
+    '<fill><patternFill patternType="gray125"/></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF1E3A8A"/></patternFill></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/></patternFill></fill>' +
+    '</fills>' +
+    '<borders count="2"><border/><border><left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right><top style="thin"><color rgb="FFCBD5E1"/></top><bottom style="thin"><color rgb="FFCBD5E1"/></bottom></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="4">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1"/>' +
+    '<xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1"/>' +
+    '<xf numFmtId="4" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1"/>' +
+    '</cellXfs>' +
+    '</styleSheet>';
+
+  const entries: Array<{ name: string; data: Buffer | string }> = [];
+  const wbSheetsXml: string[] = [];
+  const wbRelsXml: string[] = [];
+  const contentTypeOverrides: string[] = [];
+
+  sheets.forEach((sh, si) => {
+    const sheetNum = si + 1;
+    const safeName = sh.name.replace(/[:\\/?*\[\]]/g, '').slice(0, 31) || `Folha${sheetNum}`;
+    const lastCol = colLetter(Math.max(0, sh.headers.length - 1));
+    const colCount = Math.max(1, sh.headers.length);
+
+    const colsXml = Array.from({ length: colCount }, (_, ci) => {
+      const explicitW = sh.columnWidths?.[ci];
+      let w = explicitW ?? Math.max(14, String(sh.headers[ci] || '').length + 6);
+      if (!explicitW) {
+        for (let r = 0; r < Math.min(sh.rows.length, 40); r++) {
+          const len = String(sh.rows[r]?.[ci] ?? '').length;
+          if (len + 4 > w) w = Math.min(54, len + 4);
+        }
+      }
+      return `<col min="${ci + 1}" max="${ci + 1}" width="${w}" customWidth="1"/>`;
+    }).join('');
+
+    const rowsXml: string[] = [];
+    const headerCells = sh.headers.map((h, ci) => `<c r="${colLetter(ci)}1" t="s" s="1"><v>${addStr(h)}</v></c>`).join('');
+    rowsXml.push(`<row r="1" ht="22" customHeight="1">${headerCells}</row>`);
+
+    sh.rows.forEach((row, ri) => {
+      const rNum = ri + 2;
+      const cells = sh.headers.map((_h, ci) => {
+        const ref = `${colLetter(ci)}${rNum}`;
+        const v = row[ci];
+        if (typeof v === 'number' && Number.isFinite(v)) {
+          return `<c r="${ref}" t="n" s="3"><v>${v}</v></c>`;
+        }
+        if (typeof v === 'boolean') {
+          return `<c r="${ref}" t="s" s="0"><v>${addStr(v ? 'SIM' : 'NÃO')}</v></c>`;
+        }
+        return `<c r="${ref}" t="s" s="0"><v>${addStr(v === null || v === undefined ? '' : String(v))}</v></c>`;
+      }).join('');
+      rowsXml.push(`<row r="${rNum}">${cells}</row>`);
+    });
+
+    const dataEndRow = sh.rows.length + 1;
+    if (sh.summaryFormulaRow && sh.summaryFormulaRow.length > 0) {
+      const sumRowNum = dataEndRow + 1;
+      const sCells = sh.summaryFormulaRow.map((spec, ci) => {
+        const ref = `${colLetter(ci)}${sumRowNum}`;
+        if (spec.type === 'formula') {
+          return `<c r="${ref}" s="2"><f>${escapeXml(spec.value)}</f></c>`;
+        }
+        return `<c r="${ref}" t="s" s="2"><v>${addStr(spec.value)}</v></c>`;
+      }).join('');
+      rowsXml.push(`<row r="${sumRowNum}" ht="20" customHeight="1">${sCells}</row>`);
+    }
+
+    const sheetXml =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+      `<cols>${colsXml}</cols>` +
+      `<sheetData>${rowsXml.join('')}</sheetData>` +
+      `<autoFilter ref="A1:${lastCol}${Math.max(1, dataEndRow)}"/>` +
+      '<pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/>' +
+      '</worksheet>';
+
+    entries.push({ name: `xl/worksheets/sheet${sheetNum}.xml`, data: sheetXml });
+    wbSheetsXml.push(`<sheet name="${escapeXml(safeName)}" sheetId="${sheetNum}" r:id="rId${sheetNum}"/>`);
+    wbRelsXml.push(`<Relationship Id="rId${sheetNum}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${sheetNum}.xml"/>`);
+    contentTypeOverrides.push(`<Override PartName="/xl/worksheets/sheet${sheetNum}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`);
+  });
+
+  const sharedStringsXml =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    `<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="${shared.length}" uniqueCount="${shared.length}">` +
+    shared.map(s => `<si><t xml:space="preserve">${escapeXml(s)}</t></si>`).join('') +
+    '</sst>';
+
+  const stylesRelId = sheets.length + 1;
+  const sstRelId = sheets.length + 2;
+
+  entries.push(
+    {
+      name: '[Content_Types].xml',
+      data:
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+        '<Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+        '<Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/>' +
+        contentTypeOverrides.join('') +
+        '</Types>'
+    },
+    {
+      name: '_rels/.rels',
+      data:
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+        '</Relationships>'
+    },
+    {
+      name: 'xl/workbook.xml',
+      data:
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+        `<sheets>${wbSheetsXml.join('')}</sheets></workbook>`
+    },
+    {
+      name: 'xl/_rels/workbook.xml.rels',
+      data:
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        wbRelsXml.join('') +
+        `<Relationship Id="rId${stylesRelId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>` +
+        `<Relationship Id="rId${sstRelId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/>` +
+        '</Relationships>'
+    },
+    { name: 'xl/styles.xml', data: stylesXml },
+    { name: 'xl/sharedStrings.xml', data: sharedStringsXml }
+  );
+
+  return buildZipArchive(entries);
 }

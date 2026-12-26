@@ -856,6 +856,9 @@ export function createEmployeeRouter(): Router {
 
       const contextMetadata = {
         customName: execCtx.customName,
+        profileVersion: execCtx.profileVersion,
+        maturityLevel: execCtx.maturityLevel,
+        intakeStatus: execCtx.intakeAssessment.status,
         sopTitle: execCtx.sopTitle,
         regulatoryFramework: execCtx.regulatoryFramework,
         companyName: execCtx.companyName,
@@ -1571,6 +1574,9 @@ export function createEmployeeRouter(): Router {
 
       const contextMetadata = {
         customName: execCtx.customName,
+        profileVersion: execCtx.profileVersion,
+        maturityLevel: execCtx.maturityLevel,
+        intakeStatus: execCtx.intakeAssessment.status,
         sopTitle: execCtx.sopTitle,
         regulatoryFramework: execCtx.regulatoryFramework,
         companyName: execCtx.companyName,
@@ -1599,6 +1605,7 @@ export function createEmployeeRouter(): Router {
         tenantId,
         correlationId,
         roleKey: role.role_key,
+        profileVersion: execCtx.profileVersion,
         displayName: effectiveDisplayName,
         customName: execCtx.customName,
         department: role.department,
