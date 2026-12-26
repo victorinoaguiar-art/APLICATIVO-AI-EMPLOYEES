@@ -1,0 +1,40 @@
+====================================================================
+EMPRESA TESTE HORIZONTE, LDA.
+NIF: 5000999888 (SINTÉTICO)  |  Luanda, Angola
+====================================================================
+Tarefa:       Analista Financeiro — Dossier Empresa Teste Horizonte
+Funcionário:  Analista Financeiro
+Departamento: Finanças
+Data:         26/12/2026
+Referência:   Horizonte_04_financial_analysis
+SHA-256:      sha256:f7a9801ac3ef1840dc1519cbb95a66e5afc63833ad954205bf2270666c4e01e4
+--------------------------------------------------------------------
+
+# Análise Financeira — Dossier Empresa Teste Horizonte
+> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.
+
+## 1. Margem de Contribuição & Ponto de Equilíbrio (Caso E)
+| Indicador | Resultado |
+| --- | --- |
+| Volume de negócios | 12 000 000,00 Kz |
+| Custos variáveis | 7 200 000,00 Kz |
+| Custos fixos | 3 000 000,00 Kz |
+| Margem de contribuição | 4 800 000,00 Kz (40%) |
+| Resultado operacional (EBIT) | 1 800 000,00 Kz |
+| Ponto de equilíbrio | 7 500 000,00 Kz |
+| Liquidez geral / reduzida | 1.9x / 1.5x |
+| Autonomia financeira | 61.11% |
+
+## 2. Cenários (Estimativas)
+- **Conservador (-15% receita, +10% custos fixos):** Receita 10 200 000,00 Kz · EBIT 780 000,00 Kz
+- **Base (pressupostos fornecidos):** Receita 12 000 000,00 Kz · EBIT 1 800 000,00 Kz
+- **Favorável (+15% receita, custos fixos constantes):** Receita 13 800 000,00 Kz · EBIT 2 520 000,00 Kz
+
+--- SELO DE RASTREABILIDADE E INTEGRIDADE ---
+Modo:         DETERMINISTICO_SIMULACAO_AE01_3 | Motor Determinístico: FINANCIAL_ANALYSIS
+Modelo:       INTERNAL
+Fontes KNO-01: Sem fontes externas KNO-01
+Exemplo gerado deterministicamente com dados sintéticos — NÃO avaliado por IA real paga.
+
+--------------------------------------------------------------------
+AE-01.3 · Resultado Determinístico / Simulação Sintética · Não validado por IA real

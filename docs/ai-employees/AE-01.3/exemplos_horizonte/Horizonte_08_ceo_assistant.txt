@@ -1,0 +1,30 @@
+====================================================================
+EMPRESA TESTE HORIZONTE, LDA.
+NIF: 5000999888 (SINTÉTICO)  |  Luanda, Angola
+====================================================================
+Tarefa:       Secretário Executivo — Dossier Empresa Teste Horizonte
+Funcionário:  Secretário Executivo
+Departamento: Estratégia e Direcção
+Data:         26/12/2026
+Referência:   Horizonte_08_ceo_assistant
+SHA-256:      sha256:61a780d6cf8465e07dd5b66d5f4ea24fa61e077f50273fddd4d468cbb006def6
+--------------------------------------------------------------------
+
+# Secretariado Executivo — Pauta e Seguimento Empresa Teste Horizonte
+> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.
+
+## 1. Agenda da Reunião de Direcção
+1. Análise de duplicações contabilísticas (DOC-19-DUP e DOC-20-DUP).
+2. Conflito de segregação de funções (PAG-01) e pagamentos sem suporte.
+3. Adjudicação de compras (Fornecedor B — menor custo total conforme).
+4. Recuperação de dívidas >60 dias (80% da carteira vencida).
+5. Desvio do projecto (SPI 0,88 / CPI 0,92).
+
+--- SELO DE RASTREABILIDADE E INTEGRIDADE ---
+Modo:         DETERMINISTICO_SIMULACAO_AE01_3 | Motor Determinístico: DOC_STUDIO
+Modelo:       INTERNAL
+Fontes KNO-01: Sem fontes externas KNO-01
+Exemplo gerado deterministicamente com dados sintéticos — NÃO avaliado por IA real paga.
+
+--------------------------------------------------------------------
+AE-01.3 · Resultado Determinístico / Simulação Sintética · Não validado por IA real

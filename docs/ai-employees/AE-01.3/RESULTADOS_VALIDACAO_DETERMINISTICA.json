@@ -1,0 +1,202 @@
+{
+  "implementationCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+  "casesTested": [
+    {
+      "id": "P31",
+      "group": "D",
+      "name": "Caso A — Equilíbrio contabilístico (20 docs / 2 duplicados / 18 elegíveis)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "totalDebitCentimos": "1710000000",
+        "totalCreditCentimos": "1710000000",
+        "differenceCentimos": "0",
+        "totalDebitKz": "17 100 000,00 Kz",
+        "totalCreditKz": "17 100 000,00 Kz",
+        "differenceKz": "0,00 Kz",
+        "balanced": true
+      }
+    },
+    {
+      "id": "P32",
+      "group": "D",
+      "name": "Caso B — Reconciliação bancária (2 450 000,00 Kz, dif. 0,00 Kz)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "bookBalanceKz": "2 450 000,00 Kz",
+        "bankStatementBalanceKz": "2 600 000,00 Kz",
+        "outstandingChecksKz": "200 000,00 Kz",
+        "depositsInTransitKz": "50 000,00 Kz",
+        "bankFeesNotBookedKz": "0,00 Kz",
+        "adjustedBankBalanceCentimos": "245000000",
+        "adjustedBankBalanceKz": "2 450 000,00 Kz",
+        "adjustedBookBalanceCentimos": "245000000",
+        "adjustedBookBalanceKz": "2 450 000,00 Kz",
+        "differenceCentimos": "0",
+        "differenceKz": "0,00 Kz",
+        "reconciled": true
+      }
+    },
+    {
+      "id": "P33",
+      "group": "D",
+      "name": "Caso C — Contas correntes (saldo 1 500 000,00 Kz)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "balance": "1 500 000,00 Kz"
+      }
+    },
+    {
+      "id": "P34",
+      "group": "D",
+      "name": "Caso C — Antiguidade de saldos sobre datas individuais",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "notDue": "0,00 Kz",
+        "d0_30": "300 000,00 Kz",
+        "d31_60": "0,00 Kz",
+        "d61_90": "800 000,00 Kz",
+        "dOver90": "400 000,00 Kz"
+      }
+    },
+    {
+      "id": "P35",
+      "group": "D",
+      "name": "Caso D — Inventário (existência final 160 unidades)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "openingStockUnits": 100,
+        "entriesUnits": 250,
+        "exitsUnits": 180,
+        "customerReturnsUnits": 10,
+        "supplierReturnsUnits": 20,
+        "finalStockUnits": 160,
+        "negativeStockAlert": false,
+        "reorderPointUnits": null,
+        "reorderDeficitUnits": null,
+        "replenishmentAlert": false,
+        "stockValueCentimos": null,
+        "stockValueKz": null
+      }
+    },
+    {
+      "id": "P36",
+      "group": "D",
+      "name": "Caso F — Custos de aquisição (vencedor B = 1 110 000,00 Kz)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "totalQuotesAnalyzed": 3,
+        "rankedByTotalCost": [
+          {
+            "supplier": "B",
+            "priceKz": "1 080 000,00 Kz",
+            "transportKz": "30 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "111000000",
+            "totalCostKz": "1 110 000,00 Kz",
+            "deliveryDays": null,
+            "warrantyMonths": null,
+            "taxCompliant": true,
+            "qualityScore": null
+          },
+          {
+            "supplier": "A",
+            "priceKz": "1 000 000,00 Kz",
+            "transportKz": "150 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "115000000",
+            "totalCostKz": "1 150 000,00 Kz",
+            "deliveryDays": null,
+            "warrantyMonths": null,
+            "taxCompliant": true,
+            "qualityScore": null
+          },
+          {
+            "supplier": "C",
+            "priceKz": "990 000,00 Kz",
+            "transportKz": "200 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "119000000",
+            "totalCostKz": "1 190 000,00 Kz",
+            "deliveryDays": null,
+            "warrantyMonths": null,
+            "taxCompliant": true,
+            "qualityScore": null
+          }
+        ],
+        "lowestTotalCostSupplier": "B",
+        "lowestTotalCostKz": "1 110 000,00 Kz",
+        "recommendedCompliantSupplier": "B",
+        "nonCompliantSuppliers": [],
+        "requiresThreeQuotesAlert": false,
+        "requiresHumanApproval": true
+      }
+    },
+    {
+      "id": "P37",
+      "group": "D",
+      "name": "Caso E — Margem de contribuição (4 800 000,00 Kz / 40% / EBIT 1 800 000,00 Kz)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P38",
+      "group": "D",
+      "name": "Caso E — Ponto de equilíbrio (7 500 000,00 Kz)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "pe": "7 500 000,00 Kz"
+      }
+    },
+    {
+      "id": "P39",
+      "group": "D",
+      "name": "Indicadores financeiros (liquidez, autonomia e 3 cenários)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "currentRatio": 1.9,
+        "quickRatio": 1.5,
+        "workingCapitalKz": "4 500 000,00 Kz",
+        "financialAutonomyPct": 61.11,
+        "solvencyRatio": 1.57
+      }
+    },
+    {
+      "id": "P40",
+      "group": "D",
+      "name": "Precisão monetária BigInt cêntimos (sem deriva float)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    }
+  ],
+  "horizonte15Distinct": true
+}

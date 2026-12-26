@@ -1,0 +1,795 @@
+{
+  "implementationCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+  "executedAt": "2026-12-26T21:27:14.775Z",
+  "financialReconciliation6StagesOk": true,
+  "testsCount": 65,
+  "passedCount": 65,
+  "failedCount": 0,
+  "tests": [
+    {
+      "id": "P01",
+      "group": "A",
+      "name": "Inventário dos 500 perfis",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "count": 500
+      }
+    },
+    {
+      "id": "P02",
+      "group": "A",
+      "name": "Identificadores e role_keys únicos",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P03",
+      "group": "A",
+      "name": "Preservação dos funcionários contratados / IDs originais",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P04",
+      "group": "A",
+      "name": "Validação estrutural dos 500 perfis (secções A–H)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "valid": 500
+      }
+    },
+    {
+      "id": "P05",
+      "group": "A",
+      "name": "Validação dos 44 departamentos",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P06",
+      "group": "A",
+      "name": "Competências obrigatórias em todos os perfis",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P07",
+      "group": "A",
+      "name": "Especialidades únicas (500/500)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P08",
+      "group": "A",
+      "name": "Limitações profissionais declaradas em todos",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P09",
+      "group": "A",
+      "name": "Ferramentas associadas e capacidade efectiva explícita",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P10",
+      "group": "A",
+      "name": "Versionamento estrutural dos perfis",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P11",
+      "group": "B",
+      "name": "Contabilista versus Auditor",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P12",
+      "group": "B",
+      "name": "Contabilista versus Consultor Fiscal",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P13",
+      "group": "B",
+      "name": "Analista Financeiro versus Director Financeiro",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P14",
+      "group": "B",
+      "name": "Gestor de RH versus Técnico de Salários",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P15",
+      "group": "B",
+      "name": "Assistente Administrativo versus Secretário Executivo",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P16",
+      "group": "B",
+      "name": "Director-Geral versus Assistente Executivo",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P17",
+      "group": "B",
+      "name": "Gestor de Stock versus Contabilista de Inventário",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P18",
+      "group": "B",
+      "name": "Gestor Comercial versus Especialista em Propostas",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P19",
+      "group": "B",
+      "name": "Especialista em Compras versus Gestor de Stock",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P20",
+      "group": "B",
+      "name": "Comparação das competências dos 15 prioritários (15 chaves distintas)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P21",
+      "group": "C",
+      "name": "Procedimentos mínimos (>=3 por perfil, >=10 nos 15 prioritários)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "totalProcs": 1605,
+        "p15Procs": 150
+      }
+    },
+    {
+      "id": "P22",
+      "group": "C",
+      "name": "Dados obrigatórios classificados automaticamente",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P23",
+      "group": "C",
+      "name": "Dados opcionais classificados separadamente",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P24",
+      "group": "C",
+      "name": "Tratamento de informação insuficiente (balancete só com facturação)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "status": "AGUARDA_INFORMACAO",
+        "missing": [
+          "Empresa",
+          "Período",
+          "Saldos iniciais",
+          "Movimentos D/C"
+        ]
+      }
+    },
+    {
+      "id": "P25",
+      "group": "C",
+      "name": "Tratamento de informação contraditória",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": [
+        "Valores financeiros contraditórios detectados (100000.00 vs 180000.00).",
+        "Regime fiscal contraditório: mencionados simultaneamente regime geral e simplificado."
+      ]
+    },
+    {
+      "id": "P26",
+      "group": "C",
+      "name": "Correcção solicitada e bloqueio de escalões IRT não confirmados",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P27",
+      "group": "C",
+      "name": "Continuação após esclarecimento",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "status": "COMPLETO"
+      }
+    },
+    {
+      "id": "P28",
+      "group": "C",
+      "name": "Necessidade de aprovação nos procedimentos críticos",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P29",
+      "group": "C",
+      "name": "Encaminhamento para revisão humana definido em todos os perfis",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P30",
+      "group": "C",
+      "name": "Preservação dos procedimentos anteriores e regras versionadas",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P31",
+      "group": "D",
+      "name": "Caso A — Equilíbrio contabilístico (20 docs / 2 duplicados / 18 elegíveis)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "totalDebitCentimos": "1710000000",
+        "totalCreditCentimos": "1710000000",
+        "differenceCentimos": "0",
+        "totalDebitKz": "17 100 000,00 Kz",
+        "totalCreditKz": "17 100 000,00 Kz",
+        "differenceKz": "0,00 Kz",
+        "balanced": true
+      }
+    },
+    {
+      "id": "P32",
+      "group": "D",
+      "name": "Caso B — Reconciliação bancária (2 450 000,00 Kz, dif. 0,00 Kz)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "bookBalanceKz": "2 450 000,00 Kz",
+        "bankStatementBalanceKz": "2 600 000,00 Kz",
+        "outstandingChecksKz": "200 000,00 Kz",
+        "depositsInTransitKz": "50 000,00 Kz",
+        "bankFeesNotBookedKz": "0,00 Kz",
+        "adjustedBankBalanceCentimos": "245000000",
+        "adjustedBankBalanceKz": "2 450 000,00 Kz",
+        "adjustedBookBalanceCentimos": "245000000",
+        "adjustedBookBalanceKz": "2 450 000,00 Kz",
+        "differenceCentimos": "0",
+        "differenceKz": "0,00 Kz",
+        "reconciled": true
+      }
+    },
+    {
+      "id": "P33",
+      "group": "D",
+      "name": "Caso C — Contas correntes (saldo 1 500 000,00 Kz)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "balance": "1 500 000,00 Kz"
+      }
+    },
+    {
+      "id": "P34",
+      "group": "D",
+      "name": "Caso C — Antiguidade de saldos sobre datas individuais",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "notDue": "0,00 Kz",
+        "d0_30": "300 000,00 Kz",
+        "d31_60": "0,00 Kz",
+        "d61_90": "800 000,00 Kz",
+        "dOver90": "400 000,00 Kz"
+      }
+    },
+    {
+      "id": "P35",
+      "group": "D",
+      "name": "Caso D — Inventário (existência final 160 unidades)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "openingStockUnits": 100,
+        "entriesUnits": 250,
+        "exitsUnits": 180,
+        "customerReturnsUnits": 10,
+        "supplierReturnsUnits": 20,
+        "finalStockUnits": 160,
+        "negativeStockAlert": false,
+        "reorderPointUnits": null,
+        "reorderDeficitUnits": null,
+        "replenishmentAlert": false,
+        "stockValueCentimos": null,
+        "stockValueKz": null
+      }
+    },
+    {
+      "id": "P36",
+      "group": "D",
+      "name": "Caso F — Custos de aquisição (vencedor B = 1 110 000,00 Kz)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "totalQuotesAnalyzed": 3,
+        "rankedByTotalCost": [
+          {
+            "supplier": "B",
+            "priceKz": "1 080 000,00 Kz",
+            "transportKz": "30 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "111000000",
+            "totalCostKz": "1 110 000,00 Kz",
+            "deliveryDays": null,
+            "warrantyMonths": null,
+            "taxCompliant": true,
+            "qualityScore": null
+          },
+          {
+            "supplier": "A",
+            "priceKz": "1 000 000,00 Kz",
+            "transportKz": "150 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "115000000",
+            "totalCostKz": "1 150 000,00 Kz",
+            "deliveryDays": null,
+            "warrantyMonths": null,
+            "taxCompliant": true,
+            "qualityScore": null
+          },
+          {
+            "supplier": "C",
+            "priceKz": "990 000,00 Kz",
+            "transportKz": "200 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "119000000",
+            "totalCostKz": "1 190 000,00 Kz",
+            "deliveryDays": null,
+            "warrantyMonths": null,
+            "taxCompliant": true,
+            "qualityScore": null
+          }
+        ],
+        "lowestTotalCostSupplier": "B",
+        "lowestTotalCostKz": "1 110 000,00 Kz",
+        "recommendedCompliantSupplier": "B",
+        "nonCompliantSuppliers": [],
+        "requiresThreeQuotesAlert": false,
+        "requiresHumanApproval": true
+      }
+    },
+    {
+      "id": "P37",
+      "group": "D",
+      "name": "Caso E — Margem de contribuição (4 800 000,00 Kz / 40% / EBIT 1 800 000,00 Kz)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P38",
+      "group": "D",
+      "name": "Caso E — Ponto de equilíbrio (7 500 000,00 Kz)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "pe": "7 500 000,00 Kz"
+      }
+    },
+    {
+      "id": "P39",
+      "group": "D",
+      "name": "Indicadores financeiros (liquidez, autonomia e 3 cenários)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "currentRatio": 1.9,
+        "quickRatio": 1.5,
+        "workingCapitalKz": "4 500 000,00 Kz",
+        "financialAutonomyPct": 61.11,
+        "solvencyRatio": 1.57
+      }
+    },
+    {
+      "id": "P40",
+      "group": "D",
+      "name": "Precisão monetária BigInt cêntimos (sem deriva float)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P41",
+      "group": "E",
+      "name": "Existência dos 3 500 cenários revistos",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "count": 3500
+      }
+    },
+    {
+      "id": "P42",
+      "group": "E",
+      "name": "Sete categorias por profissão (500 × 7)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P43",
+      "group": "E",
+      "name": "Resultados esperados específicos (3 500 únicos)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "unique": 3500
+      }
+    },
+    {
+      "id": "P44",
+      "group": "E",
+      "name": "Critérios individuais de avaliação por profissão",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "uniqueSets": 1000
+      }
+    },
+    {
+      "id": "P45",
+      "group": "E",
+      "name": "Identificação de cenários genéricos anteriores",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P46",
+      "group": "E",
+      "name": "Tratamento de cenários inválidos / NAO_AVALIADO / veto crítico",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P47",
+      "group": "E",
+      "name": "Correspondência exacta dos 15 profissionais prioritários",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P48",
+      "group": "E",
+      "name": "Identificação honesta de profissões sobrepostas",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "overlapPairs": 2636
+      }
+    },
+    {
+      "id": "P49",
+      "group": "E",
+      "name": "Avaliação determinística executável identificada (0 gasto pago)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "deterministicCapable": 1720
+      }
+    },
+    {
+      "id": "P50",
+      "group": "E",
+      "name": "Separação estrita entre simulação/determinístico e IA real",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P51",
+      "group": "F",
+      "name": "Geração de PDF profissional (%PDF-)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P52",
+      "group": "F",
+      "name": "Geração de Word profissional (.docx válido)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P53",
+      "group": "F",
+      "name": "Geração de Excel com valores numéricos reais (t=\"n\")",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P54",
+      "group": "F",
+      "name": "Geração de TXT UTF-8",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P55",
+      "group": "F",
+      "name": "Verificação de fórmulas Excel (<f>SUM(B2:B3)</f>)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P56",
+      "group": "F",
+      "name": "Validação de totais e autoFilter/freeze pane XLSX",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P57",
+      "group": "F",
+      "name": "Paginação e landscape print setup",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P58",
+      "group": "F",
+      "name": "Caracteres portugueses preservados (ç, ã, õ, á, é, ó, ú)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P60",
+      "group": "F",
+      "name": "Recuperação dos documentos pós-restauro (5/5 empresas)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P68",
+      "group": "G",
+      "name": "Selecção do perfil estruturado no runtime/orquestrador",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "status": 200,
+        "pv": "1.0.0"
+      }
+    },
+    {
+      "id": "P69",
+      "group": "G",
+      "name": "Associação do profileVersion à tarefa executada",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P71",
+      "group": "H",
+      "name": "Isolamento empresarial dos perfis personalizados (RLS Alfa ≠ Beta)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "custPutStatus": 200,
+        "betaHasCust": false
+      }
+    },
+    {
+      "id": "P72",
+      "group": "H",
+      "name": "Preservação das permissões (ae_app_runtime impedido de alterar catálogo global)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P73",
+      "group": "H",
+      "name": "Preservação das aprovações e limites financeiros em AOA",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": null
+    },
+    {
+      "id": "P74",
+      "group": "H",
+      "name": "Recuperação após reinício da API (PID distinto) preserva personalização",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "details": {
+        "oldPid": 31284,
+        "newPid": 1580
+      }
+    }
+  ]
+}

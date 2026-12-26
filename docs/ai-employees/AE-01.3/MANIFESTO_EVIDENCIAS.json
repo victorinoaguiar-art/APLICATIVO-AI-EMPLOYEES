@@ -1,0 +1,372 @@
+{
+  "implementationCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+  "generatedAt": "2026-12-26T21:32:46.981Z",
+  "totalFiles": 73,
+  "files": [
+    {
+      "path": "docs/ai-employees/AE-01.3/ANALISE_SOBREPOSICOES.md",
+      "bytes": 1922,
+      "sha256": "3df559a8e6255641973d02afd3b4bd841293b1b2cc1fe02a40e666c1c12e10b2"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/BLOQUEIOS_PENDENTES.md",
+      "bytes": 549,
+      "sha256": "efe3d52259428af6e6896bb07d4561acebe717f7db8585dd858f591519416eb1"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/CATALOGO_PROFISSIONAL.pdf",
+      "bytes": 212762,
+      "sha256": "3d1c76d94a532ac131eea240b6b137114eed06d5ff8c05cbf862a8fa14fc2633"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/CENARIOS_3500_REVISTOS.json",
+      "bytes": 13811858,
+      "sha256": "229ad849dee058d9aa8347e0208ff1e5e32990b88c9d75df82ce749b32fc7d6a"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/CENTRO_COMPETENCIAS_PROFISSIONAIS.md",
+      "bytes": 724,
+      "sha256": "871dc9c0103a6ce1a01709b5895bcef98081c6218116abb4c3cad655a28f55b1"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/COMPARACAO_15_PROFISSIONAIS.xlsx",
+      "bytes": 4459,
+      "sha256": "f5042952bc325a7a4808ae88dc4a452a2b2051e45208e0bbb8efd45df3b02f2b"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/COMPARACAO_MULTIDISCIPLINAR.md",
+      "bytes": 2884,
+      "sha256": "034d3b202a9723f509dc913d33cef9c662db65761ce44f59c3a57eb33c31b0be"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/CORRECCAO_15_PRIORITARIOS.md",
+      "bytes": 1938,
+      "sha256": "119d1f2585a639cda3d65d70fa6018d802c1462e6bf0c68f2590afd67d043235"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/DECISAO_PRONTIDAO.md",
+      "bytes": 561,
+      "sha256": "e7a6d5b179f319b7eb34daf690797dcb13ba113a81296d4e37d927691b13866d"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/DIAGNOSTICO_CENARIOS_GENERICOS.md",
+      "bytes": 505,
+      "sha256": "d37bacb19d128ea25a3af318fe479c4759ef2ea50061fbbed4396f423dc76c45"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/DIAGNOSTICO_ESPECIALIZACAO.md",
+      "bytes": 798,
+      "sha256": "9407645dfcf3986ce0c4e827466568bba984171780bacbd200841a686109bdf8"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/DOSSIER_EMPRESA_HORIZONTE.md",
+      "bytes": 647,
+      "sha256": "4ea7279929ee17721c061136162258b3dbaf0ddf7155de69f21f612ba71470c3"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/ENCERRAMENTO_PENDENCIAS_AE_01_2_1.md",
+      "bytes": 1501,
+      "sha256": "99caba13a1d85187935fa339c6d7ec532e1459ce93017b37da82ca163dd88a13"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md",
+      "bytes": 1473,
+      "sha256": "2eabdc229d9097072a85132b3724453ffb5d6d18cd63bd6e63910cec9b8ba468"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_01_accounting_assistant.pdf",
+      "bytes": 7008,
+      "sha256": "727500e2a96319773bf1bbc6dde9e68467d5a80315b707e4cd7b8781907a13ac"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_02_tax_review.docx",
+      "bytes": 4141,
+      "sha256": "3496eaf6f781ffda66d24fe0fdec98365a0c56d273432f9b6bef314d8d620fdb"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_03_internal_audit.xlsx",
+      "bytes": 6428,
+      "sha256": "7d47aa85a1abf5cb3a0284d6d12079b93266e550d98320260cfc143239f41314"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_04_financial_analysis.txt",
+      "bytes": 1970,
+      "sha256": "4043c42b719d20fb61ba3a69d1797a06148d07f141869b7c655198eec113b462"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_05_payroll_tax.pdf",
+      "bytes": 6527,
+      "sha256": "9f583db7780f415ea336d958fc0bc84fcc4e9028046297b250a58d34abf01839"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_06_hr_employee.docx",
+      "bytes": 6840,
+      "sha256": "63b4c9e614d54c3ddc8f583fc923b424a93b55b736ccf500d000539c4215655b"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_07_letter_employee.xlsx",
+      "bytes": 4433,
+      "sha256": "f7382491fedc444bf612791556ce385c1f17f54bd10f1e3dac90da4cea054876"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_08_ceo_assistant.txt",
+      "bytes": 1592,
+      "sha256": "babf3ea310a328c333690a2fa3faaa399b0c2549af397f9b36581763551dcc05"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_09_pipeline_manager.pdf",
+      "bytes": 6001,
+      "sha256": "a182a6286617f41ecc75ec002b8e05bd8c2dcfaa8c554b7eb227bfa53dcb7f7a"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_10_collections.docx",
+      "bytes": 7247,
+      "sha256": "d7b43d2378aeeea4639f0146058627c1e096c422bf5055422ae6bd0d5b00cdff"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_11_procurement.xlsx",
+      "bytes": 6464,
+      "sha256": "df3c2f339a34b617f786d81fc9fdce8bba5f9139901132a41fd9a8ba52fffc29"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_12_inventory.txt",
+      "bytes": 1551,
+      "sha256": "9d2b6a94716d33d5f607b8588aee0f0488a1e38e4fafba0431b24d178c408cae"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_13_legal_assistant.pdf",
+      "bytes": 3675,
+      "sha256": "18ce1db9a8830b1e3d4402fc88f1b3639f1a8f8c8ad87c3c681b62bc31526bdb"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_14_project_manager.docx",
+      "bytes": 7238,
+      "sha256": "394b054e90d619a6f7d515145dca9550d7b549d7ccc1c89345e3ca0e35d09b6e"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_15_decision_support_employee.xlsx",
+      "bytes": 4607,
+      "sha256": "7b1de36c5779548baec2b6a8530d73cdc55b9f67cd75ea5f6b3c31940971d9ef"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/INVENTARIO_500_FUNCIONARIOS.csv",
+      "bytes": 154445,
+      "sha256": "42f97590fde6d79d99b4ab75453d0efccc442143262a31bf93ae2ef3ff7b697b"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/INVENTARIO_500_FUNCIONARIOS.json",
+      "bytes": 777374,
+      "sha256": "66a87e1827313e126d5d788dcbd6fe0b27e943fdb67d72b8bde9110e540e1e71"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/MATRIZ_310_TESTES.json",
+      "bytes": 125908,
+      "sha256": "c531cbe61c633b432c7719d65d5ec575cdc8f7690af12e8a24843381c9c8ca32"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/MATRIZ_310_TESTES.xlsx",
+      "bytes": 20369,
+      "sha256": "424fdbc1cb04df78fe45941b0408c28f294ea2cd4b2e2c2ed12d5bbc589b75b5"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/MATRIZ_3500_CENARIOS.xlsx",
+      "bytes": 135535,
+      "sha256": "dc998814f30b61c7f4c9ffb9af3ba5d6157db5f1ceeac3b857567b3c61956a2e"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/MATRIZ_500_FUNCIONARIOS.xlsx",
+      "bytes": 40732,
+      "sha256": "fcc35967c276faab324bb6ec322aadde9d260868ed991162e587f5c8fc93ac13"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/MATRIZ_COMPETENCIAS.md",
+      "bytes": 2059,
+      "sha256": "4702038037fb0ef3b25fc53b45c0a06fe486700c1f59be2bc0c020663aa42746"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/MATRIZ_CONHECIMENTO_PROFISSIONAL.md",
+      "bytes": 2333,
+      "sha256": "4a11faa9f0715356ce553e43f8feb12c29024f27fd2fcaa3a6804dfa28d7b3ab"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/MATRIZ_CRITERIOS_PROFISSIONAIS.md",
+      "bytes": 520,
+      "sha256": "95f588a6b55fe8782cdcd866ec81f50f829880b0370fe3969c4556459de97dbf"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/MATRIZ_DEPARTAMENTOS.md",
+      "bytes": 14565,
+      "sha256": "18c3754a1dbc6184afc4c0ef0e24550602403a8994e8fd35c661434357f2759d"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/MATRIZ_DOCUMENTOS_PROFISSIONAIS.md",
+      "bytes": 3578,
+      "sha256": "805ba2632d5b97cf17bac4bd779599ebbeb2122ed93eef9ced22b8dcb0fc8434"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/MATRIZ_QUALIDADE_500_FUNCIONARIOS.json",
+      "bytes": 777561,
+      "sha256": "a8bcf98c4e2cd9e7f05e50025e252789f827879af7121920bd3dc12cd4ee50e2"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/MATRIZ_RISCOS_ACTUALIZADA.md",
+      "bytes": 770,
+      "sha256": "d1fbed54473f568ddd0a541dbf3fe97c9e46c9868d53a0d4789fd26f76729ce5"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/MODELO_AVALIACAO_100_PONTOS.json",
+      "bytes": 957,
+      "sha256": "b41e40bc3a6016b8693bc871ac31b637d6e49e5b7563ada124c87d45a6136b6d"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/MODELO_PERFIL_PROFISSIONAL.md",
+      "bytes": 547,
+      "sha256": "220b2e33921e3e7ceb1e83507322a1611f42e726b5c226c7a5fb9a555708c2a8"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/MOTORES_DETERMINISTICOS.md",
+      "bytes": 545,
+      "sha256": "779f8cf305c24dbf1da36eb0e30df8cf2aaa70bc69ad97b6709c047cf9c71ba2"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/ORCAMENTO_AVALIACAO_IA.md",
+      "bytes": 890,
+      "sha256": "96f963ee9d518714edc614c5243c4f913d880696a30d0f5db387b4f3078c0576"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/PERFIS_15_PRIORITARIOS.json",
+      "bytes": 495119,
+      "sha256": "120f453c2ee57842745bd6058a096bdab899c470b43635bc4ff44827daa6e8f3"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/PERFIS_PROFISSIONAIS_VERSIONADOS.json",
+      "bytes": 9552673,
+      "sha256": "1d62fc9c4ce19a51b43baf7754dd9a14b764fe043c52547979806c886b623054"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/PREPARACAO_AE_02.md",
+      "bytes": 787,
+      "sha256": "3e13ab3a06c4b07c0350abdda320ddcfab4d17fe0f4b358d8e7615705a19cea6"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/PROCEDIMENTOS_PROFISSIONAIS.json",
+      "bytes": 3341266,
+      "sha256": "ecb501bc79520abbe8fb9f43cb7d55847d3871fab743fef4f852a2171cb9c928"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/RASTREABILIDADE_TESTES.md",
+      "bytes": 951,
+      "sha256": "40aa769ae926e1ec3ad4c9063febbb367f159229004cbaa9b0fb25a4f9c3518f"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/RECONCILIACAO_CENARIOS_ANTIGOS_NOVOS.json",
+      "bytes": 971060,
+      "sha256": "97b99d90eee955001e11f3047d13b1c697e93f3cf9666815d43b9aefe620325b"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/RECONCILIACAO_FINANCEIRA_INDEPENDENTE.json",
+      "bytes": 19987,
+      "sha256": "caf21e99356b24023b33871720321d904b5877948233cd8d20ca2d2e14247751"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/RELATORIO_BUILD_CI.md",
+      "bytes": 300,
+      "sha256": "3b38fc8aa2081de346bbdef1928a6d88a051611bf57826fcd007aa2d65e473ee"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/RELATORIO_EXECUTIVO.md",
+      "bytes": 1604,
+      "sha256": "ef7b66c833b166940bda6fda5b86b4e0cca20b43805ee1ff3b76c1b0d83b451b"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/RELATORIO_EXECUTIVO.pdf",
+      "bytes": 5442,
+      "sha256": "2cae8e5a8748617453a87e6e135aa70f05c0ee5bd519531289d172c6eeb50f33"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/RELATORIO_QUALIDADE_DOCUMENTAL.md",
+      "bytes": 538,
+      "sha256": "2d8f0713f432dedc0b83e56772c70549d9b026994c7c6bf7ff93dc51ff08fbb8"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/RESULTADOS_15_PROFISSIONAIS.json",
+      "bytes": 33937,
+      "sha256": "cd67635659fed8b713ac433228e002625a5659e505060983c321c72b1133bb0d"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/RESULTADOS_75_TESTES.json",
+      "bytes": 30751,
+      "sha256": "cfc324cdd26570934902f40965f1ff59ad094bd5cd8dee2a6a1a1b8e4447d894"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/RESULTADOS_IA_REAL.json",
+      "bytes": 252,
+      "sha256": "6033fd01463ef63be9baf2fc676a6bd7de16b3e33784f4cf2a76293fd46b18f1"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/RESULTADOS_VALIDACAO_DETERMINISTICA.json",
+      "bytes": 6307,
+      "sha256": "d97fbe81cf739ac39f04f66e0c157ee4292d4db7d40abc26716ac819f6b2d90f"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/RESULTADOS_VALIDACAO_ESTRUTURAL.json",
+      "bytes": 265,
+      "sha256": "51155ccca3e872a8595bd2767b8bcc419341b1d74116bd6656217e59ae4a021a"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/resultados/backend_p01_p75_results.json",
+      "bytes": 22963,
+      "sha256": "cb5d8e1677ee22b53cee7520fd9bb5747077133652a155aa17d181e16beda18b"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/resultados/browser_e2e_ae01_3_results.json",
+      "bytes": 9468,
+      "sha256": "47ece864e3baf0237871f63c68f90fd969ef278a1e292363464bb31b613a93c8"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/resultados/clean_build_web.txt",
+      "bytes": 2055,
+      "sha256": "d71d7595cad267605b4cded0030a09a0ed3c6c36dc9ff700b77faeabcc52fffd"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/REVISAO_HUMANA_PENDENTE.md",
+      "bytes": 335,
+      "sha256": "2888ae758878e65003ccdbafe8c4c203593f7d561ef1fe7584b9869a8abb2a17"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/screenshots/01_ui_preview_documento_alfa.png",
+      "bytes": 238002,
+      "sha256": "c5f70fea50251c3b7b0932d3db1a0c8029dc59e4a9a768f4f69a5eba62b2ad23"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/screenshots/02_centro_competencias_visao_geral.png",
+      "bytes": 278645,
+      "sha256": "73f63d2bc18e527c7f802ba31f1865459f14afd891312dc6feb7cde7204c7bce"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/screenshots/03_centro_competencias_catalogo.png",
+      "bytes": 324249,
+      "sha256": "56f8739eb79753ab3040a048a7e7543176b359b50c9908a7576526f9786a35db"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/screenshots/04_centro_competencias_ficha.png",
+      "bytes": 328500,
+      "sha256": "344e29af8ce6a7358665b9b8d60948661cf1b31db9eb67f042fb594cf351bb04"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/screenshots/05_centro_competencias_comparacao.png",
+      "bytes": 339544,
+      "sha256": "5d07f39220290bfcbff5f4c014f9f123743a7a72bc39aaa67b70c1daaac46efd"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/VALIDACAO_GERADOR_EVIDENCIAS.json",
+      "bytes": 2137,
+      "sha256": "a94964c0ba9a72c90f90e6ad54b8e7c1beac6ac75c938713fd1e35564340472d"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.3/VALIDACAO_INTERFACE.md",
+      "bytes": 591,
+      "sha256": "4fbc4029209ccb65f4d610129bd4c88919bb652503a6e562591ad76eea0a99a6"
+    }
+  ]
+}

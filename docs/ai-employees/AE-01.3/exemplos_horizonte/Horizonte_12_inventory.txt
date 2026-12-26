@@ -1,0 +1,35 @@
+====================================================================
+EMPRESA TESTE HORIZONTE, LDA.
+NIF: 5000999888 (SINTÉTICO)  |  Luanda, Angola
+====================================================================
+Tarefa:       Gestor de Stock — Dossier Empresa Teste Horizonte
+Funcionário:  Gestor de Stock
+Departamento: Gestão de Stock
+Data:         26/12/2026
+Referência:   Horizonte_12_inventory
+SHA-256:      sha256:51016b35e3fe8dff91481a07287bbe9be3d10243838d4a8226137f7a2df8a966
+--------------------------------------------------------------------
+
+# Gestão de Stock (Caso D) — Empresa Teste Horizonte
+> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.
+
+| Indicador de Inventário | Resultado |
+| --- | --- |
+| Existência inicial | 100 un |
+| Entradas | 250 un |
+| Saídas | 180 un |
+| Devoluções de clientes | 10 un |
+| Devoluções a fornecedores | 20 un |
+| Existência final esperada | 160 un |
+| Ponto de encomenda | 180 un |
+| Alerta de reposição | SIM (défice 20 un) |
+| Valor em stock | 2 000 000,00 Kz |
+
+--- SELO DE RASTREABILIDADE E INTEGRIDADE ---
+Modo:         DETERMINISTICO_SIMULACAO_AE01_3 | Motor Determinístico: INVENTORY_CONTROL
+Modelo:       INTERNAL
+Fontes KNO-01: Sem fontes externas KNO-01
+Exemplo gerado deterministicamente com dados sintéticos — NÃO avaliado por IA real paga.
+
+--------------------------------------------------------------------
+AE-01.3 · Resultado Determinístico / Simulação Sintética · Não validado por IA real

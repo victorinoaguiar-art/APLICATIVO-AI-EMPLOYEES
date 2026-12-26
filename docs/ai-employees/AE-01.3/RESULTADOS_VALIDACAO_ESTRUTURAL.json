@@ -1,0 +1,14 @@
+{
+  "implementationCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+  "totalProfiles": 500,
+  "validProfiles": 500,
+  "scenariosStructuralValid": 3500,
+  "byMaturity": {
+    "EP0": 0,
+    "EP1": 0,
+    "EP2": 485,
+    "EP3": 15,
+    "EP4": 0,
+    "EP5": 0
+  }
+}

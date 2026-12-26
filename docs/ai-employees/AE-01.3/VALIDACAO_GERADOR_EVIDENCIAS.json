@@ -1,0 +1,75 @@
+{
+  "generatorScript": "scripts/ae01-2-1/test-generator-integrity.mjs",
+  "validatorScript": "scripts/ae01-2-1/evidence-validator.mjs",
+  "executedAt": "2026-12-26T21:27:04.110Z",
+  "commitRef": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "overallStatus": "APROVADO",
+  "results": [
+    {
+      "id": "GEN-01",
+      "mappedVId": "V46",
+      "name": "Caso não executado permanece NAO_EXECUTADO",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executedAt": "2026-12-26T21:27:03.943Z"
+    },
+    {
+      "id": "GEN-02",
+      "mappedVId": "V47",
+      "name": "Caso falhado produz REPROVADO",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executedAt": "2026-12-26T21:27:03.946Z"
+    },
+    {
+      "id": "GEN-03",
+      "mappedVId": "V48",
+      "name": "Evidência inexistente ou .log ignorado reprova o validador",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executedAt": "2026-12-26T21:27:03.947Z"
+    },
+    {
+      "id": "GEN-04",
+      "mappedVId": "V49",
+      "name": "Resultado contraditório (APROVADO com passed=false) é rejeitado",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executedAt": "2026-12-26T21:27:03.949Z"
+    },
+    {
+      "id": "GEN-05",
+      "mappedVId": "V50",
+      "name": "Divergência de reconciliação impede declaração de sucesso",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executedAt": "2026-12-26T21:27:04.041Z"
+    },
+    {
+      "id": "GEN-06",
+      "mappedVId": "VA01",
+      "name": "Execução parcial ou interrompida permanece PARCIAL ou BLOQUEADO",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executedAt": "2026-12-26T21:27:04.042Z"
+    },
+    {
+      "id": "GEN-07",
+      "mappedVId": "VA02",
+      "name": "Ausência de resultado do executor impede marcação automática de aprovação",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executedAt": "2026-12-26T21:27:04.042Z"
+    }
+  ]
+}

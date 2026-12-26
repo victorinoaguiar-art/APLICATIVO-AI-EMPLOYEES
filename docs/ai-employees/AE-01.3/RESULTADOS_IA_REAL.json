@@ -1,0 +1,7 @@
+{
+  "implementationCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+  "executedCount": 0,
+  "spentUsd": 0,
+  "status": "PENDENTE_AUTORIZACAO_ORCAMENTO",
+  "reason": "Regra de segurança AE-01.3: zero consumo de IA paga sem autorização prévia."
+}

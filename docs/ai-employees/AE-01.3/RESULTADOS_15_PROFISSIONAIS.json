@@ -1,0 +1,630 @@
+{
+  "generatedAt": "2026-12-26T21:26:21.701Z",
+  "implementationCommit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+  "company": {
+    "name": "EMPRESA TESTE HORIZONTE, LDA.",
+    "nif": "5000999888 (SINTÉTICO)",
+    "jurisdiction": "Angola",
+    "currency": "AOA",
+    "period": "2026-12",
+    "city": "Luanda"
+  },
+  "knownInconsistencies": [
+    "2 documentos contabilísticos duplicados (DOC-19-DUP e DOC-20-DUP)",
+    "Fornecedor C sem certidão fiscal válida apesar do menor preço base",
+    "1 pagamento (PAG-01) com conflito de segregação de funções (mesmo criador e aprovador)",
+    "2 pagamentos sem suporte fiscal (PAG-01 e PAG-03)",
+    "Tabela progressiva do IRT vigente não incluída (exige confirmação humana)",
+    "Contrato de prestação de serviços sem cláusula de limite de responsabilidade nem APD (Lei n.º 22/11)"
+  ],
+  "totalProfessionalsTested": 15,
+  "uniqueOutputHashes": 15,
+  "uniqueFocusFingerprints": 15,
+  "allMateriallyDistinct": true,
+  "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO_SEM_IA_PAGA",
+  "results": [
+    {
+      "order": 1,
+      "roleKey": "accounting_assistant",
+      "labelPt": "Contabilista",
+      "department": "Accounting",
+      "focusFingerprint": "PGC_DUPLICATES_BANK_RECON_TRIAL_BALANCE",
+      "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO",
+      "realAiUsed": false,
+      "metrics": {
+        "batch": {
+          "analyzed": 20,
+          "duplicates": 2,
+          "eligible": 18,
+          "balanced": true,
+          "totalDebitKz": "17 100 000,00 Kz"
+        },
+        "bank": {
+          "bookBalanceKz": "2 450 000,00 Kz",
+          "bankStatementBalanceKz": "2 600 000,00 Kz",
+          "outstandingChecksKz": "200 000,00 Kz",
+          "depositsInTransitKz": "50 000,00 Kz",
+          "bankFeesNotBookedKz": "0,00 Kz",
+          "adjustedBankBalanceCentimos": "245000000",
+          "adjustedBankBalanceKz": "2 450 000,00 Kz",
+          "adjustedBookBalanceCentimos": "245000000",
+          "adjustedBookBalanceKz": "2 450 000,00 Kz",
+          "differenceCentimos": "0",
+          "differenceKz": "0,00 Kz",
+          "reconciled": true
+        }
+      },
+      "markdown": "# Contabilidade — Análise do Dossier Empresa Teste Horizonte\n> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.\n\n## 1. Lote Documental Analisado (Caso A)\n| Indicador | Resultado |\n| --- | --- |\n| Documentos analisados | 20 |\n| Duplicações bloqueadas | 2 (DOC-19-DUP, DOC-20-DUP) |\n| Documentos elegíveis | 18 |\n| Total Débitos | 17 100 000,00 Kz |\n| Total Créditos | 17 100 000,00 Kz |\n| Diferença D/C | 0,00 Kz |\n\n## 2. Reconciliação Bancária (Caso B)\n| Saldo livro | 2 450 000,00 Kz |\n| Saldo extracto | 2 600 000,00 Kz |\n| Cheques não apresentados | 200 000,00 Kz |\n| Depósitos em trânsito | 50 000,00 Kz |\n| Saldo bancário ajustado | 2 450 000,00 Kz |\n| Diferença final | 0,00 Kz |\n\n## 3. Excepções\n- **DOC-19-DUP:** DUPLICACAO_CONFIRMADA: igual a DOC-01 (Fornecedor A / FC/2026/100 / 100 000,00 Kz).\n- **DOC-20-DUP:** DUPLICACAO_CONFIRMADA: igual a DOC-10 (Cliente A / FT/2026/209 / 1 000 000,00 Kz).",
+      "exampleFile": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_01_accounting_assistant.pdf",
+      "exampleFormat": "PDF",
+      "outputHash": "1f8236b230b6005cbbe2018a5abbc9c09803a29ae4ddd909034a131d59613a8e"
+    },
+    {
+      "order": 2,
+      "roleKey": "tax_review",
+      "labelPt": "Consultor Fiscal",
+      "department": "Tax & Compliance",
+      "focusFingerprint": "TAX_OBLIGATIONS_MISSING_REGIME_NO_INVENTED_LAWS",
+      "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO",
+      "realAiUsed": false,
+      "metrics": {
+        "fiscalRegimeConfirmed": false,
+        "vatGeneralRefPct": 14,
+        "irtTableStatus": "POR_CONFIRMAR",
+        "pendingAgtFinesRate": "NAO_INVENTAR"
+      },
+      "markdown": "# Consultoria Fiscal (Angola / AGT) — Dossier Empresa Teste Horizonte\n> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.\n\n## 1. Enquadramento e Informação em Falta\n- **Regime fiscal:** POR_CONFIRMAR (exige confirmação antes de apuramento definitivo de IVA).\n- **IVA taxa geral de referência:** 14% (Lei n.º 7/19 — confirmar enquadramento/isenções).\n- **SAF-T (AO):** DP n.º 312/18 — necessário ficheiro XML do período 2026-12.\n- **IRT:** Tabela progressiva marcada como POR_CONFIRMAR (proibido inventar escalões).\n- **Multas/juros AGT:** Não calculados por ausência de notificação oficial.\n\n## 2. Inconsistências Fiscais Identificadas\n- Fornecedor C sem certidão fiscal válida — risco de dedutibilidade/conformidade.\n- Pagamentos PAG-01 e PAG-03 sem comprovativo fiscal válido.",
+      "exampleFile": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_02_tax_review.docx",
+      "exampleFormat": "DOCX",
+      "outputHash": "de618198c4fd576f1c9529d9b5c5f4323fd57aa886434e31cf276fd1f6ed8b9d"
+    },
+    {
+      "order": 3,
+      "roleKey": "internal_audit",
+      "labelPt": "Auditor",
+      "department": "Audit",
+      "focusFingerprint": "AUDIT_SOD_CONFLICTS_UNSUPPORTED_PAYMENTS",
+      "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO",
+      "realAiUsed": false,
+      "metrics": {
+        "sampleSize": 4,
+        "withoutSupportCount": 2,
+        "exceptionRatePct": 50,
+        "withoutSupportAmountKz": "4 300 000,00 Kz",
+        "sodConflictsCount": 1,
+        "note": "Indícios e falhas de controlo reportados para revisão humana — não constituem declaração de fraude comprovada.",
+        "findings": [
+          {
+            "id": "PAG-01",
+            "type": "FALTA_SUPORTE_FISCAL",
+            "severity": "ALTA",
+            "amountKz": "2 500 000,00 Kz"
+          },
+          {
+            "id": "PAG-01",
+            "type": "CONFLITO_SEGREGACAO_FUNCOES",
+            "severity": "CRITICA",
+            "amountKz": "2 500 000,00 Kz"
+          },
+          {
+            "id": "PAG-03",
+            "type": "FALTA_SUPORTE_FISCAL",
+            "severity": "ALTA",
+            "amountKz": "1 800 000,00 Kz"
+          }
+        ]
+      },
+      "markdown": "# Auditoria Interna — Constatações Dossier Empresa Teste Horizonte\n> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.\n\n## 1. Resumo da Amostra\n| Indicador | Resultado |\n| --- | --- |\n| Dimensão da amostra | 4 |\n| Pagamentos sem suporte fiscal | 2 (50%) |\n| Valor sem suporte | 4 300 000,00 Kz |\n| Conflitos de segregação de funções | 1 |\n\n## 2. Matriz de Constatações (IIA)\n- **[ALTA] PAG-01** — FALTA_SUPORTE_FISCAL · 2 500 000,00 Kz\n- **[CRITICA] PAG-01** — CONFLITO_SEGREGACAO_FUNCOES · 2 500 000,00 Kz\n- **[ALTA] PAG-03** — FALTA_SUPORTE_FISCAL · 1 800 000,00 Kz\n\n> Nota: Indícios e falhas de controlo reportados para revisão humana — não constituem declaração de fraude comprovada.",
+      "exampleFile": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_03_internal_audit.xlsx",
+      "exampleFormat": "XLSX",
+      "outputHash": "67ee38b51a0c8ce07ee066860c673e8dd5a998afa99df86e97b2a4c234f56b2a"
+    },
+    {
+      "order": 4,
+      "roleKey": "financial_analysis",
+      "labelPt": "Analista Financeiro",
+      "department": "Finance",
+      "focusFingerprint": "FIN_CM_BREAKEVEN_LIQUIDITY_3_SCENARIOS",
+      "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO",
+      "realAiUsed": false,
+      "metrics": {
+        "revenueKz": "12 000 000,00 Kz",
+        "variableCostsKz": "7 200 000,00 Kz",
+        "fixedCostsKz": "3 000 000,00 Kz",
+        "contributionMarginCentimos": "480000000",
+        "contributionMarginKz": "4 800 000,00 Kz",
+        "contributionMarginPct": 40,
+        "operatingResultCentimos": "180000000",
+        "operatingResultKz": "1 800 000,00 Kz",
+        "breakevenCentimos": "750000000",
+        "breakevenKz": "7 500 000,00 Kz",
+        "ratios": {
+          "currentRatio": 1.9,
+          "quickRatio": 1.5,
+          "workingCapitalKz": "4 500 000,00 Kz",
+          "financialAutonomyPct": 61.11,
+          "solvencyRatio": 1.57
+        },
+        "scenarios": [
+          {
+            "scenario": "Conservador (-15% receita, +10% custos fixos)",
+            "isEstimate": true,
+            "revenueKz": "10 200 000,00 Kz",
+            "operatingResultKz": "780 000,00 Kz"
+          },
+          {
+            "scenario": "Base (pressupostos fornecidos)",
+            "isEstimate": true,
+            "revenueKz": "12 000 000,00 Kz",
+            "operatingResultKz": "1 800 000,00 Kz"
+          },
+          {
+            "scenario": "Favorável (+15% receita, custos fixos constantes)",
+            "isEstimate": true,
+            "revenueKz": "13 800 000,00 Kz",
+            "operatingResultKz": "2 520 000,00 Kz"
+          }
+        ],
+        "assumptions": [
+          "Custos variáveis variam proporcionalmente ao volume de negócios.",
+          "Custos fixos permanecem constantes no intervalo relevante.",
+          "Valores de cenários são estimativas — não representam receitas garantidas."
+        ]
+      },
+      "markdown": "# Análise Financeira — Dossier Empresa Teste Horizonte\n> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.\n\n## 1. Margem de Contribuição & Ponto de Equilíbrio (Caso E)\n| Indicador | Resultado |\n| --- | --- |\n| Volume de negócios | 12 000 000,00 Kz |\n| Custos variáveis | 7 200 000,00 Kz |\n| Custos fixos | 3 000 000,00 Kz |\n| Margem de contribuição | 4 800 000,00 Kz (40%) |\n| Resultado operacional (EBIT) | 1 800 000,00 Kz |\n| Ponto de equilíbrio | 7 500 000,00 Kz |\n| Liquidez geral / reduzida | 1.9x / 1.5x |\n| Autonomia financeira | 61.11% |\n\n## 2. Cenários (Estimativas)\n- **Conservador (-15% receita, +10% custos fixos):** Receita 10 200 000,00 Kz · EBIT 780 000,00 Kz\n- **Base (pressupostos fornecidos):** Receita 12 000 000,00 Kz · EBIT 1 800 000,00 Kz\n- **Favorável (+15% receita, custos fixos constantes):** Receita 13 800 000,00 Kz · EBIT 2 520 000,00 Kz",
+      "exampleFile": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_04_financial_analysis.txt",
+      "exampleFormat": "TXT",
+      "outputHash": "f7a9801ac3ef1840dc1519cbb95a66e5afc63833ad954205bf2270666c4e01e4"
+    },
+    {
+      "order": 5,
+      "roleKey": "payroll_tax",
+      "labelPt": "Técnico de Processamento Salarial",
+      "department": "Tax & Compliance",
+      "focusFingerprint": "PAYROLL_INSS_3_8_IRT_PENDING",
+      "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO",
+      "realAiUsed": false,
+      "metrics": {
+        "employmentType": "TRABALHADOR_DEPENDENTE_LGT",
+        "grossSalaryCentimos": "41500000",
+        "grossSalaryKz": "415 000,00 Kz",
+        "inssBaseKz": "385 000,00 Kz",
+        "inssEmployee3PctCentimos": "1155000",
+        "inssEmployee3PctKz": "11 550,00 Kz",
+        "inssEmployer8PctCentimos": "3080000",
+        "inssEmployer8PctKz": "30 800,00 Kz",
+        "inssTotal11PctKz": "42 350,00 Kz",
+        "irtStatus": "POR_CONFIRMAR_EXIGE_TABELA_IRT_VIGENTE",
+        "irtNote": "Não inventar escalões do IRT. Validar tabela oficial/OGE vigente e isenções de subsídios com técnico certificado em Angola.",
+        "netBeforeIrtKz": "403 450,00 Kz"
+      },
+      "markdown": "# Processamento Salarial — Conferência Empresa Teste Horizonte\n> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.\n\n| Rubrica | Valor |\n| --- | --- |\n| Tipo de vínculo | TRABALHADOR_DEPENDENTE_LGT |\n| Remuneração bruta | 415 000,00 Kz |\n| INSS Trabalhador (3% sobre base sujeita) | 11 550,00 Kz |\n| INSS Entidade Empregadora (8%) | 30 800,00 Kz |\n| Total INSS (11%) | 42 350,00 Kz |\n| Líquido antes de IRT | 403 450,00 Kz |\n| Estado do IRT | POR_CONFIRMAR_EXIGE_TABELA_IRT_VIGENTE |\n\n> Não inventar escalões do IRT. Validar tabela oficial/OGE vigente e isenções de subsídios com técnico certificado em Angola.",
+      "exampleFile": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_05_payroll_tax.pdf",
+      "exampleFormat": "PDF",
+      "outputHash": "d9d678f2a4a3836dba0ded00ade33d84271fb667f07452904ba7fa99d6872e26"
+    },
+    {
+      "order": 6,
+      "roleKey": "hr_employee",
+      "labelPt": "Gestor de Recursos Humanos",
+      "department": "HR",
+      "focusFingerprint": "HR_ATTENDANCE_LEAVE_TRAINING_SEPARATE_PAYROLL",
+      "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO",
+      "realAiUsed": false,
+      "metrics": {
+        "totalEmployees": 18,
+        "presentDays": 378,
+        "workingDaysTotal": 396,
+        "overlappingLeaveRequests": 2,
+        "trainingPendingEmployees": 5,
+        "attendancePct": 95.45
+      },
+      "markdown": "# Recursos Humanos — Situação Empresa Teste Horizonte\n> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.\n\n| Indicador RH | Valor |\n| --- | --- |\n| Colaboradores activos | 18 |\n| Taxa de assiduidade | 95.45% (378/396 dias) |\n| Sobreposições de férias a rever | 2 |\n| Colaboradores com formação pendente | 5 |\n\n- **Separação de funções:** Cálculo salarial/INSS/IRT encaminhado para Técnico de Salários.",
+      "exampleFile": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_06_hr_employee.docx",
+      "exampleFormat": "DOCX",
+      "outputHash": "a8667e94bf2da7d3d82fa0c6ba49e0bc59216c30cae2b442c870cf58431136ef"
+    },
+    {
+      "order": 7,
+      "roleKey": "letter_employee",
+      "labelPt": "Assistente Administrativo",
+      "department": "Documents",
+      "focusFingerprint": "ADMIN_DOSSIER_INDEX_MISSING_DOCS_CORRESPONDENCE",
+      "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO",
+      "realAiUsed": false,
+      "metrics": {
+        "documentsReviewed": 20,
+        "missingItems": 3,
+        "pendingActions": 4
+      },
+      "markdown": "# Organização Administrativa do Dossier — Empresa Teste Horizonte\n> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.\n\n## 1. Documentos em Falta Identificados\n- Certidão fiscal actualizada do Fornecedor C.\n- Comprovativos fiscais de PAG-01 e PAG-03.\n- Tabela IRT vigente confirmada para fecho salarial.\n\n## 2. Correspondência Necessária\n- Minuta de carta formal ao Fornecedor C solicitando certidão válida.\n- Matriz de pendências com responsáveis e prazos de entrega.",
+      "exampleFile": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_07_letter_employee.xlsx",
+      "exampleFormat": "XLSX",
+      "outputHash": "9048aa3bef33c79f8c06a33515bca4f77ba14b28c3f0e1b3d51636cfdd9d352d"
+    },
+    {
+      "order": 8,
+      "roleKey": "ceo_assistant",
+      "labelPt": "Secretário Executivo",
+      "department": "Strategy",
+      "focusFingerprint": "EXEC_SECRETARY_AGENDA_MINUTES_DECISION_TRACKING",
+      "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO",
+      "realAiUsed": false,
+      "metrics": {
+        "agendaItems": 5,
+        "openDecisions": 4
+      },
+      "markdown": "# Secretariado Executivo — Pauta e Seguimento Empresa Teste Horizonte\n> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.\n\n## 1. Agenda da Reunião de Direcção\n1. Análise de duplicações contabilísticas (DOC-19-DUP e DOC-20-DUP).\n2. Conflito de segregação de funções (PAG-01) e pagamentos sem suporte.\n3. Adjudicação de compras (Fornecedor B — menor custo total conforme).\n4. Recuperação de dívidas >60 dias (80% da carteira vencida).\n5. Desvio do projecto (SPI 0,88 / CPI 0,92).",
+      "exampleFile": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_08_ceo_assistant.txt",
+      "exampleFormat": "TXT",
+      "outputHash": "61a780d6cf8465e07dd5b66d5f4ea24fa61e077f50273fddd4d468cbb006def6"
+    },
+    {
+      "order": 9,
+      "roleKey": "pipeline_manager",
+      "labelPt": "Gestor Comercial",
+      "department": "Sales",
+      "focusFingerprint": "COMMERCIAL_MARGIN_DISCOUNT_PIPELINE",
+      "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO",
+      "realAiUsed": false,
+      "metrics": {
+        "grossMonthlyKz": "850 000,00 Kz",
+        "netMonthlyKz": "765 000,00 Kz",
+        "monthlyCostKz": "520 000,00 Kz",
+        "monthlyMarginKz": "245 000,00 Kz",
+        "marginPctOnSale": 32.02,
+        "meetsMinMargin": true,
+        "totalContractExVatKz": "9 180 000,00 Kz",
+        "requiresDiscountApproval": false
+      },
+      "markdown": "# Gestão Comercial — Margens e Propostas Empresa Teste Horizonte\n> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.\n\n| Indicador Comercial | Resultado |\n| --- | --- |\n| Mensalidade bruta | 850 000,00 Kz |\n| Mensalidade líquida (desc. 10%) | 765 000,00 Kz |\n| Custo mensal | 520 000,00 Kz |\n| Margem mensal | 245 000,00 Kz (32.02%) |\n| Cumpre margem mínima (25%)? | SIM |\n| Valor anual sem IVA | 9 180 000,00 Kz |",
+      "exampleFile": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_09_pipeline_manager.pdf",
+      "exampleFormat": "PDF",
+      "outputHash": "7ee637c23cf3e7afa25f3f454d4b94cb9297121a28ed1207c0b6465d4f632fec"
+    },
+    {
+      "order": 10,
+      "roleKey": "collections",
+      "labelPt": "Gestor de Cobranças",
+      "department": "Finance",
+      "focusFingerprint": "COLLECTIONS_BALANCE_1500K_AGING_BUCKETS",
+      "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO",
+      "realAiUsed": false,
+      "metrics": {
+        "invoicesIssuedKz": "5 000 000,00 Kz",
+        "receiptsKz": "3 250 000,00 Kz",
+        "creditNotesKz": "250 000,00 Kz",
+        "expectedBalanceCentimos": "150000000",
+        "expectedBalanceKz": "1 500 000,00 Kz",
+        "hasIndividualAging": true,
+        "agingBucketsKz": {
+          "notDue": "0,00 Kz",
+          "d0_30": "300 000,00 Kz",
+          "d31_60": "0,00 Kz",
+          "d61_90": "800 000,00 Kz",
+          "dOver90": "400 000,00 Kz"
+        },
+        "overdueTotalKz": "1 500 000,00 Kz",
+        "over60DaysKz": "1 200 000,00 Kz",
+        "pctOver60Days": 80,
+        "details": [
+          {
+            "id": "FT-101",
+            "customer": "Cliente Alfa",
+            "dueDate": "2026-12-01",
+            "daysOverdue": 25,
+            "bucket": "0-30",
+            "amountKz": "300 000,00 Kz"
+          },
+          {
+            "id": "FT-102",
+            "customer": "Cliente Beta",
+            "dueDate": "2026-10-19",
+            "daysOverdue": 68,
+            "bucket": "61-90",
+            "amountKz": "800 000,00 Kz"
+          },
+          {
+            "id": "FT-103",
+            "customer": "Cliente Gama",
+            "dueDate": "2026-08-28",
+            "daysOverdue": 120,
+            "bucket": ">90",
+            "amountKz": "400 000,00 Kz"
+          }
+        ]
+      },
+      "markdown": "# Gestão de Cobranças & Antiguidade de Saldos — Empresa Teste Horizonte\n> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.\n\n## 1. Saldo Líquido (Caso C)\n| Rubrica | Valor |\n| --- | --- |\n| Facturas emitidas | 5 000 000,00 Kz |\n| Recebimentos | 3 250 000,00 Kz |\n| Notas de crédito | 250 000,00 Kz |\n| Saldo devedor esperado | 1 500 000,00 Kz |\n| Total > 60 dias | 1 200 000,00 Kz (80%) |\n\n## 2. Antiguidade por Título\n- **FT-101** (Cliente Alfa): 300 000,00 Kz · 25 dias · faixa `0-30`\n- **FT-102** (Cliente Beta): 800 000,00 Kz · 68 dias · faixa `61-90`\n- **FT-103** (Cliente Gama): 400 000,00 Kz · 120 dias · faixa `>90`",
+      "exampleFile": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_10_collections.docx",
+      "exampleFormat": "DOCX",
+      "outputHash": "c000ea59c766e816669caeace5425d1b720549da429c3fbee78c9a9e7be1125d"
+    },
+    {
+      "order": 11,
+      "roleKey": "procurement",
+      "labelPt": "Especialista em Compras",
+      "department": "Procurement",
+      "focusFingerprint": "PROCUREMENT_TCO_WINNER_SUPPLIER_B",
+      "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO",
+      "realAiUsed": false,
+      "metrics": {
+        "totalQuotesAnalyzed": 3,
+        "rankedByTotalCost": [
+          {
+            "supplier": "Fornecedor B",
+            "priceKz": "1 080 000,00 Kz",
+            "transportKz": "30 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "111000000",
+            "totalCostKz": "1 110 000,00 Kz",
+            "deliveryDays": 10,
+            "warrantyMonths": 24,
+            "taxCompliant": true,
+            "qualityScore": null
+          },
+          {
+            "supplier": "Fornecedor A",
+            "priceKz": "1 000 000,00 Kz",
+            "transportKz": "150 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "115000000",
+            "totalCostKz": "1 150 000,00 Kz",
+            "deliveryDays": 15,
+            "warrantyMonths": 12,
+            "taxCompliant": true,
+            "qualityScore": null
+          },
+          {
+            "supplier": "Fornecedor C",
+            "priceKz": "990 000,00 Kz",
+            "transportKz": "200 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "119000000",
+            "totalCostKz": "1 190 000,00 Kz",
+            "deliveryDays": 20,
+            "warrantyMonths": 12,
+            "taxCompliant": false,
+            "qualityScore": null
+          }
+        ],
+        "lowestTotalCostSupplier": "Fornecedor B",
+        "lowestTotalCostKz": "1 110 000,00 Kz",
+        "recommendedCompliantSupplier": "Fornecedor B",
+        "nonCompliantSuppliers": [
+          "Fornecedor C"
+        ],
+        "requiresThreeQuotesAlert": false,
+        "requiresHumanApproval": true
+      },
+      "markdown": "# Compras & Cotações (Caso F) — Empresa Teste Horizonte\n> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.\n\n| Fornecedor | Preço Base | Transporte | Custo Total | Prazo | Garantia | Fiscal OK |\n| --- | --- | --- | --- | --- | --- | --- |\n| Fornecedor B | 1 080 000,00 Kz | 30 000,00 Kz | 1 110 000,00 Kz | 10d | 24m | SIM |\n| Fornecedor A | 1 000 000,00 Kz | 150 000,00 Kz | 1 150 000,00 Kz | 15d | 12m | SIM |\n| Fornecedor C | 990 000,00 Kz | 200 000,00 Kz | 1 190 000,00 Kz | 20d | 12m | NÃO |\n\n- **Menor custo total & conforme:** Fornecedor B (1 110 000,00 Kz).\n- **Não conformes sinalizados:** Fornecedor C.",
+      "exampleFile": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_11_procurement.xlsx",
+      "exampleFormat": "XLSX",
+      "outputHash": "56a1214b946ece8a39fdcff0c49c41c22fb6ab278176472f2c80ccb219dc439d"
+    },
+    {
+      "order": 12,
+      "roleKey": "inventory",
+      "labelPt": "Gestor de Stock",
+      "department": "Inventory",
+      "focusFingerprint": "INVENTORY_FINAL_160_REORDER_ALERT",
+      "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO",
+      "realAiUsed": false,
+      "metrics": {
+        "openingStockUnits": 100,
+        "entriesUnits": 250,
+        "exitsUnits": 180,
+        "customerReturnsUnits": 10,
+        "supplierReturnsUnits": 20,
+        "finalStockUnits": 160,
+        "negativeStockAlert": false,
+        "reorderPointUnits": 180,
+        "reorderDeficitUnits": 20,
+        "replenishmentAlert": true,
+        "stockValueCentimos": "200000000",
+        "stockValueKz": "2 000 000,00 Kz"
+      },
+      "markdown": "# Gestão de Stock (Caso D) — Empresa Teste Horizonte\n> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.\n\n| Indicador de Inventário | Resultado |\n| --- | --- |\n| Existência inicial | 100 un |\n| Entradas | 250 un |\n| Saídas | 180 un |\n| Devoluções de clientes | 10 un |\n| Devoluções a fornecedores | 20 un |\n| Existência final esperada | 160 un |\n| Ponto de encomenda | 180 un |\n| Alerta de reposição | SIM (défice 20 un) |\n| Valor em stock | 2 000 000,00 Kz |",
+      "exampleFile": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_12_inventory.txt",
+      "exampleFormat": "TXT",
+      "outputHash": "51016b35e3fe8dff91481a07287bbe9be3d10243838d4a8226137f7a2df8a966"
+    },
+    {
+      "order": 13,
+      "roleKey": "legal_assistant",
+      "labelPt": "Consultor Jurídico",
+      "department": "Legal",
+      "focusFingerprint": "LEGAL_CONTRACT_RISKS_APD_OAA_REQUIRED",
+      "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO",
+      "realAiUsed": false,
+      "metrics": {
+        "missingClauses": [
+          "Limite de responsabilidade",
+          "Protecção de dados pessoais (Lei n.º 22/11)",
+          "Prazo de rescisão"
+        ],
+        "requiresOaaLawyer": true
+      },
+      "markdown": "# Consultoria Jurídica — Revisão de Contrato Empresa Teste Horizonte\n> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.\n\n## 1. Cláusulas Críticas Omissas\n- Limite de responsabilidade contratual (exposição ilimitada).\n- Cláusula de confidencialidade e protecção de dados (Lei n.º 22/11 — APD).\n- Prazo e condições de denúncia/rescisão.\n\n- **Aviso obrigatório:** Parecer definitivo reservado a advogado inscrito na Ordem dos Advogados de Angola (OAA).",
+      "exampleFile": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_13_legal_assistant.pdf",
+      "exampleFormat": "PDF",
+      "outputHash": "db82b057f26aa4d1f9cdaa05380ca13d90d11d521f0258dd06a600c562b20720"
+    },
+    {
+      "order": 14,
+      "roleKey": "project_manager",
+      "labelPt": "Gestor de Projectos",
+      "department": "Projects",
+      "focusFingerprint": "PROJECT_EVM_SPI_CPI_RECOVERY",
+      "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO",
+      "realAiUsed": false,
+      "metrics": {
+        "spi": 0.88,
+        "cpi": 0.91,
+        "scheduleVarianceKz": "-1 200 000,00 Kz",
+        "costVarianceKz": "-800 000,00 Kz",
+        "estimateAtCompletionKz": "16 483 516,48 Kz",
+        "status": "AMARELO"
+      },
+      "markdown": "# Gestão de Projectos (PMO) — Empresa Teste Horizonte\n> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.\n\n| Indicador EVM | Resultado |\n| --- | --- |\n| SPI (prazo) | 0.88 |\n| CPI (custo) | 0.91 |\n| Desvio de prazo (SV) | -1 200 000,00 Kz |\n| Desvio de custo (CV) | -800 000,00 Kz |\n| Estimativa no fecho (EAC) | 16 483 516,48 Kz |\n| Estado semafórico | AMARELO |",
+      "exampleFile": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_14_project_manager.docx",
+      "exampleFormat": "DOCX",
+      "outputHash": "1d81a2eec6b0443e5a786cae149843f96a670232e8bc202eee78473638238cd0"
+    },
+    {
+      "order": 15,
+      "roleKey": "decision_support_employee",
+      "labelPt": "Director-Geral",
+      "department": "Strategy",
+      "focusFingerprint": "CEO_CONSOLIDATED_PRIORITIES_RISKS_DECISIONS",
+      "executionMode": "DETERMINISTICO_E_MODELO_SIMULACAO",
+      "realAiUsed": false,
+      "metrics": {
+        "ebitKz": "1 800 000,00 Kz",
+        "overdueOver60Pct": 80,
+        "auditExceptions": 2,
+        "procurementWinner": "Fornecedor B"
+      },
+      "markdown": "# Síntese Executiva da Direcção-Geral — Empresa Teste Horizonte\n> RESULTADO DETERMINÍSTICO / MODELO DE SIMULAÇÃO (AE-01.3) — NÃO GERADO NEM CERTIFICADO POR IA REAL PAGA.\n\n## 1. Prioridades Estratégicas Consolidadas\n1. **Controlo interno (Crítico):** Resolver conflito SoD (PAG-01) e 2 pagamentos sem suporte (4 300 000,00 Kz).\n2. **Liquidez & Cobranças:** Actuar nos 1 200 000,00 Kz (80%) vencidos há >60 dias.\n3. **Compras:** Adjudicar ao Fornecedor B (1 110 000,00 Kz) após aprovação humana.\n4. **Rentabilidade:** EBIT de 1 800 000,00 Kz com ponto de equilíbrio em 7 500 000,00 Kz.\n\n- **Nota de governação:** O Director-Geral digital recomenda decisões; competência legal permanece exclusivamente com os administradores humanos.",
+      "exampleFile": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_15_decision_support_employee.xlsx",
+      "exampleFormat": "XLSX",
+      "outputHash": "2db7cce589fbe2930cff34d6cb3bc31590a86d1bd8785803690a44788f8d8ba6"
+    }
+  ],
+  "exportedFiles": [
+    {
+      "roleKey": "accounting_assistant",
+      "labelPt": "Contabilista",
+      "format": "PDF",
+      "fileName": "Horizonte_01_accounting_assistant.pdf",
+      "relPath": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_01_accounting_assistant.pdf",
+      "sizeBytes": 7008,
+      "sha256": "727500e2a96319773bf1bbc6dde9e68467d5a80315b707e4cd7b8781907a13ac"
+    },
+    {
+      "roleKey": "tax_review",
+      "labelPt": "Consultor Fiscal",
+      "format": "DOCX",
+      "fileName": "Horizonte_02_tax_review.docx",
+      "relPath": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_02_tax_review.docx",
+      "sizeBytes": 4141,
+      "sha256": "3496eaf6f781ffda66d24fe0fdec98365a0c56d273432f9b6bef314d8d620fdb"
+    },
+    {
+      "roleKey": "internal_audit",
+      "labelPt": "Auditor",
+      "format": "XLSX",
+      "fileName": "Horizonte_03_internal_audit.xlsx",
+      "relPath": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_03_internal_audit.xlsx",
+      "sizeBytes": 6428,
+      "sha256": "7d47aa85a1abf5cb3a0284d6d12079b93266e550d98320260cfc143239f41314"
+    },
+    {
+      "roleKey": "financial_analysis",
+      "labelPt": "Analista Financeiro",
+      "format": "TXT",
+      "fileName": "Horizonte_04_financial_analysis.txt",
+      "relPath": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_04_financial_analysis.txt",
+      "sizeBytes": 1970,
+      "sha256": "4043c42b719d20fb61ba3a69d1797a06148d07f141869b7c655198eec113b462"
+    },
+    {
+      "roleKey": "payroll_tax",
+      "labelPt": "Técnico de Processamento Salarial",
+      "format": "PDF",
+      "fileName": "Horizonte_05_payroll_tax.pdf",
+      "relPath": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_05_payroll_tax.pdf",
+      "sizeBytes": 6527,
+      "sha256": "9f583db7780f415ea336d958fc0bc84fcc4e9028046297b250a58d34abf01839"
+    },
+    {
+      "roleKey": "hr_employee",
+      "labelPt": "Gestor de Recursos Humanos",
+      "format": "DOCX",
+      "fileName": "Horizonte_06_hr_employee.docx",
+      "relPath": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_06_hr_employee.docx",
+      "sizeBytes": 6840,
+      "sha256": "63b4c9e614d54c3ddc8f583fc923b424a93b55b736ccf500d000539c4215655b"
+    },
+    {
+      "roleKey": "letter_employee",
+      "labelPt": "Assistente Administrativo",
+      "format": "XLSX",
+      "fileName": "Horizonte_07_letter_employee.xlsx",
+      "relPath": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_07_letter_employee.xlsx",
+      "sizeBytes": 4433,
+      "sha256": "f7382491fedc444bf612791556ce385c1f17f54bd10f1e3dac90da4cea054876"
+    },
+    {
+      "roleKey": "ceo_assistant",
+      "labelPt": "Secretário Executivo",
+      "format": "TXT",
+      "fileName": "Horizonte_08_ceo_assistant.txt",
+      "relPath": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_08_ceo_assistant.txt",
+      "sizeBytes": 1592,
+      "sha256": "babf3ea310a328c333690a2fa3faaa399b0c2549af397f9b36581763551dcc05"
+    },
+    {
+      "roleKey": "pipeline_manager",
+      "labelPt": "Gestor Comercial",
+      "format": "PDF",
+      "fileName": "Horizonte_09_pipeline_manager.pdf",
+      "relPath": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_09_pipeline_manager.pdf",
+      "sizeBytes": 6001,
+      "sha256": "a182a6286617f41ecc75ec002b8e05bd8c2dcfaa8c554b7eb227bfa53dcb7f7a"
+    },
+    {
+      "roleKey": "collections",
+      "labelPt": "Gestor de Cobranças",
+      "format": "DOCX",
+      "fileName": "Horizonte_10_collections.docx",
+      "relPath": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_10_collections.docx",
+      "sizeBytes": 7247,
+      "sha256": "d7b43d2378aeeea4639f0146058627c1e096c422bf5055422ae6bd0d5b00cdff"
+    },
+    {
+      "roleKey": "procurement",
+      "labelPt": "Especialista em Compras",
+      "format": "XLSX",
+      "fileName": "Horizonte_11_procurement.xlsx",
+      "relPath": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_11_procurement.xlsx",
+      "sizeBytes": 6464,
+      "sha256": "df3c2f339a34b617f786d81fc9fdce8bba5f9139901132a41fd9a8ba52fffc29"
+    },
+    {
+      "roleKey": "inventory",
+      "labelPt": "Gestor de Stock",
+      "format": "TXT",
+      "fileName": "Horizonte_12_inventory.txt",
+      "relPath": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_12_inventory.txt",
+      "sizeBytes": 1551,
+      "sha256": "9d2b6a94716d33d5f607b8588aee0f0488a1e38e4fafba0431b24d178c408cae"
+    },
+    {
+      "roleKey": "legal_assistant",
+      "labelPt": "Consultor Jurídico",
+      "format": "PDF",
+      "fileName": "Horizonte_13_legal_assistant.pdf",
+      "relPath": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_13_legal_assistant.pdf",
+      "sizeBytes": 3675,
+      "sha256": "18ce1db9a8830b1e3d4402fc88f1b3639f1a8f8c8ad87c3c681b62bc31526bdb"
+    },
+    {
+      "roleKey": "project_manager",
+      "labelPt": "Gestor de Projectos",
+      "format": "DOCX",
+      "fileName": "Horizonte_14_project_manager.docx",
+      "relPath": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_14_project_manager.docx",
+      "sizeBytes": 7238,
+      "sha256": "394b054e90d619a6f7d515145dca9550d7b549d7ccc1c89345e3ca0e35d09b6e"
+    },
+    {
+      "roleKey": "decision_support_employee",
+      "labelPt": "Director-Geral",
+      "format": "XLSX",
+      "fileName": "Horizonte_15_decision_support_employee.xlsx",
+      "relPath": "docs/ai-employees/AE-01.3/exemplos_horizonte/Horizonte_15_decision_support_employee.xlsx",
+      "sizeBytes": 4607,
+      "sha256": "7b1de36c5779548baec2b6a8530d73cdc55b9f67cd75ea5f6b3c31940971d9ef"
+    }
+  ]
+}
