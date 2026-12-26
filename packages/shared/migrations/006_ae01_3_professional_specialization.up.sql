@@ -219,12 +219,13 @@ END $$;
 DO $$
 BEGIN
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ae_app_runtime') THEN
+    REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON professional_profiles_global, professional_profile_versions, professional_procedures_global, professional_knowledge_rules, professional_scenarios_global FROM ae_app_runtime;
     GRANT SELECT ON professional_profiles_global, professional_profile_versions, professional_procedures_global, professional_knowledge_rules, professional_scenarios_global TO ae_app_runtime;
     GRANT SELECT, INSERT, UPDATE, DELETE ON tenant_profile_customizations, professional_evaluations_rel, professional_training_needs_rel, task_intake_states_rel TO ae_app_runtime;
-    -- Only allow app runtime to insert global catalog records when explicitly running platform admin flows? No: keep read-only!
   END IF;
 
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ae_worker_runtime') THEN
+    REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON professional_profiles_global, professional_profile_versions, professional_procedures_global, professional_knowledge_rules, professional_scenarios_global FROM ae_worker_runtime;
     GRANT SELECT ON professional_profiles_global, professional_profile_versions, professional_procedures_global, professional_knowledge_rules, professional_scenarios_global TO ae_worker_runtime;
     GRANT SELECT, INSERT, UPDATE, DELETE ON tenant_profile_customizations, professional_evaluations_rel, professional_training_needs_rel, task_intake_states_rel TO ae_worker_runtime;
   END IF;

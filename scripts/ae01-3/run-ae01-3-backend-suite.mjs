@@ -210,16 +210,22 @@ function spawnApi({ port, dbUrl, docDir, backupDir, authSecret, jwtSecret, testA
     env: {
       ...process.env,
       PORT: String(port),
-      NODE_ENV: 'test',
+      NODE_ENV: 'development',
+      DATABASE_RUNTIME_URL: dbUrl,
       DATABASE_URL: dbUrl,
+      SKIP_AUTO_MIGRATIONS: 'true',
       USE_SQLITE_AUTH_FALLBACK: 'false',
-      ALLOW_TEST_AUTH_ADMIN: 'true',
-      TEST_AUTH_ADMIN_KEY: testAdminKey,
+      ALLOW_TEST_TOKEN_ISSUER: 'true',
+      TEST_ADMIN_AUTHORIZATION_KEY: testAdminKey,
       TEST_DETERMINISTIC_LLM: 'true',
       AUTH_SECRET: authSecret,
       JWT_SECRET: jwtSecret,
       DOCUMENT_STORAGE_DIR: docDir,
-      BACKUP_STORAGE_DIR: backupDir
+      BACKUP_ROOT_DIR: backupDir,
+      RATE_LIMIT_MAX: '5000',
+      RATE_LIMIT_AUTH_MAX: '1000',
+      PLATFORM_DB_PATH: path.resolve('C:\\Temp', `ae013-sqlite-${port}-${Date.now()}.db`),
+      AUTH_DB_PATH: path.resolve('C:\\Temp', `ae013-auth-${port}-${Date.now()}.db`)
     },
     stdio: ['ignore', 'pipe', 'pipe']
   });
@@ -240,10 +246,16 @@ async function stopProc(proc) {
 }
 
 async function issueToken(apiBase, tenantId, userId, roles) {
-  const r = await fetch(`${apiBase}/api/v1/auth/test/issue-token`, {
+  const r = await fetch(`${apiBase}/api/v1/auth/test-token`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-test-admin-key': process._ae013AdminKey },
-    body: JSON.stringify({ tenantId, userId, roles })
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      tenantId,
+      userId,
+      roles,
+      permissions: ['READ', 'WRITE', 'APPROVE', 'ADMIN'],
+      ...(roles.includes('SUPER_ADMIN') ? { adminAuthKey: process._ae013AdminKey } : {})
+    })
   });
   const j = await r.json();
   if (!r.ok || !j.token) throw new Error(`ISSUE_TOKEN_FAIL: ${r.status} ${JSON.stringify(j)}`);
@@ -410,19 +422,28 @@ async function main() {
     for (const c of FIVE_COMPANIES) {
       const tok = await issueToken('http://127.0.0.1:4196', c.tenantId, `admin_${c.tenantId}@teste.ao`, ['ADMIN']);
       const lr = await fetch('http://127.0.0.1:4196/api/v1/security-control/financial-limits', { headers: { Authorization: `Bearer ${tok}` } });
-      const lj = lr.ok ? await lr.json() : { policies: [] };
-      const pol = (lj.policies || []).find(p => p.scopeType === 'TENANT' && p.status === 'ACTIVE') || {};
-      const apiLim = BigInt(pol.dailyLimitCentimos || '0');
+      const lj = lr.ok ? await lr.json() : { limits: [] };
+      const rows = Array.isArray(lj.limits) ? lj.limits : [];
+      const pol = rows.find(p => p.scope_type === 'TENANT' && p.status === 'ACTIVE') || {};
+      const apiLim = BigInt(String(pol.daily_limit_centimos ?? '0'));
+      const apiUsed = BigInt(String(pol.used_day_centimos ?? '0'));
+      const apiRes = BigInt(String(pol.reserved_day_centimos ?? '0'));
+      const apiAvail = apiLim - apiUsed - apiRes;
       const dbRow = fin6DbRef.perCompany.find(x => x.tenantId === c.tenantId);
-      const u = BigInt(dbRow.usedCentimos), r = BigInt(dbRow.reservedCentimos);
-      const a = apiLim - u - r;
-      const diff = apiLim - BigInt(dbRow.limitCentimos);
-      s6L += apiLim; s6U += u; s6R += r; s6A += a;
+      const diffLimit = apiLim - BigInt(dbRow.limitCentimos);
+      const diffUsed = apiUsed - BigInt(dbRow.usedCentimos);
+      const diffRes = apiRes - BigInt(dbRow.reservedCentimos);
+      const diffAvail = apiAvail - BigInt(dbRow.availableCentimos);
+      s6L += apiLim; s6U += apiUsed; s6R += apiRes; s6A += apiAvail;
       s6Companies.push({
         tenantId: c.tenantId, name: c.name, apiHttpStatus: lr.status,
-        limitCentimos: apiLim.toString(), usedCentimos: u.toString(), reservedCentimos: r.toString(), availableCentimos: a.toString(),
-        limitKz: formatKzFromCentimos(apiLim), usedKz: formatKzFromCentimos(u), reservedKz: formatKzFromCentimos(r), availableKz: formatKzFromCentimos(a),
-        differenceCentimos: diff.toString(), equationOk: diff === 0n && apiLim === u + r + a
+        limitCentimos: apiLim.toString(), usedCentimos: apiUsed.toString(), reservedCentimos: apiRes.toString(), availableCentimos: apiAvail.toString(),
+        limitKz: formatKzFromCentimos(apiLim), usedKz: formatKzFromCentimos(apiUsed), reservedKz: formatKzFromCentimos(apiRes), availableKz: formatKzFromCentimos(apiAvail),
+        differenceCentimos: diffLimit.toString(),
+        differenceUsedCentimos: diffUsed.toString(),
+        differenceReservedCentimos: diffRes.toString(),
+        differenceAvailableCentimos: diffAvail.toString(),
+        equationOk: diffLimit === 0n && diffUsed === 0n && diffRes === 0n && diffAvail === 0n && apiLim === apiUsed + apiRes + apiAvail
       });
     }
     const fin6 = {
@@ -433,7 +454,7 @@ async function main() {
         limitCentimos: s6L.toString(), usedCentimos: s6U.toString(), reservedCentimos: s6R.toString(), availableCentimos: s6A.toString(),
         limitKz: formatKzFromCentimos(s6L), usedKz: formatKzFromCentimos(s6U), reservedKz: formatKzFromCentimos(s6R), availableKz: formatKzFromCentimos(s6A),
         differenceCentimos: (s6L - BigInt(fin6DbRef.totals.limitCentimos)).toString(),
-        equationOk: s6L === BigInt(fin6DbRef.totals.limitCentimos) && s6L === s6U + s6R + s6A
+        equationOk: s6Companies.every(x => x.equationOk) && s6L === BigInt(fin6DbRef.totals.limitCentimos) && s6U === BigInt(fin6DbRef.totals.usedCentimos) && s6R === BigInt(fin6DbRef.totals.reservedCentimos) && s6A === BigInt(fin6DbRef.totals.availableCentimos) && s6L === s6U + s6R + s6A
       }
     };
     const all6Ok = [fin1, fin2, fin3, fin4, fin5, fin6].every(s =>

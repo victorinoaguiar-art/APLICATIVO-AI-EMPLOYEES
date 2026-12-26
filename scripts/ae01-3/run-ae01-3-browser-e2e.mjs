@@ -277,15 +277,21 @@ async function main() {
       env: {
         ...process.env,
         PORT: String(apiPort),
-        NODE_ENV: 'test',
+        NODE_ENV: 'development',
+        DATABASE_RUNTIME_URL: appDbUrl,
         DATABASE_URL: appDbUrl,
+        SKIP_AUTO_MIGRATIONS: 'true',
         USE_SQLITE_AUTH_FALLBACK: 'false',
-        ALLOW_TEST_AUTH_ADMIN: 'true',
-        TEST_AUTH_ADMIN_KEY: testAdminKey,
+        ALLOW_TEST_TOKEN_ISSUER: 'true',
+        TEST_ADMIN_AUTHORIZATION_KEY: testAdminKey,
         AUTH_SECRET: authSecret,
         JWT_SECRET: jwtSecret,
         DOCUMENT_STORAGE_DIR: tmpDocsDir,
-        CORS_ALLOWED_ORIGINS: `http://127.0.0.1:${webPort}`
+        CORS_ALLOWED_ORIGINS: `http://127.0.0.1:${webPort}`,
+        RATE_LIMIT_MAX: '5000',
+        RATE_LIMIT_AUTH_MAX: '1000',
+        PLATFORM_DB_PATH: path.resolve('C:\\Temp', `ae013-e2e-sqlite-${Date.now()}.db`),
+        AUTH_DB_PATH: path.resolve('C:\\Temp', `ae013-e2e-auth-${Date.now()}.db`)
       },
       stdio: 'ignore'
     });
@@ -302,12 +308,13 @@ async function main() {
     // Issue tokens for all 5 companies
     const tokens = {};
     for (const ds of docSpecs) {
-      const tr = await fetch(`http://127.0.0.1:${apiPort}/api/v1/auth/test/issue-token`, {
+      const tr = await fetch(`http://127.0.0.1:${apiPort}/api/v1/auth/test-token`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-test-admin-key': testAdminKey },
-        body: JSON.stringify({ tenantId: ds.tenantId, userId: `admin_${ds.tenantId}@teste.ao`, roles: ['ADMIN'] })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tenantId: ds.tenantId, userId: `admin_${ds.tenantId}@teste.ao`, roles: ['ADMIN'], permissions: ['READ', 'WRITE', 'APPROVE', 'ADMIN'] })
       });
       const tj = await tr.json();
+      if (!tr.ok || !tj.token) throw new Error(`ISSUE_TOKEN_E2E_FAIL: ${tr.status} ${JSON.stringify(tj)}`);
       tokens[ds.tenantId] = tj.token;
     }
 
