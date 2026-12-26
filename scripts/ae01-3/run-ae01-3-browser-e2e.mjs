@@ -230,7 +230,7 @@ async function main() {
     adminPool = new Pool({ connectionString: adminUrl, max: 6 });
     adminPool.on('error', () => {});
 
-    await adminPool.query(`CREATE TABLE IF NOT EXISTS platform_records (table_name TEXT NOT NULL, id TEXT NOT NULL, tenant_id TEXT NOT NULL, data JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY (table_name, id))`);
+    await adminPool.query(`CREATE TABLE IF NOT EXISTS platform_records (table_name TEXT NOT NULL, id TEXT NOT NULL, data_json JSONB NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY (table_name, id))`);
     await applyOperationalSecurityMigrations(adminPool);
     await applyWorkerQueueMigrations(adminPool);
     await applyDataConsolidationMigrations(adminPool, { skipRlsIfUnprivileged: false });

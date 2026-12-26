@@ -46,7 +46,7 @@ import {
   buildStructuredWorkbookXlsx
 } from '../../apps/api/dist/services/documentExportService.js';
 import {
-  createIsolatedBackup,
+  runBackup,
   restoreBackupToIsolatedTarget
 } from '../../apps/api/dist/services/backupRecoveryService.js';
 
@@ -303,8 +303,8 @@ async function main() {
     srcPool.on('error', () => {});
     dstPool.on('error', () => {});
 
-    // Create base platform_records as owner BEFORE migrations 001–006
-    await srcPool.query(`CREATE TABLE IF NOT EXISTS platform_records (table_name TEXT NOT NULL, id TEXT NOT NULL, tenant_id TEXT NOT NULL, data JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY (table_name, id))`);
+    // Create base platform_records as owner using canonical schema (data_json) BEFORE migrations 001–006
+    await srcPool.query(`CREATE TABLE IF NOT EXISTS platform_records (table_name TEXT NOT NULL, id TEXT NOT NULL, data_json JSONB NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY (table_name, id))`);
     await applyOperationalSecurityMigrations(srcPool);
     await applyWorkerQueueMigrations(srcPool);
     await applyDataConsolidationMigrations(srcPool, { skipRlsIfUnprivileged: false });
@@ -353,7 +353,7 @@ async function main() {
     const fin1 = await queryFin(srcPool, { stageId: 'STAGE_1_ORIGIN_INITIAL', environment: 'ENV_A_ORIGIN_PG16', dataSource: 'POSTGRESQL_DIRECT_SQL_INITIAL' });
     const fin2 = await queryFin(srcPool, { stageId: 'STAGE_2_PRE_BACKUP', environment: 'ENV_A_ORIGIN_PG16', dataSource: 'POSTGRESQL_DIRECT_SQL_PRE_BACKUP' });
 
-    const bRes = await createIsolatedBackup(srcPool, {
+    const bRes = await runBackup(srcPool, {
       backupRootDir: envBBackups,
       documentStorageDir: envADocs,
       pgContainerName: srcCont,
@@ -361,9 +361,9 @@ async function main() {
       pgUser: 'ae_backup_role',
       pgPassword: backupPwd,
       encryptionKeyHex: backupEncKey,
-      createdBy: 'ae013_suite'
+      triggeredBy: 'ae013_suite'
     });
-    const backupDir = bRes.storageLocation;
+    const backupDir = bRes.backupDir;
     const sqlDumpPath = path.join(backupDir, 'database.sql.enc');
     const sqlText = decryptAeEnc1(fs.readFileSync(sqlDumpPath), backupEncKey).toString('utf8');
     const fin3 = parseFinFromSqlDump(sqlText);
