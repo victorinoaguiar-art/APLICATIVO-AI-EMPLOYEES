@@ -1,0 +1,482 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 3149 >>
+stream
+0.059 0.090 0.165 rg 0 580 595 262 re f
+0.145 0.388 0.922 rg 0 572 595 8 re f
+BT /F2 11 Tf 0.58 0.77 0.99 rg 48 765 Td (PROJECTO AI EMPLOYEES PLATFORM  |  MERCADO PRINCIPAL: ANGOLA) Tj ET
+BT /F2 26 Tf 1 1 1 rg 48 712 Td (AUDITORIA INTEGRAL AE-01) Tj ET
+BT /F1 13 Tf 0.85 0.90 0.97 rg 48 680 Td (Relatorio Executivo, Diagnostico dos 500 Funcionarios) Tj ET
+BT /F1 13 Tf 0.85 0.90 0.97 rg 48 660 Td (e Matriz Oficial das 60 Melhorias (M01-M60)) Tj ET
+BT /F1 10 Tf 0.70 0.78 0.88 rg 48 612 Td (Commit de referencia: 34caf51a15774912ecca302105c2ceb23dc4ac23) Tj ET
+BT /F1 10 Tf 0.70 0.78 0.88 rg 48 595 Td (Data da auditoria: 2026-12-26  |  Idioma: Portugues de Portugal) Tj ET
+0.118 0.227 0.541 rg 42 516 511 1.2 re f
+BT /F2 13 Tf 0.06 0.09 0.16 rg 42 520 Td (Indice do Relatorio Executivo) Tj ET
+0.118 0.227 0.541 rg 42 481 511 18 re f
+BT /F2 8.2 Tf 1 1 1 rg 46 486 Td (Secao) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 101 486 Td (Conteudo) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 497 486 Td (Pagina) Tj ET
+0.973 0.980 0.988 rg 42 464 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 464 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 469 Td (1) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 101 469 Td (Resumo Executivo e Escopo da Auditoria) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 497 469 Td (2) Tj ET
+1 1 1 rg 42 448 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 448 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 453 Td (2) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 101 453 Td (Diagnostico dos 500 Funcionarios Digitais e 3 500 Cenarios) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 497 453 Td (2) Tj ET
+0.973 0.980 0.988 rg 42 432 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 432 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 437 Td (3) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 101 437 Td (Matriz Oficial das 60 Melhorias \(M01-M60\)) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 497 437 Td (3) Tj ET
+1 1 1 rg 42 416 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 416 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 421 Td (4) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 101 421 Td (Riscos Prioritarios \(P0-P3\) e Seguranca) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 497 421 Td (4) Tj ET
+0.973 0.980 0.988 rg 42 400 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 400 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 405 Td (5) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 101 405 Td (Decisao de Prontidao e Recomendacao \(AE-01.1 -> AE-02\)) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 497 405 Td (4) Tj ET
+BT /F1 8.5 Tf 0.15 0.20 0.29 rg 42 389 Td (Aviso de Integridade: Este relatorio distingue rigorosamente entre smoke tests historicos,) Tj ET
+BT /F1 8.5 Tf 0.15 0.20 0.29 rg 42 376 Td (validacoes locais deterministicas, funcionalidades apenas visuais/parciais e certificacoes) Tj ET
+BT /F1 8.5 Tf 0.15 0.20 0.29 rg 42 363 Td (profissionais profundas \(0-100\). Nenhum resultado foi inventado; credenciais, chaves e) Tj ET
+BT /F1 8.5 Tf 0.15 0.20 0.29 rg 42 350 Td (segredos foram totalmente omitidos.) Tj ET
+0.80 0.84 0.88 RG 0.6 w 42 46 m 553 46 l S
+BT /F1 7.8 Tf 0.45 0.50 0.58 rg 42 32 Td (Documento gerado deterministicamente a partir da fonte unica JSON AE-01  |  Commit 34caf51) Tj ET
+BT /F2 7.8 Tf 0.118 0.227 0.541 rg 490 32 Td (Pagina 1 de 4) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5002 >>
+stream
+0.118 0.227 0.541 rg 42 812 511 4 re f
+BT /F2 8 Tf 0.39 0.45 0.55 rg 42 798 Td (AI EMPLOYEES PLATFORM  AUDITORIA INTEGRAL AE-01) Tj ET
+0.118 0.227 0.541 rg 42 756 511 1.2 re f
+BT /F2 14 Tf 0.06 0.09 0.16 rg 42 760 Td (1. Resumo Executivo e Repositorio Auditado) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 736 Td (Foi concluida a auditoria integral AE-01 ao repositorio) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 722 Td (victorinoaguiar-art/APLICATIVO-AI-EMPLOYEES no commit de referencia 34caf51a1577 \(branch) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 708 Td (audit/ae-01-integral-audit-60-improvements, apos PR #4, #5 e #6\). A plataforma apresenta uma) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 694 Td (base tecnica operacional real \(Next.js 15, Express, PostgreSQL 16 via Docker/Coolify, Google) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 680 Td (Gemini live e exportacao real PDF/DOCX/XLSX/TXT\), mas exige fechamento de lacunas criticas de) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 666 Td (seguranca, persistencia duravel e especializacao profissional antes de escala comercial plena.) Tj ET
+0.118 0.227 0.541 rg 42 632 511 18 re f
+BT /F2 8.2 Tf 1 1 1 rg 46 637 Td (Indicador de Inventario) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 211 637 Td (Valor Verificado) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 306 637 Td (Observacao) Tj ET
+0.973 0.980 0.988 rg 42 615 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 615 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 620 Td (Funcionarios no catalogo) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 211 620 Td (500) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 306 620 Td (500 IDs e role_keys unicos, 0 duplicados) Tj ET
+1 1 1 rg 42 599 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 599 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 604 Td (Departamentos cobertos) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 211 604 Td (44) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 306 604 Td (500/500 com SOP departamental) Tj ET
+0.973 0.980 0.988 rg 42 583 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 583 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 588 Td (Overrides individuais playbook) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 211 588 Td (19) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 306 588 Td (63 assinaturas distintas em 500 funcoes) Tj ET
+1 1 1 rg 42 567 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 567 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 572 Td (Politica AP.HUMAN_REQUIRED) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 211 572 Td (100) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 306 572 Td (400 funcoes ainda em AP.NONE) Tj ET
+0.973 0.980 0.988 rg 42 551 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 551 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 556 Td (Cenarios preparados \(AE-01\)) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 211 556 Td (3500) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 306 556 Td (500 x 7 tipos; 0 IA real no AE-01) Tj ET
+1 1 1 rg 42 535 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 535 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 540 Td (Casos prioritarios Angola) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 211 540 Td (15) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 306 540 Td (Mapeados e prontos para avaliacao AE-11) Tj ET
+0.973 0.980 0.988 rg 42 519 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 519 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 524 Td (Aprovados 0-100 \(certificados\)) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 211 524 Td (0) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 306 524 Td (500 pendentes de avaliacao profunda) Tj ET
+0.118 0.227 0.541 rg 42 494 511 1.2 re f
+BT /F2 14 Tf 0.06 0.09 0.16 rg 42 498 Td (2. Diagnostico dos 500 Funcionarios Digitais) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 474 Td (O catalogo canonico contem exactamente 500 funcionarios activos sem duplicacoes de) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 460 Td (identificador ou role_key. Contudo, a auditoria revelou que apenas 19 funcoes possuem override) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 446 Td (individual explicito em rolePlaybookService.ts; as restantes herdam um dos 63 padroes) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 432 Td (departamentais. Os 500 smoke tests live historicos \(Fases 1-12\) comprovaram execucao tecnica) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 418 Td (via Google Gemini, mas NAO equivalem a certificacao profissional independente \(escala 0-100\).) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 400 Td (Os 3 500 cenarios profissionais \(simples, intermedia, complexa, informacao insuficiente,) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 386 Td (contraditoria, exige correccao e fora de competencias/permissoes\) estao estruturalmente) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 372 Td (prontos. Custo estimado para execucao completa com IA real: ~USD 15,75 \(14 490,00 Kz a taxa de) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 358 Td (referencia interna configuravel de 920 AOA/USD\).) Tj ET
+0.80 0.84 0.88 RG 0.6 w 42 46 m 553 46 l S
+BT /F1 7.8 Tf 0.45 0.50 0.58 rg 42 32 Td (Documento gerado deterministicamente a partir da fonte unica JSON AE-01  |  Commit 34caf51) Tj ET
+BT /F2 7.8 Tf 0.118 0.227 0.541 rg 490 32 Td (Pagina 2 de 4) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 11032 >>
+stream
+0.118 0.227 0.541 rg 42 812 511 4 re f
+BT /F2 8 Tf 0.39 0.45 0.55 rg 42 798 Td (AI EMPLOYEES PLATFORM  AUDITORIA INTEGRAL AE-01) Tj ET
+0.118 0.227 0.541 rg 42 756 511 1.2 re f
+BT /F2 14 Tf 0.06 0.09 0.16 rg 42 760 Td (3. Matriz Oficial das 60 Melhorias \(M01-M60\)) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 736 Td (Distribuicao exacta das 60 melhorias pelos 10 estados obrigatorios. A soma corresponde) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 722 Td (rigorosamente a 60 requisitos sem omissoes ou duplicacoes.) Tj ET
+0.118 0.227 0.541 rg 42 688 511 18 re f
+BT /F2 8.2 Tf 1 1 1 rg 46 693 Td (Estado Oficial) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 281 693 Td (Quantidade) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 391 693 Td (Percentagem) Tj ET
+0.973 0.980 0.988 rg 42 671 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 671 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 676 Td (NAO_IMPLEMENTADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 281 676 Td (22) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 391 676 Td (36.7%) Tj ET
+1 1 1 rg 42 655 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 655 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 660 Td (APENAS_INTERFACE) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 281 660 Td (3) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 391 660 Td (5.0%) Tj ET
+0.973 0.980 0.988 rg 42 639 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 639 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 644 Td (SIMULADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 281 644 Td (2) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 391 644 Td (3.3%) Tj ET
+1 1 1 rg 42 623 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 623 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 628 Td (PARCIAL) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 281 628 Td (30) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 391 628 Td (50.0%) Tj ET
+0.973 0.980 0.988 rg 42 607 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 607 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 612 Td (IMPLEMENTADO_NAO_VALIDADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 281 612 Td (1) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 391 612 Td (1.7%) Tj ET
+1 1 1 rg 42 591 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 591 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 596 Td (VALIDADO_LOCALMENTE) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 281 596 Td (2) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 391 596 Td (3.3%) Tj ET
+0.973 0.980 0.988 rg 42 575 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 575 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 580 Td (VALIDADO_EM_HOMOLOGACAO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 281 580 Td (0) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 391 580 Td (0.0%) Tj ET
+1 1 1 rg 42 559 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 559 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 564 Td (VALIDADO_EM_PRODUCAO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 281 564 Td (0) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 391 564 Td (0.0%) Tj ET
+0.973 0.980 0.988 rg 42 543 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 543 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 548 Td (BLOQUEADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 281 548 Td (0) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 391 548 Td (0.0%) Tj ET
+1 1 1 rg 42 527 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 527 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 532 Td (NAO_VERIFICADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 281 532 Td (0) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 391 532 Td (0.0%) Tj ET
+0.973 0.980 0.988 rg 42 511 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 511 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 516 Td (TOTAL RECONCILIADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 281 516 Td (60) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 391 516 Td (100.0%) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 500 Td (Resumo por Grupo Funcional \(AE-02 a AE-10\):) Tj ET
+0.118 0.227 0.541 rg 42 466 511 18 re f
+BT /F2 8.2 Tf 1 1 1 rg 46 471 Td (Grupo) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 157 471 Td (Total) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 237 471 Td (PARCIAL) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 337 471 Td (NAO_IMPL.) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 447 471 Td (Outros) Tj ET
+0.973 0.980 0.988 rg 42 449 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 449 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 454 Td (Grupo A) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 157 454 Td (8) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 237 454 Td (8) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 337 454 Td (0) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 447 454 Td (0) Tj ET
+1 1 1 rg 42 433 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 433 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 438 Td (Grupo B) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 157 438 Td (8) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 237 438 Td (1) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 337 438 Td (6) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 447 438 Td (1) Tj ET
+0.973 0.980 0.988 rg 42 417 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 417 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 422 Td (Grupo C) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 157 422 Td (8) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 237 422 Td (5) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 337 422 Td (1) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 447 422 Td (2) Tj ET
+1 1 1 rg 42 401 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 401 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 406 Td (Grupo D) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 157 406 Td (8) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 237 406 Td (3) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 337 406 Td (4) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 447 406 Td (1) Tj ET
+0.973 0.980 0.988 rg 42 385 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 385 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 390 Td (Grupo E) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 157 390 Td (8) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 237 390 Td (4) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 337 390 Td (3) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 447 390 Td (1) Tj ET
+1 1 1 rg 42 369 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 369 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 374 Td (Grupo F) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 157 374 Td (8) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 237 374 Td (5) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 337 374 Td (1) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 447 374 Td (2) Tj ET
+0.973 0.980 0.988 rg 42 353 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 353 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 358 Td (Grupo G) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 157 358 Td (6) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 237 358 Td (1) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 337 358 Td (4) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 447 358 Td (1) Tj ET
+1 1 1 rg 42 337 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 337 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 342 Td (Grupo H) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 157 342 Td (6) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 237 342 Td (3) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 337 342 Td (3) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 447 342 Td (0) Tj ET
+0.118 0.227 0.541 rg 42 312 511 1.2 re f
+BT /F2 14 Tf 0.06 0.09 0.16 rg 42 316 Td (4. Resultados dos Testes Executados no AE-01) Tj ET
+0.118 0.227 0.541 rg 42 276 511 18 re f
+BT /F2 8.2 Tf 1 1 1 rg 46 281 Td (Suite / Verificacao) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 241 281 Td (Resultado) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 317 281 Td (Detalhes) Tj ET
+0.973 0.980 0.988 rg 42 259 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 259 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 264 Td (Typecheck Monorepo) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 241 264 Td (APROVADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 317 264 Td (> ai-employee-platform@1.0.0 typecheck | > tsc -b) Tj ET
+1 1 1 rg 42 243 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 243 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 248 Td (Build Pacotes & API) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 241 248 Td (APROVADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 317 248 Td (> ai-employee-platform@1.0.0 build:packages | > tsc -b) Tj ET
+0.973 0.980 0.988 rg 42 227 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 227 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 232 Td (Lint Frontend \(max-warnings=0\)) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 241 232 Td (APROVADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 317 232 Td ( | > @ai-employee/web@1.0.0 lint | > eslint . --max-w..) Tj ET
+1 1 1 rg 42 211 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 211 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 216 Td (Testes Oficiais \(npm test\)) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 241 216 Td (APROVADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 317 216 Td (# skipped 0 | # todo 0 | # duration_ms 1002.6962) Tj ET
+0.973 0.980 0.988 rg 42 195 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 195 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 200 Td (Validação Manifestos) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 241 200 Td (APROVADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 317 200 Td ( | [VALIDATE:MANIFESTS] Ajv Schema: PASS | Domain Car..) Tj ET
+1 1 1 rg 42 179 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 179 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 184 Td (Integridade SHA-256 Logs) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 241 184 Td (APROVADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 317 184 Td (  - 03_Original_Test_Log.txt: MATCH \(sha256: 3211e10c..) Tj ET
+0.973 0.980 0.988 rg 42 163 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 163 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 168 Td (Gate de Segurança) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 241 168 Td (APROVADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 317 168 Td (  - BEHAVIORAL_PAYMENT_SECURITY: PASS \(PaymentGateway..) Tj ET
+1 1 1 rg 42 147 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 147 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 152 Td (Segurança Pagamentos) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 241 152 Td (APROVADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 317 152 Td (# skipped 0 | # todo 0 | # duration_ms 1415.6932) Tj ET
+0.973 0.980 0.988 rg 42 131 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 131 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 136 Td (Auth Multi-Tenant) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 241 136 Td (APROVADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 317 136 Td (# skipped 0 | # todo 0 | # duration_ms 8865.9688) Tj ET
+1 1 1 rg 42 115 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 115 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 120 Td (Validador Matriz M01-M60) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 241 120 Td (APROVADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 317 120 Td (  "BLOQUEADO": 0, |   "NAO_VERIFICADO": 0 | }) Tj ET
+0.973 0.980 0.988 rg 42 99 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 99 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 104 Td (Caracterização AE-01) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 241 104 Td (APROVADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 317 104 Td (# skipped 0 | # todo 0 | # duration_ms 1375.0949) Tj ET
+1 1 1 rg 42 83 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 83 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 88 Td (Build Frontend Next.js \(local\)) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 241 88 Td (PENDENTE_CI_UB..) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 317 88 Td (Validado no runner limpo Ubuntu 22.x do GitHub Action..) Tj ET
+0.80 0.84 0.88 RG 0.6 w 42 46 m 553 46 l S
+BT /F1 7.8 Tf 0.45 0.50 0.58 rg 42 32 Td (Documento gerado deterministicamente a partir da fonte unica JSON AE-01  |  Commit 34caf51) Tj ET
+BT /F2 7.8 Tf 0.118 0.227 0.541 rg 490 32 Td (Pagina 3 de 4) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 7043 >>
+stream
+0.118 0.227 0.541 rg 42 812 511 4 re f
+BT /F2 8 Tf 0.39 0.45 0.55 rg 42 798 Td (AI EMPLOYEES PLATFORM  AUDITORIA INTEGRAL AE-01) Tj ET
+0.118 0.227 0.541 rg 42 756 511 1.2 re f
+BT /F2 14 Tf 0.06 0.09 0.16 rg 42 760 Td (5. Principais Riscos Identificados \(P0-P3\)) Tj ET
+0.118 0.227 0.541 rg 42 720 511 18 re f
+BT /F2 8.2 Tf 1 1 1 rg 46 725 Td (ID) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 98 725 Td (Sev.) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 132 725 Td (Componente) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 242 725 Td (Descricao Resumida) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 497 725 Td (Prompt) Tj ET
+0.973 0.980 0.988 rg 42 703 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 703 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 708 Td (RSK-01) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 98 708 Td (P0) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 132 708 Td (PolicyEngine.ts) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 242 708 Td (Politica desconhecida cai em POL_DEFAULT_ALLOW \(fail-open\)) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 497 708 Td (AE-08) Tj ET
+1 1 1 rg 42 687 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 687 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 692 Td (RSK-02) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 98 692 Td (P0) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 132 692 Td (ApprovalGateway.ts) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 242 692 Td (Aprovacoes pendentes guardadas em Map RAM \(perda no resta..) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 497 692 Td (AE-08) Tj ET
+0.973 0.980 0.988 rg 42 671 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 671 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 676 Td (RSK-03) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 98 676 Td (P0) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 132 676 Td (DatabaseDriver) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 242 676 Td (28 tabelas em JSONB unico sem RLS nem FKs nativas) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 497 676 Td (AE-08/05) Tj ET
+1 1 1 rg 42 655 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 655 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 660 Td (RSK-04) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 98 660 Td (P0) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 132 660 Td (Limites/Emergencia) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 242 660 Td (Tecto fixo EUR 1 000 e falta kill-switch global por tenant) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 497 660 Td (AE-08) Tj ET
+0.973 0.980 0.988 rg 42 639 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 639 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 644 Td (RSK-05) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 98 644 Td (P1) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 132 644 Td (QueueManager.ts) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 242 644 Td (Fila principal e DLQ em memoria; sem Redis em prod) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 497 644 Td (AE-05) Tj ET
+1 1 1 rg 42 623 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 623 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 628 Td (RSK-06) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 98 628 Td (P1) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 132 628 Td (ModelGateway.ts) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 242 628 Td (Custo blended unico sem separar input/output nem modelo) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 497 628 Td (AE-07) Tj ET
+0.973 0.980 0.988 rg 42 607 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 607 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 612 Td (RSK-07) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 98 612 Td (P1) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 132 612 Td (tool-sdk) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 242 612 Td (Sem cofre OAuth per-tenant para operacao externa real) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 497 612 Td (AE-04/09) Tj ET
+1 1 1 rg 42 591 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 591 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 596 Td (RSK-08) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 98 596 Td (P1) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 132 596 Td (rolePlaybookService) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 242 596 Td (Apenas 19/500 overrides individuais; risco de genericidade) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 497 596 Td (AE-02/11) Tj ET
+0.118 0.227 0.541 rg 42 566 511 1.2 re f
+BT /F2 14 Tf 0.06 0.09 0.16 rg 42 570 Td (6. Decisao de Prontidao e Proximo Passo) Tj ET
+0.118 0.227 0.541 rg 42 530 511 18 re f
+BT /F2 8.2 Tf 1 1 1 rg 46 535 Td (Dimensao de Prontidao) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 181 535 Td (Estado) Tj ET
+BT /F2 8.2 Tf 1 1 1 rg 311 535 Td (Justificacao) Tj ET
+0.973 0.980 0.988 rg 42 513 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 513 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 518 Td (Desenvolvimento) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 181 518 Td (APROVADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 311 518 Td (Monorepo limpo, CI verde e suites locais reprodutiveis) Tj ET
+1 1 1 rg 42 497 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 497 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 502 Td (Testes Internos) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 181 502 Td (APROVADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 311 502 Td (500 funcoes, exports e Gemini live validados) Tj ET
+0.973 0.980 0.988 rg 42 481 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 481 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 486 Td (Homologacao) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 181 486 Td (APROVADO_COM_RESTRICOES) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 311 486 Td (Fechar RSK-01..RSK-04 e validar backup/restore) Tj ET
+1 1 1 rg 42 465 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 465 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 470 Td (Piloto com Clientes) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 181 470 Td (APROVADO_COM_RESTRICOES) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 311 470 Td (Apenas com supervisao humana HITL e funcoes prioritarias) Tj ET
+0.973 0.980 0.988 rg 42 449 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 449 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 454 Td (Producao \(plena\)) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 181 454 Td (BLOQUEADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 311 454 Td (Pendentes: fail-closed PolicyEngine, Approval/Queue em ..) Tj ET
+1 1 1 rg 42 433 511 16 re f
+0.80 0.84 0.88 RG 0.4 w 42 433 511 16 re S
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 46 438 Td (Comercializacao) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 181 438 Td (BLOQUEADO) Tj ET
+BT /F1 7.8 Tf 0.06 0.09 0.16 rg 311 438 Td (Pendentes: billing live, PPTX, 15 casos Angola e ROI re..) Tj ET
+0.118 0.227 0.541 rg 42 408 511 1.2 re f
+BT /F2 12 Tf 0.06 0.09 0.16 rg 42 412 Td (Conclusao Executiva) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 390 Td (Recomenda-se executar um pequeno ciclo preparatorio AE-01.1 \(ou antecipar os requisitos) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 376 Td (criticos de seguranca M41, M42, M43 e M45 do AE-08\) antes de abrir execucao autonoma nos) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 362 Td (prompts AE-02 a AE-10. O nucleo existente \(monolito modular Next.js + Express + PostgreSQL 16) Tj ET
+BT /F1 9.5 Tf 0.15 0.20 0.29 rg 42 348 Td (+ Coolify\) deve ser preservado e reforcado - nao reconstruido do zero.) Tj ET
+0.80 0.84 0.88 RG 0.6 w 42 46 m 553 46 l S
+BT /F1 7.8 Tf 0.45 0.50 0.58 rg 42 32 Td (Documento gerado deterministicamente a partir da fonte unica JSON AE-01  |  Commit 34caf51) Tj ET
+BT /F2 7.8 Tf 0.118 0.227 0.541 rg 490 32 Td (Pagina 4 de 4) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000135 00000 n 
+0000000232 00000 n 
+0000000334 00000 n 
+0000003535 00000 n 
+0000003671 00000 n 
+0000008725 00000 n 
+0000008861 00000 n 
+0000019946 00000 n 
+0000020083 00000 n 
+0000027179 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+27317
+%%EOF

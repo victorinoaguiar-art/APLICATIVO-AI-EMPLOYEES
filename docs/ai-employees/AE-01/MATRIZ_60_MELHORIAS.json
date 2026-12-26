@@ -1,0 +1,2347 @@
+{
+  "metadata": {
+    "prompt": "AE-01",
+    "versao": "1.0.0",
+    "gerado_em": "2026-12-26T12:06:54.725Z",
+    "commit_referencia": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+    "total_requisitos": 60,
+    "soma_estados": 60,
+    "estados_permitidos": [
+      "NAO_IMPLEMENTADO",
+      "APENAS_INTERFACE",
+      "SIMULADO",
+      "PARCIAL",
+      "IMPLEMENTADO_NAO_VALIDADO",
+      "VALIDADO_LOCALMENTE",
+      "VALIDADO_EM_HOMOLOGACAO",
+      "VALIDADO_EM_PRODUCAO",
+      "BLOQUEADO",
+      "NAO_VERIFICADO"
+    ]
+  },
+  "resumo_estados": {
+    "NAO_IMPLEMENTADO": 22,
+    "APENAS_INTERFACE": 3,
+    "SIMULADO": 2,
+    "PARCIAL": 30,
+    "IMPLEMENTADO_NAO_VALIDADO": 1,
+    "VALIDADO_LOCALMENTE": 2,
+    "VALIDADO_EM_HOMOLOGACAO": 0,
+    "VALIDADO_EM_PRODUCAO": 0,
+    "BLOQUEADO": 0,
+    "NAO_VERIFICADO": 0
+  },
+  "requisitos": [
+    {
+      "identificador": "M01",
+      "grupo": "GRUPO A — INTELIGÊNCIA PROFISSIONAL",
+      "grupo_codigo": "A",
+      "nome": "Memória profissional permanente",
+      "descricao_funcional": "Memória estruturada e persistente por empresa, departamento, funcionário, utilizador, cliente e projecto.",
+      "objectivo_empresarial": "Permitir continuidade real entre sessões, tarefas e projectos sem perda de contexto.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Histórico de mensagens no ChatboxWorkspace.tsx.",
+      "backend_existente": "employeeContextBuilder.ts injeta histórico recente e RAG por palavras-chave.",
+      "persistencia_existente": "Tabelas lógicas chat_messages e knowledge_sources em platform_records (JSONB).",
+      "apis_existentes": "GET/POST /api/v1/employees/:roleKey/messages",
+      "integracoes_existentes": "Nenhuma externa.",
+      "permissoes_aplicaveis": "Isolamento por tenant_id no servidor.",
+      "testes_existentes": "Testes locais de persistência de mensagens; sem teste de memória episódica multi-scope.",
+      "evidencias_verificadas": [
+        "apps/api/src/services/employeeContextBuilder.ts",
+        "packages/shared/src/db/dbDriver.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/employeeContextBuilder.ts",
+        "packages/shared/src/db/dbDriver.ts"
+      ],
+      "dependencias": [
+        "M48 (isolamento multiempresa)"
+      ],
+      "lacunas": "Faltam âmbitos estruturados (cliente, projecto, departamento, preferência), retenção/esquecimento autorizado e recuperação semântica.",
+      "riscos": "Perda de decisões anteriores em conversas longas e mistura de contexto entre projectos.",
+      "correccoes_necessarias": "Criar serviço MemoryService multi-scope com versionamento, eliminação auditada e filtro obrigatório por tenant_id.",
+      "criterios_aceitacao": "Memória sobrevive a F5, logout, reinício de backend e troca de modelo sem fuga cross-tenant.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-02",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M02",
+      "grupo": "GRUPO A — INTELIGÊNCIA PROFISSIONAL",
+      "grupo_codigo": "A",
+      "nome": "Aprendizagem através de correcções aprovadas",
+      "descricao_funcional": "Registo, revisão humana e promoção de correcções aprovadas para regras/exemplos persistentes do funcionário.",
+      "objectivo_empresarial": "Evitar repetição de erros já corrigidos por supervisores humanos.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Botões de feedback e pedido de revisão em ChatboxWorkspace.tsx.",
+      "backend_existente": "Registo de feedback em employeeRoutes.ts.",
+      "persistencia_existente": "Tabela lógica task_feedback.",
+      "apis_existentes": "POST /api/v1/tasks/:taskId/feedback",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Aprovação de regra exige papel APPROVER/ADMIN.",
+      "testes_existentes": "Sem pipeline automatizado de promoção ou regressão de correcções.",
+      "evidencias_verificadas": [
+        "apps/api/src/routes/employeeRoutes.ts",
+        "packages/shared/src/db/dbDriver.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/routes/employeeRoutes.ts",
+        "apps/web/components/ui/ChatboxWorkspace.tsx"
+      ],
+      "dependencias": [
+        "M01",
+        "M43"
+      ],
+      "lacunas": "Feedback não é convertido em instruções/regras aprovadas reutilizadas em execuções futuras.",
+      "riscos": "Retrabalho recorrente nos mesmos erros profissionais.",
+      "correccoes_necessarias": "Criar fluxo Feedback -> Proposta de Regra -> Aprovação Humana -> Inclusão no contexto versionado.",
+      "criterios_aceitacao": "Correcção aprovada altera deterministicamente o comportamento em cenário equivalente seguinte.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-02",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M03",
+      "grupo": "GRUPO A — INTELIGÊNCIA PROFISSIONAL",
+      "grupo_codigo": "A",
+      "nome": "Formação personalizada com documentos e conteúdos",
+      "descricao_funcional": "Ingestão de documentos internos, manuais e normas com indexação e reutilização por empresa/funcionário.",
+      "objectivo_empresarial": "Adaptar os funcionários aos procedimentos, modelos e realidade angolana de cada empresa.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Ecrãs KnowledgeScreens.tsx e upload no ChatboxWorkspace.tsx.",
+      "backend_existente": "documentParserService.ts + localPdfOcrService.ts + sectorPackService.ts (Pack Angola 5/5).",
+      "persistencia_existente": "uploaded_documents e knowledge_sources em platform_records.",
+      "apis_existentes": "POST /api/v1/documents/upload, POST /api/v1/packs/knowledge/angola-cplp/seed",
+      "integracoes_existentes": "Parser local PDF/DOCX/XLSX/TXT/CSV; OCR externo não configurado.",
+      "permissoes_aplicaveis": "Escopo por tenant_id; controlo granular por departamento/cargo incompleto.",
+      "testes_existentes": "Pack Angola & CPLP (5/5) validado em produção em 2026-12-26 (commit 2970adc).",
+      "evidencias_verificadas": [
+        "apps/api/src/services/documentParserService.ts",
+        "apps/api/src/services/sectorPackService.ts",
+        "Teste live produção 2970adc"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/documentParserService.ts",
+        "apps/api/src/services/employeeContextBuilder.ts",
+        "apps/web/components/screens/KnowledgeScreens.tsx"
+      ],
+      "dependencias": [
+        "M01",
+        "M48"
+      ],
+      "lacunas": "Recuperação apenas lexical (palavras-chave); falta busca híbrida/vectorial, chunking avançado e currículo de formação por funcionário.",
+      "riscos": "Documentos extensos podem não ser recuperados correctamente em perguntas parafraseadas.",
+      "correccoes_necessarias": "Implementar chunking, embeddings/pgvector (ou índice BM25 melhorado) e trilhas de formação com validação.",
+      "criterios_aceitacao": "Upload de manual interno passa a fundamentar respostas com citação de página/excerto.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-02",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M04",
+      "grupo": "GRUPO A — INTELIGÊNCIA PROFISSIONAL",
+      "grupo_codigo": "A",
+      "nome": "Avaliação de competências profissionais",
+      "descricao_funcional": "Rubrica 0–100, cenários determinísticos e certificação periódica por funcionário.",
+      "objectivo_empresarial": "Medir objectivamente quem está apto para operar em empresas reais.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "QualityScreens.tsx exibe indicadores de qualidade (parte estáticos).",
+      "backend_existente": "packages/evaluation-sdk + estrutura AE-01 (3 500 cenários e 15 casos Angola).",
+      "persistencia_existente": "Sem tabela dedicada de execuções de certificação 0–100.",
+      "apis_existentes": "Sem endpoint público para correr rubrica 0–100 por funcionário.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Restrito a ADMIN/AUDITOR.",
+      "testes_existentes": "evaluation.test.ts passa localmente; 3 500 cenários AE-01 preparados (não executados com IA real).",
+      "evidencias_verificadas": [
+        "packages/evaluation-sdk/src/runner/EvaluationRunner.ts",
+        "docs/ai-employees/AE-01/CENARIOS_3500_FUNCIONARIOS.json"
+      ],
+      "ficheiros_relacionados": [
+        "packages/evaluation-sdk/src/runner/EvaluationRunner.ts",
+        "scripts/ae01/build-scenarios-and-eval.mjs"
+      ],
+      "dependencias": [
+        "M01",
+        "M02",
+        "Orçamento IA real"
+      ],
+      "lacunas": "Falta runner automatizado de rubrica 0–100 com validação determinística + revisão humana na UI.",
+      "riscos": "Confundir smoke tests estruturais com aptidão profissional.",
+      "correccoes_necessarias": "Persistir notas 0–100, vetos críticos e relatórios de revisão por funcionário.",
+      "criterios_aceitacao": "Cada um dos 15 prioritários avaliado com nota auditável e evidência determinística.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-02",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M05",
+      "grupo": "GRUPO A — INTELIGÊNCIA PROFISSIONAL",
+      "grupo_codigo": "A",
+      "nome": "Especialização progressiva",
+      "descricao_funcional": "Diferenciação técnica real por função (SOP, checklist, critérios, ferramentas e templates individuais).",
+      "objectivo_empresarial": "Garantir que cada um dos 500 funcionários se comporte como especialista real e não apenas um rótulo.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Ecrãs WorkforceScreens.tsx mostram missão e KPIs por função.",
+      "backend_existente": "catalogDefinitions.ts (44 templates departamentais) + rolePlaybookService.ts.",
+      "persistencia_existente": "Catálogo estático em código; sem versionamento de especialização por tenant.",
+      "apis_existentes": "GET /api/v1/catalog/integrity, GET /api/v1/employees/:roleKey/evaluation",
+      "integracoes_existentes": "Motores determinísticos EVEF, Fiscal AGT/INSS e Engenharia BOQ associados a subconjunto de funções.",
+      "permissoes_aplicaveis": "ADMIN pode personalizar por empresa.",
+      "testes_existentes": "Inventário AE-01 mediu exactamente a sobreposição de templates entre as 500 funções.",
+      "evidencias_verificadas": [
+        "packages/rolepack/src/catalog/catalogDefinitions.ts",
+        "docs/ai-employees/AE-01/INVENTARIO_FUNCIONARIOS.json"
+      ],
+      "ficheiros_relacionados": [
+        "packages/rolepack/src/catalog/catalogDefinitions.ts",
+        "apps/api/src/services/rolePlaybookService.ts"
+      ],
+      "dependencias": [
+        "M01",
+        "M02",
+        "M03",
+        "M04"
+      ],
+      "lacunas": "A maioria dos 500 papéis herda templates departamentais sem playbook individual profundo.",
+      "riscos": "Respostas genéricas em funções reguladas ou técnicas específicas.",
+      "correccoes_necessarias": "Criar playbooks individuais graduais começando pelos 15 prioritários e expandir por departamento.",
+      "criterios_aceitacao": "Instruções e checklists materialmente distintos e verificados para os 15 prioritários.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-02",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M06",
+      "grupo": "GRUPO A — INTELIGÊNCIA PROFISSIONAL",
+      "grupo_codigo": "A",
+      "nome": "Identificação de limitações e informação insuficiente",
+      "descricao_funcional": "Detecção sistemática de dados em falta, fontes expiradas ou incerteza legal antes de emitir conclusões.",
+      "objectivo_empresarial": "Eliminar alucinações fiscais, financeiras e jurídicas em Angola.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Sem formulário guiado de resposta a lacunas de informação.",
+      "backend_existente": "Regras no system prompt de employeeContextBuilder.ts + computeKnowledgeValidityStatus().",
+      "persistencia_existente": "knowledge_sources guarda effectiveDate/expiresAt.",
+      "apis_existentes": "Integrado em POST /api/v1/employees/:roleKey/execute.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Isolado por tenant_id; bloqueia invenção de dados sem aprovação.",
+      "testes_existentes": "Cenários INFO_INSUFICIENTE e INFO_CONTRADITORIA preparados no AE-01 (1 000 cenários).",
+      "evidencias_verificadas": [
+        "apps/api/src/services/employeeContextBuilder.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/employeeContextBuilder.ts"
+      ],
+      "dependencias": [
+        "M04"
+      ],
+      "lacunas": "Controlo baseado sobretudo em prompt (probabilístico); falta validador pré-execução determinístico de campos obrigatórios.",
+      "riscos": "Modelos LLM podem ainda assim preencher lacunas com suposições não sinalizadas.",
+      "correccoes_necessarias": "Adicionar validação estruturada de pré-requisitos por tarefa e estado WAITING_USER_INPUT.",
+      "criterios_aceitacao": "100% dos cenários INFO_INSUFICIENTE nos 15 prioritários abstêm-se de inventar valores.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-02",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M07",
+      "grupo": "GRUPO A — INTELIGÊNCIA PROFISSIONAL",
+      "grupo_codigo": "A",
+      "nome": "Fundamentação das respostas e identificação das fontes",
+      "descricao_funcional": "Rastreabilidade verificável entre afirmações, documentos RAG, SHA-256 e URLs oficiais.",
+      "objectivo_empresarial": "Permitir auditoria Big-4 de cada parecer emitido.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "ChatboxWorkspace.tsx mostra badge RAG; DocumentPreviewModal mostra SHA-256.",
+      "backend_existente": "Selo de Rastreabilidade nos exports (documentExportService.ts) + groundingSources do Gemini.",
+      "persistencia_existente": "tasks.contextMetadata guarda fontes usadas.",
+      "apis_existentes": "GET /api/v1/tasks/:taskId/export",
+      "integracoes_existentes": "Google Search Grounding opcional no ModelGateway.ts.",
+      "permissoes_aplicaveis": "Acesso às fontes respeita estritamente o tenant_id da sessão.",
+      "testes_existentes": "Export PDF com selo verificado em produção (commit 2970adc).",
+      "evidencias_verificadas": [
+        "apps/api/src/services/documentExportService.ts",
+        "packages/runtime/src/model/ModelGateway.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/documentExportService.ts",
+        "apps/api/src/services/employeeContextBuilder.ts"
+      ],
+      "dependencias": [
+        "M03"
+      ],
+      "lacunas": "Falta citação inline por parágrafo/secção e verificação automática de que a fonte citada contém o valor referido.",
+      "riscos": "Citações vagas ou não verificáveis em relatórios longos.",
+      "correccoes_necessarias": "Estruturar saída com citações ancoradas [DOC-ID#pág] e verificação pós-geração.",
+      "criterios_aceitacao": "Cada afirmação numérica/legal crítica liga a uma fonte verificada ou é marcada para revisão humana.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-02",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M08",
+      "grupo": "GRUPO A — INTELIGÊNCIA PROFISSIONAL",
+      "grupo_codigo": "A",
+      "nome": "Personalidade e comunicação configuráveis",
+      "descricao_funcional": "Configuração de nome, tom (formal/executivo/directo), idioma PT-PT e formato preferido por empresa/funcionário.",
+      "objectivo_empresarial": "Adaptar a comunicação dos funcionários à cultura de cada organização cliente.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Renomear funcionário em ChatboxWorkspace.tsx; marca em BrandingLetterheadPanel.tsx.",
+      "backend_existente": "company_instances guarda customName; sem perfil de tom/estilo estruturado.",
+      "persistencia_existente": "company_instances e company_branding.",
+      "apis_existentes": "PUT /api/v1/companies/:id/instances/:roleKey",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Configuração restrita a ADMIN/OPERATOR autorizado do tenant.",
+      "testes_existentes": "Sem testes dedicados de variação de tom/estilo.",
+      "evidencias_verificadas": [
+        "apps/web/components/ui/ChatboxWorkspace.tsx",
+        "apps/api/src/routes/companyRoutes.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/routes/companyRoutes.ts",
+        "apps/api/src/services/employeeContextBuilder.ts"
+      ],
+      "dependencias": [
+        "M01"
+      ],
+      "lacunas": "Apenas o nome personalizado é persistido; faltam tom, nível de detalhe, regras de redacção e glossário interno.",
+      "riscos": "Inconsistência estilística entre funcionários da mesma empresa.",
+      "correccoes_necessarias": "Adicionar schema communicationProfile em company_instances e injectar no contextBuilder.",
+      "criterios_aceitacao": "Alteração de perfil muda comprovadamente saudação, concisão e terminologia nas respostas.",
+      "complexidade_estimada": "BAIXA",
+      "prioridade": "P3",
+      "prompt_responsavel": "AE-02",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M09",
+      "grupo": "GRUPO B — DEPARTAMENTOS DIGITAIS",
+      "grupo_codigo": "B",
+      "nome": "Organograma interactivo",
+      "descricao_funcional": "Hierarquia visual e funcional de departamentos, chefias digitais e relações de reporte por empresa.",
+      "objectivo_empresarial": "Permitir gerir uma força de trabalho digital como uma organização real.",
+      "estado_actual": "APENAS_INTERFACE",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Vista estática/informativa em OrganizationScreens.tsx.",
+      "backend_existente": "Sem modelo persistido de árvore hierárquica de reporte (managerInstanceId).",
+      "persistencia_existente": "Sem campos de hierarquia organizacional em company_instances.",
+      "apis_existentes": "Sem endpoints CRUD de relações hierárquicas.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "ADMIN.",
+      "testes_existentes": "Nenhum teste de hierarquia.",
+      "evidencias_verificadas": [
+        "apps/web/components/screens/OrganizationScreens.tsx"
+      ],
+      "ficheiros_relacionados": [
+        "apps/web/components/screens/OrganizationScreens.tsx",
+        "apps/api/src/routes/companyRoutes.ts"
+      ],
+      "dependencias": [
+        "M41"
+      ],
+      "lacunas": "Sem edição drag-and-drop ou persistência real de supervisores/subordinados.",
+      "riscos": "Impossível automatizar delegação e escalação sem grafo hierárquico.",
+      "correccoes_necessarias": "Adicionar relações parentInstanceId/departmentId em DB e componente interactivo ligado à API.",
+      "criterios_aceitacao": "ADMIN cria/edita organograma e alterações persistem após reinício e reflectem nas delegações.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-03",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M10",
+      "grupo": "GRUPO B — DEPARTAMENTOS DIGITAIS",
+      "grupo_codigo": "B",
+      "nome": "Director-geral digital",
+      "descricao_funcional": "Coordenador executivo (ceo_assistant) capaz de decompor metas em subtarefas departamentais e consolidar resultados.",
+      "objectivo_empresarial": "Dar ao administrador um ponto único de comando para a empresa inteira.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "ceo_assistant acessível no ChatboxWorkspace.tsx.",
+      "backend_existente": "Responde como agente único com texto; não decompõe nem despacha subtarefas reais a outros funcionários.",
+      "persistencia_existente": "tasks simples sem parentTaskId.",
+      "apis_existentes": "POST /api/v1/employees/ceo_assistant/execute",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Respeita RBAC do utilizador e aprovação HITL nas decisões materiais.",
+      "testes_existentes": "Execução simples validada em produção (commit 2970adc).",
+      "evidencias_verificadas": [
+        "packages/rolepack/src/catalog/catalogDefinitions.ts",
+        "Teste live produção 2970adc"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/employeeContextBuilder.ts",
+        "packages/runtime/src/orchestrator/Orchestrator.ts"
+      ],
+      "dependencias": [
+        "M09",
+        "M11",
+        "M41"
+      ],
+      "lacunas": "Sem planeamento multi-etapa nem consolidação automática de entregas reais de outros agentes.",
+      "riscos": "Apenas aconselha em vez de coordenar execução efectiva.",
+      "correccoes_necessarias": "Adicionar decomposição de plano, criação de subtarefas ligadas e relatório executivo consolidado.",
+      "criterios_aceitacao": "Um pedido ao Director-geral cria e monitoriza subtarefas reais para ≥2 departamentos.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-03",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M11",
+      "grupo": "GRUPO B — DEPARTAMENTOS DIGITAIS",
+      "grupo_codigo": "B",
+      "nome": "Delegação automática de tarefas",
+      "descricao_funcional": "Transferência programática de tarefas entre funcionários respeitando competências, risco e limites de ciclos.",
+      "objectivo_empresarial": "Eliminar copy-paste manual entre departamentos.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Sem fluxo de delegação automática visível.",
+      "backend_existente": "handoffRoles é apenas texto informativo no system prompt.",
+      "persistencia_existente": "Sem parentTaskId/delegationChain em tasks.",
+      "apis_existentes": "Sem endpoint de delegação entre agentes.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Respeitar permissões mínimas entre delegado e delegante + maxHops.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "apps/api/src/services/rolePlaybookService.ts",
+        "apps/api/src/services/employeeContextBuilder.ts"
+      ],
+      "ficheiros_relacionados": [
+        "packages/runtime/src/orchestrator/Orchestrator.ts",
+        "apps/api/src/routes/employeeRoutes.ts"
+      ],
+      "dependencias": [
+        "M09",
+        "M41",
+        "M42"
+      ],
+      "lacunas": "Inexistência de despacho agente->agente com prevenção de loops e controlo de orçamento.",
+      "riscos": "Loops infinitos ou escalação indevida de privilégios se implementado sem AE-08.",
+      "correccoes_necessarias": "Implementar DelegationEngine com maxDepth, budget guard e registo em audit_events.",
+      "criterios_aceitacao": "Delegação executada, auditada e bloqueada automaticamente ao exceder maxDepth ou permissão.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-03",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M12",
+      "grupo": "GRUPO B — DEPARTAMENTOS DIGITAIS",
+      "grupo_codigo": "B",
+      "nome": "Equipas multidisciplinares",
+      "descricao_funcional": "Salas/fluxos coordenando vários especialistas (ex.: Fiscal + Contabilista + Jurídico) num mesmo objectivo.",
+      "objectivo_empresarial": "Resolver problemas empresariais complexos que exigem múltiplas áreas.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Nenhuma sala multiagente funcional.",
+      "backend_existente": "Sem coordenação paralela/sequencial de múltiplos roleKeys.",
+      "persistencia_existente": "Sem tabela de workspaces/projectos multiagente.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Escopo de acesso por participante.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "Verificação de apps/api/src/routes/ e packages/runtime/src/"
+      ],
+      "ficheiros_relacionados": [
+        "packages/runtime/src/orchestrator/Orchestrator.ts"
+      ],
+      "dependencias": [
+        "M09",
+        "M11",
+        "M24"
+      ],
+      "lacunas": "Inexistente.",
+      "riscos": "Entregas fragmentadas e incoerentes entre áreas.",
+      "correccoes_necessarias": "Criar entidade WorkTeam/WorkflowRun com DAG sequencial e paralelo.",
+      "criterios_aceitacao": "Execução real de equipa de 3 especialistas com entregas consolidadas e rastreáveis.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-03",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M13",
+      "grupo": "GRUPO B — DEPARTAMENTOS DIGITAIS",
+      "grupo_codigo": "B",
+      "nome": "Reuniões e colaboração entre agentes",
+      "descricao_funcional": "Sessões estruturadas de troca de pareceres com acta final, decisões e controlo de rondas.",
+      "objectivo_empresarial": "Produzir pareceres ponderados com diferentes perspectivas técnicas.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Nenhuma.",
+      "backend_existente": "Nenhuma.",
+      "persistencia_existente": "Nenhuma.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Orçamento máximo de tokens/rondas por reunião.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "Inspecção do repositório no commit 34caf51"
+      ],
+      "ficheiros_relacionados": [
+        "packages/runtime/src/orchestrator/Orchestrator.ts"
+      ],
+      "dependencias": [
+        "M11",
+        "M12",
+        "M36"
+      ],
+      "lacunas": "Inexistente.",
+      "riscos": "Custos descontrolados de tokens em debates sem limite de rondas.",
+      "correccoes_necessarias": "Protocolo limitado (máx. 2–3 rondas) com acta estruturada persistida.",
+      "criterios_aceitacao": "Reunião gera acta auditada respeitando tecto de tokens e tempo.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P3",
+      "prompt_responsavel": "AE-03",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M14",
+      "grupo": "GRUPO B — DEPARTAMENTOS DIGITAIS",
+      "grupo_codigo": "B",
+      "nome": "Revisão independente entre funcionários",
+      "descricao_funcional": "Segregação de funções: um agente revisor (ex.: Auditor) verifica o trabalho produzido por outro antes da aprovação humana.",
+      "objectivo_empresarial": "Reduzir erros técnicos antes de chegarem ao gestor humano.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Sem botão ou estado \"Em revisão por colega\".",
+      "backend_existente": "Sem pipeline produtor -> revisor independente.",
+      "persistencia_existente": "Sem campos reviewerRoleKey/reviewStatus em tasks.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Revisor deve diferir do produtor.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "Inspecção de apps/api/src/routes/employeeRoutes.ts"
+      ],
+      "ficheiros_relacionados": [
+        "packages/runtime/src/orchestrator/Orchestrator.ts",
+        "apps/api/src/routes/employeeRoutes.ts"
+      ],
+      "dependencias": [
+        "M11",
+        "M43"
+      ],
+      "lacunas": "Inexistente.",
+      "riscos": "Dependência exclusiva de revisão manual humana para detectar desvios básicos.",
+      "correccoes_necessarias": "Implementar step de peer-review determinístico + LLM distinto com relatório de divergências.",
+      "criterios_aceitacao": "Revisor detecta erro deliberado introduzido na tarefa de referência.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-03",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M15",
+      "grupo": "GRUPO B — DEPARTAMENTOS DIGITAIS",
+      "grupo_codigo": "B",
+      "nome": "Gestão de conflitos entre conclusões",
+      "descricao_funcional": "Detecção e mediação formal quando dois funcionários chegam a conclusões contraditórias.",
+      "objectivo_empresarial": "Impedir decisões baseadas em pareceres inconsistentes.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Nenhuma.",
+      "backend_existente": "Nenhuma.",
+      "persistencia_existente": "Nenhuma.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Conflito crítico escala obrigatoriamente a humano (HITL).",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "Inspecção do repositório no commit 34caf51"
+      ],
+      "ficheiros_relacionados": [
+        "packages/runtime/src/orchestrator/Orchestrator.ts"
+      ],
+      "dependencias": [
+        "M12",
+        "M14",
+        "M43"
+      ],
+      "lacunas": "Inexistente.",
+      "riscos": "Arbitrariedade ou omissão de discrepâncias graves.",
+      "correccoes_necessarias": "Criar ConflictRecord com comparação de evidências e fila de decisão humana.",
+      "criterios_aceitacao": "Divergência > limiar cria registo de conflito e impede encerramento silencioso.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-03",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M16",
+      "grupo": "GRUPO B — DEPARTAMENTOS DIGITAIS",
+      "grupo_codigo": "B",
+      "nome": "Substituição e redistribuição automática de tarefas",
+      "descricao_funcional": "Quando um funcionário está pausado, bloqueado ou acima do limite, redistribuir para substituto qualificado.",
+      "objectivo_empresarial": "Garantir continuidade operacional sem gargalos.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Pausa individual existe em WorkforceScreens.tsx, sem regra de substituto.",
+      "backend_existente": "Sem failover de atribuição de tarefas.",
+      "persistencia_existente": "Sem backupRoleKey em company_instances.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Substituto deve ter permissões equivalentes ou inferiores (nunca escalação silenciosa).",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "apps/api/src/routes/companyRoutes.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/routes/companyRoutes.ts",
+        "apps/api/src/services/routineSchedulerService.ts"
+      ],
+      "dependencias": [
+        "M09",
+        "M11",
+        "M38",
+        "M41"
+      ],
+      "lacunas": "Inexistente.",
+      "riscos": "Tarefas paradas indefinidamente quando uma instância é suspensa.",
+      "correccoes_necessarias": "Adicionar substituto configurado e auditoria de redistribuição.",
+      "criterios_aceitacao": "Pausa de instância activa redistribui rotina para substituto autorizado sem duplicação.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-03",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M17",
+      "grupo": "GRUPO C — EXECUÇÃO EFECTIVA DE TRABALHOS",
+      "grupo_codigo": "C",
+      "nome": "Operação de aplicações empresariais autorizadas",
+      "descricao_funcional": "Execução real e auditada de acções em aplicações SaaS/ERP mediante OAuth/API Keys e permissões granulares.",
+      "objectivo_empresarial": "Passar de \"assistente que redige\" para \"funcionário que executa\".",
+      "estado_actual": "SIMULADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Ecrãs de integrações e conectores em PlatformScreens.tsx.",
+      "backend_existente": "packages/tool-sdk/src/connectors/realConnectors.ts + mockConnectors.ts.",
+      "persistencia_existente": "Sem cofre encriptado de credenciais OAuth por tenant (usa apenas process.env global).",
+      "apis_existentes": "GET /api/v1/connectors",
+      "integracoes_existentes": "Gmail/HubSpot/etc. com fallback híbrido fora de produção e fail-closed em produção sem env.",
+      "permissoes_aplicaveis": "Verificação ToolManifest + PermissionEngine.",
+      "testes_existentes": "connectorRegistry.test.ts (testes locais de registo).",
+      "evidencias_verificadas": [
+        "packages/tool-sdk/src/connectors/realConnectors.ts",
+        "packages/tool-sdk/src/connectors/mockConnectors.ts"
+      ],
+      "ficheiros_relacionados": [
+        "packages/tool-sdk/src/connectors/realConnectors.ts",
+        "apps/api/src/routes/connectorRoutes.ts"
+      ],
+      "dependencias": [
+        "M41",
+        "M42",
+        "M48"
+      ],
+      "lacunas": "Sem cofre per-tenant de tokens OAuth nem execução real multiempresa de ferramentas externas.",
+      "riscos": "Uso de variáveis globais impossibilita isolamento entre clientes.",
+      "correccoes_necessarias": "Criar CredentialVault encriptado (AES-256-GCM) por tenant e refresh OAuth seguro.",
+      "criterios_aceitacao": "Duas empresas ligam contas distintas sem cruzamento de tokens.",
+      "complexidade_estimada": "MUITO_ALTA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-04",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M18",
+      "grupo": "GRUPO C — EXECUÇÃO EFECTIVA DE TRABALHOS",
+      "grupo_codigo": "C",
+      "nome": "Gestão inteligente de e-mails",
+      "descricao_funcional": "Leitura, classificação, rascunho, resposta supervisionada e seguimento de caixas de e-mail.",
+      "objectivo_empresarial": "Automatizar atendimento administrativo e comercial por e-mail.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Checkbox de envio por e-mail no ChatboxWorkspace.tsx.",
+      "backend_existente": "taskDeliveryService.ts (envio) + RealGmailConnector (envio básico).",
+      "persistencia_existente": "task_deliveries.",
+      "apis_existentes": "POST /api/v1/tasks/:taskId/deliver, GET /api/v1/delivery/channels",
+      "integracoes_existentes": "Resend / SMTP por variáveis de ambiente globais; sem leitura inbound IMAP/Gmail API.",
+      "permissoes_aplicaveis": "Exigir HITL para destinatários externos (PolicyEngine).",
+      "testes_existentes": "Envio real não configurado em produção (estado \"Fila (.env)\").",
+      "evidencias_verificadas": [
+        "apps/api/src/services/taskDeliveryService.ts",
+        "packages/tool-sdk/src/connectors/realConnectors.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/taskDeliveryService.ts",
+        "packages/tool-sdk/src/connectors/realConnectors.ts"
+      ],
+      "dependencias": [
+        "M17",
+        "M49",
+        "M50"
+      ],
+      "lacunas": "Apenas saída básica; sem triagem de entrada, threads ou anexos recebidos.",
+      "riscos": "Não responde a e-mails reais de clientes automaticamente.",
+      "correccoes_necessarias": "Implementar sync inbound via Gmail/Graph API com aprovação de envio externo.",
+      "criterios_aceitacao": "Recebe e-mail sintético, classifica, gera rascunho e envia após aprovação humana.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-04",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M19",
+      "grupo": "GRUPO C — EXECUÇÃO EFECTIVA DE TRABALHOS",
+      "grupo_codigo": "C",
+      "nome": "Atendimento através do WhatsApp oficial",
+      "descricao_funcional": "Webhook oficial WhatsApp Business Cloud API com entrada, execução, HITL e entrega.",
+      "objectivo_empresarial": "Operar no canal dominante das empresas e executivos em Angola.",
+      "estado_actual": "IMPLEMENTADO_NAO_VALIDADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Estado WhatsApp visível em ChatboxWorkspace.tsx e CommunicationScreens.tsx.",
+      "backend_existente": "createPublicWhatsAppWebhookRouter em growthRoutes.ts (com verificação HMAC).",
+      "persistencia_existente": "task_deliveries e multimodal_intakes.",
+      "apis_existentes": "GET/POST /api/v1/webhooks/whatsapp",
+      "integracoes_existentes": "Meta WhatsApp Business Cloud API (não configurada).",
+      "permissoes_aplicaveis": "Validação de assinatura HMAC timing-safe; whitelist de números recomendada.",
+      "testes_existentes": "Teste E2E sintético local anterior; não validado com número Meta real.",
+      "evidencias_verificadas": [
+        "apps/api/src/routes/growthRoutes.ts",
+        "apps/api/src/services/taskDeliveryService.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/routes/growthRoutes.ts",
+        "apps/api/src/services/taskDeliveryService.ts"
+      ],
+      "dependencias": [
+        "M41",
+        "Credenciais Meta Business"
+      ],
+      "lacunas": "Falta gestão de templates aprovados Meta, media inbound e mapeamento seguro número -> tenant.",
+      "riscos": "Sem WHATSAPP_APP_SECRET em produção o webhook permanece inoperante/bloqueado.",
+      "correccoes_necessarias": "Configurar credenciais em homologação e validar envio/recepção e aprovação HITL real.",
+      "criterios_aceitacao": "Mensagem recebida no número oficial gera resposta auditada e botão HITL funcional.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-04",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M20",
+      "grupo": "GRUPO C — EXECUÇÃO EFECTIVA DE TRABALHOS",
+      "grupo_codigo": "C",
+      "nome": "Operação avançada de Excel",
+      "descricao_funcional": "Leitura, reconciliação, transformação e geração de Excel multi-folha com fórmulas vivas e gráficos.",
+      "objectivo_empresarial": "Permitir trabalho contabilístico, financeiro e de engenharia directamente em Excel profissional.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Upload e exportação XLSX em ChatboxWorkspace.tsx e DocumentScreens.tsx.",
+      "backend_existente": "documentExportService.ts (gera OOXML XLSX real com gráficos nativos via chartBuilderService.ts) + xlsBiffParser.ts + documentParserService.ts.",
+      "persistencia_existente": "uploaded_documents e metadados de tarefas.",
+      "apis_existentes": "GET /api/v1/tasks/:taskId/export?format=xlsx",
+      "integracoes_existentes": "OOXML puro (node:zlib).",
+      "permissoes_aplicaveis": "Isolamento por tenant_id.",
+      "testes_existentes": "Validado localmente no AE-01 via ae01-characterization.test.mjs (estrutura ZIP/OOXML, acentos PT-PT e moeda AOA).",
+      "evidencias_verificadas": [
+        "apps/api/src/services/documentExportService.ts",
+        "apps/api/src/services/chartBuilderService.ts",
+        "apps/api/src/services/xlsBiffParser.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/documentExportService.ts",
+        "apps/api/src/services/documentParserService.ts",
+        "apps/api/src/services/xlsBiffParser.ts"
+      ],
+      "dependencias": [
+        "M03"
+      ],
+      "lacunas": "Faltam estilos condicionais avançados, validação cruzada automática de fórmulas, tabelas dinâmicas e edição preservando macros/layout original.",
+      "riscos": "Folhas complexas de clientes podem perder formatação ao reexportar.",
+      "correccoes_necessarias": "Adicionar biblioteca OOXML completa/validador de fórmulas (ex.: ExcelJS/HyperFormula) após aprovação de dependências.",
+      "criterios_aceitacao": "Reconciliação de extracto real gera XLSX multi-folha com fórmulas sem erros #REF!/#VALUE!.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-04",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M21",
+      "grupo": "GRUPO C — EXECUÇÃO EFECTIVA DE TRABALHOS",
+      "grupo_codigo": "C",
+      "nome": "Gestão documental automática",
+      "descricao_funcional": "Classificação, indexação, versionamento, arquivo, expiração e produção automática de documentos em todos os formatos anunciados.",
+      "objectivo_empresarial": "Organizar e manter actualizado todo o arquivo digital da empresa.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "DocumentScreens.tsx + DocumentPreviewModal.tsx + BrandingLetterheadPanel.tsx.",
+      "backend_existente": "documentExportService.ts (PDF/DOCX/XLSX/TXT) + documentParserService.ts.",
+      "persistencia_existente": "uploaded_documents, knowledge_sources, company_branding.",
+      "apis_existentes": "GET /api/v1/tasks/:taskId/export?format=pdf|docx|xlsx|txt",
+      "integracoes_existentes": "Motor próprio PDF 1.4 / OOXML.",
+      "permissoes_aplicaveis": "Isolamento por tenant_id.",
+      "testes_existentes": "PDF real validado em produção (commit 2970adc); DOCX/XLSX/TXT validados localmente no AE-01.",
+      "evidencias_verificadas": [
+        "apps/api/src/services/documentExportService.ts",
+        "Teste live produção 2970adc"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/documentExportService.ts",
+        "apps/web/components/ui/DocumentPreviewModal.tsx"
+      ],
+      "dependencias": [
+        "M03",
+        "M20"
+      ],
+      "lacunas": "Falta geração PowerPoint (PPTX), versionamento formal de ficheiros binários, storage S3/object storage e classificação automática à entrada.",
+      "riscos": "Armazenamento em base64/JSONB ou disco local aumenta custo e risco em crescimento.",
+      "correccoes_necessarias": "Adoptar object storage S3-compatível, adicionar exportador PPTX e retenção/arquivo.",
+      "criterios_aceitacao": "Documentos produzidos abrem sem avisos em Word/Excel/PowerPoint/Acrobat com paginação limpa.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-05",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M22",
+      "grupo": "GRUPO C — EXECUÇÃO EFECTIVA DE TRABALHOS",
+      "grupo_codigo": "C",
+      "nome": "Preenchimento de formulários",
+      "descricao_funcional": "Extracção de dados estruturados e preenchimento supervisionado de formulários web/PDF oficiais.",
+      "objectivo_empresarial": "Acelerar processos administrativos e declarativos sem digitação manual repetitiva.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Nenhuma.",
+      "backend_existente": "Nenhuma.",
+      "persistencia_existente": "Nenhuma.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Submissão final exige sempre HITL (nunca submissão fiscal/legal automática).",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "Inspecção do repositório no commit 34caf51"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/documentParserService.ts"
+      ],
+      "dependencias": [
+        "M21",
+        "M41",
+        "M43"
+      ],
+      "lacunas": "Inexistente.",
+      "riscos": "Erros de preenchimento fiscal ou jurídico sem conferência.",
+      "correccoes_necessarias": "Construir mapeamento schema -> AcroForm PDF / rascunho de formulário com diff visual para aprovação humana.",
+      "criterios_aceitacao": "Preenche formulário PDF de teste com 100% de exactidão de campos e aguarda assinatura humana.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-05",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M23",
+      "grupo": "GRUPO C — EXECUÇÃO EFECTIVA DE TRABALHOS",
+      "grupo_codigo": "C",
+      "nome": "Monitorização de portais autorizados",
+      "descricao_funcional": "Vigilância periódica de fontes públicas e portais oficiais (AGT, INSS, BNA, Diário da República).",
+      "objectivo_empresarial": "Detectar alterações legais e prazos antes que afectem a empresa.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "PublicSourcesMonitorPanel.tsx em KnowledgeScreens.tsx.",
+      "backend_existente": "publicSourcesMonitorService.ts + regulatoryRoutes.ts.",
+      "persistencia_existente": "regulatory_monitors.",
+      "apis_existentes": "GET/POST /api/v1/regulatory/monitors",
+      "integracoes_existentes": "Fetch HTTP directo sem browser headless.",
+      "permissoes_aplicaveis": "Acesso público autorizado; nunca contornar CAPTCHAs ou controlos de acesso.",
+      "testes_existentes": "Não verificado contra portais reais AGT/INSS a partir da VPS Hetzner.",
+      "evidencias_verificadas": [
+        "apps/api/src/services/publicSourcesMonitorService.ts",
+        "apps/api/src/routes/regulatoryRoutes.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/publicSourcesMonitorService.ts",
+        "apps/web/components/ui/PublicSourcesMonitorPanel.tsx"
+      ],
+      "dependencias": [
+        "M03",
+        "M25"
+      ],
+      "lacunas": "Falta diff de alterações legais, agendador automático de varredura e alertas accionáveis.",
+      "riscos": "Portais podem alterar HTML ou bloquear pedidos automáticos.",
+      "correccoes_necessarias": "Adicionar hashing de conteúdo, alertas de alteração e revisão humana antes de publicar na base de conhecimento.",
+      "criterios_aceitacao": "Alteração simulada de fonte gera alerta com diff e pedido de validação.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-05",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M24",
+      "grupo": "GRUPO C — EXECUÇÃO EFECTIVA DE TRABALHOS",
+      "grupo_codigo": "C",
+      "nome": "Retoma de tarefas interrompidas sem duplicações",
+      "descricao_funcional": "Execução durável com filas persistentes, idempotência, retries com backoff, DLQ e recuperação após crash.",
+      "objectivo_empresarial": "Garantir fiabilidade operacional mesmo com reinícios de contentores ou timeouts de IA.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Progresso de documentos complexos em ChatboxWorkspace.tsx.",
+      "backend_existente": "QueueManager.ts (em memória!), DurableWorkerEngine.ts, IdempotencyManager.ts, RedisQueueProvider.ts.",
+      "persistencia_existente": "Sem tabela PostgreSQL de fila de jobs durável realmente usada pela API.",
+      "apis_existentes": "GET /api/v1/complex-documents/progress/:progressId",
+      "integracoes_existentes": "Redis não existe no docker-compose.prod.yml.",
+      "permissoes_aplicaveis": "Chave x-idempotency-key suportada no CORS.",
+      "testes_existentes": "Testes locais unitários de runtime existem; sem teste de crash/kill real na API em produção.",
+      "evidencias_verificadas": [
+        "packages/runtime/src/durable/QueueManager.ts",
+        "packages/runtime/src/durable/IdempotencyManager.ts",
+        "docker-compose.prod.yml"
+      ],
+      "ficheiros_relacionados": [
+        "packages/runtime/src/durable/QueueManager.ts",
+        "packages/runtime/src/durable/RedisQueueProvider.ts",
+        "apps/api/src/services/complexDocumentService.ts"
+      ],
+      "dependencias": [
+        "Base de dados PostgreSQL dedicada ou Redis"
+      ],
+      "lacunas": "QueueManager e progressos longos usam memória/arrays estáticos; reinício do contentor perde jobs pendentes.",
+      "riscos": "Perda ou duplicação de tarefas longas e pagamentos durante redeploys.",
+      "correccoes_necessarias": "Persistir fila de jobs e checkpoints em tabela PostgreSQL com FOR UPDATE SKIP LOCKED.",
+      "criterios_aceitacao": "Reinício abrupto do backend retoma job pendente exactamente do último passo sem duplicação.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-05",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M25",
+      "grupo": "GRUPO D — INTELIGÊNCIA EMPRESARIAL",
+      "grupo_codigo": "D",
+      "nome": "Funcionários proactivos",
+      "descricao_funcional": "Rotinas programadas e gatilhos de negócio que iniciam acções sem esperar pelo pedido manual.",
+      "objectivo_empresarial": "Transformar a plataforma de reactiva para proactiva.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "ScheduledRoutinesPanel.tsx em PlatformScreens.tsx.",
+      "backend_existente": "routineSchedulerService.ts (corre em setInterval dentro do processo API).",
+      "persistencia_existente": "scheduled_routines e routine_runs em platform_records.",
+      "apis_existentes": "GET/POST /api/v1/routines, POST /api/v1/routines/:id/run",
+      "integracoes_existentes": "Usa ModelGateway e taskDeliveryService.",
+      "permissoes_aplicaveis": "Respeita HITL em funções R4/R5.",
+      "testes_existentes": "GET /api/v1/routines validado em produção (commit 2970adc, 0 rotinas activas).",
+      "evidencias_verificadas": [
+        "apps/api/src/services/routineSchedulerService.ts",
+        "Teste live produção 2970adc"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/routineSchedulerService.ts",
+        "apps/web/components/ui/ScheduledRoutinesPanel.tsx"
+      ],
+      "dependencias": [
+        "M24",
+        "M41"
+      ],
+      "lacunas": "Agendador roda em-processo (duplica se escalar API para >1 réplica sem lock distribuído); sem gatilhos orientados a eventos.",
+      "riscos": "Execução duplicada em escalonamento horizontal.",
+      "correccoes_necessarias": "Adicionar distributed lease/SKIP LOCKED no claim de rotinas e gatilhos por evento.",
+      "criterios_aceitacao": "Com 2 réplicas da API simultâneas, cada rotina corre exactamente 1 vez.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-06",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M26",
+      "grupo": "GRUPO D — INTELIGÊNCIA EMPRESARIAL",
+      "grupo_codigo": "D",
+      "nome": "Diagnóstico empresarial periódico",
+      "descricao_funcional": "Auditoria automática mensal/trimestral da saúde financeira, fiscal, comercial e operacional.",
+      "objectivo_empresarial": "Detectar fraquezas estruturais da empresa antecipadamente.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Sem ecrã dedicado de diagnóstico periódico real.",
+      "backend_existente": "Sem motor de diagnóstico cruzado.",
+      "persistencia_existente": "Nenhuma.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "ADMIN/EXEC.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "Inspecção de apps/api/src/routes/ no commit 34caf51"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/routes/growthRoutes.ts"
+      ],
+      "dependencias": [
+        "M25",
+        "M28",
+        "M37"
+      ],
+      "lacunas": "Inexistente.",
+      "riscos": "Ausência de visão holística baseada em dados reais da empresa.",
+      "correccoes_necessarias": "Criar motor de diagnóstico combinando dados de tarefas, documentos fiscais, tesouraria e KPIs.",
+      "criterios_aceitacao": "Gera relatório mensal comparando evolução face ao mês anterior com evidência.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-06",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M27",
+      "grupo": "GRUPO D — INTELIGÊNCIA EMPRESARIAL",
+      "grupo_codigo": "D",
+      "nome": "Detecção de desperdícios",
+      "descricao_funcional": "Identificação automática de custos recorrentes anómalos, subscrições sem uso e ineficiências.",
+      "objectivo_empresarial": "Gerar poupança directa mensurável em AOA.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Nenhuma.",
+      "backend_existente": "Nenhuma.",
+      "persistencia_existente": "Nenhuma.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Depende de dados financeiros/ERP reais (AE-09).",
+      "permissoes_aplicaveis": "FINANCE/ADMIN.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "Inspecção do repositório no commit 34caf51"
+      ],
+      "ficheiros_relacionados": [],
+      "dependencias": [
+        "M20",
+        "M51",
+        "M54"
+      ],
+      "lacunas": "Inexistente.",
+      "riscos": "Sem dados financeiros integrados só pode operar sobre ficheiros carregados manualmente.",
+      "correccoes_necessarias": "Implementar analisador determinístico sobre extractos/facturas carregados (CSV/XLSX).",
+      "criterios_aceitacao": "Detecta duplicados e desvios >15% num ficheiro de despesas de teste.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-06",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M28",
+      "grupo": "GRUPO D — INTELIGÊNCIA EMPRESARIAL",
+      "grupo_codigo": "D",
+      "nome": "Previsão de tesouraria",
+      "descricao_funcional": "Projecções determinísticas de caixa 30/60/90 dias com cenários base/optimista/adverso.",
+      "objectivo_empresarial": "Evitar rupturas de liquidez em PMEs angolanas.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "FeasibilityStudyPanel.tsx (EVEF) disponível em DocumentScreens.tsx.",
+      "backend_existente": "feasibilityStudyService.ts faz cálculos determinísticos (VAL, TIR, Payback, DSCR).",
+      "persistencia_existente": "feasibility_studies.",
+      "apis_existentes": "POST /api/v1/feasibility/studies",
+      "integracoes_existentes": "Sem integração bancária real (M54).",
+      "permissoes_aplicaveis": "FINANCE/ADMIN.",
+      "testes_existentes": "Motor EVEF existe; sem módulo dedicado de fluxo de caixa operacional recorrente 30/60/90 dias.",
+      "evidencias_verificadas": [
+        "apps/api/src/services/feasibilityStudyService.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/feasibilityStudyService.ts",
+        "apps/web/components/ui/FeasibilityStudyPanel.tsx"
+      ],
+      "dependencias": [
+        "M20",
+        "M51",
+        "M54"
+      ],
+      "lacunas": "Foco em viabilidade de projecto; falta tesouraria operacional ligada a contas a receber/pagar.",
+      "riscos": "Não alerta automaticamente antes de falta de saldo em folha/impostos.",
+      "correccoes_necessarias": "Reutilizar motor determinístico financeiro para gerar previsão móvel 30/60/90 dias.",
+      "criterios_aceitacao": "Detecta défice exacto de tesouraria em cenário sintético de referência.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-06",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M29",
+      "grupo": "GRUPO D — INTELIGÊNCIA EMPRESARIAL",
+      "grupo_codigo": "D",
+      "nome": "Detecção de anomalias",
+      "descricao_funcional": "Regras determinísticas + estatísticas para facturas duplicadas, valores atípicos e falhas fiscais.",
+      "objectivo_empresarial": "Prevenir fraude, erro humano e multas AGT.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Nenhuma.",
+      "backend_existente": "fiscalValidationService.ts valida regras pontuais INSS/IRT/SAF-T, mas sem motor transversal de anomalias.",
+      "persistencia_existente": "fiscal_validations.",
+      "apis_existentes": "POST /api/v1/fiscal/validate",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "AUDITOR/FINANCE/ADMIN.",
+      "testes_existentes": "Sem bateria de anomalias.",
+      "evidencias_verificadas": [
+        "apps/api/src/services/fiscalValidationService.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/fiscalValidationService.ts"
+      ],
+      "dependencias": [
+        "M20",
+        "M28",
+        "M44"
+      ],
+      "lacunas": "Sem detecção de duplicados, outliers ou variações anormais entre períodos.",
+      "riscos": "Erros materiais passam despercebidos em grandes volumes.",
+      "correccoes_necessarias": "Adicionar motor de regras de anomalia sobre CSV/XLSX/extractos e gerar alertas HITL.",
+      "criterios_aceitacao": "Identifica 100% de facturas duplicadas e pagamentos fora de padrão em dataset sintético.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-06",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M30",
+      "grupo": "GRUPO D — INTELIGÊNCIA EMPRESARIAL",
+      "grupo_codigo": "D",
+      "nome": "Identificação de oportunidades de negócio",
+      "descricao_funcional": "Análise de clientes, margens, mercado e cross-sell para sugerir acções comerciais.",
+      "objectivo_empresarial": "Ajudar a empresa a crescer receita além de cortar custos.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Nenhuma.",
+      "backend_existente": "Nenhuma.",
+      "persistencia_existente": "Nenhuma.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Depende de dados comerciais/CRM.",
+      "permissoes_aplicaveis": "SALES/ADMIN.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "Inspecção do repositório no commit 34caf51"
+      ],
+      "ficheiros_relacionados": [],
+      "dependencias": [
+        "M26",
+        "M51"
+      ],
+      "lacunas": "Inexistente.",
+      "riscos": "Valor comercial focado apenas em eficiência interna.",
+      "correccoes_necessarias": "Criar relatório trimestral de oportunidades baseado em histórico comercial carregado.",
+      "criterios_aceitacao": "Produz recomendações rastreáveis aos dados carregados sem inventar clientes/números.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P3",
+      "prompt_responsavel": "AE-06",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M31",
+      "grupo": "GRUPO D — INTELIGÊNCIA EMPRESARIAL",
+      "grupo_codigo": "D",
+      "nome": "Simulação de decisões",
+      "descricao_funcional": "Simulador determinístico what-if (preço, câmbio, impostos, contratação, atrasos de recebimento).",
+      "objectivo_empresarial": "Permitir testar decisões antes de comprometer capital.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "FeasibilityStudyPanel.tsx.",
+      "backend_existente": "feasibilityStudyService.ts inclui cálculo financeiro determinístico para projectos.",
+      "persistencia_existente": "feasibility_studies.",
+      "apis_existentes": "POST /api/v1/feasibility/studies",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "ADMIN/FINANCE.",
+      "testes_existentes": "Sem validação de cenários transversais câmbio/preço/salários.",
+      "evidencias_verificadas": [
+        "apps/api/src/services/feasibilityStudyService.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/feasibilityStudyService.ts"
+      ],
+      "dependencias": [
+        "M28"
+      ],
+      "lacunas": "Limitado a estudos EVEF; falta simulador operacional multi-variável com comparação lado a lado.",
+      "riscos": "Decisões de gestão ainda sem análise quantitativa de sensibilidade.",
+      "correccoes_necessarias": "Estender motor determinístico para matriz de sensibilidade e impacto em caixa.",
+      "criterios_aceitacao": "Recalcula cenários ±10%/±20% deterministicamente e exporta comparação PDF/XLSX.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-06",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M32",
+      "grupo": "GRUPO D — INTELIGÊNCIA EMPRESARIAL",
+      "grupo_codigo": "D",
+      "nome": "Relatório diário do administrador",
+      "descricao_funcional": "Síntese automática diária com entregas, pendências HITL, custos AOA, riscos e anomalias.",
+      "objectivo_empresarial": "Dar visibilidade executiva em menos de 2 minutos por dia.",
+      "estado_actual": "APENAS_INTERFACE",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Ecrã daily_briefing em OverviewScreens.tsx (dados maioritariamente estáticos/placeholder).",
+      "backend_existente": "Rotinas agendadas permitem agendar um texto manual, mas não geram briefing diário consolidado real.",
+      "persistencia_existente": "Nenhuma agregação diária dedicada.",
+      "apis_existentes": "Sem GET /api/v1/briefings/daily real.",
+      "integracoes_existentes": "Entrega Email/WhatsApp pendente de credenciais externas.",
+      "permissoes_aplicaveis": "ADMIN.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "apps/web/components/screens/OverviewScreens.tsx"
+      ],
+      "ficheiros_relacionados": [
+        "apps/web/components/screens/OverviewScreens.tsx",
+        "apps/api/src/services/routineSchedulerService.ts"
+      ],
+      "dependencias": [
+        "M25",
+        "M28",
+        "M29",
+        "M37"
+      ],
+      "lacunas": "Falta gerador backend agregando dados reais PostgreSQL + histórico de briefings.",
+      "riscos": "Ecrã visual pode induzir o utilizador em erro ao exibir métricas estáticas.",
+      "correccoes_necessarias": "Ligar daily_briefing exclusivamente a dados reais PostgreSQL e agendar envio diário.",
+      "criterios_aceitacao": "Briefing reflecte exactamente tarefas, aprovações e custos do dia em PostgreSQL.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-06",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M33",
+      "grupo": "GRUPO E — DESEMPENHO E RENTABILIDADE",
+      "grupo_codigo": "E",
+      "nome": "Avaliação individual de desempenho",
+      "descricao_funcional": "Scorecard mensal real por funcionário (volume, aprovação na 1.ª, nota 0–100, latência, custo).",
+      "objectivo_empresarial": "Gerir funcionários digitais com rigor de RH.",
+      "estado_actual": "APENAS_INTERFACE",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Ecrãs WorkforceScreens.tsx e QualityScreens.tsx.",
+      "backend_existente": "GET /api/v1/analytics/roi agrega por tenant, não gera scorecard individual completo.",
+      "persistencia_existente": "tasks + task_feedback.",
+      "apis_existentes": "GET /api/v1/analytics/roi (agregado).",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "ADMIN/APPROVER.",
+      "testes_existentes": "Nenhum por funcionário.",
+      "evidencias_verificadas": [
+        "apps/api/src/routes/growthRoutes.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/routes/growthRoutes.ts",
+        "apps/web/components/screens/WorkforceScreens.tsx"
+      ],
+      "dependencias": [
+        "M04",
+        "M34",
+        "M35",
+        "M36"
+      ],
+      "lacunas": "Sem breakdown individual por instanceId/roleKey e evolução temporal.",
+      "riscos": "Impossível identificar quais funcionários geram valor ou devem ser ajustados.",
+      "correccoes_necessarias": "Criar endpoint /api/v1/analytics/employees/:instanceId/scorecard.",
+      "criterios_aceitacao": "Scorecard bate certo com contagem real de tarefas e feedback em PostgreSQL.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-07",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M34",
+      "grupo": "GRUPO E — DESEMPENHO E RENTABILIDADE",
+      "grupo_codigo": "E",
+      "nome": "Medição de produtividade",
+      "descricao_funcional": "Volume de entregas, tempo médio, horas humanas poupadas e SLA cumprido por área.",
+      "objectivo_empresarial": "Medir capacidade produtiva efectiva da força digital.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Dashboard -> aba Custos em OverviewScreens.tsx.",
+      "backend_existente": "estimateHumanHoursForTask() em growthRoutes.ts (heurística fixa por tamanho do texto).",
+      "persistencia_existente": "tasks.",
+      "apis_existentes": "GET /api/v1/analytics/roi",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Isolado por tenant_id.",
+      "testes_existentes": "GET /api/v1/analytics/roi validado em produção (commit 2970adc).",
+      "evidencias_verificadas": [
+        "apps/api/src/routes/growthRoutes.ts",
+        "Teste live produção 2970adc"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/routes/growthRoutes.ts"
+      ],
+      "dependencias": [
+        "M33"
+      ],
+      "lacunas": "Horas poupadas usam heurística estática (0.65h–4.5h); sem benchmark configurável por tipo de tarefa/empresa.",
+      "riscos": "Pode sobreestimar produtividade se não calibrado.",
+      "correccoes_necessarias": "Permitir tabela configurável de tempos humanos base por tarefa e medir retrabalho real.",
+      "criterios_aceitacao": "Relatório distingue tempo medido vs tempo humano de referência configurado.",
+      "complexidade_estimada": "BAIXA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-07",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M35",
+      "grupo": "GRUPO E — DESEMPENHO E RENTABILIDADE",
+      "grupo_codigo": "E",
+      "nome": "Taxa de erros e retrabalho",
+      "descricao_funcional": "Medição real de falhas, timeouts, revisões solicitadas e rejeições HITL.",
+      "objectivo_empresarial": "Controlar qualidade operacional e custos de reprocessamento.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Nenhuma visão real de retrabalho.",
+      "backend_existente": "Sem agregação de revisões, erros e rejeições HITL.",
+      "persistencia_existente": "tasks, approvals, task_feedback existem mas não são agregados.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "ADMIN/AUDITOR.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "apps/api/src/routes/growthRoutes.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/routes/growthRoutes.ts",
+        "apps/api/src/routes/approvalRoutes.ts"
+      ],
+      "dependencias": [
+        "M02",
+        "M04"
+      ],
+      "lacunas": "Inexistente.",
+      "riscos": "Erros e loops de revisão ocultos do administrador.",
+      "correccoes_necessarias": "Calcular taxa de rejeição HITL, pedidos de revisão e falhas de API por funcionário/departamento.",
+      "criterios_aceitacao": "Taxa bate 100% com eventos persistidos em approvals e task_feedback.",
+      "complexidade_estimada": "BAIXA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-07",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M36",
+      "grupo": "GRUPO E — DESEMPENHO E RENTABILIDADE",
+      "grupo_codigo": "E",
+      "nome": "Custo individual por funcionário",
+      "descricao_funcional": "Contabilização real de tokens de entrada/saída, OCR, voz, armazenamento e custo exacto em AOA.",
+      "objectivo_empresarial": "Garantir visibilidade e margem positiva por funcionário e cliente.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Custo agregado no Dashboard -> Custos.",
+      "backend_existente": "ModelGateway.ts calcula custo blended único (USD 0.0000025/token) sem separar input/output nem modelo.",
+      "persistencia_existente": "tasks guarda tokens/custo; sem livro de custos completo de OCR/voz/storage.",
+      "apis_existentes": "GET /api/v1/analytics/roi",
+      "integracoes_existentes": "Taxa USD/AOA hardcoded (920 em growthRoutes.ts).",
+      "permissoes_aplicaveis": "Isolado por tenant_id.",
+      "testes_existentes": "Custo agregado em produção validado em 2970adc ($0.0141 / 12,97 AOA / 5 610 tokens).",
+      "evidencias_verificadas": [
+        "packages/runtime/src/model/ModelGateway.ts",
+        "apps/api/src/routes/growthRoutes.ts",
+        "Teste live produção 2970adc"
+      ],
+      "ficheiros_relacionados": [
+        "packages/runtime/src/model/ModelGateway.ts",
+        "apps/api/src/routes/growthRoutes.ts"
+      ],
+      "dependencias": [
+        "Tabela de câmbio e preços configuráveis"
+      ],
+      "lacunas": "Falta separação input/output por modelo, atribuição individual por instanceId, custos de storage/voz/OCR e câmbio configurável.",
+      "riscos": "Subestimação ou sobreestimação de custos reais em modelos distintos.",
+      "correccoes_necessarias": "Implementar tabela de preços por modelo/fornecedor e taxa de câmbio com data/fonte.",
+      "criterios_aceitacao": "Soma de custos individuais iguala custo total da empresa com diferença zero.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-07",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M37",
+      "grupo": "GRUPO E — DESEMPENHO E RENTABILIDADE",
+      "grupo_codigo": "E",
+      "nome": "Retorno do investimento",
+      "descricao_funcional": "Cálculo auditável de ROI por empresa e departamento em AOA comparando custo total vs benefício líquido.",
+      "objectivo_empresarial": "Demonstrar valor comercial inquestionável para renovação SaaS.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Dashboard -> Custos mostra ROI em tempo real.",
+      "backend_existente": "GET /api/v1/analytics/roi calcula ROI em PostgreSQL usando heurística de horas poupadas e custo LLM.",
+      "persistencia_existente": "tasks.",
+      "apis_existentes": "GET /api/v1/analytics/roi",
+      "integracoes_existentes": "Taxa USD/AOA = 920 fixa.",
+      "permissoes_aplicaveis": "ADMIN.",
+      "testes_existentes": "Endpoint validado ao vivo em produção (2970adc) com 3 entregas Gemini (7234x ROI heurístico — requer calibração realista!).",
+      "evidencias_verificadas": [
+        "apps/api/src/routes/growthRoutes.ts",
+        "Teste live produção 2970adc"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/routes/growthRoutes.ts"
+      ],
+      "dependencias": [
+        "M34",
+        "M36"
+      ],
+      "lacunas": "ROI actual exclui subscrição mensal da plataforma, infraestrutura e horas humanas de revisão, gerando múltiplos irreais (7234x).",
+      "riscos": "Credibilidade comercial afectada perante CFOs/directores.",
+      "correccoes_necessarias": "Incluir custo de subscrição, custo humano de revisão e premissas explícitas editáveis pelo cliente.",
+      "criterios_aceitacao": "ROI inclui 100% dos custos directos + assinatura + revisão humana em AOA.",
+      "complexidade_estimada": "BAIXA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-07",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M38",
+      "grupo": "GRUPO E — DESEMPENHO E RENTABILIDADE",
+      "grupo_codigo": "E",
+      "nome": "Gestão da carga de trabalho",
+      "descricao_funcional": "Balanceamento de filas, quotas de concorrência e limites de tarefas simultâneas por funcionário/empresa.",
+      "objectivo_empresarial": "Evitar saturação, lentidão e custos inesperados.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Nenhuma.",
+      "backend_existente": "rateLimiter.ts limita apenas HTTP/minuto por IP/rota.",
+      "persistencia_existente": "Nenhuma.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "ADMIN.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "apps/api/src/middleware/rateLimiter.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/middleware/rateLimiter.ts",
+        "packages/runtime/src/durable/QueueManager.ts"
+      ],
+      "dependencias": [
+        "M24",
+        "M36"
+      ],
+      "lacunas": "Sem limite de tarefas simultâneas ou budget de tokens por empresa/hora.",
+      "riscos": "Um cliente pode esgotar quotas Gemini de outros clientes.",
+      "correccoes_necessarias": "Implementar limites de concorrência e quota de tokens por tenant/instância.",
+      "criterios_aceitacao": "Carga sintética excedendo quota é colocada em fila controlada sem erro 500.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-07",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M39",
+      "grupo": "GRUPO E — DESEMPENHO E RENTABILIDADE",
+      "grupo_codigo": "E",
+      "nome": "Histórico profissional",
+      "descricao_funcional": "Currículo auditável de cada funcionário contratado (tarefas, documentos, aprovações, incidentes, formações).",
+      "objectivo_empresarial": "Acompanhar evolução e confiabilidade ao longo do tempo.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Histórico de tarefas visível em WorkScreens.tsx.",
+      "backend_existente": "GET /api/v1/tasks devolve tarefas por tenant.",
+      "persistencia_existente": "tasks, audit_events.",
+      "apis_existentes": "GET /api/v1/tasks",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "ADMIN/AUDITOR.",
+      "testes_existentes": "Listagem de tarefas validada localmente e em produção.",
+      "evidencias_verificadas": [
+        "apps/api/src/routes/employeeRoutes.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/routes/employeeRoutes.ts"
+      ],
+      "dependencias": [
+        "M04",
+        "M33"
+      ],
+      "lacunas": "Falta timeline unificada por funcionário com formações, correcções e incidentes.",
+      "riscos": "Visão dispersa dificulta auditoria.",
+      "correccoes_necessarias": "Criar vista consolidada /api/v1/employees/:instanceId/timeline.",
+      "criterios_aceitacao": "Timeline agrega cronologicamente tarefas, aprovações, feedback e revisões.",
+      "complexidade_estimada": "BAIXA",
+      "prioridade": "P3",
+      "prompt_responsavel": "AE-07",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M40",
+      "grupo": "GRUPO E — DESEMPENHO E RENTABILIDADE",
+      "grupo_codigo": "E",
+      "nome": "Plano individual de melhoria",
+      "descricao_funcional": "Recomendações accionáveis para elevar competência de funcionários abaixo de 80/100.",
+      "objectivo_empresarial": "Fechar ciclo contínuo entre avaliação e melhoria real.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Nenhuma.",
+      "backend_existente": "Nenhuma.",
+      "persistencia_existente": "Nenhuma.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "ADMIN.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "Inspecção do repositório no commit 34caf51"
+      ],
+      "ficheiros_relacionados": [],
+      "dependencias": [
+        "M02",
+        "M03",
+        "M04",
+        "M33"
+      ],
+      "lacunas": "Inexistente.",
+      "riscos": "Notas baixas sem acção correctiva sistemática.",
+      "correccoes_necessarias": "Gerar tarefas de formação/revisão vinculadas às falhas detectadas na rubrica 0–100.",
+      "criterios_aceitacao": "Nota < 80 gera automaticamente plano ligado aos critérios que perderam pontos.",
+      "complexidade_estimada": "BAIXA",
+      "prioridade": "P3",
+      "prompt_responsavel": "AE-07",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M41",
+      "grupo": "GRUPO F — SEGURANÇA E AUTONOMIA",
+      "grupo_codigo": "F",
+      "nome": "Níveis de autonomia configuráveis",
+      "descricao_funcional": "Matriz real L0 (Observador) a L5 (Gestor Digital) aplicada deterministicamente pelo servidor.",
+      "objectivo_empresarial": "Permitir escalar autonomia gradualmente com segurança total.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Separador Autonomia informativo em PlatformScreens.tsx.",
+      "backend_existente": "Tipos definem L0–L4 (não existe L5); PolicyEngine tem falha fail-open para políticas desconhecidas e AP.NONE é o padrão para não-R4/R5.",
+      "persistencia_existente": "company_instances não impõe matriz de autonomia por operação.",
+      "apis_existentes": "Sem API de configuração granular L0–L5 por operação.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "ADMIN com dupla aprovação para elevar autonomia.",
+      "testes_existentes": "ae01-characterization.test.mjs documenta o comportamento actual fail-open de PolicyEngine.",
+      "evidencias_verificadas": [
+        "packages/policies/src/PolicyEngine.ts",
+        "packages/rolepack/src/catalog/catalogDefinitions.ts"
+      ],
+      "ficheiros_relacionados": [
+        "packages/policies/src/PolicyEngine.ts",
+        "packages/shared/src/types/index.ts"
+      ],
+      "dependencias": [
+        "Pré-requisito de segurança para AE-03, AE-04, AE-06 e AE-09"
+      ],
+      "lacunas": "Falta nível L5, política fail-closed para valores desconhecidos e configuração persistida por empresa/operação.",
+      "riscos": "RISCO P0/P1: política desconhecida ou erro de configuração pode permitir execução sem aprovação.",
+      "correccoes_necessarias": "Alterar PolicyEngine para fail-closed (default = exige aprovação) e adicionar L0–L5 persistido.",
+      "criterios_aceitacao": "Política inválida/desconhecida é sempre bloqueada/encaminhada para aprovação humana.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P0",
+      "prompt_responsavel": "AE-08",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M42",
+      "grupo": "GRUPO F — SEGURANÇA E AUTONOMIA",
+      "grupo_codigo": "F",
+      "nome": "Limites financeiros e operacionais",
+      "descricao_funcional": "Tectos diários/mensais e por transacção em AOA (e USD/EUR) por empresa, departamento e funcionário.",
+      "objectivo_empresarial": "Impedir perdas financeiras acidentais ou abusos.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Sem ecrã funcional de limites em AOA.",
+      "backend_existente": "PolicyEngine.ts tem limite fixo hardcoded de EUR 1 000.",
+      "persistencia_existente": "Sem tabela de limites financeiros por tenant/instância.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "ADMIN com auditoria.",
+      "testes_existentes": "Testado apenas limite fixo EUR 1 000.",
+      "evidencias_verificadas": [
+        "packages/policies/src/PolicyEngine.ts"
+      ],
+      "ficheiros_relacionados": [
+        "packages/policies/src/PolicyEngine.ts",
+        "packages/permissions/src/PermissionEngine.ts"
+      ],
+      "dependencias": [
+        "M41"
+      ],
+      "lacunas": "Moeda fixa em EUR, valor hardcoded e sem acumulador diário/mensal em DB.",
+      "riscos": "Inadequado para empresas angolanas operando em AOA com limites distintos.",
+      "correccoes_necessarias": "Persistir tectos em AOA por operação/período e validar atomicamente antes de executar.",
+      "criterios_aceitacao": "Acção de 1 Kz acima do tecto configurado é bloqueada no servidor com registo de auditoria.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P0",
+      "prompt_responsavel": "AE-08",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M43",
+      "grupo": "GRUPO F — SEGURANÇA E AUTONOMIA",
+      "grupo_codigo": "F",
+      "nome": "Aprovação por excepção",
+      "descricao_funcional": "Fila persistente HITL com snapshot criptográfico SHA-256, dupla aprovação (two-person rule) e expiração.",
+      "objectivo_empresarial": "Equilibrar velocidade operacional e controlo humano nas operações sensíveis.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Aprovação inline no ChatboxWorkspace.tsx e ecrã approvals_center.",
+      "backend_existente": "ApprovalGateway.ts valida snapshotHash, MAS armazena aprovações em Map em memória RAM!",
+      "persistencia_existente": "Tabela lógica approvals existe em dbDriver.ts mas ApprovalGateway não é backed por PostgreSQL directamente.",
+      "apis_existentes": "GET/POST /api/v1/approvals/*",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Papel APPROVER/ADMIN obrigatório.",
+      "testes_existentes": "Snapshot tamper rejection validado; risco de perda após reinício caracterizado no AE-01.",
+      "evidencias_verificadas": [
+        "packages/approvals/src/ApprovalGateway.ts",
+        "apps/api/src/routes/approvalRoutes.ts"
+      ],
+      "ficheiros_relacionados": [
+        "packages/approvals/src/ApprovalGateway.ts",
+        "apps/api/src/routes/approvalRoutes.ts"
+      ],
+      "dependencias": [
+        "M41",
+        "M42"
+      ],
+      "lacunas": "Estado em memória no ApprovalGateway, sem expiração TTL nem regra de dois aprovadores reais distintos.",
+      "riscos": "Reinício do contentor invalida ou perde aprovações pendentes.",
+      "correccoes_necessarias": "Persistir ApprovalGateway directamente em PostgreSQL com verificação obrigatória decidedBy !== requestedBy.",
+      "criterios_aceitacao": "Aprovação sobrevive a reinício completo da API e bloqueia alteração pós-aprovação.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P0",
+      "prompt_responsavel": "AE-08",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M44",
+      "grupo": "GRUPO F — SEGURANÇA E AUTONOMIA",
+      "grupo_codigo": "F",
+      "nome": "Auditoria completa das operações",
+      "descricao_funcional": "Trilha imutável append-only de acções humanas e de IA com hash encadeado, correlationId, actor e snapshot.",
+      "objectivo_empresarial": "Garantir responsabilização legal e conformidade regulatória.",
+      "estado_actual": "VALIDADO_LOCALMENTE",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Ecrãs AuditEvidenceReceiptsScreen em PlatformScreens.tsx.",
+      "backend_existente": "structuredLogger.ts + audit_events em DB + AuditStream.ts.",
+      "persistencia_existente": "audit_events em platform_records (JSONB).",
+      "apis_existentes": "Rotas de consulta de auditoria/evidências.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Leitura restrita a ADMIN/AUDITOR.",
+      "testes_existentes": "verify:security (5/5 PASS) e logs JSON com x-correlation-id verificados.",
+      "evidencias_verificadas": [
+        "apps/api/src/middleware/structuredLogger.ts",
+        "scripts/verify-security.mjs"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/middleware/structuredLogger.ts",
+        "packages/runtime/src/durable/AuditStream.ts"
+      ],
+      "dependencias": [
+        "M48"
+      ],
+      "lacunas": "Falta imutabilidade real (REVOKE UPDATE/DELETE no PostgreSQL) e hash-chain verificável para tamper-evidence.",
+      "riscos": "Registos em JSONB genérico poderiam ser alterados por acesso directo DB sem detecção.",
+      "correccoes_necessarias": "Adicionar hash encadeado (prevHash) e política append-only no PostgreSQL.",
+      "criterios_aceitacao": "Qualquer adulteração num evento de auditoria quebra a verificação da cadeia SHA-256.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-08",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M45",
+      "grupo": "GRUPO F — SEGURANÇA E AUTONOMIA",
+      "grupo_codigo": "F",
+      "nome": "Botão de emergência",
+      "descricao_funcional": "Kill-switch global por empresa, por departamento e por funcionário que suspende execuções e filas imediatamente.",
+      "objectivo_empresarial": "Permitir travagem instantânea perante anomalia ou suspeita de incidente.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Pausa individual de funcionário em WorkforceScreens.tsx.",
+      "backend_existente": "companyRoutes.ts altera status para PAUSED.",
+      "persistencia_existente": "company_instances.",
+      "apis_existentes": "PUT /api/v1/companies/:id/instances/:roleKey/status",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "ADMIN.",
+      "testes_existentes": "Sem kill-switch global nem cancelamento de jobs em curso.",
+      "evidencias_verificadas": [
+        "apps/api/src/routes/companyRoutes.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/routes/companyRoutes.ts",
+        "apps/api/src/services/routineSchedulerService.ts"
+      ],
+      "dependencias": [
+        "M24",
+        "M41"
+      ],
+      "lacunas": "Inexiste paragem global instantânea por tenant que bloqueie execuções, rotinas e webhooks externos.",
+      "riscos": "Em incidente activo seria necessário pausar funcionário a funcionário.",
+      "correccoes_necessarias": "Adicionar flag tenant.emergencyStop verificada no middleware de execução, scheduler e webhooks.",
+      "criterios_aceitacao": "Activar botão de emergência bloqueia 100% das novas execuções e rotinas em <1s.",
+      "complexidade_estimada": "BAIXA",
+      "prioridade": "P0",
+      "prompt_responsavel": "AE-08",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M46",
+      "grupo": "GRUPO F — SEGURANÇA E AUTONOMIA",
+      "grupo_codigo": "F",
+      "nome": "Ambiente de simulação",
+      "descricao_funcional": "Modo dry-run / sandbox onde funcionários executam fluxos sem efeitos externos reais.",
+      "objectivo_empresarial": "Testar novas regras e formações sem risco para clientes reais.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Botão Demo 60s em OverviewScreens.tsx.",
+      "backend_existente": "Fallback simulado fora de produção; mockConnectors em tool-sdk.",
+      "persistencia_existente": "Sem flag sandboxMode persistida por empresa ou execução.",
+      "apis_existentes": "POST /api/v1/demo/seed-showcase",
+      "integracoes_existentes": "Simulações locais sem side-effects externos.",
+      "permissoes_aplicaveis": "Separado estritamente de contas reais.",
+      "testes_existentes": "Demo 60s validado em produção (commit 2970adc).",
+      "evidencias_verificadas": [
+        "apps/api/src/services/sectorPackService.ts",
+        "packages/tool-sdk/src/connectors/mockConnectors.ts"
+      ],
+      "ficheiros_relacionados": [
+        "packages/tool-sdk/src/connectors/mockConnectors.ts",
+        "apps/api/src/services/sectorPackService.ts"
+      ],
+      "dependencias": [
+        "M17",
+        "M41"
+      ],
+      "lacunas": "Falta toggle dry-run por tarefa/empresa em produção com marca d'água clara.",
+      "riscos": "Utilizadores podem confundir simulação com execução real se não sinalizada.",
+      "correccoes_necessarias": "Implementar header/flag executionMode=SANDBOX que bloqueia writes externos e marca artefactos.",
+      "criterios_aceitacao": "Execução SANDBOX nunca dispara APIs externas nem altera registos operacionais.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-08",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M47",
+      "grupo": "GRUPO F — SEGURANÇA E AUTONOMIA",
+      "grupo_codigo": "F",
+      "nome": "Reversão e compensação de operações",
+      "descricao_funcional": "Registo de acções compensatórias/rollback para operações reversíveis e sinalização explícita de irreversíveis.",
+      "objectivo_empresarial": "Reduzir o impacto de falhas operacionais em workflows automatizados.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Nenhuma.",
+      "backend_existente": "Nenhuma.",
+      "persistencia_existente": "Nenhuma.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "ADMIN/APPROVER.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "Inspecção do repositório no commit 34caf51"
+      ],
+      "ficheiros_relacionados": [
+        "packages/runtime/src/orchestrator/Orchestrator.ts"
+      ],
+      "dependencias": [
+        "M17",
+        "M24",
+        "M44"
+      ],
+      "lacunas": "Inexistente.",
+      "riscos": "Acções parciais deixam estado inconsistente em falhas de meio de processo.",
+      "correccoes_necessarias": "Implementar padrão Saga leve com undoAction opcional e rótulo IRREVERSIBLE obrigatório.",
+      "criterios_aceitacao": "Falha no passo 3 desfaz passo 2 reversível e documenta resultado na auditoria.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-08",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M48",
+      "grupo": "GRUPO F — SEGURANÇA E AUTONOMIA",
+      "grupo_codigo": "F",
+      "nome": "Protecção de dados empresariais",
+      "descricao_funcional": "Isolamento multiempresa rigoroso, encriptação de segredos em repouso, mascaramento PII e defesa contra prompt injection.",
+      "objectivo_empresarial": "Cumprir Lei n.º 22/11 (APD Angola) e garantir confiança empresarial.",
+      "estado_actual": "VALIDADO_LOCALMENTE",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Gestão de sessões e RBAC em TeamAccessPanel.tsx.",
+      "backend_existente": "scryptSync + timingSafeEqual, CORS fail-closed, security headers, TenantIsolationGuard, PromptSanitizer, verify-security.mjs.",
+      "persistencia_existente": "platform_records filtra por tenantId em código JS (sem PostgreSQL Row-Level Security).",
+      "apis_existentes": "verify:auth (30/30) e verify:security (5/5).",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "RBAC: ADMIN, APPROVER, OPERATOR, AUDITOR.",
+      "testes_existentes": "verify:auth, verify:security e redTeam.test.ts aprovados localmente.",
+      "evidencias_verificadas": [
+        "apps/api/src/routes/authRoutes.ts",
+        "packages/policies/src/TenantIsolationGuard.ts",
+        "packages/policies/src/PromptSanitizer.ts",
+        "scripts/verify-security.mjs"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/server.ts",
+        "apps/api/src/routes/authRoutes.ts",
+        "packages/policies/src/TenantIsolationGuard.ts"
+      ],
+      "dependencias": [
+        "Base de dados PostgreSQL relacional"
+      ],
+      "lacunas": "Sem RLS nativo PostgreSQL, sem encriptação em repouso de colunas sensíveis/PII nem rotação automática de tokens/refresh tokens.",
+      "riscos": "Um bug de filtro findWhere() sem tenantId poderia expor dados entre empresas.",
+      "correccoes_necessarias": "Adoptar RLS PostgreSQL, refresh tokens curtos, encriptação de segredos de integrações e scanner de PII.",
+      "criterios_aceitacao": "Isolamento garantido simultaneamente na camada HTTP, serviço e base de dados.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P0",
+      "prompt_responsavel": "AE-08",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M49",
+      "grupo": "GRUPO G — INTEGRAÇÕES",
+      "grupo_codigo": "G",
+      "nome": "Microsoft 365",
+      "descricao_funcional": "Integração oficial Microsoft Graph (Outlook, OneDrive, Excel Online, Teams).",
+      "objectivo_empresarial": "Operar directamente no ambiente Office empresarial.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Menção em ecrãs de integrações.",
+      "backend_existente": "Sem adaptador Microsoft Graph real.",
+      "persistencia_existente": "Sem cofre OAuth por tenant.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Inexistente.",
+      "permissoes_aplicaveis": "OAuth delegated scopes mínimos.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "Inspecção de packages/tool-sdk/src/connectors/"
+      ],
+      "ficheiros_relacionados": [
+        "packages/tool-sdk/src/connectors/realConnectors.ts"
+      ],
+      "dependencias": [
+        "M17",
+        "M48"
+      ],
+      "lacunas": "Inexistente.",
+      "riscos": "Empresas que usam Outlook/OneDrive precisam de upload/download manual.",
+      "correccoes_necessarias": "Implementar MicrosoftGraphAdapter com OAuth2 PKCE e cofre por tenant.",
+      "criterios_aceitacao": "Lê/grava ficheiro OneDrive e envia rascunho Outlook em tenant de teste.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-09",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M50",
+      "grupo": "GRUPO G — INTEGRAÇÕES",
+      "grupo_codigo": "G",
+      "nome": "Google Workspace",
+      "descricao_funcional": "Integração oficial Gmail, Google Drive e Google Sheets via OAuth2.",
+      "objectivo_empresarial": "Operar directamente em Google Workspace.",
+      "estado_actual": "SIMULADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "SSO Google configurado na UI de login.",
+      "backend_existente": "RealGmailConnector existe apenas para envio com GMAIL_OAUTH_TOKEN global e fallback simulado em dev; Drive/Sheets inexistentes.",
+      "persistencia_existente": "Sem cofre OAuth por tenant.",
+      "apis_existentes": "GET /api/v1/auth/sso/config",
+      "integracoes_existentes": "Gmail envio parcial; Drive e Sheets inexistentes.",
+      "permissoes_aplicaveis": "OAuth2 scopes mínimos.",
+      "testes_existentes": "Sem teste real com conta Google Workspace.",
+      "evidencias_verificadas": [
+        "packages/tool-sdk/src/connectors/realConnectors.ts",
+        "apps/api/src/routes/authRoutes.ts"
+      ],
+      "ficheiros_relacionados": [
+        "packages/tool-sdk/src/connectors/realConnectors.ts",
+        "apps/api/src/routes/authRoutes.ts"
+      ],
+      "dependencias": [
+        "M17",
+        "M48"
+      ],
+      "lacunas": "Falta OAuth por tenant, Gmail inbound, Google Drive e Google Sheets.",
+      "riscos": "Não opera nativamente nos documentos Google dos clientes.",
+      "correccoes_necessarias": "Implementar adaptador completo OAuth2 Google Workspace com persistência encriptada.",
+      "criterios_aceitacao": "Sincroniza folha Sheets e envia rascunho Gmail em conta de homologação.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-09",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M51",
+      "grupo": "GRUPO G — INTEGRAÇÕES",
+      "grupo_codigo": "G",
+      "nome": "Primavera e outros ERP",
+      "descricao_funcional": "Conectores oficiais/importação SAF-T (AO) para Primavera ERP e outros ERPs de mercado.",
+      "objectivo_empresarial": "Sincronizar facturação, contabilidade e tesouraria sem duplicação manual.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Menção textual em telas/SOPs.",
+      "backend_existente": "Apenas validação pontual de XML SAF-T em fiscalValidationService.ts.",
+      "persistencia_existente": "Nenhuma.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Inexistente.",
+      "permissoes_aplicaveis": "Leitura primeiro; escrita sempre sob HITL.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "Inspecção de packages/tool-sdk/src/connectors/ e apps/api/src/routes/"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/fiscalValidationService.ts"
+      ],
+      "dependencias": [
+        "M17",
+        "M20",
+        "M48"
+      ],
+      "lacunas": "Sem conector REST/WebAPI Primavera nem importador automático SAF-T -> balancete.",
+      "riscos": "Principal barreira à adopção profunda por médias empresas angolanas.",
+      "correccoes_necessarias": "Começar por importador determinístico SAF-T (AO) XML + adaptador API opcional.",
+      "criterios_aceitacao": "Importa SAF-T (AO) sintético reconciliando facturas e totais IVA sem erro.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-09",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M52",
+      "grupo": "GRUPO G — INTEGRAÇÕES",
+      "grupo_codigo": "G",
+      "nome": "Marvine Suite Fiscal",
+      "descricao_funcional": "Integração documental/API com Marvine Suite Fiscal (Angola).",
+      "objectivo_empresarial": "Consolidar obrigações fiscais angolanas no ecossistema.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Nenhuma.",
+      "backend_existente": "Nenhuma.",
+      "persistencia_existente": "Nenhuma.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Inexistente.",
+      "permissoes_aplicaveis": "A definir mediante documentação oficial.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "Pesquisa no repositório: zero implementações encontradas"
+      ],
+      "ficheiros_relacionados": [],
+      "dependencias": [
+        "Documentação oficial API externa",
+        "M17",
+        "M48"
+      ],
+      "lacunas": "Sem especificação técnica nem adaptador.",
+      "riscos": "Não assumir existência de API pública sem confirmação documental.",
+      "correccoes_necessarias": "Solicitar contrato/API oficial ou definir intercâmbio via ficheiros SAF-T/CSV auditados.",
+      "criterios_aceitacao": "Especificação oficial validada e adaptador testado em sandbox.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-09",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M53",
+      "grupo": "GRUPO G — INTEGRAÇÕES",
+      "grupo_codigo": "G",
+      "nome": "KwanzaControl ERP",
+      "descricao_funcional": "Integração bidireccional controlada com KwanzaControl ERP.",
+      "objectivo_empresarial": "Unificar dados financeiros, stock e facturação do ecossistema KwanzaControl.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Nenhuma.",
+      "backend_existente": "Nenhuma.",
+      "persistencia_existente": "Nenhuma.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Inexistente.",
+      "permissoes_aplicaveis": "OAuth/API key por tenant.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "Pesquisa no repositório: zero implementações encontradas"
+      ],
+      "ficheiros_relacionados": [],
+      "dependencias": [
+        "Documentação oficial API KwanzaControl",
+        "M17",
+        "M48"
+      ],
+      "lacunas": "Inexistente.",
+      "riscos": "Risco de integração frágil sem contrato versionado.",
+      "correccoes_necessarias": "Definir contrato REST/webhook OpenAPI e implementar adaptador somente leitura + HITL escrita.",
+      "criterios_aceitacao": "Sincronização de clientes/facturas em sandbox sem duplicações.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-09",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M54",
+      "grupo": "GRUPO G — INTEGRAÇÕES",
+      "grupo_codigo": "G",
+      "nome": "Bancos e meios de pagamento",
+      "descricao_funcional": "Reconciliação automática de extractos e preparação supervisionada de pagamentos (EMIS/Multicaixa Express/Stripe).",
+      "objectivo_empresarial": "Automatizar tesouraria e recebimentos com segurança financeira estrita.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "CommerceScreens.tsx exibe planos/facturação.",
+      "backend_existente": "ExpressPayPaymentAdapter.ts e StripePaymentAdapter.ts com verificação constant-time de webhook em marketplace-billing.",
+      "persistencia_existente": "billing_invoices, subscriptions, ledger_events.",
+      "apis_existentes": "POST /api/v1/billing/webhook",
+      "integracoes_existentes": "Adapters de cobrança SaaS presentes (sem credenciais live); zero open-banking angolano.",
+      "permissoes_aplicaveis": "Qualquer pagamento de saída exige sempre aprovação humana (HITL).",
+      "testes_existentes": "verify:payments (5/5 PASS — assinatura webhook inválida rejeitada em tempo constante).",
+      "evidencias_verificadas": [
+        "packages/marketplace-billing/src/adapters/ExpressPayPaymentAdapter.ts",
+        "packages/marketplace-billing/src/adapters/StripePaymentAdapter.ts",
+        "scripts/verify-security.mjs"
+      ],
+      "ficheiros_relacionados": [
+        "packages/marketplace-billing/src/paymentGateway.ts",
+        "apps/api/src/routes/billingRoutes.ts"
+      ],
+      "dependencias": [
+        "M42",
+        "M43",
+        "Contratos EMIS/bancos"
+      ],
+      "lacunas": "Sem open-banking/importação OFX/MT940 automática nem checkout live em produção.",
+      "riscos": "Facturação comercial SaaS e reconciliação bancária ainda dependem de processos manuais.",
+      "correccoes_necessarias": "Validar webhook em sandbox ExpressPay/Stripe e criar importador CSV/OFX de extractos bancários.",
+      "criterios_aceitacao": "Pagamento sandbox activa subscrição idempotente e extracto reconcilia deterministicamente.",
+      "complexidade_estimada": "MUITO_ALTA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-09",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M55",
+      "grupo": "GRUPO H — EXPERIÊNCIA E COMERCIALIZAÇÃO",
+      "grupo_codigo": "H",
+      "nome": "Contratação através de entrevista",
+      "descricao_funcional": "Processo guiado onde a empresa entrevista e configura o funcionário digital antes de contratar.",
+      "objectivo_empresarial": "Tornar o onboarding intuitivo e assegurar alinhamento de objectivos desde o primeiro dia.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Contratação directa por clique em WorkforceScreens.tsx.",
+      "backend_existente": "companyRoutes.ts instancia o RolePack directamente.",
+      "persistencia_existente": "company_instances.",
+      "apis_existentes": "POST /api/v1/companies/:id/hire",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "ADMIN.",
+      "testes_existentes": "Contratação directa testada (Demo 60s em produção).",
+      "evidencias_verificadas": [
+        "apps/web/components/screens/WorkforceScreens.tsx",
+        "apps/api/src/routes/companyRoutes.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/web/components/screens/WorkforceScreens.tsx",
+        "apps/api/src/routes/companyRoutes.ts"
+      ],
+      "dependencias": [
+        "M03",
+        "M08",
+        "M41"
+      ],
+      "lacunas": "Inexiste entrevista de requisitos, definição de KPIs ou plano de 30 dias no momento da contratação.",
+      "riscos": "Baixa personalização inicial gera expectativas desalinhadas.",
+      "correccoes_necessarias": "Criar wizard conversacional de 5 perguntas que gera perfil de missão, tom e rotina inicial.",
+      "criterios_aceitacao": "Entrevista produz instância configurada com memória inicial e rotina sugerida.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-10",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M56",
+      "grupo": "GRUPO H — EXPERIÊNCIA E COMERCIALIZAÇÃO",
+      "grupo_codigo": "H",
+      "nome": "Criação de funcionários personalizados",
+      "descricao_funcional": "Construtor self-service para criar novos funcionários além dos 500 canónicos sem alterar código.",
+      "objectivo_empresarial": "Permitir adaptar a plataforma a funções exclusivas de cada cliente.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Nenhuma.",
+      "backend_existente": "Catálogo limitado aos 500 RolePacks compilados.",
+      "persistencia_existente": "Sem tabela custom_rolepacks.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "ADMIN; risco mínimo validado por PolicyEngine.",
+      "testes_existentes": "Nenhum.",
+      "evidencias_verificadas": [
+        "packages/rolepack/src/registry/RolePackRegistry.ts"
+      ],
+      "ficheiros_relacionados": [
+        "packages/rolepack/src/registry/RolePackRegistry.ts"
+      ],
+      "dependencias": [
+        "M05",
+        "M41",
+        "M48"
+      ],
+      "lacunas": "Inexistente.",
+      "riscos": "Clientes com funções específicas ficam presos ao catálogo estático.",
+      "correccoes_necessarias": "Criar custom_rolepacks isolados por tenant com validação de schema e limites de autonomia.",
+      "criterios_aceitacao": "ADMIN cria funcionário personalizado sem ultrapassar as permissões máximas do tenant.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-10",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M57",
+      "grupo": "GRUPO H — EXPERIÊNCIA E COMERCIALIZAÇÃO",
+      "grupo_codigo": "H",
+      "nome": "Comunicação por voz",
+      "descricao_funcional": "Entrada e saída por voz (ditado, gravação áudio/vídeo e webhook telefónico Twilio/IVR).",
+      "objectivo_empresarial": "Facilitar utilização por executivos em mobilidade.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Botões Voz, Vídeo e Telefone em ChatboxWorkspace.tsx.",
+      "backend_existente": "multimodalIntakeService.ts + telephonyService.ts + multimodalRoutes.ts + telephonyRoutes.ts.",
+      "persistencia_existente": "multimodal_intakes e phone_calls.",
+      "apis_existentes": "GET /api/v1/intake/channels, POST /api/v1/intake/phone/webhook, POST /api/v1/telephony/inbound",
+      "integracoes_existentes": "Twilio TwiML preparado (não configurado em produção); sem TTS de resposta.",
+      "permissoes_aplicaveis": "x-telephony-secret exigido em webhooks.",
+      "testes_existentes": "GET /api/v1/intake/channels funcional; telefone real não validado.",
+      "evidencias_verificadas": [
+        "apps/api/src/services/multimodalIntakeService.ts",
+        "apps/api/src/services/telephonyService.ts"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/multimodalIntakeService.ts",
+        "apps/api/src/services/telephonyService.ts"
+      ],
+      "dependencias": [
+        "M19",
+        "Credenciais Twilio"
+      ],
+      "lacunas": "Sem síntese de voz (TTS) natural PT-PT nem chamada telefónica real validada.",
+      "riscos": "Experiência incompleta fora de navegadores Chromium.",
+      "correccoes_necessarias": "Validar webhook Twilio em homologação e adicionar TTS opcional.",
+      "criterios_aceitacao": "Áudio enviado em PT-PT é transcrito, executado e devolve resposta escrita/áudio.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P3",
+      "prompt_responsavel": "AE-10",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M58",
+      "grupo": "GRUPO H — EXPERIÊNCIA E COMERCIALIZAÇÃO",
+      "grupo_codigo": "H",
+      "nome": "Aplicação móvel",
+      "descricao_funcional": "Aplicação móvel dedicada ou PWA instalável com notificações push e aprovações HITL rápidas.",
+      "objectivo_empresarial": "Permitir aprovar pagamentos, consultar alertas e falar com funcionários no telemóvel.",
+      "estado_actual": "NAO_IMPLEMENTADO",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Apenas Next.js web (sem manifest PWA nem app nativa/Capacitor/React Native).",
+      "backend_existente": "Sem serviço de push notifications (FCM/Web Push).",
+      "persistencia_existente": "Sem tabela de subscrições push.",
+      "apis_existentes": "Nenhuma.",
+      "integracoes_existentes": "Inexistente.",
+      "permissoes_aplicaveis": "Autenticação biométrica/sessão segura móvel.",
+      "testes_existentes": "Auditoria responsiva documentada em AUDITORIA_INTERFACE.md.",
+      "evidencias_verificadas": [
+        "apps/web/app/layout.tsx"
+      ],
+      "ficheiros_relacionados": [
+        "apps/web/app/layout.tsx",
+        "apps/web/app/globals.css"
+      ],
+      "dependencias": [
+        "M19",
+        "M43"
+      ],
+      "lacunas": "Ausência de layout móvel optimizado, PWA e push notifications.",
+      "riscos": "Gestores em deslocação em Angola não conseguem aprovar pedidos comodamente.",
+      "correccoes_necessarias": "Evoluir primeiro para PWA responsiva com Web Push e avaliar app nativa após piloto.",
+      "criterios_aceitacao": "Instalável em Android/iOS, sem scroll horizontal em 360×800 e com aprovação HITL em 2 toques.",
+      "complexidade_estimada": "ALTA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-10",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M59",
+      "grupo": "GRUPO H — EXPERIÊNCIA E COMERCIALIZAÇÃO",
+      "grupo_codigo": "H",
+      "nome": "Mercado de profissionais digitais",
+      "descricao_funcional": "Marketplace SaaS para descobrir, filtrar, testar, subscrever e activar funcionários e pacotes sectoriais.",
+      "objectivo_empresarial": "Permitir aquisição e expansão comercial self-service.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Marketplace em WorkforceScreens.tsx + SectorPacksPanel.tsx + WhiteLabelPartnerPanel.tsx.",
+      "backend_existente": "packages/marketplace-billing + sectorPackService.ts + growthRoutes.ts.",
+      "persistencia_existente": "marketplace_installations, subscriptions, whitelabel_configs.",
+      "apis_existentes": "GET /api/v1/packs, POST /api/v1/packs/:packId/activate, GET/PUT /api/v1/whitelabel/config",
+      "integracoes_existentes": "Billing live pendente de credenciais ExpressPay/Stripe.",
+      "permissoes_aplicaveis": "RBAC ADMIN para compras/subscrições.",
+      "testes_existentes": "Sector Packs e Demo 60s validados em produção (commit 2970adc); checkout pago não activo.",
+      "evidencias_verificadas": [
+        "apps/api/src/services/sectorPackService.ts",
+        "apps/web/components/ui/SectorPacksPanel.tsx",
+        "Teste live produção 2970adc"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/sectorPackService.ts",
+        "packages/marketplace-billing/src/marketplace.ts"
+      ],
+      "dependencias": [
+        "M04",
+        "M54"
+      ],
+      "lacunas": "Faltam avaliações reais, pré-visualização de entregas certificadas e checkout comercial live.",
+      "riscos": "Activações em catálogo sem monetização automática completa.",
+      "correccoes_necessarias": "Ligar contratação paga ao ExpressPay/Stripe e exibir nota 0–100 certificada.",
+      "criterios_aceitacao": "Fluxo completo descoberta -> teste -> pagamento sandbox -> activação automática.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P2",
+      "prompt_responsavel": "AE-10",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    },
+    {
+      "identificador": "M60",
+      "grupo": "GRUPO H — EXPERIÊNCIA E COMERCIALIZAÇÃO",
+      "grupo_codigo": "H",
+      "nome": "Configuração empresarial inteligente",
+      "descricao_funcional": "Onboarding automatizado que diagnostica sector, dimensão, regime fiscal e monta equipa + conhecimento inicial em minutos.",
+      "objectivo_empresarial": "Reduzir tempo até ao primeiro valor (TTFV) para menos de 10 minutos.",
+      "estado_actual": "PARCIAL",
+      "dependencia_externa": "Nenhuma",
+      "motivo_bloqueio": null,
+      "frontend_existente": "Modal de criação de conta + SectorPacksPanel.tsx + Demo 60s em OverviewScreens.tsx.",
+      "backend_existente": "authRoutes.ts (/register) + sectorPackService.ts (6 pacotes sectoriais + Pack Angola 5/5).",
+      "persistencia_existente": "companies, users, company_instances, knowledge_sources.",
+      "apis_existentes": "POST /api/v1/auth/register, POST /api/v1/demo/seed-showcase, POST /api/v1/packs/:packId/activate",
+      "integracoes_existentes": "Nenhuma.",
+      "permissoes_aplicaveis": "Primeiro utilizador recebe ADMIN no tenant isolado.",
+      "testes_existentes": "Registo + Pack Angola + Demo 60s validados ao vivo em produção (commit 2970adc).",
+      "evidencias_verificadas": [
+        "apps/api/src/routes/authRoutes.ts",
+        "apps/api/src/services/sectorPackService.ts",
+        "Teste live produção 2970adc"
+      ],
+      "ficheiros_relacionados": [
+        "apps/api/src/services/sectorPackService.ts",
+        "apps/web/components/ui/SectorPacksPanel.tsx"
+      ],
+      "dependencias": [
+        "M03",
+        "M41",
+        "M55"
+      ],
+      "lacunas": "Onboarding não pergunta automaticamente regime fiscal (geral/simplificado), ERP, dimensão nem cria limites AOA.",
+      "riscos": "Empresa recém-criada precisa de configuração manual de limites e marca.",
+      "correccoes_necessarias": "Wizard guiado em 4 passos: empresa/regime fiscal -> equipa recomendada -> documentos base -> limites AOA.",
+      "criterios_aceitacao": "Nova empresa completa onboarding e executa primeira tarefa útil com dados próprios em <10 min.",
+      "complexidade_estimada": "MEDIA",
+      "prioridade": "P1",
+      "prompt_responsavel": "AE-10",
+      "ultimo_commit_verificado": "34caf51a15774912ecca302105c2ceb23dc4ac23",
+      "data_ultima_verificacao": "2026-12-26"
+    }
+  ]
+}
