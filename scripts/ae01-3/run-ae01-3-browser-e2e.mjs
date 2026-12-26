@@ -245,8 +245,9 @@ async function main() {
 
     const docSpecs = [];
     for (const spec of FIVE_COMPANIES_DOCS) {
-      await adminPool.query(`INSERT INTO tenants (id, legal_name, status) VALUES ($1,$2,'ACTIVE') ON CONFLICT (id) DO NOTHING`, [spec.tenantId, spec.name]);
-      await adminPool.query(`INSERT INTO user_tenant_memberships (id, user_id, tenant_id, role, status) VALUES ($1,$2,$3,'ADMIN','ACTIVE') ON CONFLICT (id) DO NOTHING`, [`utm_${spec.tenantId}`, `admin_${spec.tenantId}@teste.ao`, spec.tenantId]);
+      await adminPool.query(`INSERT INTO tenants (id, legal_name, lifecycle_state) VALUES ($1,$2,'ACTIVE') ON CONFLICT (id) DO NOTHING`, [spec.tenantId, spec.name]);
+      await adminPool.query(`INSERT INTO users_rel (id, email, full_name, global_status, default_tenant_id) VALUES ($1,$1,$2,'ACTIVE',$3) ON CONFLICT (id) DO NOTHING`, [`admin_${spec.tenantId}@teste.ao`, `Admin ${spec.name}`, spec.tenantId]);
+      await adminPool.query(`INSERT INTO user_tenant_memberships (id, user_id, tenant_id, role, permissions_json, status, granted_by) VALUES ($1,$2,$3,'ADMIN','["READ","WRITE","APPROVE","ADMIN"]'::jsonb,'ACTIVE','seed') ON CONFLICT (user_id, tenant_id) DO NOTHING`, [`utm_${spec.tenantId}`, `admin_${spec.tenantId}@teste.ao`, spec.tenantId]);
       const exp = exportTaskDocument(
         {
           id: spec.docId,

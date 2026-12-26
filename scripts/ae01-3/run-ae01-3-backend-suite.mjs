@@ -319,16 +319,23 @@ async function main() {
 
     // Seed 5 companies financial control totals (19 500 000,00 = 6 775 000,00 + 4 825 000,00 + 7 900 000,00 Kz)
     for (const c of FIVE_COMPANIES) {
-      await srcPool.query(`INSERT INTO tenants (id, legal_name, status) VALUES ($1,$2,'ACTIVE') ON CONFLICT (id) DO NOTHING`, [c.tenantId, c.name]);
+      await srcPool.query(`INSERT INTO tenants (id, legal_name, lifecycle_state) VALUES ($1,$2,'ACTIVE') ON CONFLICT (id) DO NOTHING`, [c.tenantId, c.name]);
       await srcPool.query(
-        `INSERT INTO financial_limit_policies (id, tenant_id, scope_type, currency, daily_limit_centimos, status, created_by)
-         VALUES ($1,$2,'TENANT','AOA',$3,'ACTIVE','seed') ON CONFLICT (id) DO NOTHING`,
-        [`pol_${c.tenantId}`, c.tenantId, c.limit.toString()]
+        `INSERT INTO users_rel (id, email, full_name, global_status, default_tenant_id)
+         VALUES ($1,$1,$2,'ACTIVE',$3) ON CONFLICT (id) DO NOTHING`,
+        [`admin_${c.tenantId}@teste.ao`, `Admin ${c.name}`, c.tenantId]
       );
       await srcPool.query(
-        `INSERT INTO financial_limit_reservations (id, tenant_id, currency, amount_centimos, status, correlation_id, period_key)
-         VALUES ($1,$2,'AOA',$3,'CONSUMED',$4,'2026-12-26'), ($5,$2,'AOA',$6,'RESERVED',$7,'2026-12-26') ON CONFLICT (id) DO NOTHING`,
-        [`res_u_${c.tenantId}`, c.tenantId, c.used.toString(), `corr_u_${c.tenantId}`, `res_r_${c.tenantId}`, c.reserved.toString(), `corr_r_${c.tenantId}`]
+        `INSERT INTO financial_limit_policies (id, tenant_id, scope_type, scope_id, currency, unit_limit_centimos, daily_limit_centimos, monthly_limit_centimos, status, updated_by)
+         VALUES ($1,$2,'TENANT',$2,'AOA',$3,$3,$4,'ACTIVE','seed') ON CONFLICT (id) DO NOTHING`,
+        [`pol_${c.tenantId}`, c.tenantId, c.limit.toString(), (c.limit * 10n).toString()]
+      );
+      await srcPool.query(
+        `INSERT INTO financial_limit_reservations (id, limit_id, tenant_id, amount_centimos, currency, period_day, period_week, period_month, status, idempotency_key)
+         VALUES ($1,$2,$3,$4,'AOA','2026-12-26','2026-W52','2026-12','CONSUMED',$5),
+                ($6,$2,$3,$7,'AOA','2026-12-26','2026-W52','2026-12','RESERVED',$8)
+         ON CONFLICT (id) DO NOTHING`,
+        [`res_u_${c.tenantId}`, `pol_${c.tenantId}`, c.tenantId, c.used.toString(), `idem_u_${c.tenantId}`, `res_r_${c.tenantId}`, c.reserved.toString(), `idem_r_${c.tenantId}`]
       );
       // Seed 1 sample PDF document for backup/restore verification
       const docBuf = exportTaskDocument({ id: `doc_${c.tenantId}`, title: `Doc_${c.tenantId}`, output: `Documento sintético para ${c.name}.` }, 'pdf', { companyName: c.name, primaryColor: '#1e3a8a' }).buffer;
@@ -343,8 +350,8 @@ async function main() {
       );
       // Seed admin membership for each tenant
       await srcPool.query(
-        `INSERT INTO user_tenant_memberships (id, user_id, tenant_id, role, status)
-         VALUES ($1,$2,$3,'ADMIN','ACTIVE') ON CONFLICT (id) DO NOTHING`,
+        `INSERT INTO user_tenant_memberships (id, user_id, tenant_id, role, permissions_json, status, granted_by)
+         VALUES ($1,$2,$3,'ADMIN','["READ","WRITE","APPROVE","ADMIN"]'::jsonb,'ACTIVE','seed') ON CONFLICT (user_id, tenant_id) DO NOTHING`,
         [`utm_admin_${c.tenantId}`, `admin_${c.tenantId}@teste.ao`, c.tenantId]
       );
     }
