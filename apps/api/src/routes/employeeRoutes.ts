@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { createHash, randomUUID } from 'node:crypto';
 import { RolePackRegistry, runCatalogIntegrityGate } from '@ai-employee/rolepack';
 import { createOperationalApproval, verifyOperationalApproval } from '../services/operationalApprovalBridge.js';
+import { parseFinancialOrderFromInstruction } from '../services/financialOrderParser.js';
 import { formatOperationalStatusMessagePt, mapToOperationalTaskStatus } from '@ai-employee/shared';
 import { isSensitiveOperation } from '@ai-employee/policies';
 import { parseAmountToCentimos, formatCentimosKz } from '@ai-employee/approvals';
@@ -1131,14 +1132,93 @@ export function createEmployeeRouter(): Router {
       return res.status(400).json({ error: 'instruction is required', code: 'MISSING_INSTRUCTION' });
     }
     const correlationId = (typeof reqCorrelationId === 'string' && reqCorrelationId.trim()) || (req as any).correlationId || `corr_${randomUUID()}`;
-    const parsedCentimos: bigint | null =
+    let parsedCentimos: bigint | null =
       amountCentimos !== undefined && amountCentimos !== null && amountCentimos !== ''
         ? BigInt(String(amountCentimos).replace(/[^\d]/g, '') || '0')
         : amount !== undefined && amount !== null && Number(amount) > 0
           ? parseAmountToCentimos(amount)
           : null;
-    const effectiveCurrency = typeof currency === 'string' && currency.trim() ? currency.trim().toUpperCase() : 'AOA';
-    const effectiveOpType = typeof operationType === 'string' && operationType.trim() ? operationType.trim() : 'execute';
+    let effectiveCurrency = typeof currency === 'string' && currency.trim() ? currency.trim().toUpperCase() : 'AOA';
+    let effectiveOpType = typeof operationType === 'string' && operationType.trim() ? operationType.trim() : 'execute';
+    let effectiveBeneficiary: string | undefined = typeof beneficiary === 'string' && beneficiary.trim() ? beneficiary.trim() : undefined;
+    let effectiveDocumentRef: string | undefined =
+      typeof (req.body as any)?.documentId === 'string' && (req.body as any).documentId.trim()
+        ? (req.body as any).documentId.trim()
+        : undefined;
+    let extractedFinancialIntent = false;
+
+    // AE-01.2.1: Deterministic PT-PT natural-language financial order extraction from chat message
+    const nlParsed =
+      parsedCentimos === null
+        ? parseFinancialOrderFromInstruction(instruction.trim(), role.role_key, auth?.roles || [])
+        : null;
+
+    if (nlParsed?.status === 'OUT_OF_SCOPE') {
+      const dbOut = DatabaseDriver.getInstance();
+      const outTaskId = `emp_task_${Date.now()}_${randomUUID().slice(0, 8)}`;
+      const msgText = nlParsed.reasonPt || 'Operação fora das competências ou permissões autorizadas.';
+      await dbOut.insert('chat_messages', `msg_in_${outTaskId}`, {
+        id: `msg_in_${outTaskId}`, tenantId, roleKey: role.role_key, sender: 'user',
+        author: auth?.user_id || 'operator', text: instruction.trim(), taskId: outTaskId, createdAt: new Date().toISOString()
+      });
+      await dbOut.insert('chat_messages', `msg_out_${outTaskId}`, {
+        id: `msg_out_${outTaskId}`, tenantId, roleKey: role.role_key, sender: 'ai',
+        author: role.display_name, text: msgText, taskId: outTaskId, correlationId, operationalStatus: 'REJEITADA', createdAt: new Date().toISOString()
+      });
+      await dbOut.insert('audit_events', `audit_oos_${outTaskId}`, {
+        tenantId, taskId: outTaskId, roleKey: role.role_key, actor: auth?.user_id, eventType: 'OUT_OF_SCOPE_BLOCKED',
+        reason: msgText, correlationId, timestamp: new Date().toISOString()
+      });
+      const poolOos = dbOut.getPgPool();
+      if (poolOos) {
+        await poolOos.query(
+          `INSERT INTO policy_decisions_audit (decision_id, tenant_id, user_id, role_key, department, operation, risk_level, autonomy_level, currency, policy_applied, policy_version, outcome, allowed, reason, task_id, correlation_id)
+           VALUES ($1,$2,$3,$4,$5,'payment_order',$6,$7,'AOA','POL_OUT_OF_SCOPE_OR_ROLE','2.1.0-ae01.2.1','DENY',FALSE,$8,$9,$10)`,
+          [`pdec_${randomUUID()}`, tenantId, auth?.user_id || 'unknown', role.role_key, role.department, role.risk.level, role.autonomy.default, msgText, outTaskId, correlationId]
+        ).catch(() => {});
+      }
+      return res.status(403).json({ status: 'FORBIDDEN', operationalStatus: 'REJEITADA', code: 'OUT_OF_SCOPE_OR_FORBIDDEN', taskId: outTaskId, correlationId, error: msgText });
+    }
+
+    if (nlParsed && (nlParsed.status === 'INSUFFICIENT_INFO' || nlParsed.status === 'CONTRADICTORY_INFO')) {
+      const dbInfo = DatabaseDriver.getInstance();
+      const infoTaskId = `emp_task_${Date.now()}_${randomUUID().slice(0, 8)}`;
+      const nowIso = new Date().toISOString();
+      const msgText = nlParsed.reasonPt || 'Informação insuficiente ou contraditória. Confirme os dados antes de prosseguir.';
+      await dbInfo.insert('chat_messages', `msg_in_${infoTaskId}`, {
+        id: `msg_in_${infoTaskId}`, tenantId, roleKey: role.role_key, sender: 'user',
+        author: auth?.user_id || 'operator', text: instruction.trim(), taskId: infoTaskId, createdAt: nowIso
+      });
+      await dbInfo.insert('tasks', infoTaskId, {
+        id: infoTaskId, tenantId, correlationId, roleKey: role.role_key, displayName: role.display_name,
+        department: role.department, riskLevel: role.risk.level, title: title || role.display_name,
+        instruction: instruction.trim(), status: 'AWAITING_INFORMATION', operationalStatus: 'AGUARDA_INFORMACAO',
+        statusMessagePt: msgText, createdAt: nowIso
+      });
+      await dbInfo.insert('chat_messages', `msg_out_${infoTaskId}`, {
+        id: `msg_out_${infoTaskId}`, tenantId, roleKey: role.role_key, sender: 'ai',
+        author: role.display_name, text: msgText, taskId: infoTaskId, correlationId,
+        operationalStatus: 'AGUARDA_INFORMACAO', createdAt: nowIso
+      });
+      return res.status(200).json({
+        status: 'AWAITING_INFORMATION',
+        operationalStatus: 'AGUARDA_INFORMACAO',
+        code: nlParsed.status,
+        taskId: infoTaskId,
+        correlationId,
+        message: msgText
+      });
+    }
+
+    if (nlParsed?.status === 'VALID' && nlParsed.amountCentimos !== null) {
+      parsedCentimos = nlParsed.amountCentimos;
+      effectiveCurrency = nlParsed.currency;
+      effectiveBeneficiary = nlParsed.beneficiary || effectiveBeneficiary;
+      effectiveDocumentRef = nlParsed.documentRef || effectiveDocumentRef;
+      effectiveOpType = 'payment_order';
+      extractedFinancialIntent = true;
+    }
+
     const requiresHitlForTask =
       role.approval_policy === 'AP.HUMAN_REQUIRED' ||
       (parsedCentimos !== null && parsedCentimos > 0n) ||
@@ -1262,10 +1342,18 @@ export function createEmployeeRouter(): Router {
             requestedBy: auth?.user_id || 'operator',
             operationType: effectiveOpType,
             toolKey: role.tools.required[0] || 'T.RUNTIME.LLM',
-            requestedAction: title || `Execução de ${role.display_name} (${role.risk.level})`,
-            title: title || role.display_name,
+            requestedAction:
+              extractedFinancialIntent && effectiveBeneficiary && parsedCentimos !== null
+                ? `Ordem de pagamento — ${effectiveBeneficiary} (${formatCentimosKz(parsedCentimos)})`
+                : (title || `Execução de ${role.display_name} (${role.risk.level})`),
+            title:
+              extractedFinancialIntent && effectiveDocumentRef
+                ? `Ordem de pagamento · ${effectiveDocumentRef}`
+                : (title || role.display_name),
             instruction: instruction.trim(),
-            beneficiary: typeof beneficiary === 'string' ? beneficiary : undefined,
+            beneficiary: effectiveBeneficiary,
+            documentId: effectiveDocumentRef,
+            purpose: extractedFinancialIntent ? instruction.trim() : undefined,
             amountCentimos: parsedCentimos,
             currency: effectiveCurrency,
             requestedDelivery: delivery || null,
@@ -1277,12 +1365,14 @@ export function createEmployeeRouter(): Router {
             requiredApprovals: Number(requiredApprovals) || 1,
             payload: {
               instruction: instruction.trim(),
-              ...(typeof beneficiary === 'string' ? { beneficiary } : {}),
-              ...(parsedCentimos !== null ? { amountCentimos: parsedCentimos.toString(), currency: effectiveCurrency } : {})
+              ...(effectiveBeneficiary ? { beneficiary: effectiveBeneficiary } : {}),
+              ...(effectiveDocumentRef ? { documentId: effectiveDocumentRef } : {}),
+              ...(parsedCentimos !== null ? { amountCentimos: parsedCentimos.toString(), currency: effectiveCurrency } : {}),
+              ...(extractedFinancialIntent ? { autoExecuteOnApproval: true } : {})
             },
             reason:
               parsedCentimos !== null && parsedCentimos > 0n
-                ? `Operação financeira (${formatCentimosKz(parsedCentimos)}) sujeita a aprovação humana e reserva de limite AOA.`
+                ? `Operação financeira (${formatCentimosKz(parsedCentimos)}${effectiveBeneficiary ? ` · Beneficiário: ${effectiveBeneficiary}` : ''}${effectiveDocumentRef ? ` · Ref.: ${effectiveDocumentRef}` : ''}) sujeita a aprovação humana e reserva de limite.`
                 : `Política ${role.approval_policy} exige revisão humana`
           });
         } catch (err: any) {
@@ -1352,8 +1442,12 @@ export function createEmployeeRouter(): Router {
           amountCentimos: parsedCentimos !== null ? parsedCentimos.toString() : null,
           amountFormatted: parsedCentimos !== null ? formatCentimosKz(parsedCentimos) : null,
           currency: effectiveCurrency,
-          beneficiary: typeof beneficiary === 'string' ? beneficiary : null,
-          title: title || role.display_name,
+          beneficiary: effectiveBeneficiary || null,
+          documentId: effectiveDocumentRef || null,
+          title:
+            extractedFinancialIntent && effectiveDocumentRef
+              ? `Ordem de pagamento · ${effectiveDocumentRef}`
+              : (title || role.display_name),
           instruction: instruction.trim(),
           status: 'PENDING_HUMAN_APPROVAL',
           operationalStatus: 'AGUARDA_APROVACAO',
@@ -1361,19 +1455,51 @@ export function createEmployeeRouter(): Router {
           requestedBy: auth?.user_id || 'operator',
           createdAt: new Date().toISOString()
         });
+        const detailSummaryParts: string[] = [`Aprovação: ${pendingApprovalId}`];
+        if (effectiveBeneficiary) detailSummaryParts.push(`Beneficiário: ${effectiveBeneficiary}`);
+        if (effectiveDocumentRef) detailSummaryParts.push(`Ref.: ${effectiveDocumentRef}`);
+        if (parsedCentimos !== null) detailSummaryParts.push(`Valor reservado: ${formatCentimosKz(parsedCentimos)}`);
+        const chatPendingText = `${pendingMsgPt} (${detailSummaryParts.join(' · ')})`;
         await db.insert('chat_messages', `msg_out_${taskId}`, {
           id: `msg_out_${taskId}`,
           tenantId,
           roleKey: role.role_key,
           sender: 'ai',
           author: role.display_name,
-          text: `${pendingMsgPt} (Aprovação: ${pendingApprovalId}${parsedCentimos !== null ? ` · Valor: ${formatCentimosKz(parsedCentimos)}` : ''})`,
+          text: chatPendingText,
           taskId,
           approvalId: pendingApprovalId,
           correlationId,
           operationalStatus: 'AGUARDA_APROVACAO',
           createdAt: new Date().toISOString()
         });
+
+        // Mirror task & chat message into normalized PostgreSQL tables when active
+        const pgPoolMirror = db.getPgPool();
+        if (pgPoolMirror) {
+          const convId = typeof conversationId === 'string' && conversationId.trim() ? conversationId.trim() : `conv_${tenantId}_${role.role_key}`;
+          await pgPoolMirror.query(
+            `INSERT INTO conversations (id, tenant_id, role_key, created_by, title, status)
+             VALUES ($1,$2,$3,$4,$5,'ACTIVE') ON CONFLICT (id) DO NOTHING`,
+            [convId, tenantId, role.role_key, auth?.user_id || 'operator', role.display_name]
+          ).catch(() => {});
+          await pgPoolMirror.query(
+            `INSERT INTO tasks_rel (id, tenant_id, conversation_id, role_key, title, instruction, status, risk_level, approval_id, correlation_id, amount_centimos, currency, created_by)
+             VALUES ($1,$2,$3,$4,$5,$6,'AGUARDA_APROVACAO',$7,$8,$9,$10,$11,$12)
+             ON CONFLICT (id) DO NOTHING`,
+            [taskId, tenantId, convId, role.role_key, extractedFinancialIntent && effectiveDocumentRef ? `Ordem de pagamento · ${effectiveDocumentRef}` : (title || role.display_name), instruction.trim(), role.risk.level, pendingApprovalId, correlationId, parsedCentimos !== null ? parsedCentimos.toString() : null, effectiveCurrency, auth?.user_id || 'operator']
+          ).catch(() => {});
+          await pgPoolMirror.query(
+            `INSERT INTO chat_messages_rel (id, tenant_id, conversation_id, role_key, sender, author, body, task_id)
+             VALUES ($1,$2,$3,$4,'user',$5,$6,$7) ON CONFLICT (id) DO NOTHING`,
+            [`msg_in_${taskId}`, tenantId, convId, role.role_key, auth?.user_id || 'operator', instruction.trim(), taskId]
+          ).catch(() => {});
+          await pgPoolMirror.query(
+            `INSERT INTO chat_messages_rel (id, tenant_id, conversation_id, role_key, sender, author, body, task_id)
+             VALUES ($1,$2,$3,$4,'ai',$5,$6,$7) ON CONFLICT (id) DO NOTHING`,
+            [`msg_out_${taskId}`, tenantId, convId, role.role_key, role.display_name, chatPendingText, taskId]
+          ).catch(() => {});
+        }
 
         return res.status(202).json({
           status: 'PENDING_HUMAN_APPROVAL',
@@ -1383,10 +1509,15 @@ export function createEmployeeRouter(): Router {
           correlationId,
           taskId,
           roleKey: role.role_key,
+          beneficiary: effectiveBeneficiary || null,
+          documentId: effectiveDocumentRef || null,
+          amountCentimos: parsedCentimos !== null ? parsedCentimos.toString() : null,
+          amountFormatted: parsedCentimos !== null ? formatCentimosKz(parsedCentimos) : null,
+          currency: effectiveCurrency,
           riskLevel: role.risk.level,
           approvalPolicy: role.approval_policy,
           persistent: apprRes.persistent,
-          message: pendingMsgPt
+          message: chatPendingText
         });
       }
     }

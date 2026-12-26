@@ -431,8 +431,8 @@ export const OmnichannelScreen: React.FC = () => {
           content: (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div style={{ padding: '10px 12px', borderRadius: '8px', background: isDark ? 'rgba(30,41,59,0.6)' : '#f8fafc', border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #cbd5e1', fontSize: '0.74rem', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <div><strong>Chamada Recebida (Inbound TwiML):</strong> <code>POST {apiClient.baseUrl}/api/v1/telephony/inbound</code></div>
-                <div><strong>Diálogo Contínuo (Gather DTMF/Voz):</strong> <code>POST {apiClient.baseUrl}/api/v1/telephony/gather</code></div>
+                <div><strong>Chamada Recebida (Inbound TwiML):</strong> <code>POST /api/v1/telephony/inbound</code></div>
+                <div><strong>Diálogo Contínuo (Gather DTMF/Voz):</strong> <code>POST /api/v1/telephony/gather</code></div>
                 <div style={{ color: telephonyStatus?.twilioConfigured ? '#4ade80' : '#f59e0b', fontWeight: 700 }}>
                   Provedor: {telephonyStatus?.provider || 'BROWSER_VOICE_ONLY'} · Webhook: {telephonyStatus?.inboundWebhookConfigured ? 'Configurado' : 'Requer TELEPHONY_WEBHOOK_SECRET no .env'}
                 </div>

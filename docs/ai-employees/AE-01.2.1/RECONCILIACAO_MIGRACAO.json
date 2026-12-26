@@ -1,0 +1,159 @@
+{
+  "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+  "preMigrationDocsInPlatformRecords": 150,
+  "postMigrationCounts": {
+    "tenants": 10,
+    "users": 37,
+    "memberships": 40,
+    "hired": 100,
+    "convs": 100,
+    "msgs": 1000,
+    "tasks": 500,
+    "docs": 150,
+    "approvals": 100,
+    "decisions": 50,
+    "reservations": 30,
+    "executions": 20,
+    "suspensions": 10,
+    "audits": 1000
+  },
+  "idempotencyCheck": {
+    "tasksPass1": 500,
+    "tasksPass2": 500,
+    "msgsPass1": 1000,
+    "msgsPass2": 1000,
+    "idempotent": true
+  },
+  "migrationRun1": {
+    "id": "mrec_c1ac6bc1-0ef0-4092-b7d2-48415fbed056",
+    "migrationVersion": "003_ae01_2_relational_core",
+    "executedAt": "2026-12-26T19:15:46.276Z",
+    "executedBy": {
+      "executedBy": "ae0121_migration_test"
+    },
+    "status": "RECONCILED",
+    "totalDivergence": 0,
+    "entities": [
+      {
+        "entity": "Empresas (tenants)",
+        "sourceTable": "platform_records[companies]",
+        "targetTable": "tenants",
+        "sourceCount": 10,
+        "targetCount": 10,
+        "migratedCount": 10,
+        "updatedCount": 0,
+        "skippedCount": 0,
+        "duplicateCount": 0,
+        "inconsistentCount": 0,
+        "orphanCount": 0,
+        "divergence": 0
+      },
+      {
+        "entity": "Utilizadores (users_rel)",
+        "sourceTable": "platform_records[users]",
+        "targetTable": "users_rel",
+        "sourceCount": 30,
+        "targetCount": 30,
+        "migratedCount": 30,
+        "updatedCount": 0,
+        "skippedCount": 0,
+        "duplicateCount": 0,
+        "inconsistentCount": 0,
+        "orphanCount": 0,
+        "divergence": 0
+      },
+      {
+        "entity": "Associações Multiempresa",
+        "sourceTable": "platform_records[users.tenantId]",
+        "targetTable": "user_tenant_memberships",
+        "sourceCount": 30,
+        "targetCount": 30,
+        "migratedCount": 30,
+        "updatedCount": 0,
+        "skippedCount": 0,
+        "duplicateCount": 0,
+        "inconsistentCount": 0,
+        "orphanCount": 0,
+        "divergence": 0
+      },
+      {
+        "entity": "Funcionários Contratados",
+        "sourceTable": "platform_records[company_instances]",
+        "targetTable": "hired_employees",
+        "sourceCount": 100,
+        "targetCount": 100,
+        "migratedCount": 100,
+        "updatedCount": 0,
+        "skippedCount": 0,
+        "duplicateCount": 0,
+        "inconsistentCount": 0,
+        "orphanCount": 0,
+        "divergence": 0
+      },
+      {
+        "entity": "Tarefas (tasks_rel)",
+        "sourceTable": "platform_records[tasks]",
+        "targetTable": "tasks_rel",
+        "sourceCount": 500,
+        "targetCount": 500,
+        "migratedCount": 500,
+        "updatedCount": 0,
+        "skippedCount": 0,
+        "duplicateCount": 0,
+        "inconsistentCount": 0,
+        "orphanCount": 0,
+        "divergence": 0
+      },
+      {
+        "entity": "Mensagens de Chat",
+        "sourceTable": "platform_records[chat_messages]",
+        "targetTable": "chat_messages_rel",
+        "sourceCount": 1000,
+        "targetCount": 1000,
+        "migratedCount": 1000,
+        "updatedCount": 0,
+        "skippedCount": 0,
+        "duplicateCount": 0,
+        "inconsistentCount": 0,
+        "orphanCount": 0,
+        "divergence": 0
+      },
+      {
+        "entity": "Documentos",
+        "sourceTable": "platform_records[uploaded_documents]",
+        "targetTable": "documents",
+        "sourceCount": 150,
+        "targetCount": 150,
+        "migratedCount": 150,
+        "updatedCount": 0,
+        "skippedCount": 0,
+        "duplicateCount": 0,
+        "inconsistentCount": 0,
+        "orphanCount": 0,
+        "divergence": 0
+      },
+      {
+        "entity": "Eventos de Auditoria",
+        "sourceTable": "platform_records[audit_events]",
+        "targetTable": "audit_events_rel",
+        "sourceCount": 1000,
+        "targetCount": 1000,
+        "migratedCount": 1000,
+        "updatedCount": 0,
+        "skippedCount": 0,
+        "duplicateCount": 0,
+        "inconsistentCount": 0,
+        "orphanCount": 0,
+        "divergence": 0
+      }
+    ],
+    "financialSummary": {
+      "totalLimitCentimos": "0",
+      "totalUsedCentimos": "0",
+      "totalReservedCentimos": "0",
+      "totalAvailableCentimos": "0",
+      "equationBalanced": true
+    }
+  },
+  "totalDivergence": 0
+}

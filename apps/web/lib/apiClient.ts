@@ -1728,5 +1728,85 @@ export const apiClient = {
     fetchJson<Record<string, unknown>>('/api/v1/security-control/fx-policies', {
       method: 'POST',
       body: JSON.stringify(payload)
+    }),
+  reconcileSecurityExecution: (id: string, payload?: { resolution?: string; note?: string }) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/security-control/executions/${encodeURIComponent(id)}/reconcile`, {
+      method: 'POST',
+      body: JSON.stringify(payload || { resolution: 'CONFIRM_EXECUTED' })
+    }),
+  listMyCompanies: () =>
+    fetchJson<{
+      activeTenantId: string | null;
+      companies: Array<{ membershipId: string | null; tenantId: string; legalName: string; tradeName?: string; role: string; permissions: string[]; status: string }>;
+    }>('/api/v1/auth/companies'),
+  switchCompany: async (tenantId: string) => {
+    const res = await fetchJson<{
+      token: string;
+      user: ApiUserProfile;
+      company: { tenantId: string; legalName: string; tradeName?: string };
+    }>('/api/v1/auth/switch-company', {
+      method: 'POST',
+      body: JSON.stringify({ tenantId })
+    });
+    if (res.token) apiClient.setToken(res.token);
+    return res;
+  },
+  getDataAdminOverview: () => fetchJson<Record<string, unknown>>('/api/v1/data-admin/overview'),
+  listDataAdminBackups: () => fetchJson<{ count: number; backups: Array<Record<string, unknown>> }>('/api/v1/data-admin/backups'),
+  runDataAdminBackup: () =>
+    fetchJson<{ backupId: string; status: string; durationMs: number; sizeBytes: number }>('/api/v1/data-admin/backups/run', {
+      method: 'POST'
+    }),
+  verifyDataAdminBackup: (id: string) =>
+    fetchJson<{ status: string; documentsPresentAndValid: number; documentsExpected: number }>(
+      `/api/v1/data-admin/backups/${encodeURIComponent(id)}/verify`,
+      { method: 'POST' }
+    ),
+  listDataAdminRestores: () => fetchJson<{ count: number; restores: Array<Record<string, unknown>> }>('/api/v1/data-admin/restores'),
+  getDataAdminMigrations: () =>
+    fetchJson<{ migrations: Array<Record<string, unknown>>; reconciliations: Array<Record<string, unknown>> }>('/api/v1/data-admin/migrations'),
+  updateDataAdminRetention: (payload: Record<string, unknown>) =>
+    fetchJson<{ policy: Record<string, unknown> }>('/api/v1/data-admin/retention', {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    }),
+  listDataAdminSchedules: () =>
+    fetchJson<{ schedules: Array<Record<string, unknown>>; runs: Array<Record<string, unknown>> }>('/api/v1/data-admin/schedules'),
+  listCompanyDocuments: (format?: string) =>
+    fetchJson<{ tenantId: string; count: number; documents: Array<Record<string, unknown>> }>(
+      `/api/v1/documents${format ? `?format=${encodeURIComponent(format)}` : ''}`
+    ),
+  downloadCompanyDocument: async (docId: string, filename: string, version?: number) => {
+    const token = getStoredToken();
+    const qs = version && version >= 1 ? `?version=${version}` : '';
+    const res = await fetch(`${getApiBaseUrl()}/api/v1/documents/${encodeURIComponent(docId)}/download${qs}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    });
+    if (!res.ok) {
+      const errData = (await res.json().catch(() => ({}))) as { error?: string };
+      throw new Error(errData?.error || `HTTP ${res.status}`);
+    }
+    const sha256 = res.headers.get('x-document-sha256') || '';
+    const blob = await res.blob();
+    if (typeof window !== 'undefined') {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    return { size: blob.size, sha256 };
+  },
+  logoutSession: () =>
+    fetchJson<{ ok: boolean; jti: string; store: string }>('/api/v1/auth/logout', { method: 'POST' }),
+  listAuthSessions: () =>
+    fetchJson<{ count: number; sessions: Array<Record<string, unknown>> }>('/api/v1/auth/sessions'),
+  revokeAuthSession: (jti: string, reason?: string) =>
+    fetchJson<{ ok: boolean; jti: string; store: string }>(`/api/v1/auth/sessions/${encodeURIComponent(jti)}/revoke`, {
+      method: 'POST',
+      body: JSON.stringify({ reason: reason || 'ADMIN_REVOCATION' })
     })
 };

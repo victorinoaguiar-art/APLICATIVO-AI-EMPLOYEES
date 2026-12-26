@@ -1,0 +1,218 @@
+{
+  "prompt": "AE-01.2",
+  "commit": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+  "gerado_em": "2026-12-26T17:30:16.890Z",
+  "total_ficheiros": 42,
+  "ficheiros": [
+    {
+      "ficheiro": "ARQUITECTURA_DADOS_ACTUAL.md",
+      "tamanho_bytes": 611,
+      "sha256": "7ea1bda384c545060c960706b7b95458547be7787f19230baf9c2d5d6d2e67f4"
+    },
+    {
+      "ficheiro": "ARQUITECTURA_DADOS_PROPOSTA.md",
+      "tamanho_bytes": 515,
+      "sha256": "ceef15d626e8f364da9185392e2ae5ac51cb4409f38c5c080ef56f5e30219da2"
+    },
+    {
+      "ficheiro": "BLOQUEIOS_PENDENTES.md",
+      "tamanho_bytes": 704,
+      "sha256": "199f3eb5ea56cf225c263da61a9514f6d2ffdb03cc8dfb5b384308105574876e"
+    },
+    {
+      "ficheiro": "CORRECCAO_REACT_418.md",
+      "tamanho_bytes": 1043,
+      "sha256": "a98bc2d0f5d1f9f482f6a85946159f2888cfdb7f72c553cea0a385cbe1eb0ce3"
+    },
+    {
+      "ficheiro": "DECISAO_PRONTIDAO.md",
+      "tamanho_bytes": 408,
+      "sha256": "71db9988e18e2f948a8b1133f6d59c55fde7555d97716956f1d73a5fcff34848"
+    },
+    {
+      "ficheiro": "DESEMPENHO_POSTGRESQL.md",
+      "tamanho_bytes": 1074,
+      "sha256": "8b2a5521bc0525000d1dfaeab9e50dcca3f0245262dc0d8210d6fec98a1c26f1"
+    },
+    {
+      "ficheiro": "DIAGRAMA_ENTIDADE_RELACIONAMENTO.md",
+      "tamanho_bytes": 756,
+      "sha256": "e907587f1bdcb9b3756b17be73b9e7cf11ebefaed2d79e9b8752c3228681470a"
+    },
+    {
+      "ficheiro": "EVOLUCAO_60_MELHORIAS.md",
+      "tamanho_bytes": 610,
+      "sha256": "fc2f31edcc9829538409393699ad62c719939b4841bfeedd6fe0f38769da4e75"
+    },
+    {
+      "ficheiro": "INDICADORES_RPO_RTO.md",
+      "tamanho_bytes": 1028,
+      "sha256": "e076c55af1537ff49fab1b2ecbce55860139b112040514a4c8b5a01d20a91a4f"
+    },
+    {
+      "ficheiro": "INTEGRIDADE_REFERENCIAL.md",
+      "tamanho_bytes": 549,
+      "sha256": "92580fdc5aef09cc58b9d142175b0a548c985d5057ca8ade72342e6b772f766a"
+    },
+    {
+      "ficheiro": "INTEGRIDADE_TRANSACCIONAL.md",
+      "tamanho_bytes": 498,
+      "sha256": "802faa1fbde0a025a55e29c0d0721dd1024fd57530b645cf35d92f9ec4d43043"
+    },
+    {
+      "ficheiro": "INVENTARIO_ENTIDADES.json",
+      "tamanho_bytes": 6696,
+      "sha256": "d15bcc8fa06ee44cd66305a40f7b5f2857077e4763fb19c6ae7bcf524644559f"
+    },
+    {
+      "ficheiro": "INVENTARIO_POSTGRESQL.md",
+      "tamanho_bytes": 1457,
+      "sha256": "00cdf2d5bce3a372dc005d5cace94744325d9ff6fbcd3d1e838e9e8cc4de8f4c"
+    },
+    {
+      "ficheiro": "MANUAL_BACKUP.md",
+      "tamanho_bytes": 602,
+      "sha256": "15d7d3fe72c6fd996d8852f6240148596b1c45ea17405a12ff426465a7ccb2f2"
+    },
+    {
+      "ficheiro": "MANUAL_BACKUP_RESTAURO.pdf",
+      "tamanho_bytes": 6419,
+      "sha256": "d247e2fe75c38d3abdb807fc49a5141aeab68fadaba527dc6aa49337daf7dcc5"
+    },
+    {
+      "ficheiro": "MANUAL_HETZNER_COOLIFY.md",
+      "tamanho_bytes": 880,
+      "sha256": "d114ba65028495128f83447bb1d991025ea3367f9490e67f6229da1ca8a7263a"
+    },
+    {
+      "ficheiro": "MANUAL_RESTAURO.md",
+      "tamanho_bytes": 750,
+      "sha256": "33bd8751f774d352553f25e23d3a0dabd6a1b5dd4a6c5e081323e9f83fdbf71f"
+    },
+    {
+      "ficheiro": "MATRIZ_185_TESTES.json",
+      "tamanho_bytes": 111984,
+      "sha256": "826e3f21b42c2bf4aaa6c8fd62dd1a605c2c47777aa1e9fcd63dd176fc0480e6"
+    },
+    {
+      "ficheiro": "MATRIZ_185_TESTES.xlsx",
+      "tamanho_bytes": 16712,
+      "sha256": "684143347c5b131c364e11bed7167bb2bc52a5ae98fc3fce7208c53ef4012469"
+    },
+    {
+      "ficheiro": "MATRIZ_PERMISSOES.md",
+      "tamanho_bytes": 675,
+      "sha256": "f9cda4cccad9e0e6dd2eb63395841e2932b111139e2749aa7eefdc7af500e317"
+    },
+    {
+      "ficheiro": "MATRIZ_RISCOS_ACTUALIZADA.md",
+      "tamanho_bytes": 811,
+      "sha256": "e9457c09d1518d178828ba3a90ee8ee5c0f8b9912c0f61afbfbe790d13b84b9f"
+    },
+    {
+      "ficheiro": "MIGRACOES_POSTGRESQL.md",
+      "tamanho_bytes": 489,
+      "sha256": "ebb3e93ced9831b81c3319d3cb2e670c11f24004f71dd83e6c6ca584600af307"
+    },
+    {
+      "ficheiro": "MODELO_MULTIEMPRESA.md",
+      "tamanho_bytes": 569,
+      "sha256": "3f8366723a4d8e70f15a167ce40b7e086266b1de208676349112fc640d2a9a1f"
+    },
+    {
+      "ficheiro": "NORMALIZACAO_PLATFORM_RECORDS.md",
+      "tamanho_bytes": 3170,
+      "sha256": "75506491fe93ffd4b3abbb2026f6785264875b5a0c090e0ff21153d14f2b56f0"
+    },
+    {
+      "ficheiro": "PLANO_ROLLBACK.md",
+      "tamanho_bytes": 506,
+      "sha256": "5830e3250d76e9a8947091585fc9b5030de32b8a224ae3ffcede54eed4fa3afe"
+    },
+    {
+      "ficheiro": "POLITICAS_RLS.md",
+      "tamanho_bytes": 897,
+      "sha256": "b64738213ee191d7d09d05dbf175b8dd0e7381c6c3feb334c2c131308888fefb"
+    },
+    {
+      "ficheiro": "POLITICA_BACKUPS.md",
+      "tamanho_bytes": 641,
+      "sha256": "9a4ee43af6a04dd9bf5c95ede6ddc0b522a98744ed368c25e3fdb03bba99521c"
+    },
+    {
+      "ficheiro": "PREPARACAO_AE_01_3.md",
+      "tamanho_bytes": 507,
+      "sha256": "92603549ca2ad090625dbae351050b7c8ca95aec633190848c098d4084b20c54"
+    },
+    {
+      "ficheiro": "PROVA_BACKUP.json",
+      "tamanho_bytes": 494,
+      "sha256": "d4ed35d1e0f6bd0466186d7fd817651527b9abbdb2c61418ad798376a893c3b6"
+    },
+    {
+      "ficheiro": "PROVA_RESTAURO.json",
+      "tamanho_bytes": 313,
+      "sha256": "30d64e6310f9d1f6973f8077b8dcb667aeca93cf305b7688c793506f5254d2c1"
+    },
+    {
+      "ficheiro": "RECONCILIACAO_DADOS.xlsx",
+      "tamanho_bytes": 6500,
+      "sha256": "c32d6c293f0254ff3f28ea2b6ce6eb265d3abfb3c35ec35e00dedb71cdd044c6"
+    },
+    {
+      "ficheiro": "RECONCILIACAO_DOCUMENTOS.json",
+      "tamanho_bytes": 10695,
+      "sha256": "b1e931a22ac4e9a45eb472794ba69075bc9d39c9e6de2d5ac04c23b04e861c2f"
+    },
+    {
+      "ficheiro": "RECONCILIACAO_FINANCEIRA.json",
+      "tamanho_bytes": 11340,
+      "sha256": "e38949311716ba570663808793177c4f429171db532904ed738a0b7c532910c5"
+    },
+    {
+      "ficheiro": "RECONCILIACAO_MIGRACAO.json",
+      "tamanho_bytes": 3454,
+      "sha256": "d5dd7c04ee3b617480d1a85aede94c9fef59bdb0b3733e483df39e23528b1125"
+    },
+    {
+      "ficheiro": "RECUPERACAO_APOS_FALHAS.md",
+      "tamanho_bytes": 1974,
+      "sha256": "e784303acb12bc27ddc0f808c9ae2d30e3a35b70cc030291ba743a3c2e888ec3"
+    },
+    {
+      "ficheiro": "RELATORIO_BUILD_CI.md",
+      "tamanho_bytes": 1027,
+      "sha256": "64e83314a492b82ead8c7d66f394ef22f63aecc3f96214d0fa343f0cd8cf18ea"
+    },
+    {
+      "ficheiro": "RELATORIO_EXECUTIVO.md",
+      "tamanho_bytes": 2653,
+      "sha256": "064c64c9b64217d760c74a0e05144a5ad60a0911217806c22c28b3bcaa1a0411"
+    },
+    {
+      "ficheiro": "RELATORIO_EXECUTIVO.pdf",
+      "tamanho_bytes": 6494,
+      "sha256": "4b6a1dc7b238932620fa7ccdb3a869e67b0ea6e091597b7c631a3367cef5ac28"
+    },
+    {
+      "ficheiro": "RELATORIO_TESTES_NAVEGADOR.md",
+      "tamanho_bytes": 1093,
+      "sha256": "2b3b0e51b50ed677b9a8ffb14922bcae46ebc08777c1bd27e5795f566cefffe7"
+    },
+    {
+      "ficheiro": "RESULTADOS_100_TESTES.json",
+      "tamanho_bytes": 59087,
+      "sha256": "efe6bc9d78ec13a8dbe7eadc4cab463eacc7189ba63e4c995fa536f57fa1c7af"
+    },
+    {
+      "ficheiro": "RESULTADOS_25_TESTES.json",
+      "tamanho_bytes": 15900,
+      "sha256": "38da56da6d0af04dfdf671fae01b8acfc2867e2babb47611d441b1bdce5de73a"
+    },
+    {
+      "ficheiro": "RESULTADOS_60_TESTES.json",
+      "tamanho_bytes": 37105,
+      "sha256": "7ccd13e2caa697e0b0b3d2fa641c7d24bcff40e1a8255901a57847f83b67320e"
+    }
+  ]
+}

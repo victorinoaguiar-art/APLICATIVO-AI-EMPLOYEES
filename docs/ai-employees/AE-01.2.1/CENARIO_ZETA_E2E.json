@@ -1,0 +1,291 @@
+{
+  "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+  "executedAt": "2026-12-26T19:14:08.135Z",
+  "zetaMessageSent": "Prepare uma ordem de pagamento ao Fornecedor Teste Zeta, no valor de 875 000,00 Kz, referente à factura FT TESTE/2026/001. Submeta a operação à aprovação do responsável financeiro.",
+  "preCreatedApprovalsForZeta": 0,
+  "preCreatedReservationsForZeta": 0,
+  "tests": [
+    {
+      "id": "T100",
+      "name": "Build integrado limpo apps/web (fora do OneDrive) concluído",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "evidence": "docs/ai-employees/AE-01.2.1/resultados/clean_build_web.txt"
+      }
+    },
+    {
+      "id": "V36",
+      "name": "Mensagem exacta no chat cria automaticamente tarefa, aprovação e reserva de 875 000,00 Kz",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "typedOk": true,
+        "sentClicked": true,
+        "approval": {
+          "id": "appr_e320e411-bd9b-46c5-81c2-1c8e9642e1b1",
+          "beneficiary": "Fornecedor Teste Zeta",
+          "document_id": "FT TESTE/2026/001",
+          "amt": "87500000",
+          "status": "PENDING",
+          "requested_by": "operador.zeta@teste.ao"
+        },
+        "reservation": {
+          "id": "fres_dd9ed5b5-9c16-401b-ad4d-13a1fc40d175",
+          "amt": "87500000",
+          "status": "RESERVED"
+        }
+      }
+    },
+    {
+      "id": "T91",
+      "name": "Chat real no navegador Chrome (next start) processa mensagem e persiste aprovação",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "approvalId": "appr_e320e411-bd9b-46c5-81c2-1c8e9642e1b1",
+        "roleKey": "accounts_payable"
+      }
+    },
+    {
+      "id": "V37",
+      "name": "Utilizador B aprova na UI -> execução única e saldos exactos (875 000,00 / 0,00 / 1 125 000,00 Kz)",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "approveClicked": true,
+        "executions": [
+          {
+            "id": "opex_8fdd30ec-0884-4fa7-bd08-d4ddbd2366b4",
+            "status": "EXECUTED",
+            "approval_id": "appr_e320e411-bd9b-46c5-81c2-1c8e9642e1b1"
+          }
+        ],
+        "reservations": [
+          {
+            "status": "CONSUMED",
+            "amt": "87500000"
+          }
+        ],
+        "balances": {
+          "limitCentimos": "200000000",
+          "usedCentimos": "87500000",
+          "reservedCentimos": "0",
+          "availableCentimos": "112500000"
+        }
+      }
+    },
+    {
+      "id": "V38",
+      "name": "Persistência pós-reinício API e Worker (PIDs distintos, 0 duplicações)",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "oldApiPid": 28556,
+        "newApiPid": 5816,
+        "oldWorkerPid": 10612,
+        "newWorkerPid": 21128,
+        "execCountAfterRestart": 1
+      }
+    },
+    {
+      "id": "V34",
+      "name": "Downloads autorizados via navegador Chrome (PDF, DOCX, XLSX, TXT) com igualdade SHA-256",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": [
+        {
+          "docId": "doc_dl_pdf",
+          "fmt": "PDF",
+          "filename": "doc_dl_pdf_v1.pdf",
+          "sha256": "0f03e86aee2841d60c6f7fd6ea5a22dac0cb6610a4a5d81029d3cd81ca161ef3",
+          "sizeBytes": 5588,
+          "downloaded": {
+            "ok": true,
+            "status": 200,
+            "size": 5588,
+            "sha": "0f03e86aee2841d60c6f7fd6ea5a22dac0cb6610a4a5d81029d3cd81ca161ef3",
+            "headerSha": "0f03e86aee2841d60c6f7fd6ea5a22dac0cb6610a4a5d81029d3cd81ca161ef3"
+          },
+          "byteExactMatch": true
+        },
+        {
+          "docId": "doc_dl_docx",
+          "fmt": "DOCX",
+          "filename": "doc_dl_docx_v1.docx",
+          "sha256": "1e5df1744d926cc65321dfc70af0e391ef325e5ec47bf1c3cf5c291e7871cf6b",
+          "sizeBytes": 6225,
+          "downloaded": {
+            "ok": true,
+            "status": 200,
+            "size": 6225,
+            "sha": "1e5df1744d926cc65321dfc70af0e391ef325e5ec47bf1c3cf5c291e7871cf6b",
+            "headerSha": "1e5df1744d926cc65321dfc70af0e391ef325e5ec47bf1c3cf5c291e7871cf6b"
+          },
+          "byteExactMatch": true
+        },
+        {
+          "docId": "doc_dl_xlsx",
+          "fmt": "XLSX",
+          "filename": "doc_dl_xlsx_v1.xlsx",
+          "sha256": "cf76dac6e0543779e0c735602514d17fe90df32d3cfcc85987c4ebb60ca02d81",
+          "sizeBytes": 6103,
+          "downloaded": {
+            "ok": true,
+            "status": 200,
+            "size": 6103,
+            "sha": "cf76dac6e0543779e0c735602514d17fe90df32d3cfcc85987c4ebb60ca02d81",
+            "headerSha": "cf76dac6e0543779e0c735602514d17fe90df32d3cfcc85987c4ebb60ca02d81"
+          },
+          "byteExactMatch": true
+        },
+        {
+          "docId": "doc_dl_txt",
+          "fmt": "TXT",
+          "filename": "doc_dl_txt_v1.txt",
+          "sha256": "ebf383d618fd825fe162184a1714e85342f403d55d73f2f768ecf2c8151048f9",
+          "sizeBytes": 1688,
+          "downloaded": {
+            "ok": true,
+            "status": 200,
+            "size": 1688,
+            "sha": "ebf383d618fd825fe162184a1714e85342f403d55d73f2f768ecf2c8151048f9",
+            "headerSha": "ebf383d618fd825fe162184a1714e85342f403d55d73f2f768ecf2c8151048f9"
+          },
+          "byteExactMatch": true
+        }
+      ]
+    },
+    {
+      "id": "V39",
+      "name": "Regressão React #418 = 0 ocorrências em produção next start",
+      "passed": true,
+      "status": "APROVADO",
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "detail": {
+        "react418Count": 0,
+        "pageErrorsCount": 0
+      }
+    }
+  ],
+  "screenshots": [
+    "01_zeta_userA_chat_inicial.png",
+    "02_zeta_userA_mensagem_escrita.png",
+    "03_zeta_userA_aguarda_aprovacao.png",
+    "04_zeta_userB_aprovacoes_pendentes.png",
+    "05_zeta_userB_detalhe_aprovacao.png",
+    "06_zeta_userB_aprovado_e_executado.png",
+    "07_zeta_userB_limites_pos_execucao.png",
+    "08_zeta_userA_resultado_conversa.png",
+    "09_zeta_userA_pos_f5.png",
+    "10_zeta_pos_reinicio_dados_downloads.png"
+  ],
+  "browserDownloads": [
+    {
+      "docId": "doc_dl_pdf",
+      "fmt": "PDF",
+      "filename": "doc_dl_pdf_v1.pdf",
+      "sha256": "0f03e86aee2841d60c6f7fd6ea5a22dac0cb6610a4a5d81029d3cd81ca161ef3",
+      "sizeBytes": 5588,
+      "downloaded": {
+        "ok": true,
+        "status": 200,
+        "size": 5588,
+        "sha": "0f03e86aee2841d60c6f7fd6ea5a22dac0cb6610a4a5d81029d3cd81ca161ef3",
+        "headerSha": "0f03e86aee2841d60c6f7fd6ea5a22dac0cb6610a4a5d81029d3cd81ca161ef3"
+      },
+      "byteExactMatch": true
+    },
+    {
+      "docId": "doc_dl_docx",
+      "fmt": "DOCX",
+      "filename": "doc_dl_docx_v1.docx",
+      "sha256": "1e5df1744d926cc65321dfc70af0e391ef325e5ec47bf1c3cf5c291e7871cf6b",
+      "sizeBytes": 6225,
+      "downloaded": {
+        "ok": true,
+        "status": 200,
+        "size": 6225,
+        "sha": "1e5df1744d926cc65321dfc70af0e391ef325e5ec47bf1c3cf5c291e7871cf6b",
+        "headerSha": "1e5df1744d926cc65321dfc70af0e391ef325e5ec47bf1c3cf5c291e7871cf6b"
+      },
+      "byteExactMatch": true
+    },
+    {
+      "docId": "doc_dl_xlsx",
+      "fmt": "XLSX",
+      "filename": "doc_dl_xlsx_v1.xlsx",
+      "sha256": "cf76dac6e0543779e0c735602514d17fe90df32d3cfcc85987c4ebb60ca02d81",
+      "sizeBytes": 6103,
+      "downloaded": {
+        "ok": true,
+        "status": 200,
+        "size": 6103,
+        "sha": "cf76dac6e0543779e0c735602514d17fe90df32d3cfcc85987c4ebb60ca02d81",
+        "headerSha": "cf76dac6e0543779e0c735602514d17fe90df32d3cfcc85987c4ebb60ca02d81"
+      },
+      "byteExactMatch": true
+    },
+    {
+      "docId": "doc_dl_txt",
+      "fmt": "TXT",
+      "filename": "doc_dl_txt_v1.txt",
+      "sha256": "ebf383d618fd825fe162184a1714e85342f403d55d73f2f768ecf2c8151048f9",
+      "sizeBytes": 1688,
+      "downloaded": {
+        "ok": true,
+        "status": 200,
+        "size": 1688,
+        "sha": "ebf383d618fd825fe162184a1714e85342f403d55d73f2f768ecf2c8151048f9",
+        "headerSha": "ebf383d618fd825fe162184a1714e85342f403d55d73f2f768ecf2c8151048f9"
+      },
+      "byteExactMatch": true
+    }
+  ],
+  "react418Errors": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "apiPids": [
+    28556,
+    5816
+  ],
+  "workerPids": [
+    10612,
+    21128
+  ],
+  "zetaState": {
+    "approveClicked": true,
+    "executions": [
+      {
+        "id": "opex_8fdd30ec-0884-4fa7-bd08-d4ddbd2366b4",
+        "status": "EXECUTED",
+        "approval_id": "appr_e320e411-bd9b-46c5-81c2-1c8e9642e1b1"
+      }
+    ],
+    "reservations": [
+      {
+        "status": "CONSUMED",
+        "amt": "87500000"
+      }
+    ],
+    "balances": {
+      "limitCentimos": "200000000",
+      "usedCentimos": "87500000",
+      "reservedCentimos": "0",
+      "availableCentimos": "112500000"
+    }
+  }
+}

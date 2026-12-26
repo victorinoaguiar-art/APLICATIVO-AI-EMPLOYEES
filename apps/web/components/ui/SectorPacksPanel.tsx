@@ -29,9 +29,12 @@ export const SectorPacksPanel: React.FC<{
   const [packs, setPacks] = useState<SectorPackView[]>([]);
   const [aoPack, setAoPack] = useState<{ totalDocs: number; seededDocs: number; fullySeeded: boolean } | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [hasToken, setHasToken] = useState(false);
 
   const load = useCallback(async () => {
-    if (!apiClient.getToken()) return;
+    const token = apiClient.getToken();
+    setHasToken(Boolean(token));
+    if (!token) return;
     try {
       const res = await apiClient.listSectorPacks();
       setPacks(res.packs || []);
@@ -125,7 +128,7 @@ export const SectorPacksPanel: React.FC<{
         </div>
       </div>
 
-      {!apiClient.getToken() ? (
+      {!hasToken ? (
         <div style={{ padding: '14px', borderRadius: '10px', border: isDark ? '1px dashed rgba(148,163,184,0.3)' : '1px dashed #cbd5e1', fontSize: '0.8rem', color: isDark ? '#94a3b8' : '#64748b' }}>
           Inicie sessão na plataforma para activar equipas sectoriais em 1 clique e experimentar a Empresa Modelo com entregas PDF/Word/Excel.
         </div>

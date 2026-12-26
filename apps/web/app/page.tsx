@@ -187,6 +187,7 @@ import {
   MasterPromptRegistryScreen
 } from '../components/screens/PlatformScreens';
 import { SecurityControlCenterPanel } from '../components/ui/SecurityControlCenterPanel';
+import { DataBackupRecoveryPanel } from '../components/ui/DataBackupRecoveryPanel';
 
 export default function PlatformMasterPage() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
@@ -1134,6 +1135,9 @@ export default function PlatformMasterPage() {
               <button onClick={() => setActiveTab('security_control_center')} style={navItemStyle('security_control_center')}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><ShieldCheck size={15} color="#3b82f6" /> Centro de Controlo & Segurança</span>
               </button>
+              <button onClick={() => setActiveTab('data_backup_recovery')} style={navItemStyle('data_backup_recovery')}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Database size={15} color="#38bdf8" /> Dados, Backups & Recuperação</span>
+              </button>
               <button onClick={() => setActiveTab('plans_subscriptions')} style={navItemStyle('plans_subscriptions')}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Coins size={15} /> Plano & Facturação</span>
               </button>
@@ -1378,6 +1382,7 @@ export default function PlatformMasterPage() {
           {activeTab === 'company_provisioning' && <ProvisioningWizardScreen />}
           {activeTab === 'security_permissions' && <SecurityPermissionsScreen />}
           {activeTab === 'security_control_center' && <SecurityControlCenterPanel isDark={isDark} />}
+          {activeTab === 'data_backup_recovery' && <DataBackupRecoveryPanel isDark={isDark} />}
           {activeTab === 'plans_subscriptions' && <PlansSubscriptionsScreen />}
           {activeTab === 'billing_payments' && <BillingPaymentsScreen />}
           {activeTab === 'discovery_expansion' && <DiscoveryExpansionScreen />}

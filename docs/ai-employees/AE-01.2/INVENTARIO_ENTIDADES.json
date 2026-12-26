@@ -1,0 +1,216 @@
+{
+  "commit": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+  "gerado_em": "2026-12-26T17:30:16.685Z",
+  "entidades": [
+    {
+      "nr": 1,
+      "entidade": "Empresas",
+      "antes": "platform_records[companies] (JSONB)",
+      "agora": "tenants (relacional + RLS)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 2,
+      "entidade": "Utilizadores",
+      "antes": "platform_records[users] (JSONB) + SQLite auth_identity.db",
+      "agora": "users_rel (relacional) + users legacy",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 3,
+      "entidade": "Associações user-empresa",
+      "antes": "Inexistente (1:1)",
+      "agora": "user_tenant_memberships (N:N + RLS + revogação)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 4,
+      "entidade": "Perfis (roles)",
+      "antes": "JSON array em users",
+      "agora": "CHECK constraint em user_tenant_memberships",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 5,
+      "entidade": "Permissões",
+      "antes": "JSON array em JWT/users",
+      "agora": "permissions_json por associação empresarial",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 6,
+      "entidade": "Departamentos",
+      "antes": "Texto livre",
+      "agora": "departments (relacional + RLS)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 7,
+      "entidade": "Catálogo 500 funcionários",
+      "antes": "Código estático RolePackRegistry",
+      "agora": "Catálogo global partilhado (preservado: 500)",
+      "classificacao": "A - Catálogo global"
+    },
+    {
+      "nr": 8,
+      "entidade": "Funcionários contratados",
+      "antes": "platform_records[company_instances]",
+      "agora": "hired_employees (relacional + UNIQUE + RLS)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 9,
+      "entidade": "Conversas",
+      "antes": "Inexistente (implícito por roleKey)",
+      "agora": "conversations (relacional + RLS)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 10,
+      "entidade": "Mensagens",
+      "antes": "platform_records[chat_messages]",
+      "agora": "chat_messages_rel (FK composta + RLS)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 11,
+      "entidade": "Tarefas",
+      "antes": "platform_records[tasks]",
+      "agora": "tasks_rel (relacional + BIGINT + RLS)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 12,
+      "entidade": "Etapas de tarefas",
+      "antes": "Inexistente",
+      "agora": "task_steps (FK composta + RLS)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 13,
+      "entidade": "Execuções",
+      "antes": "operation_executions (001)",
+      "agora": "operation_executions (001 + RLS)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 14,
+      "entidade": "Documentos",
+      "antes": "platform_records[uploaded_documents]",
+      "agora": "documents (FK composta + SHA-256 + RLS)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 15,
+      "entidade": "Versões de documentos",
+      "antes": "Inexistente",
+      "agora": "document_versions (FK composta + RLS)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 16,
+      "entidade": "Aprovações",
+      "antes": "approval_requests (001)",
+      "agora": "approval_requests (001 + RLS)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 17,
+      "entidade": "Decisões",
+      "antes": "approval_decisions (001)",
+      "agora": "approval_decisions (001 + RLS + sem DELETE runtime)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 18,
+      "entidade": "Limites financeiros",
+      "antes": "financial_limit_policies (001)",
+      "agora": "financial_limit_policies (001 + RLS)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 19,
+      "entidade": "Reservas financeiras",
+      "antes": "financial_limit_reservations (001)",
+      "agora": "financial_limit_reservations (001 + RLS)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 20,
+      "entidade": "Consumos financeiros",
+      "antes": "Reservas CONSUMED em 001",
+      "agora": "Reservas CONSUMED (BIGINT cêntimos AOA)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 21,
+      "entidade": "Suspensões",
+      "antes": "emergency_suspensions (001)",
+      "agora": "emergency_suspensions (001 + RLS c/ leitura PLATFORM)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 22,
+      "entidade": "Delegações",
+      "antes": "approval_delegations (001)",
+      "agora": "approval_delegations (001 + RLS)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 23,
+      "entidade": "Notificações",
+      "antes": "Toast RAM frontend",
+      "agora": "Plano AE-03 (não crítico RSK-03)",
+      "classificacao": "C - Estado temporário UI"
+    },
+    {
+      "nr": 24,
+      "entidade": "Integrações",
+      "antes": "ConnectorRegistry Map",
+      "agora": "Plano AE-09 (cofre OAuth por tenant)",
+      "classificacao": "B - Cache/registo estático"
+    },
+    {
+      "nr": 25,
+      "entidade": "Configurações empresariais",
+      "antes": "platform_records[company_branding/whitelabel]",
+      "agora": "Mantido em platform_records com tenant_id + RLS",
+      "classificacao": "E - Compatibilidade JSONB"
+    },
+    {
+      "nr": 26,
+      "entidade": "Subscrições",
+      "antes": "platform_records[subscriptions]",
+      "agora": "Mantido em platform_records com tenant_id + RLS (plano AE-09)",
+      "classificacao": "E - Compatibilidade JSONB"
+    },
+    {
+      "nr": 27,
+      "entidade": "Consumo de recursos",
+      "antes": "platform_records[ledger_events]",
+      "agora": "Mantido em platform_records com tenant_id + RLS (plano AE-06)",
+      "classificacao": "E - Compatibilidade JSONB"
+    },
+    {
+      "nr": 28,
+      "entidade": "Eventos de auditoria",
+      "antes": "platform_records[audit_events] + policy_decisions_audit",
+      "agora": "audit_events_rel + policy_decisions_audit (RLS + sem UPDATE/DELETE)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 29,
+      "entidade": "Filas de trabalho",
+      "antes": "worker_queue_jobs (002)",
+      "agora": "worker_queue_jobs (002 + RLS)",
+      "classificacao": "A - Fonte oficial"
+    },
+    {
+      "nr": 30,
+      "entidade": "Tarefas agendadas",
+      "antes": "platform_records[scheduled_routines/routine_runs]",
+      "agora": "Mantido em platform_records com tenant_id + RLS (plano AE-04)",
+      "classificacao": "E - Compatibilidade JSONB"
+    }
+  ]
+}

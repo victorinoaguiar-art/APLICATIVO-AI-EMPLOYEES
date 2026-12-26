@@ -1,0 +1,20 @@
+{
+  "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+  "ae_app_runtime": {
+    "usr": "ae_app_runtime",
+    "rolsuper": false,
+    "rolbypassrls": false
+  },
+  "ae_worker_runtime": {
+    "usr": "ae_worker_runtime",
+    "rolsuper": false,
+    "rolbypassrls": false
+  },
+  "ae_auditor_ro": {
+    "usr": "ae_auditor_ro",
+    "rolsuper": false,
+    "rolbypassrls": false,
+    "writeBlocked": true,
+    "rowsVisibleWithoutTenantContext": 0
+  }
+}

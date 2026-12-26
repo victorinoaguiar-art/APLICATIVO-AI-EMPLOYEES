@@ -1,0 +1,287 @@
+{
+  "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+  "generatedAt": "2026-12-26T19:22:29.765Z",
+  "totalFiles": 56,
+  "files": [
+    {
+      "path": "docs/ai-employees/AE-01.2.1/AGENDADOR_BACKUPS_B01_B10.json",
+      "bytes": 662,
+      "sha256": "d97572cc64e92391bf933b57de9afef356e76d63ea91ccea4f7e441194b8d8d0"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/ALINHAMENTO_T91_T100_I25.json",
+      "bytes": 1332,
+      "sha256": "d6afb4af908c075955c3130537397d728db813040dd17fa166bb662e473cfca5"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/AUTOTESTES_GERADOR.json",
+      "bytes": 244,
+      "sha256": "4fcccb8cb37e7af95345becb9502dd0bbe189dba0e6ef377ba6de3d9ee3c946b"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/BLOQUEIOS_PENDENTES.md",
+      "bytes": 640,
+      "sha256": "7e98588fe8bd8efe543457e8d09501f2e597fdd3341edf6d5d32fc6acf8132cc"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/CENARIO_ZETA_E2E.json",
+      "bytes": 9437,
+      "sha256": "1153584965eef698f8e0a4e98a2b12ff6450d7e2aee14af398645d53262af93d"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/CENARIOS_CHAT_C01_C15.json",
+      "bytes": 3743,
+      "sha256": "dd8917999c103cf51afdc6a061b5a8a3a0b4f8a27dd30f78cb344404cf7eb996"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/CHANGELOG_AE01_2_1.md",
+      "bytes": 681,
+      "sha256": "ccac3481d645b510451c7c4c3ee607d52d3e16f539a780e22090022d43b004a6"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/CONFIGURACAO_PITR.md",
+      "bytes": 599,
+      "sha256": "c02f3b6484062c6a869102405e20cb5daa0c6652737429f73bf74f7ce7fa0005"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/DECISAO_PRONTIDAO.md",
+      "bytes": 511,
+      "sha256": "288bf3ec3cec69928fd1475f693546e99272a0a11981a0dac9710743accb9742"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/GUIA_PROXIMA_FASE_AE02.md",
+      "bytes": 441,
+      "sha256": "f8155c5a6328f52e64337d66b35ade76da8611af2b02e9bc249585d4ec3ba1fb"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/IDENTIDADES_POSTGRESQL.json",
+      "bytes": 459,
+      "sha256": "6203acfc9be82c7fc5cdfc6e18ce6158bbcd3e0118a46d230cc2fe2c161dad03"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/INVENTARIO_CAPTURAS.json",
+      "bytes": 2526,
+      "sha256": "05066a428a0a5a3a8b1cd7b4b2b7ea8702ab6b22df88324be8677ace92852f34"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/ISOLAMENTO_5_EMPRESAS.json",
+      "bytes": 358,
+      "sha256": "08b588085e08447ddf96843fb80d2835c4fe3cf8980821b6dfb580e4e65fbd34"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/MANUAL_RECUPERACAO.md",
+      "bytes": 618,
+      "sha256": "a3808edc676ac0bbb414e58b33df382043613fbe3711ffb4fe31ab34e2fb9c2d"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/MANUAL_RECUPERACAO.pdf",
+      "bytes": 3070,
+      "sha256": "4fe2678d5c32f3e8df4c966614c79bf1b4c9401a8b69fd9697fb6e44414687f9"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/MATRIZ_235_TESTES.json",
+      "bytes": 92764,
+      "sha256": "7163d14ed0533f8959b8ea4f776163b4c5c79ab9d4e25b2d7a26e18989bffe48"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/MATRIZ_235_TESTES.xlsx",
+      "bytes": 22304,
+      "sha256": "0dc53e4640d0791a639a4b27fb68a46826fbc2ee45e30fcfd08e5b5f061eda1f"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/MATRIZ_IDENTIDADES_POSTGRESQL.md",
+      "bytes": 761,
+      "sha256": "c30e6eb2931300ae785d2c008070f31cddbdb0137f3740f24942f1e826826131"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/METRICAS_RESTAURO_RTO.json",
+      "bytes": 429,
+      "sha256": "feca4d83ade29f28a107f2ad76f40d2a3fd332cf65559e2aa171696b773b1198"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/OBSERVACOES_UX.md",
+      "bytes": 491,
+      "sha256": "a09c5d5956c5db05b6963e03ab6886ec465acabd6e1b1e9753092fc345f6400d"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/PLANO_BACKUP_REMOTO.md",
+      "bytes": 879,
+      "sha256": "0492d3de0ca8a79c54c74c49cad85ec938b8f220b6822f0d7c7bf5dc5496e3f2"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/POLITICA_RASTREABILIDADE.md",
+      "bytes": 369,
+      "sha256": "7f4dd9ffb25fd42b83d092753b6317285b6413314ff53a8de004d9b23cc18168"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/PROVA_REVOGACAO_DUAL_API.json",
+      "bytes": 428,
+      "sha256": "60989e7bca22b39d397413ca6f828987f78a4fafb5faa11a8a180243e238f77f"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RECONCILIACAO_FINANCEIRA_5_EMPRESAS.md",
+      "bytes": 786,
+      "sha256": "77b880ae5d40ce99f0101c57bb34177ddda77aee4e565c53ef3d63f769554f4c"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RECONCILIACAO_FINANCEIRA.json",
+      "bytes": 15391,
+      "sha256": "b0f1a57a22eb5a3a0b2299b2158ec3ffeadb2f13a46829710c07fbd1e4e8b5e2"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RECONCILIACAO_FINANCEIRA.xlsx",
+      "bytes": 5938,
+      "sha256": "1a5c8c5d78adc91f22ad46d52ade6f1a68dfb235c4a98e0fa3a488be6cc90fa4"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RECONCILIACAO_MIGRACAO.json",
+      "bytes": 4376,
+      "sha256": "b58e070035029a9dc9a1c7a7de9966e027da016c11a8f4a3d53ad4dd770569fd"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RECONCILIACAO_MIGRACAO.xlsx",
+      "bytes": 6055,
+      "sha256": "dafa3be631a838ff5547d1c00bff2139957c5a94663955fe6e677df8b055df27"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RECUPERACAO_150_DOCUMENTOS.json",
+      "bytes": 2488,
+      "sha256": "cca9d0cd33666af8418f6dd8a33eb485d7277012675da29eb904b2385948dcea"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/REGISTO_COMMIT_RASTREABILIDADE.json",
+      "bytes": 305,
+      "sha256": "c1c3d54ab09e5c56baab11a68ab0c902bebddeddd21b901868486587cf9f9494"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RELATORIO_AGENDADOR_BACKUPS_B01_B10.md",
+      "bytes": 678,
+      "sha256": "0051298f1eeb779903b108b9e06a1fa708718fa2f41dc99eda18ac4911a43671"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RELATORIO_BUILD_CI.md",
+      "bytes": 490,
+      "sha256": "f8d857ef4c1b749b77e905dadad1cb5f560cad200b5c4214b66a246ea903d61d"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RELATORIO_CENARIOS_CHAT_C01_C15.md",
+      "bytes": 1454,
+      "sha256": "b4d238560b48baa8b54d916d602358e549f33763abfbf49ef595d126985770b4"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RELATORIO_DOCUMENTOS_150.md",
+      "bytes": 355,
+      "sha256": "f8f94ac87f0f7c0dbe6371dbc4907a82752b919b0bcb88b8a2d76fae62c1c972"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RELATORIO_EXECUTIVO.md",
+      "bytes": 1774,
+      "sha256": "876739738fd88e913f2b6b5399ec5df78a3d5153f14eb277e63009e99ef8c217"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RELATORIO_EXECUTIVO.pdf",
+      "bytes": 5003,
+      "sha256": "e2f0478682ea7ae3ddcf879140ac5c251571390b20dd5ec967be329efe11b5af"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RELATORIO_ISOLAMENTO_MULTIEMPRESA.md",
+      "bytes": 469,
+      "sha256": "a6e0a62137bf697c152c17e9ef0246839b122299811126aa419011b7a1cdc534"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RELATORIO_MIGRACAO_E_RECONCILIACAO.md",
+      "bytes": 275,
+      "sha256": "ad0073333dac4643fa305ff6af4099f4a973fecc3c928496ea010b0374c6ea1d"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RELATORIO_REVOGACAO_SQLITE_ELIMINADA.md",
+      "bytes": 583,
+      "sha256": "cd4b42bb1f8e0c7ece17a8e7712ef807fef29c52a47ee31dc812ddea1545d563"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RELATORIO_ZETA_E2E.md",
+      "bytes": 869,
+      "sha256": "872bff21de6381dd0089fa9e8dde5e833256647848925f91c466fba2e492f3d6"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RESULTADO_PITR.json",
+      "bytes": 2271,
+      "sha256": "3506e91a167e034c82a029f196f1d30ca83ffc2b268c88e37f191f250cbfe010"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json",
+      "bytes": 42979,
+      "sha256": "b2f7e1cba9f494fe0202d7b43f9e5a4be7cdfe787f8110d39a47cec015c61b88"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/resultados/browser_e2e_results.json",
+      "bytes": 9437,
+      "sha256": "0d314f012b5cd404e1c1bf8d19e8ce31c57d5f3bf31fb0b84f48a3d0bd869e8a"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/resultados/clean_build_web.txt",
+      "bytes": 1173,
+      "sha256": "194409cb040500e595a6fb2d2dc8c94d75bfdee61b37e727c316e7622c25ec67"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/RESUMO_REACT_418.json",
+      "bytes": 145,
+      "sha256": "18dc9ddc5bdff9f10e13cb5c05dbc58cf688f648de1b48a26d6bee4f4d1fbb07"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/01_zeta_userA_chat_inicial.png",
+      "bytes": 336796,
+      "sha256": "8eb2f59e85f36af423028e75605ab6247a32e0c2d5ebef8eaf7918d80d02e99e"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/02_zeta_userA_mensagem_escrita.png",
+      "bytes": 337762,
+      "sha256": "6a3a4082000c36434f889ae4cd88f6936395a35e6daff0a4d05708c5d53af979"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/03_zeta_userA_aguarda_aprovacao.png",
+      "bytes": 343066,
+      "sha256": "d289a1e58fe2329ae388f2156e5d987bbf6998a34cabf025ac735688882461e6"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/04_zeta_userB_aprovacoes_pendentes.png",
+      "bytes": 271499,
+      "sha256": "a11fed91fda9f1a71528cb248580162de746d69e7dd239945e96f81a43d5d6f0"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/05_zeta_userB_detalhe_aprovacao.png",
+      "bytes": 297207,
+      "sha256": "aef6161472aac2d0085e018cc05d89cc3a5e47707058b6caafd05d34ac12c6c9"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/06_zeta_userB_aprovado_e_executado.png",
+      "bytes": 265714,
+      "sha256": "1e8afd0f39f0424ef73907a2019d276ff4dab37e46d4e687b35b9f41016aa351"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/07_zeta_userB_limites_pos_execucao.png",
+      "bytes": 282011,
+      "sha256": "bf745ccc4a24f0422b6c14d3a59cc712724ae23c6a88de551b0b7eb344044a37"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/08_zeta_userA_resultado_conversa.png",
+      "bytes": 336542,
+      "sha256": "fed352ae996797528a34293f1d515e1765e5528a9db096fce1bebda1d6600ff6"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/09_zeta_userA_pos_f5.png",
+      "bytes": 336230,
+      "sha256": "5520a0b5487bb1bbfe51f1b4679d4b2e1c87f037afa5b1b99ba12b70b19cacaa"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/screenshots/10_zeta_pos_reinicio_dados_downloads.png",
+      "bytes": 309464,
+      "sha256": "0a620eb671ee6acfa7b9990f221d97a13e4a95914d6f21f5139eb4996bdf32dc"
+    },
+    {
+      "path": "docs/ai-employees/AE-01.2.1/TESTES_V01_V50.json",
+      "bytes": 19501,
+      "sha256": "6beff4c6842d4d9297e4a0ac9b32490585cf84f2aabbc9e4321adee3718ba456"
+    }
+  ]
+}

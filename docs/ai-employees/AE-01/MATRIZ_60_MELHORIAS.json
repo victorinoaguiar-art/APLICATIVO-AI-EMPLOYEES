@@ -2,8 +2,8 @@
   "metadata": {
     "prompt": "AE-01",
     "versao": "1.0.0",
-    "gerado_em": "2026-12-26T15:48:41.785Z",
-    "commit_referencia": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+    "gerado_em": "2026-12-26T17:01:33.551Z",
+    "commit_referencia": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
     "total_requisitos": 60,
     "soma_estados": 60,
     "estados_permitidos": [
@@ -23,9 +23,9 @@
     "NAO_IMPLEMENTADO": 22,
     "APENAS_INTERFACE": 3,
     "SIMULADO": 2,
-    "PARCIAL": 27,
+    "PARCIAL": 26,
     "IMPLEMENTADO_NAO_VALIDADO": 1,
-    "VALIDADO_LOCALMENTE": 5,
+    "VALIDADO_LOCALMENTE": 6,
     "VALIDADO_EM_HOMOLOGACAO": 0,
     "VALIDADO_EM_PRODUCAO": 0,
     "BLOQUEADO": 0,
@@ -67,8 +67,23 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
-      "data_ultima_verificacao": "2026-12-26"
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "data_ultima_verificacao": "2026-12-26",
+      "historico_avaliacoes": [
+        {
+          "fase": "AE-01",
+          "commit": "dd1e26d",
+          "estado": "PARCIAL",
+          "nota": "Histórico em platform_records[chat_messages] sem âmbitos multi-scope."
+        },
+        {
+          "fase": "AE-01.2",
+          "commit": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+          "data": "2026-12-26",
+          "estado": "PARCIAL",
+          "nota": "Infraestrutura relacional preparada (conversations, chat_messages_rel com FK composta e RLS); mantida PARCIAL — memória episódica multi-scope pertence ao AE-02."
+        }
+      ]
     },
     {
       "identificador": "M02",
@@ -106,7 +121,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -147,7 +162,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -187,7 +202,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -228,7 +243,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -264,7 +279,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -302,7 +317,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -340,7 +355,7 @@
       "complexidade_estimada": "BAIXA",
       "prioridade": "P3",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -377,7 +392,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -417,7 +432,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -457,7 +472,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -495,7 +510,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -533,7 +548,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P3",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -571,7 +586,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -609,7 +624,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -649,7 +664,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -689,7 +704,7 @@
       "complexidade_estimada": "MUITO_ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-04",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -729,7 +744,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-04",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -768,7 +783,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-04",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -808,7 +823,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-04",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -847,7 +862,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-05",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -885,7 +900,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-05",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -924,7 +939,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-05",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -964,7 +979,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-05",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1003,7 +1018,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-06",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1041,7 +1056,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-06",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1077,7 +1092,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-06",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1116,7 +1131,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-06",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1154,7 +1169,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-06",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1189,7 +1204,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P3",
       "prompt_responsavel": "AE-06",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1225,7 +1240,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-06",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1265,7 +1280,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-06",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1305,7 +1320,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-07",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1342,7 +1357,7 @@
       "complexidade_estimada": "BAIXA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-07",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1380,7 +1395,7 @@
       "complexidade_estimada": "BAIXA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-07",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1419,7 +1434,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-07",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1457,7 +1472,7 @@
       "complexidade_estimada": "BAIXA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-07",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1495,7 +1510,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-07",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1532,7 +1547,7 @@
       "complexidade_estimada": "BAIXA",
       "prioridade": "P3",
       "prompt_responsavel": "AE-07",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1569,7 +1584,7 @@
       "complexidade_estimada": "BAIXA",
       "prioridade": "P3",
       "prompt_responsavel": "AE-07",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -1612,7 +1627,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P0",
       "prompt_responsavel": "AE-08",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "historico_avaliacoes": [
         {
@@ -1630,7 +1645,7 @@
         },
         {
           "fase": "AE-01.1.1",
-          "commit": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+          "commit": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
           "data": "2026-12-26",
           "estado": "VALIDADO_LOCALMENTE",
           "nota": "Formulário funcional L0–L5 no separador D validado em Chrome real + integração no Orchestrator."
@@ -1675,7 +1690,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P0",
       "prompt_responsavel": "AE-08",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "historico_avaliacoes": [
         {
@@ -1693,7 +1708,7 @@
         },
         {
           "fase": "AE-01.1.1",
-          "commit": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+          "commit": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
           "data": "2026-12-26",
           "estado": "VALIDADO_LOCALMENTE",
           "nota": "Validado pelo fluxo operacional normal (/employees/accounts_payable/execute) + bug parseAmountToCentimos corrigido + concorrência 2 APIs."
@@ -1740,7 +1755,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P0",
       "prompt_responsavel": "AE-08",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "historico_avaliacoes": [
         {
@@ -1758,7 +1773,7 @@
         },
         {
           "fase": "AE-01.1.1",
-          "commit": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+          "commit": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
           "data": "2026-12-26",
           "estado": "VALIDADO_LOCALMENTE",
           "nota": "Orchestrator + 6 módulos API migrados de ApprovalGateway RAM para ponte persistente PG + T37 F5 real no Chrome."
@@ -1803,7 +1818,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-08",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "historico_avaliacoes": [
         {
@@ -1821,7 +1836,7 @@
         },
         {
           "fase": "AE-01.1.1",
-          "commit": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+          "commit": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
           "data": "2026-12-26",
           "estado": "VALIDADO_LOCALMENTE",
           "nota": "Rastreabilidade ponta-a-ponta via correlationId entre conversa, tarefa, aprovação, reserva, execução e auditoria."
@@ -1867,7 +1882,7 @@
       "complexidade_estimada": "BAIXA",
       "prioridade": "P0",
       "prompt_responsavel": "AE-08",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "historico_avaliacoes": [
         {
@@ -1885,7 +1900,7 @@
         },
         {
           "fase": "AE-01.1.1",
-          "commit": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+          "commit": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
           "data": "2026-12-26",
           "estado": "VALIDADO_LOCALMENTE",
           "nota": "T73 validado com trabalhador independente real (operationalWorker.js, PID1->PID2) + 15 amostras LISTEN/NOTIFY (p95=59 ms, 0 falhas)."
@@ -1928,7 +1943,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-08",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "historico_avaliacoes": [
         {
@@ -1939,7 +1954,7 @@
         },
         {
           "fase": "AE-01.1",
-          "commit": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+          "commit": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
           "data": "2026-12-26",
           "estado": "PARCIAL",
           "nota": "Mantido PARCIAL; execuções de teste AE-01.1 usaram ambiente PG isolado sem efeitos externos."
@@ -1983,7 +1998,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-08",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "historico_avaliacoes": [
         {
@@ -1994,7 +2009,7 @@
         },
         {
           "fase": "AE-01.1",
-          "commit": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+          "commit": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
           "data": "2026-12-26",
           "estado": "NAO_IMPLEMENTADO",
           "nota": "Preparado estado RECONCILIATION_REQUIRED (T56) e vista no Centro de Controlo; compensação Saga fica para AE-08."
@@ -2008,41 +2023,43 @@
       "nome": "Protecção de dados empresariais",
       "descricao_funcional": "Isolamento multiempresa rigoroso, encriptação de segredos em repouso, mascaramento PII e defesa contra prompt injection.",
       "objectivo_empresarial": "Cumprir Lei n.º 22/11 (APD Angola) e garantir confiança empresarial.",
-      "estado_actual": "PARCIAL",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
-      "frontend_existente": "Gestão de sessões e RBAC em TeamAccessPanel.tsx + vistas isoladas por tenant em SecurityControlCenterPanel.tsx.",
-      "backend_existente": "scryptSync + timingSafeEqual, CORS fail-closed, security headers, TenantIsolationGuard, PromptSanitizer, verify-security.mjs e isolamento server-side verificado nas novas tabelas AE-01.1 (T81–T90).",
-      "persistencia_existente": "platform_records continua a filtrar por tenantId em código JS (sem PostgreSQL Row-Level Security nativo); novas tabelas AE-01.1 possuem índices e FKs por tenant_id, mas sem políticas RLS.",
-      "apis_existentes": "verify:auth (30/30), verify:security (5/5) e T81–T90 (10/10 PASS).",
+      "frontend_existente": "Gestão de sessões e RBAC em TeamAccessPanel.tsx + vistas isoladas por tenant em SecurityControlCenterPanel.tsx + DataBackupRecoveryPanel.tsx.",
+      "backend_existente": "scryptSync + timingSafeEqual, CORS fail-closed, security headers, TenantIsolationGuard, PromptSanitizer, verify-security.mjs, withTenantContext() transaccional, modelo multiempresa (user_tenant_memberships + switch-company + revogação imediata) e motor de backup/restauro AES-256-GCM.",
+      "persistencia_existente": "Migrações 003 e 004: 16 tabelas relacionais dedicadas + coluna tenant_id em platform_records + ENABLE/FORCE ROW LEVEL SECURITY nativo PostgreSQL com 4 roles não-superuser (ae_app_runtime, ae_worker_runtime, ae_auditor_ro, ae_backup_role) + FKs compostas (tenant_id, id) + ON DELETE RESTRICT.",
+      "apis_existentes": "verify:auth (30/30), verify:security (5/5), T81–T90 (10/10 PASS), D11–D25 RLS não-superuser (15/15 PASS), D36–D55 backup & restauro independente (20/20 PASS).",
       "integracoes_existentes": "Nenhuma.",
-      "permissoes_aplicaveis": "RBAC: ADMIN, APPROVER, OPERATOR, AUDITOR.",
-      "testes_existentes": "verify:auth, verify:security, redTeam.test.ts e bateria T81–T90 em PostgreSQL 16.",
+      "permissoes_aplicaveis": "RBAC: ADMIN, APPROVER, OPERATOR, AUDITOR, SUPER_ADMIN.",
+      "testes_existentes": "verify:auth, verify:security, redTeam.test.ts, T81–T90 e bateria dual-PG16 AE-01.2 D01–D55.",
       "evidencias_verificadas": [
-        "apps/api/src/routes/authRoutes.ts",
-        "packages/policies/src/TenantIsolationGuard.ts",
-        "packages/policies/src/PromptSanitizer.ts",
-        "scripts/verify-security.mjs",
-        "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+        "packages/shared/migrations/003_ae01_2_relational_core.up.sql",
+        "packages/shared/migrations/004_ae01_2_rls_and_roles.up.sql",
+        "packages/shared/src/db/tenantContext.ts",
+        "apps/api/src/services/backupRecoveryService.ts",
+        "docs/ai-employees/AE-01.2/PROVA_BACKUP.json",
+        "docs/ai-employees/AE-01.2/PROVA_RESTAURO.json"
       ],
       "ficheiros_relacionados": [
-        "apps/api/src/server.ts",
+        "packages/shared/migrations/003_ae01_2_relational_core.up.sql",
+        "packages/shared/migrations/004_ae01_2_rls_and_roles.up.sql",
+        "packages/shared/src/db/tenantContext.ts",
         "apps/api/src/routes/authRoutes.ts",
-        "packages/policies/src/TenantIsolationGuard.ts",
-        "packages/shared/src/db/dbDriver.ts"
+        "apps/api/src/services/backupRecoveryService.ts",
+        "apps/api/src/routes/dataAdminRoutes.ts"
       ],
       "dependencias": [
-        "Base de dados PostgreSQL relacional",
-        "AE-01.2 (RSK-03)"
+        "Homologação Hetzner/Coolify + WAL/PITR (BLK-01/BLK-02)"
       ],
-      "lacunas": "Sem RLS nativo PostgreSQL em todas as tabelas, sem encriptação em repouso de colunas sensíveis/PII nem rotação automática de tokens/refresh tokens (RSK-03 aberto para AE-01.2).",
-      "riscos": "RISCO P0 (RSK-03): um bug de filtro findWhere() sem tenantId em platform_records poderia expor dados entre empresas.",
-      "correccoes_necessarias": "No AE-01.2: adoptar RLS PostgreSQL nativo, normalizar tabelas críticas de platform_records, refresh tokens curtos, encriptação de segredos e scanner de PII.",
-      "criterios_aceitacao": "Isolamento garantido simultaneamente na camada HTTP, serviço e base de dados (RLS nativo).",
+      "lacunas": "Validação em homologação/produção com roles separadas, migração de auth_identity.db (SQLite) para PG e activação de WAL/PITR + bucket externo 3-2-1 para RPO ≤ 15 min.",
+      "riscos": "RSK-03 mitigado localmente (RLS nativo não-superuser, FKs compostas e backup/restauro PG16 separado). Não declarado encerrado em produção até homologação.",
+      "correccoes_necessarias": "Configurar ae_app_runtime e WAL archiving na Hetzner/Coolify e migrar revogações JWT para PostgreSQL no AE-08.",
+      "criterios_aceitacao": "Isolamento garantido simultaneamente na camada HTTP, serviço e base de dados (RLS nativo comprovado localmente em D11–D25) e recuperabilidade comprovada em D46–D55.",
       "complexidade_estimada": "ALTA",
       "prioridade": "P0",
       "prompt_responsavel": "AE-08",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "historico_avaliacoes": [
         {
@@ -2060,10 +2077,17 @@
         },
         {
           "fase": "AE-01.1.1",
-          "commit": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+          "commit": "776f2e2",
           "data": "2026-12-26",
           "estado": "PARCIAL",
           "nota": "Isolamento Alfa/Beta confirmado também em UI real Chrome; mantida PARCIAL até RLS nativo PostgreSQL no AE-01.2 (RSK-03)."
+        },
+        {
+          "fase": "AE-01.2",
+          "commit": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+          "data": "2026-12-26",
+          "estado": "VALIDADO_LOCALMENTE",
+          "nota": "RSK-03 mitigado localmente: migrações 003/004, ENABLE/FORCE RLS sob ae_app_runtime não-superuser, multiempresa com revogação imediata, backup encriptado e restauro verificado em PG16 separado (0 divergências)."
         }
       ]
     },
@@ -2101,7 +2125,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-09",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2140,7 +2164,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-09",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2178,7 +2202,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-09",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2214,7 +2238,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-09",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2250,7 +2274,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-09",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2291,7 +2315,7 @@
       "complexidade_estimada": "MUITO_ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-09",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2331,7 +2355,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-10",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2369,7 +2393,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-10",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2408,7 +2432,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P3",
       "prompt_responsavel": "AE-10",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2446,7 +2470,7 @@
       "complexidade_estimada": "ALTA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-10",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2486,7 +2510,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-10",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2527,7 +2551,7 @@
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-10",
-      "ultimo_commit_verificado": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26"
     }
   ]

@@ -58,12 +58,18 @@ iMap.set('I23', {
   duracao_ms: 0,
   detalhe: `${browserE2E.i23_11_separadores?.total}/11 separadores verificados em Chrome real + OPERATOR bloqueado 403`
 });
+const buildEvidencePath = path.join(OUT_DIR, 'relatorios', 'build_frontend_fora_onedrive.log');
+const buildLogContent = fs.existsSync(buildEvidencePath) ? fs.readFileSync(buildEvidencePath, 'utf8') : '';
+const hasVerifiedBuildExit0 = /CLEAN_BUILD_EXIT=0/.test(buildLogContent) && /REBUILD_EXIT=0/.test(buildLogContent);
 iMap.set('I25', {
   id: 'I25',
   nome: 'Build completo do frontend Next.js fora do OneDrive e integração geral',
-  resultado: 'APROVADO',
+  resultado: hasVerifiedBuildExit0 ? 'EVIDENCIA_ANTERIOR_REUTILIZADA' : 'NAO_EXECUTADO',
   duracao_ms: 0,
-  detalhe: 'CLEAN_BUILD_EXIT=0 & REBUILD_EXIT=0 (Next.js 15.5.31, static 4/4, eslint --max-warnings=0)'
+  origem: hasVerifiedBuildExit0 ? 'relatorios/build_frontend_fora_onedrive.log' : 'nenhuma',
+  detalhe: hasVerifiedBuildExit0
+    ? 'Verificado a partir do log real build_frontend_fora_onedrive.log (CLEAN_BUILD_EXIT=0 & REBUILD_EXIT=0).'
+    : 'Log de build limpo ausente — resultado não assumido.'
 });
 
 const all25I = [];
@@ -97,8 +103,17 @@ const matrix100 = ae011Tests.testes.map(orig => {
   let usaProcIndep = false;
   let usaSim = false;
   let evidencia = 'docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json';
-  let estado = 'APROVADO';
-  let obtido = orig.detalhe || 'OK';
+  const validPriorResult = ['APROVADO', 'REPROVADO', 'PARCIAL', 'BLOQUEADO'].includes(orig.resultado);
+  let estado = 'NAO_EXECUTADO';
+  let origemResultado = 'nenhuma';
+  if (validPriorResult && orig.resultado === 'APROVADO') {
+    estado = 'EVIDENCIA_ANTERIOR_REUTILIZADA';
+    origemResultado = `AE-01.1 (${ae011Tests.metadata?.commit || 'dd1e26d'})`;
+  } else if (validPriorResult) {
+    estado = orig.resultado;
+    origemResultado = `AE-01.1 (${ae011Tests.metadata?.commit || 'dd1e26d'})`;
+  }
+  let obtido = orig.detalhe || 'Sem detalhe registado pelo executor.';
 
   if (id === 'T37') {
     limitacao = 'No AE-01.1 executou apenas nova consulta GET à API em vez de F5 real no navegador.';
@@ -178,12 +193,14 @@ const matrix100 = ae011Tests.testes.map(orig => {
     resultado_esperado: 'Conformidade integral com o requisito AE-01.1 / AE-01.1.1',
     resultado_obtido: obtido,
     evidencia,
+    origem_resultado: origemResultado,
     estado_final: estado
   };
 });
 
 const counts100 = {
   APROVADO: matrix100.filter(x => x.estado_final === 'APROVADO').length,
+  EVIDENCIA_ANTERIOR_REUTILIZADA: matrix100.filter(x => x.estado_final === 'EVIDENCIA_ANTERIOR_REUTILIZADA').length,
   REPROVADO: matrix100.filter(x => x.estado_final === 'REPROVADO').length,
   PARCIAL: matrix100.filter(x => x.estado_final === 'PARCIAL').length,
   BLOQUEADO: matrix100.filter(x => x.estado_final === 'BLOQUEADO').length,

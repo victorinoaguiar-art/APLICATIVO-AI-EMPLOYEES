@@ -3,6 +3,9 @@ import {
   DatabaseDriver,
   applyOperationalSecurityMigrations,
   applyWorkerQueueMigrations,
+  applyDataConsolidationMigrations,
+  applyCentralAuthAndSchedulerMigrations,
+  hasAllRequiredMigrations,
   safeUUID,
   type EmergencySuspensionScope,
   type FinancialLimitScope,
@@ -66,8 +69,14 @@ export async function ensureSecurityControlReady(): Promise<void> {
   if (!available || !pool) return;
   if (!migrationPromise) {
     migrationPromise = (async () => {
-      await applyOperationalSecurityMigrations(pool);
-      await applyWorkerQueueMigrations(pool);
+      // Skip DDL when migrations 001–005 are already applied so least-privilege ae_app_runtime starts cleanly
+      const allApplied = await hasAllRequiredMigrations(pool);
+      if (!allApplied && process.env.SKIP_AUTO_MIGRATIONS !== 'true') {
+        await applyOperationalSecurityMigrations(pool);
+        await applyWorkerQueueMigrations(pool);
+        await applyDataConsolidationMigrations(pool, { skipRlsIfUnprivileged: true });
+        await applyCentralAuthAndSchedulerMigrations(pool, { skipIfUnprivileged: true });
+      }
       Orchestrator.configureOperationalServices({ approvals, limits, suspensions });
       if (suspensions) {
         await suspensions.startListening();
@@ -434,6 +443,139 @@ export function createSecurityControlRouter(): Router {
         actor: auth.user_id,
         note: body.note
       });
+
+      // AE-01.2.1: Automatically resume & execute approved payment orders ONCE via safe test adapter
+      const shouldAutoExecute =
+        updated.status === 'APPROVED' &&
+        body.skipAutoExecute !== true &&
+        (updated.operationType === 'payment_order' || Boolean((updated.payload as any)?.autoExecuteOnApproval));
+
+      if (shouldAutoExecute) {
+        const susp = await checkEmergencyBlock({
+          tenantId,
+          roleKey: updated.roleKey,
+          department: updated.department,
+          toolKey: updated.toolKey,
+          operationType: updated.operationType
+        });
+        if (!susp.blocked) {
+          const bindingCheck = await approvals!.verifyBindingMatches(updated.id, tenantId, {
+            organizationId: tenantId,
+            employeeId: updated.employeeId ?? undefined,
+            roleKey: updated.roleKey,
+            requestedBy: updated.requestedBy,
+            beneficiary: updated.beneficiary,
+            recipient: updated.recipient,
+            amountCentimos: updated.amountCentimos,
+            currency: updated.currency,
+            sourceAccount: updated.sourceAccount,
+            destinationAccount: updated.destinationAccount,
+            documentId: updated.documentId,
+            documentVersion: updated.documentVersion,
+            purpose: updated.purpose,
+            conditions: updated.conditions,
+            policyVersion: updated.policyVersion,
+            toolKey: updated.toolKey,
+            operation: updated.operationType,
+            arguments: updated.payload
+          });
+          if (bindingCheck.valid) {
+            const polEval = PolicyEngine.evaluatePolicy({
+              intent: {
+                intentId: `int_${safeUUID()}`,
+                organizationId: tenantId,
+                employeeId: updated.employeeId || updated.roleKey,
+                taskId: updated.taskId || updated.id,
+                roleKey: updated.roleKey,
+                toolKey: updated.toolKey || 'T.INTERNAL.EXEC',
+                operation: updated.operationType,
+                arguments: updated.payload,
+                reason: updated.reason,
+                confidence: 1,
+                idempotencyKey: updated.idempotencyKey || `exec_${updated.id}`,
+                requestedAt: new Date().toISOString()
+              },
+              riskLevel: updated.riskLevel as RiskLevel,
+              autonomyLevel: (updated.autonomyLevel || 'L3') as AutonomyLevel,
+              approvalPolicy: updated.policyKey,
+              userId: auth.user_id,
+              department: updated.department ?? undefined,
+              existingApprovalStatus: updated.status,
+              approvalValidated: true,
+              approvalReference: updated.id,
+              correlationId: updated.correlationId || (req as any).correlationId
+            });
+            await logPolicyAudit(tenantId, polEval.record);
+            if (polEval.allowed) {
+              const idemKey = `exec_${updated.id}`;
+              const claim = await approvals!.claimIdempotentExecution({
+                tenantId,
+                idempotencyKey: idemKey,
+                payloadHash: updated.snapshotHash,
+                approvalId: updated.id,
+                taskId: updated.taskId ?? undefined,
+                roleKey: updated.roleKey,
+                operationType: updated.operationType,
+                startedBy: auth.user_id
+              });
+              if (!claim.replayed) {
+                const done = await approvals!.completeExecution({
+                  executionId: claim.execution.id,
+                  tenantId,
+                  status: 'EXECUTED',
+                  result: {
+                    mode: 'INTERNAL_SAFE_EXECUTION',
+                    approvalId: updated.id,
+                    beneficiary: updated.beneficiary,
+                    documentId: updated.documentId,
+                    amountCentimos: updated.amountCentimos,
+                    currency: updated.currency,
+                    approvedBy: auth.user_id
+                  },
+                  actorId: auth.user_id
+                });
+                await limits!.transitionReservationByApproval(tenantId, updated.id, 'CONSUMED');
+                const amtStr = updated.amountCentimos ? formatCentimosKz(updated.amountCentimos) : '—';
+                const execMsgPt = `Ordem de pagamento concluída com sucesso (modo interno seguro, sem transferência bancária externa). Beneficiário: ${updated.beneficiary || '—'} · Factura/Ref.: ${updated.documentId || '—'} · Valor: ${amtStr} · Aprovado por: ${auth.user_id} · Execução: ${done.id} · Aprovação: ${updated.id}.`;
+                await syncLinkedTaskAndChatOnDecision({
+                  tenantId,
+                  approvalId: updated.id,
+                  taskId: updated.taskId,
+                  roleKey: updated.roleKey,
+                  correlationId: updated.correlationId,
+                  status: 'EXECUTED',
+                  actor: auth.user_id,
+                  note: execMsgPt,
+                  extraTaskFields: { executionId: done.id, completedAt: new Date().toISOString() }
+                });
+                // Mirror completion into normalized PG tables
+                const { pool: pgPool } = getSecurityControlServices();
+                if (pgPool) {
+                  if (updated.taskId) {
+                    await pgPool.query(
+                      `UPDATE tasks_rel SET status = 'CONCLUIDA', completed_at = NOW(), updated_at = NOW() WHERE tenant_id = $1 AND id = $2`,
+                      [tenantId, updated.taskId]
+                    ).catch(() => {});
+                  }
+                  const convId = `conv_${tenantId}_${updated.roleKey}`;
+                  await pgPool.query(
+                    `INSERT INTO chat_messages_rel (id, tenant_id, conversation_id, role_key, sender, author, body, task_id)
+                     VALUES ($1,$2,$3,$4,'ai','Centro de Controlo',$5,$6) ON CONFLICT (id) DO NOTHING`,
+                    [`msg_exec_${done.id}`, tenantId, convId, updated.roleKey, execMsgPt, updated.taskId || null]
+                  ).catch(() => {});
+                }
+                return res.json({
+                  ...updated,
+                  autoExecuted: true,
+                  execution: done,
+                  message: execMsgPt
+                });
+              }
+              return res.json({ ...updated, autoExecuted: true, replayed: true, execution: claim.execution });
+            }
+          }
+        }
+      }
 
       return res.json(updated);
     } catch (err: any) {
@@ -967,14 +1109,77 @@ export function createSecurityControlRouter(): Router {
     return res.json({ count: result.rows.length, executions: result.rows });
   });
 
-  // J. AUDITORIA
+  router.post('/api/v1/security-control/executions/:id/reconcile', async (req, res) => {
+    if (!(await requirePg(req, res))) return;
+    const tenantId = getAuthenticatedTenantId(req);
+    const auth = (req as any).auth;
+    if (!isApproverOrAdmin(getAuthenticatedRoles(req))) {
+      return res.status(403).json({ error: 'FORBIDDEN: Requer perfil APPROVER ou ADMIN.' });
+    }
+    const { pool, limits } = getSecurityControlServices();
+    const resolution = String(req.body?.resolution || 'CONFIRM_EXECUTED').toUpperCase();
+    const note = String(req.body?.note || 'Reconciliação controlada via Centro de Controlo.');
+    const cur = await pool!.query(
+      `SELECT * FROM operation_executions WHERE id = $1 AND tenant_id = $2 LIMIT 1`,
+      [req.params.id, tenantId]
+    );
+    if (cur.rows.length === 0) return res.status(404).json({ error: 'Execução não encontrada.' });
+    const row = cur.rows[0];
+    if (row.status !== 'RECONCILIATION_REQUIRED') {
+      return res.status(409).json({ error: `Estado actual (${row.status}) não requer reconciliação.` });
+    }
+    const nextStatus = resolution === 'MARK_FAILED' ? 'FAILED' : 'EXECUTED';
+    const upd = await pool!.query(
+      `UPDATE operation_executions
+       SET status = $3,
+           error_message = CASE WHEN $3 = 'FAILED' THEN $4 ELSE error_message END,
+           result_json = COALESCE(result_json, '{}'::jsonb) || jsonb_build_object('reconciledBy', $5::text, 'reconciledAt', NOW()::text, 'reconciliationNote', $4::text),
+           completed_at = COALESCE(completed_at, NOW()),
+           version = version + 1,
+           updated_at = NOW()
+       WHERE id = $1 AND tenant_id = $2
+       RETURNING *`,
+      [req.params.id, tenantId, nextStatus, note, auth?.user_id || 'admin']
+    );
+    if (row.approval_id && limits) {
+      const resRow = await pool!.query(
+        `SELECT id FROM financial_limit_reservations WHERE tenant_id = $1 AND approval_id = $2 AND status IN ('RESERVED','RECONCILIATION_REQUIRED') LIMIT 1`,
+        [tenantId, row.approval_id]
+      );
+      if (resRow.rows.length > 0) {
+        if (nextStatus === 'EXECUTED') await limits.transitionReservationById(tenantId!, String(resRow.rows[0].id), 'CONSUMED').catch(() => {});
+        else await limits.transitionReservationById(tenantId!, String(resRow.rows[0].id), 'RELEASED').catch(() => {});
+      }
+    }
+    return res.json(upd.rows[0]);
+  });
+
+  // J. AUDITORIA (com pesquisa e filtro)
   router.get('/api/v1/security-control/audit', async (req, res) => {
     if (!(await requirePg(req, res))) return;
     const tenantId = getAuthenticatedTenantId(req);
     const { pool } = getSecurityControlServices();
+    const outcome = typeof req.query.outcome === 'string' && req.query.outcome.trim() ? req.query.outcome.trim().toUpperCase() : null;
+    const q = typeof req.query.q === 'string' && req.query.q.trim() ? `%${req.query.q.trim()}%` : null;
+    const allowedParam = req.query.allowed === 'false' ? false : (req.query.allowed === 'true' ? true : null);
+
+    const conds: string[] = ['tenant_id = $1'];
+    const params: unknown[] = [tenantId];
+    if (outcome) {
+      params.push(outcome);
+      conds.push(`outcome = $${params.length}`);
+    }
+    if (allowedParam !== null) {
+      params.push(allowedParam);
+      conds.push(`allowed = $${params.length}`);
+    }
+    if (q) {
+      params.push(q);
+      conds.push(`(operation ILIKE $${params.length} OR reason ILIKE $${params.length} OR COALESCE(role_key,'') ILIKE $${params.length} OR policy_applied ILIKE $${params.length})`);
+    }
     const rows = await pool!.query(
-      `SELECT * FROM policy_decisions_audit WHERE tenant_id = $1 ORDER BY decided_at DESC LIMIT 150`,
-      [tenantId]
+      `SELECT * FROM policy_decisions_audit WHERE ${conds.join(' AND ')} ORDER BY decided_at DESC LIMIT 200`,
+      params
     );
     return res.json({ count: rows.rows.length, events: rows.rows });
   });

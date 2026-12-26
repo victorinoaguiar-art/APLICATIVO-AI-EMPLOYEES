@@ -1,0 +1,59 @@
+{
+  "resultados": [
+    {
+      "empresas": 10,
+      "registos_totais": 20,
+      "tamanho_mb": 9.21,
+      "rls_avg_ms": 27.44,
+      "rls_p95_ms": 45.99,
+      "rls_p99_ms": 55.7,
+      "docker_mem_cpu": "41.91MiB / 7.621GiB|0.15%",
+      "erros": 0,
+      "tipo": "MEDIDO_LOCALMENTE"
+    },
+    {
+      "empresas": 50,
+      "registos_totais": 100,
+      "tamanho_mb": 9.21,
+      "rls_avg_ms": 27.73,
+      "rls_p95_ms": 54.05,
+      "rls_p99_ms": 59.46,
+      "docker_mem_cpu": "42.11MiB / 7.621GiB|1.84%",
+      "erros": 0,
+      "tipo": "MEDIDO_LOCALMENTE"
+    },
+    {
+      "empresas": 100,
+      "registos_totais": 200,
+      "tamanho_mb": 9.27,
+      "rls_avg_ms": 24.55,
+      "rls_p95_ms": 54.45,
+      "rls_p99_ms": 96.56,
+      "docker_mem_cpu": "42.55MiB / 7.621GiB|0.76%",
+      "erros": 0,
+      "tipo": "MEDIDO_LOCALMENTE"
+    },
+    {
+      "empresas": 500,
+      "registos_totais": 1000,
+      "tamanho_mb": 9.63,
+      "rls_avg_ms": 22.45,
+      "rls_p95_ms": 40.74,
+      "rls_p99_ms": 51.39,
+      "docker_mem_cpu": "40.45MiB / 7.621GiB|10.72%",
+      "erros": 0,
+      "tipo": "MEDIDO_LOCALMENTE"
+    },
+    {
+      "empresas": 1000,
+      "registos_totais": 2000,
+      "tamanho_mb": 9.91,
+      "rls_avg_ms": 26.44,
+      "rls_p95_ms": 38.42,
+      "rls_p99_ms": 45.06,
+      "docker_mem_cpu": "41.45MiB / 7.621GiB|0.06%",
+      "erros": 0,
+      "tipo": "MEDIDO_LOCALMENTE"
+    }
+  ]
+}

@@ -1,0 +1,483 @@
+{
+  "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+  "stage1_origin_initial": {
+    "perCompany": [
+      {
+        "tenantId": "tenant_alfa",
+        "name": "EMPRESA TESTE ALFA",
+        "limitCentimos": "200000000",
+        "usedCentimos": "75000000",
+        "reservedCentimos": "50000000",
+        "availableCentimos": "75000000",
+        "limitKz": "2 000 000,00 Kz",
+        "usedKz": "750 000,00 Kz",
+        "reservedKz": "500 000,00 Kz",
+        "availableKz": "750 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_beta",
+        "name": "EMPRESA TESTE BETA",
+        "limitCentimos": "500000000",
+        "usedCentimos": "125000000",
+        "reservedCentimos": "175000000",
+        "availableCentimos": "200000000",
+        "limitKz": "5 000 000,00 Kz",
+        "usedKz": "1 250 000,00 Kz",
+        "reservedKz": "1 750 000,00 Kz",
+        "availableKz": "2 000 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_gama",
+        "name": "EMPRESA TESTE GAMA",
+        "limitCentimos": "150000000",
+        "usedCentimos": "35000000",
+        "reservedCentimos": "0",
+        "availableCentimos": "115000000",
+        "limitKz": "1 500 000,00 Kz",
+        "usedKz": "350 000,00 Kz",
+        "reservedKz": "0,00 Kz",
+        "availableKz": "1 150 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_delta",
+        "name": "EMPRESA TESTE DELTA",
+        "limitCentimos": "350000000",
+        "usedCentimos": "117500000",
+        "reservedCentimos": "82500000",
+        "availableCentimos": "150000000",
+        "limitKz": "3 500 000,00 Kz",
+        "usedKz": "1 175 000,00 Kz",
+        "reservedKz": "825 000,00 Kz",
+        "availableKz": "1 500 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_epsilon",
+        "name": "EMPRESA TESTE ÉPSILON",
+        "limitCentimos": "750000000",
+        "usedCentimos": "325000000",
+        "reservedCentimos": "175000000",
+        "availableCentimos": "250000000",
+        "limitKz": "7 500 000,00 Kz",
+        "usedKz": "3 250 000,00 Kz",
+        "reservedKz": "1 750 000,00 Kz",
+        "availableKz": "2 500 000,00 Kz",
+        "equationOk": true
+      }
+    ],
+    "totals": {
+      "limitCentimos": "1950000000",
+      "usedCentimos": "677500000",
+      "reservedCentimos": "482500000",
+      "availableCentimos": "790000000",
+      "limitKz": "19 500 000,00 Kz",
+      "usedKz": "6 775 000,00 Kz",
+      "reservedKz": "4 825 000,00 Kz",
+      "availableKz": "7 900 000,00 Kz",
+      "equationOk": true
+    }
+  },
+  "stage2_pre_backup": {
+    "perCompany": [
+      {
+        "tenantId": "tenant_alfa",
+        "name": "EMPRESA TESTE ALFA",
+        "limitCentimos": "200000000",
+        "usedCentimos": "75000000",
+        "reservedCentimos": "50000000",
+        "availableCentimos": "75000000",
+        "limitKz": "2 000 000,00 Kz",
+        "usedKz": "750 000,00 Kz",
+        "reservedKz": "500 000,00 Kz",
+        "availableKz": "750 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_beta",
+        "name": "EMPRESA TESTE BETA",
+        "limitCentimos": "500000000",
+        "usedCentimos": "125000000",
+        "reservedCentimos": "175000000",
+        "availableCentimos": "200000000",
+        "limitKz": "5 000 000,00 Kz",
+        "usedKz": "1 250 000,00 Kz",
+        "reservedKz": "1 750 000,00 Kz",
+        "availableKz": "2 000 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_gama",
+        "name": "EMPRESA TESTE GAMA",
+        "limitCentimos": "150000000",
+        "usedCentimos": "35000000",
+        "reservedCentimos": "0",
+        "availableCentimos": "115000000",
+        "limitKz": "1 500 000,00 Kz",
+        "usedKz": "350 000,00 Kz",
+        "reservedKz": "0,00 Kz",
+        "availableKz": "1 150 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_delta",
+        "name": "EMPRESA TESTE DELTA",
+        "limitCentimos": "350000000",
+        "usedCentimos": "117500000",
+        "reservedCentimos": "82500000",
+        "availableCentimos": "150000000",
+        "limitKz": "3 500 000,00 Kz",
+        "usedKz": "1 175 000,00 Kz",
+        "reservedKz": "825 000,00 Kz",
+        "availableKz": "1 500 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_epsilon",
+        "name": "EMPRESA TESTE ÉPSILON",
+        "limitCentimos": "750000000",
+        "usedCentimos": "325000000",
+        "reservedCentimos": "175000000",
+        "availableCentimos": "250000000",
+        "limitKz": "7 500 000,00 Kz",
+        "usedKz": "3 250 000,00 Kz",
+        "reservedKz": "1 750 000,00 Kz",
+        "availableKz": "2 500 000,00 Kz",
+        "equationOk": true
+      }
+    ],
+    "totals": {
+      "limitCentimos": "1950000000",
+      "usedCentimos": "677500000",
+      "reservedCentimos": "482500000",
+      "availableCentimos": "790000000",
+      "limitKz": "19 500 000,00 Kz",
+      "usedKz": "6 775 000,00 Kz",
+      "reservedKz": "4 825 000,00 Kz",
+      "availableKz": "7 900 000,00 Kz",
+      "equationOk": true
+    }
+  },
+  "stage3_backup_manifest": {
+    "perCompany": [
+      {
+        "tenantId": "tenant_alfa",
+        "name": "EMPRESA TESTE ALFA",
+        "limitCentimos": "200000000",
+        "usedCentimos": "75000000",
+        "reservedCentimos": "50000000",
+        "availableCentimos": "75000000",
+        "limitKz": "2 000 000,00 Kz",
+        "usedKz": "750 000,00 Kz",
+        "reservedKz": "500 000,00 Kz",
+        "availableKz": "750 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_beta",
+        "name": "EMPRESA TESTE BETA",
+        "limitCentimos": "500000000",
+        "usedCentimos": "125000000",
+        "reservedCentimos": "175000000",
+        "availableCentimos": "200000000",
+        "limitKz": "5 000 000,00 Kz",
+        "usedKz": "1 250 000,00 Kz",
+        "reservedKz": "1 750 000,00 Kz",
+        "availableKz": "2 000 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_gama",
+        "name": "EMPRESA TESTE GAMA",
+        "limitCentimos": "150000000",
+        "usedCentimos": "35000000",
+        "reservedCentimos": "0",
+        "availableCentimos": "115000000",
+        "limitKz": "1 500 000,00 Kz",
+        "usedKz": "350 000,00 Kz",
+        "reservedKz": "0,00 Kz",
+        "availableKz": "1 150 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_delta",
+        "name": "EMPRESA TESTE DELTA",
+        "limitCentimos": "350000000",
+        "usedCentimos": "117500000",
+        "reservedCentimos": "82500000",
+        "availableCentimos": "150000000",
+        "limitKz": "3 500 000,00 Kz",
+        "usedKz": "1 175 000,00 Kz",
+        "reservedKz": "825 000,00 Kz",
+        "availableKz": "1 500 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_epsilon",
+        "name": "EMPRESA TESTE ÉPSILON",
+        "limitCentimos": "750000000",
+        "usedCentimos": "325000000",
+        "reservedCentimos": "175000000",
+        "availableCentimos": "250000000",
+        "limitKz": "7 500 000,00 Kz",
+        "usedKz": "3 250 000,00 Kz",
+        "reservedKz": "1 750 000,00 Kz",
+        "availableKz": "2 500 000,00 Kz",
+        "equationOk": true
+      }
+    ],
+    "totals": {
+      "limitCentimos": "1950000000",
+      "usedCentimos": "677500000",
+      "reservedCentimos": "482500000",
+      "availableCentimos": "790000000",
+      "limitKz": "19 500 000,00 Kz",
+      "usedKz": "6 775 000,00 Kz",
+      "reservedKz": "4 825 000,00 Kz",
+      "availableKz": "7 900 000,00 Kz",
+      "equationOk": true
+    }
+  },
+  "stage4_restored_db": {
+    "perCompany": [
+      {
+        "tenantId": "tenant_alfa",
+        "name": "EMPRESA TESTE ALFA",
+        "limitCentimos": "200000000",
+        "usedCentimos": "75000000",
+        "reservedCentimos": "50000000",
+        "availableCentimos": "75000000",
+        "limitKz": "2 000 000,00 Kz",
+        "usedKz": "750 000,00 Kz",
+        "reservedKz": "500 000,00 Kz",
+        "availableKz": "750 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_beta",
+        "name": "EMPRESA TESTE BETA",
+        "limitCentimos": "500000000",
+        "usedCentimos": "125000000",
+        "reservedCentimos": "175000000",
+        "availableCentimos": "200000000",
+        "limitKz": "5 000 000,00 Kz",
+        "usedKz": "1 250 000,00 Kz",
+        "reservedKz": "1 750 000,00 Kz",
+        "availableKz": "2 000 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_gama",
+        "name": "EMPRESA TESTE GAMA",
+        "limitCentimos": "150000000",
+        "usedCentimos": "35000000",
+        "reservedCentimos": "0",
+        "availableCentimos": "115000000",
+        "limitKz": "1 500 000,00 Kz",
+        "usedKz": "350 000,00 Kz",
+        "reservedKz": "0,00 Kz",
+        "availableKz": "1 150 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_delta",
+        "name": "EMPRESA TESTE DELTA",
+        "limitCentimos": "350000000",
+        "usedCentimos": "117500000",
+        "reservedCentimos": "82500000",
+        "availableCentimos": "150000000",
+        "limitKz": "3 500 000,00 Kz",
+        "usedKz": "1 175 000,00 Kz",
+        "reservedKz": "825 000,00 Kz",
+        "availableKz": "1 500 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_epsilon",
+        "name": "EMPRESA TESTE ÉPSILON",
+        "limitCentimos": "750000000",
+        "usedCentimos": "325000000",
+        "reservedCentimos": "175000000",
+        "availableCentimos": "250000000",
+        "limitKz": "7 500 000,00 Kz",
+        "usedKz": "3 250 000,00 Kz",
+        "reservedKz": "1 750 000,00 Kz",
+        "availableKz": "2 500 000,00 Kz",
+        "equationOk": true
+      }
+    ],
+    "totals": {
+      "limitCentimos": "1950000000",
+      "usedCentimos": "677500000",
+      "reservedCentimos": "482500000",
+      "availableCentimos": "790000000",
+      "limitKz": "19 500 000,00 Kz",
+      "usedKz": "6 775 000,00 Kz",
+      "reservedKz": "4 825 000,00 Kz",
+      "availableKz": "7 900 000,00 Kz",
+      "equationOk": true
+    }
+  },
+  "stage5_post_app_startup": {
+    "perCompany": [
+      {
+        "tenantId": "tenant_alfa",
+        "name": "EMPRESA TESTE ALFA",
+        "limitCentimos": "200000000",
+        "usedCentimos": "75000000",
+        "reservedCentimos": "50000000",
+        "availableCentimos": "75000000",
+        "limitKz": "2 000 000,00 Kz",
+        "usedKz": "750 000,00 Kz",
+        "reservedKz": "500 000,00 Kz",
+        "availableKz": "750 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_beta",
+        "name": "EMPRESA TESTE BETA",
+        "limitCentimos": "500000000",
+        "usedCentimos": "125000000",
+        "reservedCentimos": "175000000",
+        "availableCentimos": "200000000",
+        "limitKz": "5 000 000,00 Kz",
+        "usedKz": "1 250 000,00 Kz",
+        "reservedKz": "1 750 000,00 Kz",
+        "availableKz": "2 000 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_gama",
+        "name": "EMPRESA TESTE GAMA",
+        "limitCentimos": "150000000",
+        "usedCentimos": "35000000",
+        "reservedCentimos": "0",
+        "availableCentimos": "115000000",
+        "limitKz": "1 500 000,00 Kz",
+        "usedKz": "350 000,00 Kz",
+        "reservedKz": "0,00 Kz",
+        "availableKz": "1 150 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_delta",
+        "name": "EMPRESA TESTE DELTA",
+        "limitCentimos": "350000000",
+        "usedCentimos": "117500000",
+        "reservedCentimos": "82500000",
+        "availableCentimos": "150000000",
+        "limitKz": "3 500 000,00 Kz",
+        "usedKz": "1 175 000,00 Kz",
+        "reservedKz": "825 000,00 Kz",
+        "availableKz": "1 500 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_epsilon",
+        "name": "EMPRESA TESTE ÉPSILON",
+        "limitCentimos": "750000000",
+        "usedCentimos": "325000000",
+        "reservedCentimos": "175000000",
+        "availableCentimos": "250000000",
+        "limitKz": "7 500 000,00 Kz",
+        "usedKz": "3 250 000,00 Kz",
+        "reservedKz": "1 750 000,00 Kz",
+        "availableKz": "2 500 000,00 Kz",
+        "equationOk": true
+      }
+    ],
+    "totals": {
+      "limitCentimos": "1950000000",
+      "usedCentimos": "677500000",
+      "reservedCentimos": "482500000",
+      "availableCentimos": "790000000",
+      "limitKz": "19 500 000,00 Kz",
+      "usedKz": "6 775 000,00 Kz",
+      "reservedKz": "4 825 000,00 Kz",
+      "availableKz": "7 900 000,00 Kz",
+      "equationOk": true
+    }
+  },
+  "stage6_post_browser_verification": {
+    "perCompany": [
+      {
+        "tenantId": "tenant_alfa",
+        "name": "EMPRESA TESTE ALFA",
+        "limitCentimos": "200000000",
+        "usedCentimos": "75000000",
+        "reservedCentimos": "50000000",
+        "availableCentimos": "75000000",
+        "limitKz": "2 000 000,00 Kz",
+        "usedKz": "750 000,00 Kz",
+        "reservedKz": "500 000,00 Kz",
+        "availableKz": "750 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_beta",
+        "name": "EMPRESA TESTE BETA",
+        "limitCentimos": "500000000",
+        "usedCentimos": "125000000",
+        "reservedCentimos": "175000000",
+        "availableCentimos": "200000000",
+        "limitKz": "5 000 000,00 Kz",
+        "usedKz": "1 250 000,00 Kz",
+        "reservedKz": "1 750 000,00 Kz",
+        "availableKz": "2 000 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_gama",
+        "name": "EMPRESA TESTE GAMA",
+        "limitCentimos": "150000000",
+        "usedCentimos": "35000000",
+        "reservedCentimos": "0",
+        "availableCentimos": "115000000",
+        "limitKz": "1 500 000,00 Kz",
+        "usedKz": "350 000,00 Kz",
+        "reservedKz": "0,00 Kz",
+        "availableKz": "1 150 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_delta",
+        "name": "EMPRESA TESTE DELTA",
+        "limitCentimos": "350000000",
+        "usedCentimos": "117500000",
+        "reservedCentimos": "82500000",
+        "availableCentimos": "150000000",
+        "limitKz": "3 500 000,00 Kz",
+        "usedKz": "1 175 000,00 Kz",
+        "reservedKz": "825 000,00 Kz",
+        "availableKz": "1 500 000,00 Kz",
+        "equationOk": true
+      },
+      {
+        "tenantId": "tenant_epsilon",
+        "name": "EMPRESA TESTE ÉPSILON",
+        "limitCentimos": "750000000",
+        "usedCentimos": "325000000",
+        "reservedCentimos": "175000000",
+        "availableCentimos": "250000000",
+        "limitKz": "7 500 000,00 Kz",
+        "usedKz": "3 250 000,00 Kz",
+        "reservedKz": "1 750 000,00 Kz",
+        "availableKz": "2 500 000,00 Kz",
+        "equationOk": true
+      }
+    ],
+    "totals": {
+      "limitCentimos": "1950000000",
+      "usedCentimos": "677500000",
+      "reservedCentimos": "482500000",
+      "availableCentimos": "790000000",
+      "limitKz": "19 500 000,00 Kz",
+      "usedKz": "6 775 000,00 Kz",
+      "reservedKz": "4 825 000,00 Kz",
+      "availableKz": "7 900 000,00 Kz",
+      "equationOk": true
+    }
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "moeda": "AOA",
+  "fuso": "Africa/Luanda",
+  "fases": {
+    "antes_migracao": {
+      "empresas": [
+        {
+          "empresa": "Empresa Alfa",
+          "tenantId": "tenant_alfa",
+          "limite_centimos": "200000000",
+          "utilizado_centimos": "75000000",
+          "reservado_centimos": "50000000",
+          "disponivel_centimos": "75000000",
+          "limite_fmt": "2 000 000,00 Kz",
+          "utilizado_fmt": "750 000,00 Kz",
+          "reservado_fmt": "500 000,00 Kz",
+          "disponivel_fmt": "750 000,00 Kz",
+          "equacao_ok": true
+        },
+        {
+          "empresa": "Empresa Beta",
+          "tenantId": "tenant_beta",
+          "limite_centimos": "500000000",
+          "utilizado_centimos": "125000000",
+          "reservado_centimos": "175000000",
+          "disponivel_centimos": "200000000",
+          "limite_fmt": "5 000 000,00 Kz",
+          "utilizado_fmt": "1 250 000,00 Kz",
+          "reservado_fmt": "1 750 000,00 Kz",
+          "disponivel_fmt": "2 000 000,00 Kz",
+          "equacao_ok": true
+        },
+        {
+          "empresa": "Empresa Gama",
+          "tenantId": "tenant_gama",
+          "limite_centimos": "150000000",
+          "utilizado_centimos": "35000000",
+          "reservado_centimos": "0",
+          "disponivel_centimos": "115000000",
+          "limite_fmt": "1 500 000,00 Kz",
+          "utilizado_fmt": "350 000,00 Kz",
+          "reservado_fmt": "0,00 Kz",
+          "disponivel_fmt": "1 150 000,00 Kz",
+          "equacao_ok": true
+        }
+      ],
+      "totais": {
+        "limite_centimos": "850000000",
+        "utilizado_centimos": "235000000",
+        "reservado_centimos": "225000000",
+        "disponivel_centimos": "390000000",
+        "limite_fmt": "8 500 000,00 Kz",
+        "utilizado_fmt": "2 350 000,00 Kz",
+        "reservado_fmt": "2 250 000,00 Kz",
+        "disponivel_fmt": "3 900 000,00 Kz",
+        "equacao_ok": true
+      }
+    },
+    "depois_migracao": {
+      "empresas": [
+        {
+          "empresa": "Empresa Alfa",
+          "tenantId": "tenant_alfa",
+          "limite_centimos": "200000000",
+          "utilizado_centimos": "75000000",
+          "reservado_centimos": "50000000",
+          "disponivel_centimos": "75000000",
+          "limite_fmt": "2 000 000,00 Kz",
+          "utilizado_fmt": "750 000,00 Kz",
+          "reservado_fmt": "500 000,00 Kz",
+          "disponivel_fmt": "750 000,00 Kz",
+          "equacao_ok": true
+        },
+        {
+          "empresa": "Empresa Beta",
+          "tenantId": "tenant_beta",
+          "limite_centimos": "500000000",
+          "utilizado_centimos": "125000000",
+          "reservado_centimos": "175000000",
+          "disponivel_centimos": "200000000",
+          "limite_fmt": "5 000 000,00 Kz",
+          "utilizado_fmt": "1 250 000,00 Kz",
+          "reservado_fmt": "1 750 000,00 Kz",
+          "disponivel_fmt": "2 000 000,00 Kz",
+          "equacao_ok": true
+        },
+        {
+          "empresa": "Empresa Gama",
+          "tenantId": "tenant_gama",
+          "limite_centimos": "150000000",
+          "utilizado_centimos": "35000000",
+          "reservado_centimos": "0",
+          "disponivel_centimos": "115000000",
+          "limite_fmt": "1 500 000,00 Kz",
+          "utilizado_fmt": "350 000,00 Kz",
+          "reservado_fmt": "0,00 Kz",
+          "disponivel_fmt": "1 150 000,00 Kz",
+          "equacao_ok": true
+        }
+      ],
+      "totais": {
+        "limite_centimos": "850000000",
+        "utilizado_centimos": "235000000",
+        "reservado_centimos": "225000000",
+        "disponivel_centimos": "390000000",
+        "limite_fmt": "8 500 000,00 Kz",
+        "utilizado_fmt": "2 350 000,00 Kz",
+        "reservado_fmt": "2 250 000,00 Kz",
+        "disponivel_fmt": "3 900 000,00 Kz",
+        "equacao_ok": true
+      }
+    },
+    "antes_backup": {
+      "empresas": [
+        {
+          "empresa": "Empresa Alfa",
+          "tenantId": "tenant_alfa",
+          "limite_centimos": "200000000",
+          "utilizado_centimos": "75000000",
+          "reservado_centimos": "50000000",
+          "disponivel_centimos": "75000000",
+          "limite_fmt": "2 000 000,00 Kz",
+          "utilizado_fmt": "750 000,00 Kz",
+          "reservado_fmt": "500 000,00 Kz",
+          "disponivel_fmt": "750 000,00 Kz",
+          "equacao_ok": true
+        },
+        {
+          "empresa": "Empresa Beta",
+          "tenantId": "tenant_beta",
+          "limite_centimos": "500000000",
+          "utilizado_centimos": "125000000",
+          "reservado_centimos": "175000000",
+          "disponivel_centimos": "200000000",
+          "limite_fmt": "5 000 000,00 Kz",
+          "utilizado_fmt": "1 250 000,00 Kz",
+          "reservado_fmt": "1 750 000,00 Kz",
+          "disponivel_fmt": "2 000 000,00 Kz",
+          "equacao_ok": true
+        },
+        {
+          "empresa": "Empresa Gama",
+          "tenantId": "tenant_gama",
+          "limite_centimos": "150000000",
+          "utilizado_centimos": "35000000",
+          "reservado_centimos": "0",
+          "disponivel_centimos": "115000000",
+          "limite_fmt": "1 500 000,00 Kz",
+          "utilizado_fmt": "350 000,00 Kz",
+          "reservado_fmt": "0,00 Kz",
+          "disponivel_fmt": "1 150 000,00 Kz",
+          "equacao_ok": true
+        }
+      ],
+      "totais": {
+        "limite_centimos": "850000000",
+        "utilizado_centimos": "235000000",
+        "reservado_centimos": "225000000",
+        "disponivel_centimos": "390000000",
+        "limite_fmt": "8 500 000,00 Kz",
+        "utilizado_fmt": "2 350 000,00 Kz",
+        "reservado_fmt": "2 250 000,00 Kz",
+        "disponivel_fmt": "3 900 000,00 Kz",
+        "equacao_ok": true
+      }
+    },
+    "depois_restauro": {
+      "empresas": [
+        {
+          "empresa": "Empresa Alfa",
+          "tenantId": "tenant_alfa",
+          "limite_centimos": "200000000",
+          "utilizado_centimos": "75000000",
+          "reservado_centimos": "50000000",
+          "disponivel_centimos": "75000000",
+          "limite_fmt": "2 000 000,00 Kz",
+          "utilizado_fmt": "750 000,00 Kz",
+          "reservado_fmt": "500 000,00 Kz",
+          "disponivel_fmt": "750 000,00 Kz",
+          "equacao_ok": true
+        },
+        {
+          "empresa": "Empresa Beta",
+          "tenantId": "tenant_beta",
+          "limite_centimos": "500000000",
+          "utilizado_centimos": "125000000",
+          "reservado_centimos": "175000000",
+          "disponivel_centimos": "200000000",
+          "limite_fmt": "5 000 000,00 Kz",
+          "utilizado_fmt": "1 250 000,00 Kz",
+          "reservado_fmt": "1 750 000,00 Kz",
+          "disponivel_fmt": "2 000 000,00 Kz",
+          "equacao_ok": true
+        },
+        {
+          "empresa": "Empresa Gama",
+          "tenantId": "tenant_gama",
+          "limite_centimos": "150000000",
+          "utilizado_centimos": "35000000",
+          "reservado_centimos": "0",
+          "disponivel_centimos": "115000000",
+          "limite_fmt": "1 500 000,00 Kz",
+          "utilizado_fmt": "350 000,00 Kz",
+          "reservado_fmt": "0,00 Kz",
+          "disponivel_fmt": "1 150 000,00 Kz",
+          "equacao_ok": true
+        }
+      ],
+      "totais": {
+        "limite_centimos": "850000000",
+        "utilizado_centimos": "235000000",
+        "reservado_centimos": "225000000",
+        "disponivel_centimos": "390000000",
+        "limite_fmt": "8 500 000,00 Kz",
+        "utilizado_fmt": "2 350 000,00 Kz",
+        "reservado_fmt": "2 250 000,00 Kz",
+        "disponivel_fmt": "3 900 000,00 Kz",
+        "equacao_ok": true
+      }
+    },
+    "apos_reinicio": {
+      "empresas": [
+        {
+          "empresa": "Empresa Alfa",
+          "tenantId": "tenant_alfa",
+          "limite_centimos": "200000000",
+          "utilizado_centimos": "75000000",
+          "reservado_centimos": "50000000",
+          "disponivel_centimos": "75000000",
+          "limite_fmt": "2 000 000,00 Kz",
+          "utilizado_fmt": "750 000,00 Kz",
+          "reservado_fmt": "500 000,00 Kz",
+          "disponivel_fmt": "750 000,00 Kz",
+          "equacao_ok": true
+        },
+        {
+          "empresa": "Empresa Beta",
+          "tenantId": "tenant_beta",
+          "limite_centimos": "500000000",
+          "utilizado_centimos": "125000000",
+          "reservado_centimos": "175000000",
+          "disponivel_centimos": "200000000",
+          "limite_fmt": "5 000 000,00 Kz",
+          "utilizado_fmt": "1 250 000,00 Kz",
+          "reservado_fmt": "1 750 000,00 Kz",
+          "disponivel_fmt": "2 000 000,00 Kz",
+          "equacao_ok": true
+        },
+        {
+          "empresa": "Empresa Gama",
+          "tenantId": "tenant_gama",
+          "limite_centimos": "150000000",
+          "utilizado_centimos": "35000000",
+          "reservado_centimos": "0",
+          "disponivel_centimos": "115000000",
+          "limite_fmt": "1 500 000,00 Kz",
+          "utilizado_fmt": "350 000,00 Kz",
+          "reservado_fmt": "0,00 Kz",
+          "disponivel_fmt": "1 150 000,00 Kz",
+          "equacao_ok": true
+        }
+      ],
+      "totais": {
+        "limite_centimos": "850000000",
+        "utilizado_centimos": "235000000",
+        "reservado_centimos": "225000000",
+        "disponivel_centimos": "390000000",
+        "limite_fmt": "8 500 000,00 Kz",
+        "utilizado_fmt": "2 350 000,00 Kz",
+        "reservado_fmt": "2 250 000,00 Kz",
+        "disponivel_fmt": "3 900 000,00 Kz",
+        "equacao_ok": true
+      }
+    },
+    "apos_replay": {
+      "empresas": [
+        {
+          "empresa": "Empresa Alfa",
+          "tenantId": "tenant_alfa",
+          "limite_centimos": "200000000",
+          "utilizado_centimos": "75000000",
+          "reservado_centimos": "50000000",
+          "disponivel_centimos": "75000000",
+          "limite_fmt": "2 000 000,00 Kz",
+          "utilizado_fmt": "750 000,00 Kz",
+          "reservado_fmt": "500 000,00 Kz",
+          "disponivel_fmt": "750 000,00 Kz",
+          "equacao_ok": true
+        },
+        {
+          "empresa": "Empresa Beta",
+          "tenantId": "tenant_beta",
+          "limite_centimos": "500000000",
+          "utilizado_centimos": "125000000",
+          "reservado_centimos": "175000000",
+          "disponivel_centimos": "200000000",
+          "limite_fmt": "5 000 000,00 Kz",
+          "utilizado_fmt": "1 250 000,00 Kz",
+          "reservado_fmt": "1 750 000,00 Kz",
+          "disponivel_fmt": "2 000 000,00 Kz",
+          "equacao_ok": true
+        },
+        {
+          "empresa": "Empresa Gama",
+          "tenantId": "tenant_gama",
+          "limite_centimos": "150000000",
+          "utilizado_centimos": "35000000",
+          "reservado_centimos": "0",
+          "disponivel_centimos": "115000000",
+          "limite_fmt": "1 500 000,00 Kz",
+          "utilizado_fmt": "350 000,00 Kz",
+          "reservado_fmt": "0,00 Kz",
+          "disponivel_fmt": "1 150 000,00 Kz",
+          "equacao_ok": true
+        }
+      ],
+      "totais": {
+        "limite_centimos": "850000000",
+        "utilizado_centimos": "235000000",
+        "reservado_centimos": "225000000",
+        "disponivel_centimos": "390000000",
+        "limite_fmt": "8 500 000,00 Kz",
+        "utilizado_fmt": "2 350 000,00 Kz",
+        "reservado_fmt": "2 250 000,00 Kz",
+        "disponivel_fmt": "3 900 000,00 Kz",
+        "equacao_ok": true
+      }
+    }
+  }
+}

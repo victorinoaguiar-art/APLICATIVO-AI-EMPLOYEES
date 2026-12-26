@@ -7,6 +7,8 @@
  * that import `@ai-employee/shared` never pull in Node-only modules (`net`, `tls`, `dns`).
  */
 
+import { getCurrentDbContext, wrapPoolWithRlsContext } from './rlsPoolProxy.js';
+
 export interface DbConfig {
   connectionString?: string;
   maxConnections?: number;
@@ -138,7 +140,7 @@ export class DatabaseDriver {
 
   private constructor(options?: DatabaseDriverOptions) {
     this.connectionString = options?.connectionString
-      ?? ((typeof process !== 'undefined' && process.env?.DATABASE_URL) || null);
+      ?? ((typeof process !== 'undefined' && (process.env?.DATABASE_RUNTIME_URL || process.env?.DATABASE_URL)) || null);
     this.initTables(options);
   }
 
@@ -182,7 +184,7 @@ export class DatabaseDriver {
     }
 
     if (options?.pgPool) {
-      this.pgPool = options.pgPool;
+      this.pgPool = wrapPoolWithRlsContext(options.pgPool);
       this.mode = 'postgresql';
       this.isConnected = true;
       this.driverLabel = 'PostgreSQL (pg.Pool Injected)';
@@ -203,11 +205,15 @@ export class DatabaseDriver {
         const poolMax = Number((typeof process !== 'undefined' && process.env?.PG_POOL_MAX) || 10);
         const sslEnabled = typeof process !== 'undefined' && process.env?.PG_SSL === 'true';
         const rejectUnauthorized = typeof process !== 'undefined' ? process.env?.PG_SSL_REJECT_UNAUTHORIZED !== 'false' : true;
-        this.pgPool = new PgPool({
+        const rawPool = new PgPool({
           connectionString: this.connectionString,
           max: Number.isFinite(poolMax) && poolMax > 0 ? poolMax : 10,
           ssl: sslEnabled ? { rejectUnauthorized } : undefined
         });
+        if (typeof (rawPool as any).on === 'function') {
+          (rawPool as any).on('error', () => {});
+        }
+        this.pgPool = wrapPoolWithRlsContext(rawPool);
         this.mode = 'postgresql';
         this.isConnected = true;
         this.driverLabel = 'PostgreSQL (pg.Pool)';
@@ -275,6 +281,13 @@ export class DatabaseDriver {
     if (!this.pgPool) return;
     if (!this.pgSchemaReady) {
       this.pgSchemaReady = (async () => {
+        // Avoid running DDL when running under a least-privilege runtime role (ae_app_runtime)
+        const existing = await this.pgPool!.query(
+          `SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'platform_records' LIMIT 1`
+        ).catch(() => ({ rows: [] }));
+        if (existing.rows && existing.rows.length > 0) {
+          return;
+        }
         await this.pgPool!.query(PG_SCHEMA_SQL);
       })().catch((err) => {
         this.pgSchemaReady = null;
@@ -382,15 +395,39 @@ export class DatabaseDriver {
 
     if (this.pgPool) {
       await this.ensurePgSchema();
-      const result = await this.pgPool.query(
-        `INSERT INTO platform_records (table_name, id, data_json, created_at, updated_at)
-         VALUES ($1, $2, $3::jsonb, $4, $5)
-         ON CONFLICT (table_name, id) DO UPDATE
-           SET data_json = EXCLUDED.data_json,
-               updated_at = EXCLUDED.updated_at
-         RETURNING table_name, id, data_json, created_at, updated_at`,
-        [tableName, id, JSON.stringify(data), record.createdAt, record.updatedAt]
-      );
+      const ctxTenant = getCurrentDbContext()?.tenantId ?? null;
+      const extractedTenant = typeof data.tenantId === 'string'
+        ? data.tenantId
+        : (typeof data.tenant_id === 'string'
+          ? data.tenant_id
+          : (typeof data.organizationId === 'string' ? data.organizationId : ctxTenant));
+      let result: PgQueryResult;
+      try {
+        result = await this.pgPool.query(
+          `INSERT INTO platform_records (table_name, id, tenant_id, data_json, created_at, updated_at)
+           VALUES ($1, $2, $3, $4::jsonb, $5, $6)
+           ON CONFLICT (table_name, id) DO UPDATE
+             SET tenant_id = COALESCE(EXCLUDED.tenant_id, platform_records.tenant_id),
+                 data_json = EXCLUDED.data_json,
+                 updated_at = EXCLUDED.updated_at
+           RETURNING table_name, id, data_json, created_at, updated_at`,
+          [tableName, id, extractedTenant, JSON.stringify(data), record.createdAt, record.updatedAt]
+        );
+      } catch (err: any) {
+        if (String(err?.message || '').includes('column "tenant_id"') && String(err?.message || '').includes('does not exist')) {
+          result = await this.pgPool.query(
+            `INSERT INTO platform_records (table_name, id, data_json, created_at, updated_at)
+             VALUES ($1, $2, $3::jsonb, $4, $5)
+             ON CONFLICT (table_name, id) DO UPDATE
+               SET data_json = EXCLUDED.data_json,
+                   updated_at = EXCLUDED.updated_at
+             RETURNING table_name, id, data_json, created_at, updated_at`,
+            [tableName, id, JSON.stringify(data), record.createdAt, record.updatedAt]
+          );
+        } else {
+          throw err;
+        }
+      }
       const saved = result.rows?.[0] ? this.mapPgRow(result.rows[0]) : record;
       table.set(id, saved);
       return saved;
@@ -492,13 +529,34 @@ export class DatabaseDriver {
 
     if (this.pgPool) {
       await this.ensurePgSchema();
-      const result = await this.pgPool.query(
-        `UPDATE platform_records
-         SET data_json = $1::jsonb, updated_at = $2
-         WHERE table_name = $3 AND id = $4
-         RETURNING table_name, id, data_json, created_at, updated_at`,
-        [JSON.stringify(updated.data), updated.updatedAt, tableName, id]
-      );
+      const ctxTenant = getCurrentDbContext()?.tenantId ?? null;
+      const extractedTenant = typeof updated.data.tenantId === 'string'
+        ? updated.data.tenantId
+        : (typeof updated.data.tenant_id === 'string'
+          ? updated.data.tenant_id
+          : (typeof updated.data.organizationId === 'string' ? updated.data.organizationId : ctxTenant));
+      let result: PgQueryResult;
+      try {
+        result = await this.pgPool.query(
+          `UPDATE platform_records
+           SET tenant_id = COALESCE($1, tenant_id), data_json = $2::jsonb, updated_at = $3
+           WHERE table_name = $4 AND id = $5
+           RETURNING table_name, id, data_json, created_at, updated_at`,
+          [extractedTenant, JSON.stringify(updated.data), updated.updatedAt, tableName, id]
+        );
+      } catch (err: any) {
+        if (String(err?.message || '').includes('column "tenant_id"') && String(err?.message || '').includes('does not exist')) {
+          result = await this.pgPool.query(
+            `UPDATE platform_records
+             SET data_json = $1::jsonb, updated_at = $2
+             WHERE table_name = $3 AND id = $4
+             RETURNING table_name, id, data_json, created_at, updated_at`,
+            [JSON.stringify(updated.data), updated.updatedAt, tableName, id]
+          );
+        } else {
+          throw err;
+        }
+      }
       if (!result.rows?.length) {
         table.delete(id);
         return null;

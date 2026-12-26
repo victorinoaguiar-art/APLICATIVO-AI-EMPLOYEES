@@ -1,0 +1,15 @@
+{
+  "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+  "backupId": "bkp_20261226191656_26bc17",
+  "backupSizeBytes": 3733020,
+  "dbPrepMs": 100,
+  "pgAndDocsRestoreMs": 4647,
+  "appStartupAndVerifyMs": 3733,
+  "totalRtoMs": 8922,
+  "totalRtoSeconds": 8.92,
+  "restoreStatus": "BACKUP_RESTAURADO_E_VALIDADO",
+  "documentsRestored": 150,
+  "documentsVerified": 150,
+  "databaseOk": true,
+  "divergenceCount": 0
+}

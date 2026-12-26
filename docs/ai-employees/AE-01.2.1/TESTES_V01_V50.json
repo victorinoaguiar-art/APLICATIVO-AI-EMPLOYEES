@@ -1,0 +1,506 @@
+{
+  "implementationCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+  "count": 50,
+  "tests": [
+    {
+      "id": "V01",
+      "category": "Identidades PG",
+      "description": "API liga como ae_app_runtime (NOSUPERUSER NOBYPASSRLS)",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V02",
+      "category": "Identidades PG",
+      "description": "Worker liga como ae_worker_runtime (NOSUPERUSER NOBYPASSRLS)",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V03",
+      "category": "Identidades PG",
+      "description": "ae_auditor_ro é read-only e fail-closed sem contexto RLS",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V04",
+      "category": "Identidades PG",
+      "description": "API A e API B arrancam saudáveis sem privilégios DDL",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V05",
+      "category": "Isolamento 5 Empresas",
+      "description": "Isolamento RLS: Alfa só vê Alfa, Beta só vê Beta, cross-download 404",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V06",
+      "category": "Isolamento 5 Empresas",
+      "description": "Utilizador com associação REVOKED bloqueado (403 MEMBERSHIP_REVOKED)",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V07",
+      "category": "Isolamento 5 Empresas",
+      "description": "Contabilista multiempresa alterna Alfa→Beta sem herdar permissões e bloqueia Delta",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V08",
+      "category": "Isolamento 5 Empresas",
+      "description": "Mudança de empresa reflecte-se imediatamente em API B sem estado SQLite local",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V09",
+      "category": "Isolamento 5 Empresas",
+      "description": "Contexto RLS via AsyncLocalStorage impede fuga entre ligações do pool",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V10",
+      "category": "Isolamento 5 Empresas",
+      "description": "Reconciliação de papéis técnicos nas 5 empresas",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V11",
+      "category": "Revogação Dual-API",
+      "description": "Token JWT aceite em API A e API B antes da revogação",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V12",
+      "category": "Revogação Dual-API",
+      "description": "Revogação em PostgreSQL rejeita imediatamente em API A e API B",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V13",
+      "category": "Revogação Dual-API",
+      "description": "Revogação persiste após reinício de API A, API B e Worker (PIDs distintos)",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V14",
+      "category": "Revogação Dual-API",
+      "description": "Novo início de sessão autorizado funciona normalmente após reinícios",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V15",
+      "category": "Revogação Dual-API",
+      "description": "Sem dependência operacional de auth_identity.db (SQLite) para revogações",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V16",
+      "category": "Migração Volume",
+      "description": "Volume representativo semeado em platform_records ANTES da migração 003 (150 docs)",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V17",
+      "category": "Migração Volume",
+      "description": "Migração relacional preservou 10 empresas, 500 tarefas, 1 000 msgs e 150 docs",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V18",
+      "category": "Migração Volume",
+      "description": "Re-execução idempotente da migração sem duplicações",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V19",
+      "category": "Financeiro",
+      "description": "Reconciliação inicial das 5 empresas = 19 500 000,00 Kz",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V20",
+      "category": "Chat C01–C15",
+      "description": "C01 Pedido de baixo risco sem aprovação",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V21",
+      "category": "Chat C01–C15",
+      "description": "C02 Acima do limite bloqueado (409 LIMIT_EXCEEDED)",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V22",
+      "category": "Chat C01–C15",
+      "description": "C03 Moeda estrangeira USD sem política FX retida",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V23",
+      "category": "Chat C01–C15",
+      "description": "C04 Informação insuficiente -> AGUARDA_INFORMACAO",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V24",
+      "category": "Chat C01–C15",
+      "description": "C05 Informação contraditória bloqueia reserva",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V25",
+      "category": "Chat C01–C15",
+      "description": "C06–C09 Rejeição, cancelamento, expiração e revogação libertam reserva",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V26",
+      "category": "Backups B01–B10",
+      "description": "B01–B04 Agendador persistente, órfão recuperado e execução perdida",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V27",
+      "category": "Backups B01–B10",
+      "description": "B05–B06 Falha temporária controlada e recuperação em retry",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V28",
+      "category": "Backups B01–B10",
+      "description": "B08 Advisory lock impede execução sobreposta em 2 instâncias",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V29",
+      "category": "Backups B01–B10",
+      "description": "B09 Documento ausente produz BACKUP_PARCIAL (nunca COMPLETO)",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V30",
+      "category": "Backups B01–B10",
+      "description": "B10 Retenção preserva sempre a última cópia recuperável",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V31",
+      "category": "Restauro 3 Ambientes",
+      "description": "Restauro independente A→B→C com ae_backup_role concluído",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V32",
+      "category": "Financeiro",
+      "description": "Reconciliação financeira 5 empresas pós-restauro = 19 500 000,00 Kz",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V33",
+      "category": "Documentos 150",
+      "description": "Abertura e integridade dos 150 docs recuperados (50 PDF, 40 DOCX, 40 XLSX, 20 TXT)",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V34",
+      "category": "Documentos Browser",
+      "description": "Downloads autorizados via Chrome (PDF/DOCX/XLSX/TXT) SHA-256 idênticos",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/browser_e2e_results.json"
+    },
+    {
+      "id": "V35",
+      "category": "PITR Local",
+      "description": "PITR local PostgreSQL 16 (Momento C intacto, Momento D ausente)",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/RESULTADO_PITR.json"
+    },
+    {
+      "id": "V36",
+      "category": "Zeta E2E",
+      "description": "Mensagem exacta no chat cria tarefa, aprovação e reserva 875 000,00 Kz",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/browser_e2e_results.json"
+    },
+    {
+      "id": "V37",
+      "category": "Zeta E2E",
+      "description": "Utilizador B aprova na UI → execução única e saldos 875k/0/1 125k Kz",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/browser_e2e_results.json"
+    },
+    {
+      "id": "V38",
+      "category": "Zeta E2E",
+      "description": "Persistência pós-reinício API e Worker (PIDs distintos, 0 duplicações)",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/browser_e2e_results.json"
+    },
+    {
+      "id": "V39",
+      "category": "UI & Estabilidade",
+      "description": "Regressão React #418 = 0 ocorrências em produção next start",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/browser_e2e_results.json"
+    },
+    {
+      "id": "V40",
+      "category": "Chat C01–C15",
+      "description": "C10 Aprovação dupla exige 2 aprovadores distintos",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V41",
+      "category": "Chat C01–C15",
+      "description": "C11 Auto-aprovação bloqueada (segregação de funções)",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V42",
+      "category": "Chat C01–C15",
+      "description": "C12 Suspensão de emergência bloqueia execução automática",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V43",
+      "category": "Chat C01–C15",
+      "description": "C13 Reinício API entre pedido e aprovação preserva contexto",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V44",
+      "category": "Chat C01–C15",
+      "description": "C14 Duas ordens concorrentes nunca ultrapassam limite",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V45",
+      "category": "Chat C01–C15",
+      "description": "C15 Perfil AUDITOR recusado (403)",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "docs/ai-employees/AE-01.2.1/resultados/backend_suite_results.json"
+    },
+    {
+      "id": "V46",
+      "category": "Integridade Relatório",
+      "description": "Auto-teste gerador: caso não executado permanece NAO_EXECUTADO",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "scripts/ae01-2-1/test-generator-integrity.mjs"
+    },
+    {
+      "id": "V47",
+      "category": "Integridade Relatório",
+      "description": "Auto-teste gerador: caso falhado produz REPROVADO",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "scripts/ae01-2-1/test-generator-integrity.mjs"
+    },
+    {
+      "id": "V48",
+      "category": "Integridade Relatório",
+      "description": "Auto-teste gerador: evidência ausente ou .log reprova validador",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "scripts/ae01-2-1/test-generator-integrity.mjs"
+    },
+    {
+      "id": "V49",
+      "category": "Integridade Relatório",
+      "description": "Auto-teste gerador: resultado contraditório é rejeitado",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "scripts/ae01-2-1/test-generator-integrity.mjs"
+    },
+    {
+      "id": "V50",
+      "category": "Integridade Relatório",
+      "description": "Auto-teste gerador: divergência de reconciliação bloqueia sucesso",
+      "status": "APROVADO",
+      "passed": true,
+      "executed": true,
+      "executionCommit": "b21a7a359f64bb50897bed5e7193f08a6a20e1f9",
+      "evidenceRef": "scripts/ae01-2-1/test-generator-integrity.mjs"
+    }
+  ]
+}
