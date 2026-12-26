@@ -61,7 +61,8 @@ test('Orchestrator Triggers Approval Gateway on Monetary Threshold', async () =>
     roleKey: 'accounts_payable',
     toolIntent: intent,
     toolAdapter: connector,
-    amount: 5000 // Exceeds €1,000 monetary threshold -> triggers approval
+    amount: 5000, // Exceeds monetary threshold -> triggers approval
+    allowInMemoryForUnitTest: true // Explicit isolated unit-test opt-in (forbidden in production)
   });
 
   assert.strictEqual(result.success, false);

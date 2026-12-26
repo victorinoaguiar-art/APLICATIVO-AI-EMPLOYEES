@@ -432,6 +432,21 @@ export class FinancialLimitEngine {
     });
   }
 
+  public async linkReservationToApproval(
+    tenantId: string,
+    reservationId: string,
+    approvalId: string
+  ): Promise<Record<string, any> | null> {
+    const res = await this.pool.query(
+      `UPDATE financial_limit_reservations
+       SET approval_id = $1, updated_at = NOW()
+       WHERE tenant_id = $2 AND id = $3
+       RETURNING *`,
+      [approvalId, tenantId, reservationId]
+    );
+    return res.rows[0] ?? null;
+  }
+
   public async transitionReservationByApproval(
     tenantId: string,
     approvalId: string,
