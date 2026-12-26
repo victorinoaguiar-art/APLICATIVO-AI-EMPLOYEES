@@ -1,13 +1,16 @@
 import { Router } from 'express';
 import { createHash, randomUUID } from 'node:crypto';
 import { RolePackRegistry, runCatalogIntegrityGate } from '@ai-employee/rolepack';
-import { ApprovalGateway } from '@ai-employee/approvals';
+import { createOperationalApproval, verifyOperationalApproval } from '../services/operationalApprovalBridge.js';
+import { formatOperationalStatusMessagePt, mapToOperationalTaskStatus } from '@ai-employee/shared';
+import { isSensitiveOperation } from '@ai-employee/policies';
+import { parseAmountToCentimos, formatCentimosKz } from '@ai-employee/approvals';
 import { ModelGateway } from '@ai-employee/runtime';
 import { EvaluationRunner } from '@ai-employee/evaluation-sdk';
 import { ConnectorRegistry } from '@ai-employee/tool-sdk';
 import { DatabaseDriver } from '@ai-employee/shared';
 import { getAuthenticatedTenantId } from '../middleware/rbacGuard.js';
-import { checkEmergencyBlock, getSecurityControlServices } from './securityControlRoutes.js';
+import { checkEmergencyBlock } from './securityControlRoutes.js';
 import {
   buildEmployeeExecutionContext,
   computeKnowledgeValidityStatus,
@@ -752,70 +755,46 @@ export function createEmployeeRouter(): Router {
     if (role.approval_policy === 'AP.HUMAN_REQUIRED') {
       let approved = false;
       if (approvalId && typeof approvalId === 'string') {
-        const storedApproval = await db.findById('approvals', approvalId);
-        if (
-          storedApproval &&
-          storedApproval.data.tenantId === effectiveTenant &&
-          storedApproval.data.roleKey === role.role_key &&
-          storedApproval.data.status === 'APPROVED'
-        ) {
-          approved = true;
-        } else {
-          const gwApproval = ApprovalGateway.getApproval(approvalId);
-          if (gwApproval && gwApproval.organizationId === effectiveTenant && gwApproval.status === 'APPROVED') {
-            approved = true;
-          }
-        }
+        const check = await verifyOperationalApproval({
+          approvalId,
+          tenantId: effectiveTenant,
+          roleKey: role.role_key
+        });
+        approved = check.approved;
       }
 
       if (!approved) {
-        const pendingApprovalId = `appr_${Date.now()}_${randomUUID().slice(0, 8)}`;
-        const approvalRecord = {
-          id: pendingApprovalId,
+        const apprRes = await createOperationalApproval({
           tenantId: effectiveTenant,
-          organizationId: effectiveTenant,
           taskId: newTaskId,
-          revisionOfTaskId: req.params.taskId,
+          employeeId: String(role.id),
           roleKey: role.role_key,
-          riskLevel: role.risk.level,
-          approvalPolicy: role.approval_policy,
+          department: role.department,
+          requestedBy: auth?.user_id || 'operator',
+          operationType: 'revise_document',
+          toolKey: role.tools.required[0] || 'T.RUNTIME.LLM',
+          requestedAction: `Revisão de ${role.display_name} (${role.risk.level})`,
           title: `Revisão: ${original.title || role.display_name}`,
           instruction: cleanInstruction,
-          sectionTitle: cleanSection,
-          requestedBy: auth?.user_id,
-          status: 'PENDING',
-          createdAt: new Date().toISOString()
-        };
-        await db.insert('approvals', pendingApprovalId, approvalRecord);
-        ApprovalGateway.createPendingApproval(
-          {
-            intentId: `intent_${newTaskId}`,
-            organizationId: effectiveTenant,
-            employeeId: String(role.id),
-            taskId: newTaskId,
-            roleKey: role.role_key,
-            toolKey: role.tools.required[0] || 'T.RUNTIME.LLM',
-            operation: 'revise_document',
-            arguments: { revisionOfTaskId: req.params.taskId, revisionInstruction: cleanInstruction, sectionTitle: cleanSection },
-            reason: `Revisão de documento de cargo ${role.risk.level} requer aprovação humana`,
-            confidence: 1,
-            idempotencyKey: `idemp_${newTaskId}`,
-            requestedAt: new Date().toISOString()
-          },
-          role.risk.level,
-          `Revisão de ${role.display_name} (${role.risk.level})`,
-          `Política ${role.approval_policy} exige revisão humana`
-        );
+          revisionOfTaskId: req.params.taskId,
+          riskLevel: role.risk.level,
+          autonomyLevel: role.autonomy.default,
+          policyKey: role.approval_policy,
+          payload: { revisionOfTaskId: req.params.taskId, revisionInstruction: cleanInstruction, sectionTitle: cleanSection },
+          reason: `Revisão de documento de cargo ${role.risk.level} requer aprovação humana`
+        });
+        const pendingApprovalId = apprRes.approvalId || `appr_${Date.now()}_${randomUUID().slice(0, 8)}`;
 
         return res.status(202).json({
           status: 'PENDING_HUMAN_APPROVAL',
+          operationalStatus: 'AGUARDA_APROVACAO',
           approvalId: pendingApprovalId,
           taskId: newTaskId,
           revisionOfTaskId: req.params.taskId,
           roleKey: role.role_key,
           riskLevel: role.risk.level,
           approvalPolicy: role.approval_policy,
-          message: `Alteração retida: aprovação humana obrigatória (${role.risk.level} / ${role.approval_policy}) antes de gerar a nova versão.`
+          message: formatOperationalStatusMessagePt('AGUARDA_APROVACAO')
         });
       }
     }
@@ -1128,10 +1107,42 @@ export function createEmployeeRouter(): Router {
       return res.status(404).json({ error: `RolePack '${req.params.roleKey}' not found`, code: 'ROLEPACK_NOT_FOUND' });
     }
 
-    const { title, instruction, approvalId, delivery, attachments, documentIds, revisionOfTaskId, outputFormat, enableWebSearch } = req.body || {};
+    const {
+      title,
+      instruction,
+      approvalId,
+      delivery,
+      attachments,
+      documentIds,
+      revisionOfTaskId,
+      outputFormat,
+      enableWebSearch,
+      amount,
+      amountCentimos,
+      currency,
+      beneficiary,
+      operationType,
+      correlationId: reqCorrelationId,
+      conversationId,
+      requiredApprovals,
+      approvalMode
+    } = req.body || {};
     if (!instruction || typeof instruction !== 'string' || !instruction.trim()) {
       return res.status(400).json({ error: 'instruction is required', code: 'MISSING_INSTRUCTION' });
     }
+    const correlationId = (typeof reqCorrelationId === 'string' && reqCorrelationId.trim()) || (req as any).correlationId || `corr_${randomUUID()}`;
+    const parsedCentimos: bigint | null =
+      amountCentimos !== undefined && amountCentimos !== null && amountCentimos !== ''
+        ? BigInt(String(amountCentimos).replace(/[^\d]/g, '') || '0')
+        : amount !== undefined && amount !== null && Number(amount) > 0
+          ? parseAmountToCentimos(amount)
+          : null;
+    const effectiveCurrency = typeof currency === 'string' && currency.trim() ? currency.trim().toUpperCase() : 'AOA';
+    const effectiveOpType = typeof operationType === 'string' && operationType.trim() ? operationType.trim() : 'execute';
+    const requiresHitlForTask =
+      role.approval_policy === 'AP.HUMAN_REQUIRED' ||
+      (parsedCentimos !== null && parsedCentimos > 0n) ||
+      isSensitiveOperation(effectiveOpType);
 
     const validAttachments: TaskAttachmentInput[] = Array.isArray(attachments)
       ? attachments
@@ -1226,79 +1237,156 @@ export function createEmployeeRouter(): Router {
       });
     }
 
-    if (role.approval_policy === 'AP.HUMAN_REQUIRED') {
+    if (requiresHitlForTask) {
       let approved = false;
       if (approvalId && typeof approvalId === 'string') {
-        const pgSvc = getSecurityControlServices();
-        if (pgSvc.available && pgSvc.approvals) {
-          const detail = await pgSvc.approvals.getRequestWithHistory(approvalId, tenantId).catch(() => null);
-          if (detail && detail.request.roleKey === role.role_key && detail.request.status === 'APPROVED') {
-            approved = true;
-          }
-        }
-        const storedApproval = await db.findById('approvals', approvalId);
-        if (
-          storedApproval &&
-          storedApproval.data.tenantId === tenantId &&
-          storedApproval.data.roleKey === role.role_key &&
-          storedApproval.data.status === 'APPROVED'
-        ) {
-          approved = true;
-        } else {
-          const gwApproval = ApprovalGateway.getApproval(approvalId);
-          if (gwApproval && gwApproval.organizationId === tenantId && gwApproval.status === 'APPROVED') {
-            approved = true;
-          }
-        }
+        const check = await verifyOperationalApproval({
+          approvalId,
+          tenantId,
+          roleKey: role.role_key
+        });
+        approved = check.approved;
       }
 
       if (!approved) {
-        const pendingApprovalId = `appr_${Date.now()}_${randomUUID().slice(0, 8)}`;
-        const approvalRecord = {
-          id: pendingApprovalId,
+        let apprRes;
+        try {
+          apprRes = await createOperationalApproval({
+            tenantId,
+            taskId,
+            correlationId,
+            conversationId: typeof conversationId === 'string' ? conversationId : role.role_key,
+            employeeId: String(role.id),
+            roleKey: role.role_key,
+            department: role.department,
+            requestedBy: auth?.user_id || 'operator',
+            operationType: effectiveOpType,
+            toolKey: role.tools.required[0] || 'T.RUNTIME.LLM',
+            requestedAction: title || `Execução de ${role.display_name} (${role.risk.level})`,
+            title: title || role.display_name,
+            instruction: instruction.trim(),
+            beneficiary: typeof beneficiary === 'string' ? beneficiary : undefined,
+            amountCentimos: parsedCentimos,
+            currency: effectiveCurrency,
+            requestedDelivery: delivery || null,
+            requestedDocumentIds,
+            riskLevel: role.risk.level,
+            autonomyLevel: role.autonomy.default,
+            policyKey: parsedCentimos !== null && role.approval_policy === 'AP.NONE' ? 'AP.HUMAN_REQUIRED' : role.approval_policy,
+            approvalMode: approvalMode || 'SIMPLE',
+            requiredApprovals: Number(requiredApprovals) || 1,
+            payload: {
+              instruction: instruction.trim(),
+              ...(typeof beneficiary === 'string' ? { beneficiary } : {}),
+              ...(parsedCentimos !== null ? { amountCentimos: parsedCentimos.toString(), currency: effectiveCurrency } : {})
+            },
+            reason:
+              parsedCentimos !== null && parsedCentimos > 0n
+                ? `Operação financeira (${formatCentimosKz(parsedCentimos)}) sujeita a aprovação humana e reserva de limite AOA.`
+                : `Política ${role.approval_policy} exige revisão humana`
+          });
+        } catch (err: any) {
+          return res.status(503).json({
+            status: 'PERSISTENCE_UNAVAILABLE',
+            code: 'OPERATIONAL_PERSISTENCE_REQUIRED',
+            error: err?.message || 'Persistência PostgreSQL indisponível.'
+          });
+        }
+
+        if (!apprRes.ok && apprRes.limitExceeded) {
+          await db.insert('tasks', taskId, {
+            id: taskId,
+            tenantId,
+            correlationId,
+            roleKey: role.role_key,
+            displayName: role.display_name,
+            department: role.department,
+            riskLevel: role.risk.level,
+            approvalPolicy: role.approval_policy,
+            title: title || role.display_name,
+            instruction: instruction.trim(),
+            status: 'BLOCKED',
+            operationalStatus: 'REJEITADA',
+            amountCentimos: parsedCentimos !== null ? parsedCentimos.toString() : null,
+            currency: effectiveCurrency,
+            beneficiary: typeof beneficiary === 'string' ? beneficiary : null,
+            statusMessagePt: 'O limite financeiro disponível é insuficiente.',
+            createdAt: new Date().toISOString()
+          });
+          await db.insert('chat_messages', `msg_out_${taskId}`, {
+            id: `msg_out_${taskId}`,
+            tenantId,
+            roleKey: role.role_key,
+            sender: 'ai',
+            author: role.display_name,
+            text: `O limite financeiro disponível é insuficiente. ${apprRes.limitReason || ''}`.trim(),
+            taskId,
+            correlationId,
+            operationalStatus: 'REJEITADA',
+            createdAt: new Date().toISOString()
+          });
+          return res.status(409).json({
+            status: 'LIMIT_EXCEEDED',
+            operationalStatus: 'REJEITADA',
+            code: 'LIMIT_EXCEEDED',
+            taskId,
+            correlationId,
+            error: apprRes.limitReason || 'O limite financeiro disponível é insuficiente.',
+            message: 'O limite financeiro disponível é insuficiente.'
+          });
+        }
+
+        const pendingApprovalId = apprRes.approvalId!;
+        const pendingMsgPt = formatOperationalStatusMessagePt('AGUARDA_APROVACAO');
+        await db.insert('tasks', taskId, {
+          id: taskId,
           tenantId,
-          organizationId: tenantId,
-          taskId,
+          correlationId,
           roleKey: role.role_key,
+          displayName: role.display_name,
+          department: role.department,
           riskLevel: role.risk.level,
           approvalPolicy: role.approval_policy,
+          approvalId: pendingApprovalId,
+          reservationId: apprRes.reservationId || null,
+          amountCentimos: parsedCentimos !== null ? parsedCentimos.toString() : null,
+          amountFormatted: parsedCentimos !== null ? formatCentimosKz(parsedCentimos) : null,
+          currency: effectiveCurrency,
+          beneficiary: typeof beneficiary === 'string' ? beneficiary : null,
           title: title || role.display_name,
           instruction: instruction.trim(),
-          requestedBy: auth?.user_id,
-          requestedDelivery: delivery || null,
-          requestedDocumentIds,
-          status: 'PENDING',
+          status: 'PENDING_HUMAN_APPROVAL',
+          operationalStatus: 'AGUARDA_APROVACAO',
+          statusMessagePt: pendingMsgPt,
+          requestedBy: auth?.user_id || 'operator',
           createdAt: new Date().toISOString()
-        };
-        await db.insert('approvals', pendingApprovalId, approvalRecord);
-        ApprovalGateway.createPendingApproval(
-          {
-            intentId: `intent_${taskId}`,
-            organizationId: tenantId || 'default_org',
-            employeeId: String(role.id),
-            taskId,
-            roleKey: role.role_key,
-            toolKey: role.tools.required[0] || 'T.RUNTIME.LLM',
-            operation: 'execute',
-            arguments: { instruction: instruction.trim() },
-            reason: `Execução de cargo ${role.risk.level} requer aprovação humana`,
-            confidence: 1,
-            idempotencyKey: `idemp_${taskId}`,
-            requestedAt: new Date().toISOString()
-          },
-          role.risk.level,
-          `Execução de ${role.display_name} (${role.risk.level})`,
-          `Política ${role.approval_policy} exige revisão humana`
-        );
+        });
+        await db.insert('chat_messages', `msg_out_${taskId}`, {
+          id: `msg_out_${taskId}`,
+          tenantId,
+          roleKey: role.role_key,
+          sender: 'ai',
+          author: role.display_name,
+          text: `${pendingMsgPt} (Aprovação: ${pendingApprovalId}${parsedCentimos !== null ? ` · Valor: ${formatCentimosKz(parsedCentimos)}` : ''})`,
+          taskId,
+          approvalId: pendingApprovalId,
+          correlationId,
+          operationalStatus: 'AGUARDA_APROVACAO',
+          createdAt: new Date().toISOString()
+        });
 
         return res.status(202).json({
           status: 'PENDING_HUMAN_APPROVAL',
+          operationalStatus: 'AGUARDA_APROVACAO',
           approvalId: pendingApprovalId,
+          reservationId: apprRes.reservationId || null,
+          correlationId,
           taskId,
           roleKey: role.role_key,
           riskLevel: role.risk.level,
           approvalPolicy: role.approval_policy,
-          message: `Execução retida: aprovação humana obrigatória (${role.risk.level} / ${role.approval_policy}) antes de concluir.`
+          persistent: apprRes.persistent,
+          message: pendingMsgPt
         });
       }
     }
@@ -1312,15 +1400,43 @@ export function createEmployeeRouter(): Router {
       const effectiveDisplayName = execCtx.customName
         ? `${execCtx.customName} (${role.display_name})`
         : role.display_name;
-      const llmResponse = await ModelGateway.getInstance().generate({
-        taskId,
-        roleKey: role.role_key,
-        employeeName: effectiveDisplayName,
-        systemPrompt: execCtx.systemPrompt,
-        userInstruction: instruction.trim(),
-        mediaParts: execCtx.mediaParts,
-        enableWebSearch: Boolean(enableWebSearch)
-      });
+      const llmResponse =
+        process.env.TEST_DETERMINISTIC_LLM === 'true' && process.env.NODE_ENV !== 'production'
+          ? {
+              provider: 'TEST_DETERMINISTIC_CONTROLLED' as const,
+              modelUsed: 'deterministic-e2e-fixture-v1',
+              output: [
+                `## Resposta Controlada de Teste — ${effectiveDisplayName}`,
+                '',
+                `*(Resposta determinística de ambiente de testes — não utiliza IA externa paga.)*`,
+                '',
+                `- **Pedido recebido:** ${instruction.trim().slice(0, 240)}`,
+                `- **Mensagens de contexto anteriores:** ${execCtx.historyMessagesUsed}`,
+                `- **Correlação:** \`${correlationId}\``,
+                '',
+                `| Serviço | Valor |`,
+                `| --- | --- |`,
+                `| Serviço A | 450 000,00 Kz |`,
+                `| Serviço B | 325 000,00 Kz |`,
+                `| Serviço C | 475 000,00 Kz |`,
+                `| Total | 1 250 000,00 Kz |`
+              ].join('\n'),
+              tokensEstimated: 120,
+              estimatedCostUsd: 0,
+              latencyMs: 5,
+              webSearchUsed: false,
+              webSearchFallbackReason: undefined as string | undefined,
+              groundingSources: []
+            }
+          : await ModelGateway.getInstance().generate({
+              taskId,
+              roleKey: role.role_key,
+              employeeName: effectiveDisplayName,
+              systemPrompt: execCtx.systemPrompt,
+              userInstruction: instruction.trim(),
+              mediaParts: execCtx.mediaParts,
+              enableWebSearch: Boolean(enableWebSearch)
+            });
 
       const contextMetadata = {
         customName: execCtx.customName,
@@ -1350,6 +1466,7 @@ export function createEmployeeRouter(): Router {
       const completedTask = {
         id: taskId,
         tenantId,
+        correlationId,
         roleKey: role.role_key,
         displayName: effectiveDisplayName,
         customName: execCtx.customName,
@@ -1361,6 +1478,8 @@ export function createEmployeeRouter(): Router {
         title: title || effectiveDisplayName,
         instruction: instruction.trim(),
         status: 'COMPLETED',
+        operationalStatus: mapToOperationalTaskStatus('COMPLETED'),
+        statusMessagePt: formatOperationalStatusMessagePt('CONCLUIDA'),
         preferredOutputFormat: typeof outputFormat === 'string' && outputFormat.trim() ? outputFormat.trim().toUpperCase() : 'PDF',
         provider: llmResponse.provider,
         modelUsed: llmResponse.modelUsed,
@@ -1423,6 +1542,8 @@ export function createEmployeeRouter(): Router {
 
       return res.json({
         status: 'COMPLETED',
+        operationalStatus: 'CONCLUIDA',
+        correlationId,
         taskId,
         employee: {
           id: role.id,

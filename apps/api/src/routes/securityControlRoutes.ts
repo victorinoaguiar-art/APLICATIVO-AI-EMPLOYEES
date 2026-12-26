@@ -2,12 +2,15 @@ import { Router } from 'express';
 import {
   DatabaseDriver,
   applyOperationalSecurityMigrations,
+  applyWorkerQueueMigrations,
   safeUUID,
   type EmergencySuspensionScope,
   type FinancialLimitScope,
   type RiskLevel,
   type AutonomyLevel
 } from '@ai-employee/shared';
+import { Orchestrator } from '@ai-employee/runtime';
+import { syncLinkedTaskAndChatOnDecision } from '../services/operationalApprovalBridge.js';
 import {
   AUTONOMY_DEFINITIONS,
   PolicyEngine,
@@ -59,11 +62,13 @@ export function getSecurityControlServices(): {
 }
 
 export async function ensureSecurityControlReady(): Promise<void> {
-  const { available, pool, suspensions } = getSecurityControlServices();
+  const { available, pool, approvals, limits, suspensions } = getSecurityControlServices();
   if (!available || !pool) return;
   if (!migrationPromise) {
     migrationPromise = (async () => {
       await applyOperationalSecurityMigrations(pool);
+      await applyWorkerQueueMigrations(pool);
+      Orchestrator.configureOperationalServices({ approvals, limits, suspensions });
       if (suspensions) {
         await suspensions.startListening();
       }
@@ -268,7 +273,7 @@ export function createSecurityControlRouter(): Router {
     try {
       const amountCentimos =
         body.amountCentimos !== undefined && body.amountCentimos !== null
-          ? parseAmountToCentimos(body.amountCentimos)
+          ? (/^\d+$/.test(String(body.amountCentimos).trim()) ? BigInt(String(body.amountCentimos).trim()) : parseAmountToCentimos(body.amountCentimos))
           : body.amount !== undefined && body.amount !== null
             ? parseAmountToCentimos(body.amount)
             : null;
@@ -419,6 +424,17 @@ export function createSecurityControlRouter(): Router {
         await limits!.transitionReservationByApproval(tenantId, updated.id, 'RELEASED');
       }
 
+      await syncLinkedTaskAndChatOnDecision({
+        tenantId,
+        approvalId: updated.id,
+        taskId: updated.taskId,
+        roleKey: updated.roleKey,
+        correlationId: updated.correlationId,
+        status: updated.status,
+        actor: auth.user_id,
+        note: body.note
+      });
+
       return res.json(updated);
     } catch (err: any) {
       const msg = err?.message || 'Erro ao decidir aprovação.';
@@ -538,7 +554,7 @@ export function createSecurityControlRouter(): Router {
       requestedBy: appr.requestedBy,
       beneficiary: body.beneficiary !== undefined ? body.beneficiary : appr.beneficiary,
       recipient: body.recipient !== undefined ? body.recipient : appr.recipient,
-      amountCentimos: body.amountCentimos !== undefined ? parseAmountToCentimos(body.amountCentimos).toString() : appr.amountCentimos,
+      amountCentimos: body.amountCentimos !== undefined ? (/^\d+$/.test(String(body.amountCentimos).trim()) ? String(body.amountCentimos).trim() : parseAmountToCentimos(body.amountCentimos).toString()) : appr.amountCentimos,
       currency: body.currency || appr.currency,
       sourceAccount: body.sourceAccount !== undefined ? body.sourceAccount : appr.sourceAccount,
       destinationAccount: body.destinationAccount !== undefined ? body.destinationAccount : appr.destinationAccount,
@@ -625,6 +641,16 @@ export function createSecurityControlRouter(): Router {
         appr.id,
         outcomeStatus === 'RECONCILIATION_REQUIRED' ? 'RECONCILIATION_REQUIRED' : 'CONSUMED'
       );
+      await syncLinkedTaskAndChatOnDecision({
+        tenantId,
+        approvalId: appr.id,
+        taskId: appr.taskId,
+        roleKey: appr.roleKey,
+        correlationId: appr.correlationId,
+        status: outcomeStatus,
+        actor: auth.user_id,
+        extraTaskFields: { executionId: done.id }
+      });
       return res.status(200).json({ replayed: false, execution: done });
     } catch (err: any) {
       return res.status(409).json({ error: err?.message || 'Conflito de execução.' });
@@ -658,7 +684,7 @@ export function createSecurityControlRouter(): Router {
         delegateId: String(b.delegateId || ''),
         department: b.department,
         scopes: Array.isArray(b.scopes) ? b.scopes : ['*'],
-        maxAmountCentimos: parseAmountToCentimos(b.maxAmountCentimos ?? b.maxAmount ?? 0),
+        maxAmountCentimos: b.maxAmountCentimos !== undefined ? (/^\d+$/.test(String(b.maxAmountCentimos).trim()) ? BigInt(String(b.maxAmountCentimos).trim()) : parseAmountToCentimos(b.maxAmountCentimos)) : parseAmountToCentimos(b.maxAmount ?? 0),
         currency: b.currency || 'AOA',
         startsAt: b.startsAt || new Date().toISOString(),
         endsAt: b.endsAt,

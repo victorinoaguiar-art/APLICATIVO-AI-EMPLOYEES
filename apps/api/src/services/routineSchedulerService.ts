@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import { DatabaseDriver } from '@ai-employee/shared';
 import { RolePackRegistry } from '@ai-employee/rolepack';
-import { ApprovalGateway } from '@ai-employee/approvals';
+import { createOperationalApproval } from './operationalApprovalBridge.js';
 import { ModelGateway } from '@ai-employee/runtime';
 import { buildEmployeeExecutionContext } from './employeeContextBuilder.js';
 import { deliverTaskResult, DeliveryChannel } from './taskDeliveryService.js';
-import { checkEmergencyBlock, getSecurityControlServices } from '../routes/securityControlRoutes.js';
+import { checkEmergencyBlock } from '../routes/securityControlRoutes.js';
 
 export type RoutineCadence = 'DAILY' | 'WEEKDAYS' | 'WEEKLY' | 'MONTHLY';
 
@@ -187,66 +187,28 @@ export async function executeScheduledRoutine(
       return blockedRun;
     }
 
-    // Enforce HITL approval gate for AP.HUMAN_REQUIRED roles
+    // Enforce HITL approval gate for AP.HUMAN_REQUIRED roles via persistent bridge
     if (role.approval_policy === 'AP.HUMAN_REQUIRED') {
-      let approvalId = `appr_${Date.now()}_${randomUUID().slice(0, 8)}`;
-      const pgSvc = getSecurityControlServices();
-      if (pgSvc.available && pgSvc.approvals) {
-        const created = await pgSvc.approvals.createRequest({
-          tenantId: effectiveTenant,
-          taskId,
-          employeeId: String(role.id),
-          roleKey: role.role_key,
-          department: role.department,
-          requestedBy: actor,
-          operationType: 'scheduled_routine',
-          toolKey: role.tools.required[0] || 'T.RUNTIME.LLM',
-          requestedAction: `[Rotina] ${routine.title}`,
-          payload: { instruction: routine.instruction, routineId: routine.id },
-          riskLevel: role.risk.level,
-          autonomyLevel: role.autonomy.default,
-          policyKey: role.approval_policy,
-          reason: `Política ${role.approval_policy} exige revisão humana`
-        });
-        approvalId = created.record.id;
-      } else {
-        await db.insert('approvals', approvalId, {
-          id: approvalId,
-          tenantId: effectiveTenant,
-          organizationId: effectiveTenant,
-          taskId,
-          roleKey: role.role_key,
-          riskLevel: role.risk.level,
-          approvalPolicy: role.approval_policy,
-          title: `[Rotina] ${routine.title}`,
-          instruction: routine.instruction,
-          requestedBy: actor,
-          status: 'PENDING',
-          sourceRoutineId: routine.id,
-          createdAt: executedAt
-        });
-        if (process.env.NODE_ENV !== 'production') {
-          ApprovalGateway.createPendingApproval(
-            {
-              intentId: `intent_${taskId}`,
-              organizationId: effectiveTenant,
-              employeeId: String(role.id),
-              taskId,
-              roleKey: role.role_key,
-              toolKey: role.tools.required[0] || 'T.RUNTIME.LLM',
-              operation: 'scheduled_routine',
-              arguments: { instruction: routine.instruction, routineId: routine.id },
-              reason: `[Rotina Agendada] ${routine.title}: execução de cargo ${role.risk.level} requer aprovação humana`,
-              confidence: 1,
-              idempotencyKey: `idemp_${taskId}`,
-              requestedAt: executedAt
-            },
-            role.risk.level,
-            `[Rotina] ${routine.title}`,
-            `Política ${role.approval_policy} exige revisão humana`
-          );
-        }
-      }
+      const apprRes = await createOperationalApproval({
+        tenantId: effectiveTenant,
+        taskId,
+        employeeId: String(role.id),
+        roleKey: role.role_key,
+        department: role.department,
+        requestedBy: actor,
+        operationType: 'scheduled_routine',
+        toolKey: role.tools.required[0] || 'T.RUNTIME.LLM',
+        requestedAction: `[Rotina] ${routine.title}`,
+        title: `[Rotina] ${routine.title}`,
+        instruction: routine.instruction,
+        payload: { instruction: routine.instruction, routineId: routine.id },
+        riskLevel: role.risk.level,
+        autonomyLevel: role.autonomy.default,
+        policyKey: role.approval_policy,
+        reason: `Política ${role.approval_policy} exige revisão humana`,
+        sourceRoutineId: routine.id
+      });
+      const approvalId = apprRes.approvalId || `appr_${Date.now()}_${randomUUID().slice(0, 8)}`;
 
       const pendingRun: RoutineRunRecord = {
         id: runId,

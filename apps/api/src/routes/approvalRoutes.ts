@@ -1,62 +1,70 @@
 import { Router } from 'express';
-import { ApprovalGateway } from '@ai-employee/approvals';
-import { DatabaseDriver } from '@ai-employee/shared';
+import type { ApprovalDecisionAction } from '@ai-employee/approvals';
+import { getAuthenticatedRoles, getAuthenticatedTenantId } from '../middleware/rbacGuard.js';
+import {
+  decideOperationalApproval,
+  listOperationalApprovals
+} from '../services/operationalApprovalBridge.js';
 
 export function createApprovalRouter(): Router {
   const router = Router();
 
   router.get('/api/v1/approvals', async (req, res) => {
-    const auth = (req as any).auth;
-    const tenantId = (req.query.orgId as string) || auth?.tenant_id;
-    const gwPending = ApprovalGateway.listPending(tenantId);
-    const dbPending = await DatabaseDriver.getInstance().findWhere(
-      'approvals',
-      d => d.status === 'PENDING' && (!tenantId || d.tenantId === tenantId || d.organizationId === tenantId)
-    );
-    const combined = [
-      ...dbPending.map(r => r.data),
-      ...gwPending.filter(g => !dbPending.some(d => d.data.taskId === g.taskId))
-    ];
-    res.json({ count: combined.length, approvals: combined });
+    const tenantId = (req.query.orgId as string) || getAuthenticatedTenantId(req);
+    try {
+      const combined = await listOperationalApprovals(tenantId);
+      res.json({ count: combined.length, approvals: combined });
+    } catch (err: any) {
+      res.status(503).json({
+        error: err?.message || 'OPERATIONAL_PERSISTENCE_REQUIRED',
+        code: 'OPERATIONAL_PERSISTENCE_REQUIRED'
+      });
+    }
   });
 
   router.post('/api/v1/approvals/:id/decide', async (req, res) => {
-    const { decision, decidedBy } = req.body || {};
+    const { decision, action, decidedBy, note, forwardedTo, delegationId, allowSingleOwnerSelfConfirm } = req.body || {};
     const auth = (req as any).auth;
-    if (!decision || !['APPROVED', 'REJECTED', 'CANCELLED'].includes(decision)) {
+    const tenantId = auth?.tenant_id || getAuthenticatedTenantId(req) || '';
+    const roles = getAuthenticatedRoles(req);
+    const chosen = String(action || decision || '').toUpperCase() as ApprovalDecisionAction;
+    const allowed = [
+      'APPROVED',
+      'REJECTED',
+      'CANCELLED',
+      'REVOKED',
+      'CLARIFICATION_REQUESTED',
+      'RETURNED_FOR_CORRECTION',
+      'FORWARDED',
+      'SELF_CONFIRMED_NOT_INDEPENDENT'
+    ];
+    if (!chosen || !allowed.includes(chosen)) {
       return res.status(400).json({ error: 'Invalid decision' });
     }
     try {
-      const db = DatabaseDriver.getInstance();
-      const stored = await db.findById('approvals', req.params.id);
-      if (stored) {
-        if (auth?.tenant_id && stored.data.tenantId !== auth.tenant_id) {
-          return res.status(403).json({ error: 'CROSS_TENANT_APPROVAL_FORBIDDEN' });
-        }
-        const decidedAt = new Date().toISOString();
-        const actor = decidedBy ?? auth?.user_id ?? 'human_reviewer';
-        const updatedDb = await db.update('approvals', req.params.id, {
-          status: decision,
-          decidedBy: actor,
-          decidedAt
-        });
-        await db.insert('audit_events', `audit_appr_${req.params.id}_${Date.now()}`, {
-          tenantId: stored.data.tenantId,
-          taskId: stored.data.taskId,
-          approvalId: req.params.id,
-          roleKey: stored.data.roleKey,
-          actor,
-          decision,
-          eventType: 'APPROVAL_DECIDED',
-          timestamp: decidedAt
-        });
-        return res.json(updatedDb?.data);
-      }
-
-      const updated = ApprovalGateway.decideApproval(req.params.id, decision, decidedBy ?? auth?.user_id ?? 'human_reviewer');
+      const updated = await decideOperationalApproval({
+        approvalId: req.params.id,
+        tenantId,
+        actorId: decidedBy ?? auth?.user_id ?? 'human_reviewer',
+        actorRole: roles[0],
+        decision: chosen,
+        note,
+        forwardedTo,
+        delegationId,
+        allowSingleOwnerSelfConfirm: Boolean(allowSingleOwnerSelfConfirm)
+      });
       res.json(updated);
     } catch (err: any) {
-      res.status(400).json({ error: err.message });
+      const msg = err?.message || 'Erro ao decidir aprovação.';
+      const statusCode =
+        msg.includes('CROSS_TENANT') || msg.includes('SELF_APPROVAL') || msg.includes('DELEGATION_')
+          ? 403
+          : msg.includes('NOT_FOUND')
+            ? 404
+            : msg.includes('DUPLICATE') || msg.includes('CONFLICT') || msg.includes('INVALID_STATE')
+              ? 409
+              : 400;
+      res.status(statusCode).json({ error: msg });
     }
   });
 
