@@ -292,9 +292,9 @@ async function main() {
   try {
     // === Start isolated PostgreSQL 16 Origin A & Target C ===
     execFileSync('docker', ['run', '-d', '--name', srcCont, '-e', `POSTGRES_PASSWORD=${pgPwd}`, '-e', 'POSTGRES_DB=ae013_src', '-p', `${srcPort}:5432`, 'postgres:16-alpine'], { stdio: 'ignore' });
-    execFileSync('docker', ['run', '-d', '--name', dstCont, '-e', `POSTGRES_PASSWORD=${pgPwd}`, '-e', 'POSTGRES_DB=ae013_dst', '-p', `${dstPort}:5432`, 'postgres:16-alpine'], { stdio: 'ignore' });
+    execFileSync('docker', ['run', '-d', '--name', dstCont, '-e', `POSTGRES_PASSWORD=${pgPwd}`, '-e', 'POSTGRES_DB=ae013_dst_test', '-p', `${dstPort}:5432`, 'postgres:16-alpine'], { stdio: 'ignore' });
     const srcAdminUrl = `postgres://postgres:${pgPwd}@127.0.0.1:${srcPort}/ae013_src`;
-    const dstAdminUrl = `postgres://postgres:${pgPwd}@127.0.0.1:${dstPort}/ae013_dst`;
+    const dstAdminUrl = `postgres://postgres:${pgPwd}@127.0.0.1:${dstPort}/ae013_dst_test`;
     await waitForPg(srcAdminUrl);
     await waitForPg(dstAdminUrl);
 
@@ -385,7 +385,7 @@ async function main() {
       targetDocumentStorageDir: envCDocs,
       targetPgContainerName: dstCont,
       targetPgUser: 'postgres',
-      targetPgDatabase: 'ae013_dst',
+      targetPgDatabase: 'ae013_dst_test',
       targetPgPassword: pgPwd,
       encryptionKeyHex: backupEncKey,
       allowIsolatedRestore: true,
@@ -397,7 +397,7 @@ async function main() {
     const fin4 = await queryFin(dstPool, { stageId: 'STAGE_4_RESTORED_DB_DIRECT', environment: 'ENV_C_RESTORED_PG16', dataSource: 'POSTGRESQL_DIRECT_SQL_POST_RESTORE' });
 
     // Start API C under ae_app_runtime on restored DB C
-    const appCUrl = `postgres://ae_app_runtime:${appPwd}@127.0.0.1:${dstPort}/ae013_dst`;
+    const appCUrl = `postgres://ae_app_runtime:${appPwd}@127.0.0.1:${dstPort}/ae013_dst_test`;
     apiCProc = spawnApi({ port: 4196, dbUrl: appCUrl, docDir: envCDocs, backupDir: envBBackups, authSecret, jwtSecret, testAdminKey });
     await waitForHttp('http://127.0.0.1:4196/api/v1/health');
 
