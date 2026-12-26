@@ -181,8 +181,12 @@ export const SecurityControlCenterPanel: React.FC<{ isDark?: boolean }> = ({ isD
     setFeedback(null);
     setErrorMsg(null);
     try {
-      await apiClient.decideSecurityApproval(id, { action, note: `Decisão via Centro de Controlo (${action})` });
-      setFeedback(`Acção "${action}" registada com sucesso na aprovação ${id}.`);
+      const res = await apiClient.decideSecurityApproval(id, { action, note: `Decisão via Centro de Controlo (${action})` });
+      const autoExec = res as { autoExecuted?: boolean; execution?: { id?: string } };
+      const autoExecMsg = autoExec.autoExecuted
+        ? ` Operação aprovada e executada uma única vez com sucesso (Execução: ${String(autoExec.execution?.id || 'concluída')}).`
+        : '';
+      setFeedback(`Acção "${action}" registada com sucesso na aprovação ${id}.${autoExecMsg}`);
       setSelectedDetail(null);
       await loadSection();
     } catch (err) {
@@ -425,7 +429,8 @@ export const SecurityControlCenterPanel: React.FC<{ isDark?: boolean }> = ({ isD
                   <tr style={{ borderBottom: borderCol, color: textSub }}>
                     <th style={{ padding: '8px' }}>ID / Acção</th>
                     <th style={{ padding: '8px' }}>Funcionário / Risco</th>
-                    <th style={{ padding: '8px' }}>Beneficiário</th>
+                    <th style={{ padding: '8px' }}>Beneficiário / Ref.</th>
+                    <th style={{ padding: '8px' }}>Solicitante</th>
                     <th style={{ padding: '8px' }}>Montante</th>
                     <th style={{ padding: '8px' }}>Estado</th>
                     <th style={{ padding: '8px' }}>Acções</th>
@@ -439,7 +444,11 @@ export const SecurityControlCenterPanel: React.FC<{ isDark?: boolean }> = ({ isD
                         <div style={{ fontSize: '0.7rem', color: textSub }}>{String(item.id)}</div>
                       </td>
                       <td style={{ padding: '8px' }}>{String(item.roleKey || '')} ({String(item.riskLevel || '')})</td>
-                      <td style={{ padding: '8px' }}>{String(item.beneficiary || '—')}</td>
+                      <td style={{ padding: '8px' }}>
+                        <div>{String(item.beneficiary || '—')}</div>
+                        {item.documentId ? <div style={{ fontSize: '0.69rem', color: textSub }}>Ref.: {String(item.documentId)}</div> : null}
+                      </td>
+                      <td style={{ padding: '8px', fontSize: '0.72rem', color: textSub }}>{String(item.requestedBy || '—')}</td>
                       <td style={{ padding: '8px', fontWeight: 700, whiteSpace: 'nowrap' }}>{fmtCentimosKz(item.amountCentimos)}</td>
                       <td style={{ padding: '8px', whiteSpace: 'nowrap' }}>{String(item.status || '')} ({String(item.currentApprovals || 0)}/{String(item.requiredApprovals || 1)})</td>
                       <td style={{ padding: '8px', display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
@@ -478,8 +487,9 @@ export const SecurityControlCenterPanel: React.FC<{ isDark?: boolean }> = ({ isD
                 <button type="button" onClick={() => setSelectedDetail(null)} style={{ border: borderCol, background: 'transparent', color: textSub, borderRadius: '6px', padding: '2px 8px', cursor: 'pointer' }}>Fechar</button>
               </div>
               <div><strong>Motivo:</strong> {String(selectedDetail.request.reason || '—')}</div>
+              <div><strong>Solicitante:</strong> {String(selectedDetail.request.requestedBy || '—')} · <strong>Funcionário:</strong> {String(selectedDetail.request.roleKey || '—')} ({String(selectedDetail.request.riskLevel || '—')})</div>
               <div><strong>Beneficiário:</strong> {String(selectedDetail.request.beneficiary || '—')} · <strong>Valor:</strong> {fmtCentimosKz(selectedDetail.request.amountCentimos)}</div>
-              <div><strong>Documento associado:</strong> {String(selectedDetail.request.documentId || 'Nenhum')}</div>
+              <div><strong>Documento / Factura associada:</strong> {String(selectedDetail.request.documentId || 'Nenhum')}</div>
               <div><strong>Correlação:</strong> <code>{String(selectedDetail.request.correlationId || '—')}</code></div>
               <div><strong>Histórico de eventos ({selectedDetail.events.length}):</strong> {selectedDetail.events.map(ev => `${String(ev.event_type)} (${String(ev.actor_id)})`).join(' → ') || '—'}</div>
             </div>

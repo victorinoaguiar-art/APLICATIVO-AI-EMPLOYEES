@@ -32,6 +32,9 @@ export interface CreateOperationalApprovalInput {
   instruction?: string;
   beneficiary?: string;
   recipient?: string;
+  documentId?: string;
+  documentVersion?: string;
+  purpose?: string;
   amountCentimos?: bigint | number | string | null;
   currency?: string;
   riskLevel: RiskLevel;
@@ -67,7 +70,8 @@ export interface CreateOperationalApprovalResult {
 }
 
 function isPgExpected(): boolean {
-  return Boolean(process.env.DATABASE_URL && /^postgres(ql)?:\/\//i.test(process.env.DATABASE_URL));
+  const url = process.env.DATABASE_RUNTIME_URL || process.env.DATABASE_URL || '';
+  return Boolean(url && /^postgres(ql)?:\/\//i.test(url));
 }
 
 export async function createOperationalApproval(
@@ -107,6 +111,9 @@ export async function createOperationalApproval(
         requestedBy: input.requestedBy,
         beneficiary: input.beneficiary ?? null,
         recipient: input.recipient ?? null,
+        documentId: input.documentId ?? null,
+        documentVersion: input.documentVersion ?? null,
+        purpose: input.purpose ?? null,
         amountCentimos: parsedCentimos.toString(),
         currency,
         toolKey: input.toolKey ?? null,
@@ -154,6 +161,9 @@ export async function createOperationalApproval(
       requestedAction: input.requestedAction,
       beneficiary: input.beneficiary,
       recipient: input.recipient,
+      documentId: input.documentId,
+      documentVersion: input.documentVersion,
+      purpose: input.purpose,
       amountCentimos: parsedCentimos !== null ? parsedCentimos.toString() : null,
       currency,
       riskLevel: input.riskLevel,
@@ -204,6 +214,8 @@ export async function createOperationalApproval(
       title: input.title || input.requestedAction,
       instruction: input.instruction || input.requestedAction,
       beneficiary: input.beneficiary || null,
+      documentId: input.documentId || null,
+      purpose: input.purpose || null,
       amountCentimos: parsedCentimos !== null ? parsedCentimos.toString() : null,
       amountFormatted: parsedCentimos !== null ? formatCentimosKz(parsedCentimos) : null,
       currency,
