@@ -115,9 +115,34 @@ class CdpClient {
   async eval(expression) {
     const res = await this.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
     if (res.exceptionDetails) {
-      throw new Error(`CDP_EVAL_ERROR: ${res.exceptionDetails.text || JSON.stringify(res.exceptionDetails)}`);
+      const desc = res.exceptionDetails.exception?.description || res.exceptionDetails.text || JSON.stringify(res.exceptionDetails);
+      throw new Error(`CDP_EVAL_ERROR: ${desc}`);
     }
     return res.result?.value;
+  }
+  async navigateAndWait(url, timeoutMs = 20000) {
+    await this.send('Page.navigate', { url });
+    const expectedOrigin = new URL(url).origin;
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      try {
+        const state = await this.eval(`({ origin: location.origin, ready: document.readyState })`);
+        if (state && state.origin === expectedOrigin && state.ready === 'complete') return;
+      } catch {}
+      await wait(250);
+    }
+    throw new Error(`CDP_NAV_TIMEOUT: ${url}`);
+  }
+  async waitForSelector(selector, timeoutMs = 10000) {
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      try {
+        const ok = await this.eval(`Boolean(document.querySelector(${JSON.stringify(selector)}))`);
+        if (ok) return true;
+      } catch {}
+      await wait(250);
+    }
+    return false;
   }
   async screenshot(outPath) {
     const { data } = await this.send('Page.captureScreenshot', { format: 'png' });
@@ -341,18 +366,20 @@ async function main() {
       eventsEnabled: true
     });
 
-    const targetRes = await fetch(`http://127.0.0.1:${cdpPort}/json/new?${encodeURIComponent(`http://127.0.0.1:${webPort}`)}`, { method: 'PUT' });
+    const targetRes = await fetch(`http://127.0.0.1:${cdpPort}/json/new?about:blank`, { method: 'PUT' });
     const targetJson = await targetRes.json();
     cdp = new CdpClient(targetJson.webSocketDebuggerUrl);
     await cdp.connect(true);
-    await wait(2500);
+    const webUrl = `http://127.0.0.1:${webPort}`;
+    await cdp.navigateAndWait(webUrl);
 
     // §3.6 & P59: Real visual UI preview modal + click "Descarregar" button across ALL 5 companies & 4 formats!
     for (const ds of docSpecs) {
-      await cdp.eval(`localStorage.setItem('ai_employee_api_token', ${JSON.stringify(tokens[ds.tenantId])}); location.reload();`);
-      await wait(2500);
+      await cdp.eval(`localStorage.setItem('ai_employee_api_token', ${JSON.stringify(tokens[ds.tenantId])});`);
+      await cdp.navigateAndWait(webUrl);
+      await wait(1200);
       await cdp.eval(`Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Dados, Backups'))?.click();`);
-      await wait(1800);
+      await cdp.waitForSelector(`[data-testid="doc-preview-${ds.docId}"]`, 10000);
 
       // Click Pré-visualizar button
       const previewOpened = await cdp.eval(`(() => {
@@ -362,7 +389,7 @@ async function main() {
         return true;
       })()`);
       await wait(500);
-      const modalVisible = await cdp.eval(`Boolean(document.querySelector('[data-testid="doc-preview-modal"]'))`);
+      const modalVisible = await cdp.waitForSelector('[data-testid="doc-preview-modal"]', 5000);
       if (ds.tenantId === 'tenant_alfa') {
         await cdp.screenshot(path.join(SHOT_DIR, '01_ui_preview_documento_alfa.png'));
         screenshots.push('01_ui_preview_documento_alfa.png');
@@ -402,8 +429,9 @@ async function main() {
     rec('P59', 'Download real pela interface (Pré-visualizar + clique Descarregar, 5 empresas, 4 formatos, SHA-256 em disco)', uiDownloads.every(d => d.byteExactMatch && d.previewOpened && d.modalVisible), uiDownloads);
 
     // Switch back to Alfa and test Centro de Competências Profissionais (P61–P67, P70, P75)
-    await cdp.eval(`localStorage.setItem('ai_employee_api_token', ${JSON.stringify(tokens.tenant_alfa)}); location.reload();`);
-    await wait(2500);
+    await cdp.eval(`localStorage.setItem('ai_employee_api_token', ${JSON.stringify(tokens.tenant_alfa)});`);
+    await cdp.navigateAndWait(webUrl);
+    await wait(1200);
     await cdp.eval(`Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Centro de Competências'))?.click();`);
     await wait(1800);
     const hasOverview = await cdp.eval(`document.body.innerText.includes('CENTRO DE COMPETÊNCIAS PROFISSIONAIS') && document.body.innerText.includes('500')`);
@@ -475,12 +503,13 @@ async function main() {
     rec('P67', 'Histórico de versões do perfil visível', verOk);
 
     // P70: F5 preserves customization from PostgreSQL!
-    await cdp.eval(`location.reload();`);
-    await wait(2500);
+    await cdp.navigateAndWait(webUrl);
+    await wait(1200);
     await cdp.eval(`Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Centro de Competências'))?.click();`);
-    await wait(1500);
+    await cdp.waitForSelector('[data-testid="comp-tab-profile"]', 8000);
     await cdp.eval(`document.querySelector('[data-testid="comp-tab-profile"]')?.click();`);
-    await wait(1500);
+    await cdp.waitForSelector('[data-testid="comp-custom-instructions"]', 8000);
+    await wait(800);
     const f5Ok = await cdp.eval(`(document.querySelector('[data-testid="comp-custom-instructions"]')?.value || '').includes('Personalização persistente E2E AE-01.3')`);
     rec('P70', 'Preservação da personalização empresarial após F5', f5Ok);
 
