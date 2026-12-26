@@ -14,11 +14,11 @@ function dockerExec(container, cmdArgs, options = {}) {
   return execFileSync('docker', ['exec', container, ...cmdArgs], {
     encoding: 'utf8',
     stdio: options.stdio || ['ignore', 'pipe', 'pipe'],
-    timeout: options.timeout || 60000
+    timeout: options.timeout || 90000
   });
 }
 
-async function waitForPg(connStr, retries = 45) {
+async function waitForPg(connStr, retries = 60) {
   for (let i = 0; i < retries; i++) {
     const p = new Pool({ connectionString: connStr, max: 2, connectionTimeoutMillis: 2000 });
     p.on('error', () => {});
@@ -35,26 +35,25 @@ async function waitForPg(connStr, retries = 45) {
 }
 
 /**
- * Executes a real local PostgreSQL 16 Point-In-Time Recovery (PITR) test:
- * - Moment A: Base backup via pg_basebackup with archive_mode=on & WAL archiving.
+ * Executes a real local PostgreSQL 16 Point-In-Time Recovery (PITR) test using native
+ * Linux-backed Docker volumes (fast & proper postgres:postgres ownership on Windows hosts):
+ * - Moment A: Base backup via pg_basebackup (-Ft -z -X fetch) with archive_mode=on & WAL archiving.
  * - Moment B: Tasks, document metadata, pending approval, and 500 000,00 Kz reservation.
  * - Moment C: Approval granted & executed (used=500 000,00 Kz, reserved=0,00 Kz), WAL switched, timestamp T_C captured.
  * - Moment D: Controlled destructive mutation on disposable test DB, WAL switched.
- * - Recovery: Fresh PG16 container initialized from base backup + WAL archive + recovery_target_time = T_C.
+ * - Recovery: Fresh PG16 container extracts basebackup tar + replays WAL archive up to recovery_target_time = T_C.
  * - Assertion: Moment C data/balances intact AND Moment D destructive mutation ABSENT!
  */
 export async function runLocalPitrTest({ outDir, implementationCommit }) {
   const startedAt = new Date().toISOString();
-  const srcContainer = `ae0121-pitr-src-${Date.now().toString(36)}`;
-  const dstContainer = `ae0121-pitr-dst-${Date.now().toString(36)}`;
+  const suffix = Date.now().toString(36);
+  const srcContainer = `ae0121-pitr-src-${suffix}`;
+  const dstContainer = `ae0121-pitr-dst-${suffix}`;
+  const walVol = `ae0121-pitr-wal-${suffix}`;
+  const baseVol = `ae0121-pitr-base-${suffix}`;
   const srcPort = 55444;
   const dstPort = 55446;
   const pgPwd = crypto.randomBytes(16).toString('hex');
-  const tmpHostDir = path.resolve('C:\\Temp', `ae0121-pitr-${Date.now().toString(36)}`);
-  const walHostDir = path.join(tmpHostDir, 'wal_archive');
-  const baseHostDir = path.join(tmpHostDir, 'basebackup');
-  fs.mkdirSync(walHostDir, { recursive: true });
-  fs.mkdirSync(baseHostDir, { recursive: true });
 
   const report = {
     executedAt: startedAt,
@@ -69,30 +68,26 @@ export async function runLocalPitrTest({ outDir, implementationCommit }) {
   const tTotalStart = Date.now();
 
   try {
-    // 1. Launch source PG16 with WAL archiving enabled
+    execFileSync('docker', ['volume', 'create', walVol], { stdio: 'pipe' });
+    execFileSync('docker', ['volume', 'create', baseVol], { stdio: 'pipe' });
+
+    // 1. Launch source PG16 with WAL archiving enabled into native Docker volume
     execFileSync('docker', [
       'run', '-d', '--name', srcContainer,
       '-e', `POSTGRES_PASSWORD=${pgPwd}`,
       '-e', 'POSTGRES_DB=pitr_test',
       '-p', `127.0.0.1:${srcPort}:5432`,
-      '-v', `${walHostDir}:/wal_archive`,
-      '-v', `${baseHostDir}:/basebackup`,
+      '-v', `${walVol}:/wal_archive`,
+      '-v', `${baseVol}:/basebackup`,
       'postgres:16-alpine',
-      'postgres',
-      '-c', 'wal_level=replica',
-      '-c', 'archive_mode=on',
-      '-c', 'archive_timeout=2',
-      '-c', 'max_wal_senders=4',
-      '-c', 'archive_command=test ! -f /wal_archive/%f && cp %p /wal_archive/%f'
+      'sh', '-c',
+      'mkdir -p /wal_archive /basebackup && chown -R postgres:postgres /wal_archive /basebackup && exec docker-entrypoint.sh postgres -c wal_level=replica -c archive_mode=on -c archive_timeout=2 -c max_wal_senders=4 -c archive_command=\'test ! -f /wal_archive/%f && cp %p /wal_archive/%f\''
     ], { stdio: 'pipe' });
 
     const srcUrl = `postgres://postgres:${pgPwd}@127.0.0.1:${srcPort}/pitr_test`;
     await waitForPg(srcUrl);
     await sleep(1500);
     await waitForPg(srcUrl);
-
-    // Ensure postgres user owns mounted dirs inside container
-    dockerExec(srcContainer, ['sh', '-c', 'chmod 777 /wal_archive /basebackup']);
 
     const srcPool = new Pool({ connectionString: srcUrl, max: 4 });
     srcPool.on('error', () => {});
@@ -107,17 +102,18 @@ export async function runLocalPitrTest({ outDir, implementationCommit }) {
       INSERT INTO pitr_tasks VALUES ('task_base_1', 'tenant_pitr_alfa', 'Configuração inicial da empresa', 'CONCLUIDA', NOW());
     `);
 
-    // Force WAL switch before basebackup & take physical basebackup (Moment A)
+    // Moment A: Physical base backup in compressed tar format (-Ft -z)
     await srcPool.query('SELECT pg_switch_wal()');
     const tBaseStart = Date.now();
     dockerExec(srcContainer, [
       'su', '-', 'postgres', '-c',
-      'pg_basebackup -D /basebackup/data -Fp -X fetch -R -U postgres'
+      'pg_basebackup -D /basebackup -Ft -z -X fetch -U postgres'
     ], { timeout: 90000 });
     const baseBackupMs = Date.now() - tBaseStart;
     report.moments.A_basebackup = {
       completedAt: new Date().toISOString(),
       durationMs: baseBackupMs,
+      format: 'tar.gz (pg_basebackup -Ft -z -X fetch)',
       initialLimitKz: '2 000 000,00 Kz',
       initialUsedKz: '0,00 Kz',
       initialReservedKz: '0,00 Kz'
@@ -159,7 +155,6 @@ export async function runLocalPitrTest({ outDir, implementationCommit }) {
       availableKz: '1 500 000,00 Kz'
     };
 
-    // Wait slightly so Moment D timestamp is strictly after T_C
     await sleep(2000);
 
     // Moment D: Controlled destructive mutation on DISPOSABLE test DB
@@ -171,7 +166,7 @@ export async function runLocalPitrTest({ outDir, implementationCommit }) {
     `);
     const dTimeRes = await srcPool.query(`SELECT NOW()::text AS td`);
     await srcPool.query('SELECT pg_switch_wal()');
-    await sleep(2000);
+    await sleep(2500);
     report.moments.D_destructive_mutation = {
       timestamp: String(dTimeRes.rows[0].td),
       deletedTask: 'task_b_1',
@@ -180,56 +175,50 @@ export async function runLocalPitrTest({ outDir, implementationCommit }) {
       markerTask: 'task_d_bad_delete_marker'
     };
 
+    // Measure WAL archive count & total bytes directly inside container
+    const walStats = dockerExec(srcContainer, ['sh', '-c', 'ls -1 /wal_archive | wc -l; du -sb /wal_archive | awk \'{print $1}\'']).trim().split(/\r?\n/);
+    const walFilesCount = Number(walStats[0] || 0);
+    const walBytes = Number(walStats[1] || 0);
+
     await srcPool.end();
-
-    // Measure archived WAL volume
-    const walFiles = fs.readdirSync(walHostDir);
-    let walBytes = 0;
-    for (const f of walFiles) {
-      walBytes += fs.statSync(path.join(walHostDir, f)).size;
-    }
-
-    // Stop source container to guarantee zero live coupling
     execFileSync('docker', ['stop', srcContainer], { stdio: 'pipe' });
 
-    // Prepare recovery config inside basebackup copy
-    const dstDataDir = path.join(tmpHostDir, 'dst_pgdata');
-    fs.cpSync(path.join(baseHostDir, 'data'), dstDataDir, { recursive: true });
-    // Remove standby.signal if pg_basebackup -R created one
-    const standbySig = path.join(dstDataDir, 'standby.signal');
-    if (fs.existsSync(standbySig)) fs.rmSync(standbySig, { force: true });
-    fs.writeFileSync(path.join(dstDataDir, 'recovery.signal'), '', 'utf8');
-    fs.appendFileSync(
-      path.join(dstDataDir, 'postgresql.auto.conf'),
-      [
-        '',
-        `restore_command = 'cp /wal_archive/%f %p'`,
-        `recovery_target_time = '${targetTimestamp}'`,
-        `recovery_target_inclusive = true`,
-        `recovery_target_action = 'promote'`
-      ].join('\n') + '\n',
-      'utf8'
-    );
-
+    // Start fresh PG16 recovery instance: extract base.tar.gz + replay WAL archive to recovery_target_time = T_C
     const tRecStart = Date.now();
-    // Fix ownership and start fresh PG16 recovery instance
+    const recScript = [
+      'set -e',
+      'rm -rf /var/lib/postgresql/data/*',
+      'tar -xzf /basebackup/base.tar.gz -C /var/lib/postgresql/data',
+      'mkdir -p /var/lib/postgresql/data/pg_wal',
+      'if [ -f /basebackup/pg_wal.tar.gz ]; then tar -xzf /basebackup/pg_wal.tar.gz -C /var/lib/postgresql/data/pg_wal; fi',
+      'rm -f /var/lib/postgresql/data/standby.signal',
+      'touch /var/lib/postgresql/data/recovery.signal',
+      `cat >> /var/lib/postgresql/data/postgresql.auto.conf << 'EOF'`,
+      `restore_command = 'cp /wal_archive/%f %p'`,
+      `recovery_target_time = '${targetTimestamp}'`,
+      `recovery_target_inclusive = true`,
+      `recovery_target_action = 'promote'`,
+      `EOF`,
+      'chown -R postgres:postgres /var/lib/postgresql/data',
+      'chmod 700 /var/lib/postgresql/data',
+      'exec su - postgres -c "/usr/local/bin/postgres -D /var/lib/postgresql/data -c listen_addresses=*"'
+    ].join('\n');
+
     execFileSync('docker', [
       'run', '-d', '--name', dstContainer,
       '-e', `POSTGRES_PASSWORD=${pgPwd}`,
       '-p', `127.0.0.1:${dstPort}:5432`,
-      '-v', `${walHostDir}:/wal_archive:ro`,
-      '-v', `${dstDataDir}:/var/lib/postgresql/data`,
+      '-v', `${walVol}:/wal_archive:ro`,
+      '-v', `${baseVol}:/basebackup:ro`,
       'postgres:16-alpine',
-      'sh', '-c',
-      'chown -R postgres:postgres /var/lib/postgresql/data && chmod 700 /var/lib/postgresql/data && exec docker-entrypoint.sh postgres'
+      'sh', '-c', recScript
     ], { stdio: 'pipe' });
 
     const dstUrl = `postgres://postgres:${pgPwd}@127.0.0.1:${dstPort}/pitr_test`;
     await waitForPg(dstUrl, 60);
 
-    // Wait until recovery promotes out of read-only recovery mode
     let promoted = false;
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < 40; i++) {
       const p = new Pool({ connectionString: dstUrl, max: 2 });
       p.on('error', () => {});
       try {
@@ -275,7 +264,7 @@ export async function runLocalPitrTest({ outDir, implementationCommit }) {
       momentDAbsent
     };
     report.metrics = {
-      walFilesArchived: walFiles.length,
+      walFilesArchived: walFilesCount,
       walVolumeBytes: walBytes,
       baseBackupDurationMs: baseBackupMs,
       archiveSyncWaitMs: archiveWaitMs,
@@ -290,7 +279,8 @@ export async function runLocalPitrTest({ outDir, implementationCommit }) {
   } finally {
     try { execFileSync('docker', ['rm', '-f', srcContainer], { stdio: 'ignore' }); } catch {}
     try { execFileSync('docker', ['rm', '-f', dstContainer], { stdio: 'ignore' }); } catch {}
-    try { fs.rmSync(tmpHostDir, { recursive: true, force: true }); } catch {}
+    try { execFileSync('docker', ['volume', 'rm', '-f', walVol], { stdio: 'ignore' }); } catch {}
+    try { execFileSync('docker', ['volume', 'rm', '-f', baseVol], { stdio: 'ignore' }); } catch {}
   }
 
   if (outDir) {
@@ -300,7 +290,8 @@ export async function runLocalPitrTest({ outDir, implementationCommit }) {
   return report;
 }
 
-if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}`) {
+const isMain = process.argv[1] && path.resolve(process.argv[1]).toLowerCase() === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1').replace(/%20/g, ' ')).toLowerCase();
+if (isMain) {
   runLocalPitrTest({
     outDir: path.resolve(process.cwd(), 'docs/ai-employees/AE-01.2.1'),
     implementationCommit: process.env.IMPLEMENTATION_COMMIT || 'local'

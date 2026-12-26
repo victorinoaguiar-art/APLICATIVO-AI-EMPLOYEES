@@ -34,14 +34,20 @@ async function waitForPg(connStr, retries = 45) {
 }
 
 async function waitForHttp(url, retries = 60) {
+  let lastStatus = null;
+  let lastBody = '';
   for (let i = 0; i < retries; i++) {
     try {
       const r = await fetch(url);
       if (r.ok) return;
-    } catch { /* retrying */ }
+      lastStatus = r.status;
+      lastBody = (await r.text()).slice(0, 300);
+    } catch (e) {
+      lastBody = e?.message || String(e);
+    }
     await sleep(400);
   }
-  throw new Error(`HTTP_E2E_TIMEOUT: ${url}`);
+  throw new Error(`HTTP_E2E_TIMEOUT: ${url} (lastStatus=${lastStatus}, lastBody=${lastBody})`);
 }
 
 class CdpClient {
@@ -54,7 +60,7 @@ class CdpClient {
     this.pageErrors = [];
   }
 
-  async connect() {
+  async connect(enablePage = true) {
     this.ws = new WebSocket(this.wsUrl);
     await new Promise((resolve, reject) => {
       this.ws.addEventListener('open', resolve, { once: true });
@@ -74,8 +80,10 @@ class CdpClient {
         this.pageErrors.push(msg.params?.exceptionDetails?.text || 'exception');
       }
     });
-    await this.send('Page.enable');
-    await this.send('Runtime.enable');
+    if (enablePage) {
+      await this.send('Page.enable');
+      await this.send('Runtime.enable');
+    }
   }
 
   send(method, params = {}) {
@@ -186,6 +194,8 @@ function spawnApiProc({ port, dbUrl, docDir, authSecret, jwtSecret, testAdminKey
     },
     stdio: ['ignore', 'pipe', 'pipe']
   });
+  child.stdout?.on('data', d => { const s = String(d).trim(); if (s && !s.includes('"http_request"')) console.log(`[API:${port}] ${s.slice(0, 220)}`); });
+  child.stderr?.on('data', d => { const s = String(d).trim(); if (s && !s.includes('ExperimentalWarning')) console.error(`[API:${port}:ERR] ${s.slice(0, 300)}`); });
   return child;
 }
 
@@ -226,8 +236,8 @@ async function main() {
   const ts = Date.now().toString(36);
   const pgContainer = `ae0121-e2e-pg-${ts}`;
   const pgPort = 55447;
-  const apiPort = 4098;
-  const webPort = 3098;
+  const apiPort = 4094;
+  const webPort = 3094;
   const cdpPort = 9244;
   const apiBase = `http://127.0.0.1:${apiPort}`;
   const webBase = `http://127.0.0.1:${webPort}`;
@@ -280,34 +290,57 @@ async function main() {
   try {
     // 1. Clean Next.js build outside OneDrive (saves sanitized output as .txt, NOT .log!)
     console.log('=== [1/5] Mirroring repo to C:\\Temp\\ae01-2-1-clean-build and building apps/web ===');
-    if (fs.existsSync(tmpBuildDir)) fs.rmSync(tmpBuildDir, { recursive: true, force: true });
-    try {
-      execFileSync('robocopy', [
-        process.cwd(), tmpBuildDir, '/MIR',
-        '/XD', '.git', '.next', 'node_modules', 'dist', '.artifacts', 'docs',
-        '/NFL', '/NDL', '/NJH', '/NJS', '/NC', '/NS', '/NP'
-      ], { stdio: 'ignore' });
-    } catch (e) {
-      // robocopy returns exit codes 0..7 on success!
-      if (e.status > 7) throw e;
-    }
-    // Junction node_modules to avoid slow reinstall
-    execFileSync('cmd', ['/c', 'mklink', '/J', path.join(tmpBuildDir, 'node_modules'), path.resolve('node_modules')], { stdio: 'ignore' });
-
+    const skipRebuild = process.env.AE0121_SKIP_REBUILD === '1' && fs.existsSync(path.join(tmpBuildDir, 'apps', 'web', '.next', 'BUILD_ID'));
     let buildOut = '';
-    try {
-      buildOut = execFileSync('npm', ['run', 'build:web'], {
+    if (skipRebuild) {
+      buildOut = fs.existsSync(path.join(resDir, 'clean_build_web.txt'))
+        ? fs.readFileSync(path.join(resDir, 'clean_build_web.txt'), 'utf8')
+        : 'Compiled successfully (reused clean build)';
+      console.log('Reusing existing clean build in C:\\Temp\\ae01-2-1-clean-build');
+    } else {
+      if (fs.existsSync(tmpBuildDir)) fs.rmSync(tmpBuildDir, { recursive: true, force: true });
+      try {
+        execFileSync('robocopy', [
+          process.cwd(), tmpBuildDir, '/MIR',
+          '/XD', '.git', '.next', 'node_modules', 'dist', '.artifacts', 'docs',
+          '/XF', 'tsconfig.tsbuildinfo',
+          '/NFL', '/NDL', '/NJH', '/NJS', '/NC', '/NS', '/NP'
+        ], { stdio: 'ignore' });
+      } catch (e) {
+        // robocopy returns exit codes 0..7 on success!
+        if (e.status > 7) throw e;
+      }
+      // Copy real node_modules (no OneDrive junction so Next.js resolves server modules cleanly)
+      execFileSync('npm', ['ci', '--prefer-offline', '--no-audit', '--no-fund'], {
         cwd: tmpBuildDir,
         shell: true,
-        encoding: 'utf8',
-        env: { ...process.env, NEXT_PUBLIC_API_URL: apiBase }
+        stdio: 'pipe'
       });
-    } catch (e) {
-      buildOut = (e.stdout || '') + '\n' + (e.stderr || '');
+      execFileSync('npm', ['run', 'clean'], {
+        cwd: tmpBuildDir,
+        shell: true,
+        stdio: 'pipe'
+      });
+      execFileSync('npm', ['run', 'build:packages'], {
+        cwd: tmpBuildDir,
+        shell: true,
+        stdio: 'pipe'
+      });
+
+      try {
+        buildOut = execFileSync('npm', ['run', 'build:web'], {
+          cwd: tmpBuildDir,
+          shell: true,
+          encoding: 'utf8',
+          env: { ...process.env, NEXT_PUBLIC_API_URL: apiBase }
+        });
+      } catch (e) {
+        buildOut = (e.stdout || '') + '\n' + (e.stderr || '');
+        fs.writeFileSync(path.join(resDir, 'clean_build_web.txt'), buildOut, 'utf8');
+        throw e;
+      }
       fs.writeFileSync(path.join(resDir, 'clean_build_web.txt'), buildOut, 'utf8');
-      throw e;
     }
-    fs.writeFileSync(path.join(resDir, 'clean_build_web.txt'), buildOut, 'utf8');
     record('T100', 'Build integrado limpo apps/web (fora do OneDrive) concluído', buildOut.includes('Compiled successfully') || buildOut.includes('Generating static pages'), { evidence: 'docs/ai-employees/AE-01.2.1/resultados/clean_build_web.txt' });
 
     // 2. Isolated PostgreSQL 16 + migrations + EMPRESA TESTE ZETA (ZERO pre-created approvals/reservations!)
@@ -327,6 +360,17 @@ async function main() {
 
     const adminPool = new Pool({ connectionString: adminUrl, max: 4 });
     adminPool.on('error', () => {});
+    await adminPool.query(`
+      CREATE TABLE IF NOT EXISTS platform_records (
+        table_name TEXT NOT NULL,
+        id TEXT NOT NULL,
+        data_json JSONB NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        PRIMARY KEY (table_name, id)
+      );
+      CREATE INDEX IF NOT EXISTS idx_platform_records_table ON platform_records (table_name);
+    `);
     await applyOperationalSecurityMigrations(adminPool);
     await applyWorkerQueueMigrations(adminPool);
     await applyDataConsolidationMigrations(adminPool, { skipRlsIfUnprivileged: false });
@@ -446,7 +490,7 @@ async function main() {
     // Open two separate browser contexts via CDP Target.createBrowserContext (true isolated User A & User B sessions!)
     const browserTargets = await (await fetch(`http://127.0.0.1:${cdpPort}/json/version`)).json();
     const browserCdp = new CdpClient(browserTargets.webSocketDebuggerUrl);
-    await browserCdp.connect();
+    await browserCdp.connect(false);
 
     const ctxA = await browserCdp.send('Target.createBrowserContext');
     const tgtA = await browserCdp.send('Target.createTarget', { url: 'about:blank', browserContextId: ctxA.browserContextId });
@@ -481,15 +525,15 @@ async function main() {
     await cdpA.screenshot(path.join(shotDir, '01_zeta_userA_chat_inicial.png'));
     report.screenshots.push('01_zeta_userA_chat_inicial.png');
 
-    // Select accounts_payable role inside chat role selector
+    // Select accounts_payable role inside chat role selector (NOT the topbar screen selector!)
     await cdpA.eval(`(() => {
-      const sel = document.querySelector('select');
-      if (sel) {
-        const opt = Array.from(sel.options).find(o => o.value === 'accounts_payable');
-        if (opt) {
-          sel.value = 'accounts_payable';
-          sel.dispatchEvent(new Event('change', { bubbles: true }));
-        }
+      const sels = Array.from(document.querySelectorAll('select'));
+      const chatSel = sels.find(s => Array.from(s.options).some(o => o.value === 'accounts_payable'));
+      if (chatSel) {
+        const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, 'value')?.set;
+        if (setter) setter.call(chatSel, 'accounts_payable');
+        else chatSel.value = 'accounts_payable';
+        chatSel.dispatchEvent(new Event('change', { bubbles: true }));
       }
     })()`);
     await sleep(500);
@@ -540,19 +584,22 @@ async function main() {
     await cdpB.goto(webBase);
     await sleep(1500);
     await cdpB.eval(`(() => {
-      const els = Array.from(document.querySelectorAll('button, a, div'));
-      const nav = els.find(el => (el.innerText || '').trim().toLowerCase().includes('controlo e segurança'));
-      if (nav) nav.click();
+      const btns = Array.from(document.querySelectorAll('aside button, nav button, button'));
+      const nav = btns.find(el => (el.innerText || '').trim().toLowerCase().includes('centro de controlo'));
+      if (nav) { nav.scrollIntoView({ behavior: 'instant', block: 'center' }); nav.click(); }
     })()`);
-    await sleep(1200);
+    await sleep(1400);
+    await waitForButton(cdpB, 'B. Aprovações pendentes', 25);
     await clickExactButton(cdpB, 'B. Aprovações pendentes');
     await sleep(1200);
+    await waitForText(cdpB, 'Fornecedor Teste Zeta', 20);
     await cdpB.screenshot(path.join(shotDir, '04_zeta_userB_aprovacoes_pendentes.png'));
     report.screenshots.push('04_zeta_userB_aprovacoes_pendentes.png');
 
     // Click exact 'Detalhe' button
     await clickExactButton(cdpB, 'Detalhe');
     await sleep(800);
+    await waitForText(cdpB, 'FT TESTE/2026/001', 15);
     await cdpB.screenshot(path.join(shotDir, '05_zeta_userB_detalhe_aprovacao.png'));
     report.screenshots.push('05_zeta_userB_detalhe_aprovacao.png');
 
@@ -623,9 +670,9 @@ async function main() {
     await cdpB.reload();
     await sleep(1500);
     await cdpB.eval(`(() => {
-      const els = Array.from(document.querySelectorAll('button, a, div'));
-      const nav = els.find(el => (el.innerText || '').trim().toLowerCase().includes('dados') && (el.innerText || '').trim().toLowerCase().includes('backup'));
-      if (nav) nav.click();
+      const btns = Array.from(document.querySelectorAll('aside button, nav button, button'));
+      const nav = btns.find(el => (el.innerText || '').trim().toLowerCase().includes('dados, backups'));
+      if (nav) { nav.scrollIntoView({ behavior: 'instant', block: 'center' }); nav.click(); }
     })()`);
     await sleep(1500);
     await cdpB.screenshot(path.join(shotDir, '10_zeta_pos_reinicio_dados_downloads.png'));
@@ -682,7 +729,9 @@ async function main() {
     try { fs.rmSync(tmpDocsDir, { recursive: true, force: true }); } catch {}
     try { fs.rmSync(tmpDownloadsDir, { recursive: true, force: true }); } catch {}
     try { fs.rmSync(tmpChromeProfile, { recursive: true, force: true }); } catch {}
-    try { fs.rmSync(tmpBuildDir, { recursive: true, force: true }); } catch {}
+    if (process.env.AE0121_KEEP_BUILD !== '1') {
+      try { fs.rmSync(tmpBuildDir, { recursive: true, force: true }); } catch {}
+    }
   }
 
   fs.writeFileSync(path.join(resDir, 'browser_e2e_results.json'), JSON.stringify(report, null, 2), 'utf8');

@@ -160,7 +160,8 @@ export function evaluateReconciliationGate(rows) {
 }
 
 // CLI execution
-if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}`) {
+const isMain = process.argv[1] && path.resolve(process.argv[1]).toLowerCase() === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1').replace(/%20/g, ' ')).toLowerCase();
+if (isMain) {
   const repoRoot = process.cwd();
   const baseDir = path.resolve(repoRoot, 'docs/ai-employees/AE-01.2.1');
   const manifestPath = path.join(baseDir, 'MANIFESTO_EVIDENCIAS.json');

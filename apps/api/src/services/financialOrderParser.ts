@@ -61,7 +61,8 @@ function extractBeneficiary(text: string): string | null {
 
 function extractDocumentRef(text: string): string | null {
   const patterns = [
-    /(?:factura|fatura|recibo|nota\s+de\s+d[ée]bito|documento|ref\.?|refer[êe]ncia)\s*[:\-]?\s*([A-Z]{1,6}\s*[A-Z0-9\-\/]{2,30})/i,
+    /\b(?:factura|fatura|recibo|nota\s+de\s+d[ée]bito|documento)\s*[:\-]?\s*([A-Z]{1,6}\s*[A-Z0-9\-\/]{2,30})/i,
+    /\b(?:ref\.|refer[êe]ncia)\s*[:\-]?\s*([A-Z]{1,6}\s*[A-Z0-9\-\/]{2,30})/i,
     /\b(FT\s+[A-Z0-9\-\/]{3,28})\b/i,
     /\b(FR\s+[A-Z0-9\-\/]{3,28})\b/i
   ];
