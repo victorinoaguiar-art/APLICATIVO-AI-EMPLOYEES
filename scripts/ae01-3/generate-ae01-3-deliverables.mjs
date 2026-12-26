@@ -627,14 +627,29 @@ writePdf('CATALOGO_PROFISSIONAL.pdf', 'Catálogo Profissional (500 Funcionários
 const m60Path = path.join(ROOT, 'docs', 'ai-employees', 'AE-01', 'MATRIZ_60_MELHORIAS.json');
 if (fs.existsSync(m60Path)) {
   const m60 = readJson(m60Path);
-  const items = Array.isArray(m60.items) ? m60.items : (Array.isArray(m60.requirements) ? m60.requirements : []);
+  const items = Array.isArray(m60.requisitos) ? m60.requisitos : (Array.isArray(m60.items) ? m60.items : []);
+  const targetIds = ['M01', 'M02', 'M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M14', 'M33', 'M35', 'M39', 'M40', 'M56'];
+  const localImplIds = ['M04', 'M05', 'M06', 'M07', 'M08', 'M33', 'M35', 'M39', 'M40', 'M56'];
+  let updatedCount = 0;
   for (const it of items) {
-    if (['M01', 'M02', 'M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M14', 'M33', 'M35', 'M39', 'M40', 'M56'].includes(it.id)) {
-      it.lastVerifiedCommit = IMPL_COMMIT;
-      it.ae01_3_status = ['M04', 'M05', 'M06', 'M07', 'M33', 'M39', 'M40', 'M56'].includes(it.id)
+    const id = it.identificador || it.id;
+    if (targetIds.includes(id)) {
+      it.ae01_3_commit = IMPL_COMMIT;
+      it.ae01_3_estado_detalhado = localImplIds.includes(id)
         ? 'IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA'
         : 'INFRAESTRUTURA_PREPARADA_AE02_PENDENTE';
+      if (Array.isArray(it.evidencias_verificadas) && !it.evidencias_verificadas.includes('docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md')) {
+        it.evidencias_verificadas.push('docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md');
+      }
+      updatedCount++;
     }
+  }
+  if (m60.metadata && typeof m60.metadata === 'object') {
+    m60.metadata.ultima_actualizacao_ae01_3 = {
+      commit_implementacao: IMPL_COMMIT,
+      data: new Date().toISOString(),
+      requisitos_actualizados: updatedCount
+    };
   }
   fs.writeFileSync(m60Path, JSON.stringify(m60, null, 2), 'utf8');
 }
