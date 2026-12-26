@@ -382,15 +382,32 @@ export class DatabaseDriver {
 
     if (this.pgPool) {
       await this.ensurePgSchema();
-      const result = await this.pgPool.query(
-        `INSERT INTO platform_records (table_name, id, data_json, created_at, updated_at)
-         VALUES ($1, $2, $3::jsonb, $4, $5)
-         ON CONFLICT (table_name, id) DO UPDATE
-           SET data_json = EXCLUDED.data_json,
-               updated_at = EXCLUDED.updated_at
-         RETURNING table_name, id, data_json, created_at, updated_at`,
-        [tableName, id, JSON.stringify(data), record.createdAt, record.updatedAt]
-      );
+      const extractedTenant = typeof data.tenantId === 'string'
+        ? data.tenantId
+        : (typeof data.tenant_id === 'string' ? data.tenant_id : null);
+      let result: PgQueryResult;
+      try {
+        result = await this.pgPool.query(
+          `INSERT INTO platform_records (table_name, id, tenant_id, data_json, created_at, updated_at)
+           VALUES ($1, $2, $3, $4::jsonb, $5, $6)
+           ON CONFLICT (table_name, id) DO UPDATE
+             SET tenant_id = COALESCE(EXCLUDED.tenant_id, platform_records.tenant_id),
+                 data_json = EXCLUDED.data_json,
+                 updated_at = EXCLUDED.updated_at
+           RETURNING table_name, id, data_json, created_at, updated_at`,
+          [tableName, id, extractedTenant, JSON.stringify(data), record.createdAt, record.updatedAt]
+        );
+      } catch {
+        result = await this.pgPool.query(
+          `INSERT INTO platform_records (table_name, id, data_json, created_at, updated_at)
+           VALUES ($1, $2, $3::jsonb, $4, $5)
+           ON CONFLICT (table_name, id) DO UPDATE
+             SET data_json = EXCLUDED.data_json,
+                 updated_at = EXCLUDED.updated_at
+           RETURNING table_name, id, data_json, created_at, updated_at`,
+          [tableName, id, JSON.stringify(data), record.createdAt, record.updatedAt]
+        );
+      }
       const saved = result.rows?.[0] ? this.mapPgRow(result.rows[0]) : record;
       table.set(id, saved);
       return saved;
@@ -492,13 +509,27 @@ export class DatabaseDriver {
 
     if (this.pgPool) {
       await this.ensurePgSchema();
-      const result = await this.pgPool.query(
-        `UPDATE platform_records
-         SET data_json = $1::jsonb, updated_at = $2
-         WHERE table_name = $3 AND id = $4
-         RETURNING table_name, id, data_json, created_at, updated_at`,
-        [JSON.stringify(updated.data), updated.updatedAt, tableName, id]
-      );
+      const extractedTenant = typeof updated.data.tenantId === 'string'
+        ? updated.data.tenantId
+        : (typeof updated.data.tenant_id === 'string' ? updated.data.tenant_id : null);
+      let result: PgQueryResult;
+      try {
+        result = await this.pgPool.query(
+          `UPDATE platform_records
+           SET tenant_id = COALESCE($1, tenant_id), data_json = $2::jsonb, updated_at = $3
+           WHERE table_name = $4 AND id = $5
+           RETURNING table_name, id, data_json, created_at, updated_at`,
+          [extractedTenant, JSON.stringify(updated.data), updated.updatedAt, tableName, id]
+        );
+      } catch {
+        result = await this.pgPool.query(
+          `UPDATE platform_records
+           SET data_json = $1::jsonb, updated_at = $2
+           WHERE table_name = $3 AND id = $4
+           RETURNING table_name, id, data_json, created_at, updated_at`,
+          [JSON.stringify(updated.data), updated.updatedAt, tableName, id]
+        );
+      }
       if (!result.rows?.length) {
         table.delete(id);
         return null;
