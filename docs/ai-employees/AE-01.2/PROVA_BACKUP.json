@@ -1,0 +1,19 @@
+{
+  "backup_completo": {
+    "id": "bkp_20261226165356_f80f1a",
+    "status": "BACKUP_COMPLETO",
+    "duration_ms": 1498,
+    "size_bytes": 240653,
+    "encrypted": true,
+    "docs_esperados": 30,
+    "docs_verificados": 30,
+    "manifest_sha256": "ba9faa310ee07c78539963094b388a70446c5e80661d16566d4912ca2dd7213d"
+  },
+  "backup_parcial_teste_descartavel": {
+    "status": "BACKUP_PARCIAL",
+    "missing": [
+      "doc_tenant_alfa_01:doc_tenant_alfa_01.pdf"
+    ],
+    "docs_validos": 29
+  }
+}

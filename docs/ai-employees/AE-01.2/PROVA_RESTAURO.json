@@ -1,0 +1,10 @@
+{
+  "origem": "ae01-2-pg-src:55511/ae_platform_test",
+  "destino": "ae01-2-pg-dst:55512/ae_platform_restore_verify",
+  "origem_desligada_durante_verificacao": true,
+  "tempo_recuperacao_ms": 4269,
+  "documentos_restaurados": 30,
+  "documentos_verificados": 30,
+  "status": "BACKUP_COMPLETO",
+  "divergencias": 0
+}

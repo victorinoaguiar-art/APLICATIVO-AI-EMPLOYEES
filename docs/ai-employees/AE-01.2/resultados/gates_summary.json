@@ -1,0 +1,73 @@
+{
+  "executedAt": "2026-12-26T17:01:34.036Z",
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "gates": [
+    {
+      "name": "build:packages",
+      "exitCode": 0,
+      "durationMs": 3582
+    },
+    {
+      "name": "typecheck",
+      "exitCode": 0,
+      "durationMs": 4739
+    },
+    {
+      "name": "lint",
+      "exitCode": 0,
+      "durationMs": 27631
+    },
+    {
+      "name": "npm test",
+      "exitCode": 0,
+      "durationMs": 182079
+    },
+    {
+      "name": "validate:manifests",
+      "exitCode": 0,
+      "durationMs": 5035
+    },
+    {
+      "name": "verify:hashes",
+      "exitCode": 0,
+      "durationMs": 2895
+    },
+    {
+      "name": "verify:security",
+      "exitCode": 0,
+      "durationMs": 5933
+    },
+    {
+      "name": "verify:payments",
+      "exitCode": 0,
+      "durationMs": 3274
+    },
+    {
+      "name": "verify:auth",
+      "exitCode": 0,
+      "durationMs": 9192
+    },
+    {
+      "name": "build-matrix-60",
+      "exitCode": 0,
+      "durationMs": 314
+    },
+    {
+      "name": "validate-matrix-60",
+      "exitCode": 0,
+      "durationMs": 152
+    },
+    {
+      "name": "ae01-characterization",
+      "exitCode": 0,
+      "durationMs": 991
+    },
+    {
+      "name": "validate-100-tests-matrix",
+      "exitCode": 0,
+      "durationMs": 174
+    }
+  ]
+}

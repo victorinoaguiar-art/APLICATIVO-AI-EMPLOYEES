@@ -1,0 +1,67 @@
+{
+  "commit": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+  "gerado_em": "2026-12-26T17:28:19.362Z",
+  "chrome_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "d56_painel_backups": {
+    "status": "APROVADO",
+    "detalhe": "Áreas A–K renderizadas para SUPER_ADMIN; ADMIN local isolado (scope=TENANT) e bloqueado 403 em backups globais."
+  },
+  "d57_chat_25_passos": {
+    "status": "APROVADO",
+    "passos_concluidos": 27,
+    "modo_ia": "TEST_DETERMINISTIC_CONTROLLED",
+    "detalhe": "Mensagem enviada no textarea real + botão Enviar real + sessão de aprovador separada clicou Detalhe e Aprovar na UI + recuperação confirmada após F5 real."
+  },
+  "d58_11_separadores": {
+    "status": "APROVADO",
+    "separadores_validados": [
+      "overview",
+      "pending",
+      "history",
+      "autonomy",
+      "limits",
+      "executing",
+      "blocked",
+      "reconciliation",
+      "emergency",
+      "audit",
+      "settings"
+    ],
+    "detalhe": "11/11 separadores verificados com interacção real (incl. edição de limite, filtro auditoria e reconciliação executada)."
+  },
+  "d59_react_418": {
+    "status": "APROVADO",
+    "carregamentos_testados": 13,
+    "ocorrencias_418": 0,
+    "eventos": [],
+    "resolucoes": [
+      {
+        "resolucao": "1920x1080",
+        "mobile": false,
+        "overflow_horizontal": false
+      },
+      {
+        "resolucao": "1440x900",
+        "mobile": false,
+        "overflow_horizontal": false
+      },
+      {
+        "resolucao": "1280x800",
+        "mobile": false,
+        "overflow_horizontal": false
+      },
+      {
+        "resolucao": "390x844",
+        "mobile": true,
+        "overflow_horizontal": false
+      },
+      {
+        "resolucao": "360x800",
+        "mobile": true,
+        "overflow_horizontal": false
+      }
+    ]
+  },
+  "console_errors": [],
+  "page_errors": []
+}

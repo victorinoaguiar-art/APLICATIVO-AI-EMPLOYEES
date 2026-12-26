@@ -93,7 +93,11 @@ const ITEMS = [
     risks: 'Perda de decisões anteriores em conversas longas e mistura de contexto entre projectos.',
     fixes: 'Criar serviço MemoryService multi-scope com versionamento, eliminação auditada e filtro obrigatório por tenant_id.',
     accept: 'Memória sobrevive a F5, logout, reinício de backend e troca de modelo sem fuga cross-tenant.',
-    complexity: 'ALTA', priority: 'P1', prompt: 'AE-02'
+    complexity: 'ALTA', priority: 'P1', prompt: 'AE-02',
+    history: [
+      { fase: 'AE-01', commit: 'dd1e26d', estado: 'PARCIAL', nota: 'Histórico em platform_records[chat_messages] sem âmbitos multi-scope.' },
+      { fase: 'AE-01.2', commit: commitSha, data: today, estado: 'PARCIAL', nota: 'Infraestrutura relacional preparada (conversations, chat_messages_rel com FK composta e RLS); mantida PARCIAL — memória episódica multi-scope pertence ao AE-02.' }
+    ]
   }),
   makeItem({
     id: 'M02', group: 'A', name: 'Aprendizagem através de correcções aprovadas',
@@ -1113,26 +1117,27 @@ const ITEMS = [
     id: 'M48', group: 'F', name: 'Protecção de dados empresariais',
     desc: 'Isolamento multiempresa rigoroso, encriptação de segredos em repouso, mascaramento PII e defesa contra prompt injection.',
     goal: 'Cumprir Lei n.º 22/11 (APD Angola) e garantir confiança empresarial.',
-    status: 'PARCIAL',
-    fe: 'Gestão de sessões e RBAC em TeamAccessPanel.tsx + vistas isoladas por tenant em SecurityControlCenterPanel.tsx.',
-    be: 'scryptSync + timingSafeEqual, CORS fail-closed, security headers, TenantIsolationGuard, PromptSanitizer, verify-security.mjs e isolamento server-side verificado nas novas tabelas AE-01.1 (T81–T90).',
-    db: 'platform_records continua a filtrar por tenantId em código JS (sem PostgreSQL Row-Level Security nativo); novas tabelas AE-01.1 possuem índices e FKs por tenant_id, mas sem políticas RLS.',
-    api: 'verify:auth (30/30), verify:security (5/5) e T81–T90 (10/10 PASS).',
+    status: 'VALIDADO_LOCALMENTE',
+    fe: 'Gestão de sessões e RBAC em TeamAccessPanel.tsx + vistas isoladas por tenant em SecurityControlCenterPanel.tsx + DataBackupRecoveryPanel.tsx.',
+    be: 'scryptSync + timingSafeEqual, CORS fail-closed, security headers, TenantIsolationGuard, PromptSanitizer, verify-security.mjs, withTenantContext() transaccional, modelo multiempresa (user_tenant_memberships + switch-company + revogação imediata) e motor de backup/restauro AES-256-GCM.',
+    db: 'Migrações 003 e 004: 16 tabelas relacionais dedicadas + coluna tenant_id em platform_records + ENABLE/FORCE ROW LEVEL SECURITY nativo PostgreSQL com 4 roles não-superuser (ae_app_runtime, ae_worker_runtime, ae_auditor_ro, ae_backup_role) + FKs compostas (tenant_id, id) + ON DELETE RESTRICT.',
+    api: 'verify:auth (30/30), verify:security (5/5), T81–T90 (10/10 PASS), D11–D25 RLS não-superuser (15/15 PASS), D36–D55 backup & restauro independente (20/20 PASS).',
     integ: 'Nenhuma.',
-    perms: 'RBAC: ADMIN, APPROVER, OPERATOR, AUDITOR.',
-    tests: 'verify:auth, verify:security, redTeam.test.ts e bateria T81–T90 em PostgreSQL 16.',
-    evidence: ['apps/api/src/routes/authRoutes.ts', 'packages/policies/src/TenantIsolationGuard.ts', 'packages/policies/src/PromptSanitizer.ts', 'scripts/verify-security.mjs', 'docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json'],
-    files: ['apps/api/src/server.ts', 'apps/api/src/routes/authRoutes.ts', 'packages/policies/src/TenantIsolationGuard.ts', 'packages/shared/src/db/dbDriver.ts'],
-    deps: ['Base de dados PostgreSQL relacional', 'AE-01.2 (RSK-03)'],
-    gaps: 'Sem RLS nativo PostgreSQL em todas as tabelas, sem encriptação em repouso de colunas sensíveis/PII nem rotação automática de tokens/refresh tokens (RSK-03 aberto para AE-01.2).',
-    risks: 'RISCO P0 (RSK-03): um bug de filtro findWhere() sem tenantId em platform_records poderia expor dados entre empresas.',
-    fixes: 'No AE-01.2: adoptar RLS PostgreSQL nativo, normalizar tabelas críticas de platform_records, refresh tokens curtos, encriptação de segredos e scanner de PII.',
-    accept: 'Isolamento garantido simultaneamente na camada HTTP, serviço e base de dados (RLS nativo).',
+    perms: 'RBAC: ADMIN, APPROVER, OPERATOR, AUDITOR, SUPER_ADMIN.',
+    tests: 'verify:auth, verify:security, redTeam.test.ts, T81–T90 e bateria dual-PG16 AE-01.2 D01–D55.',
+    evidence: ['packages/shared/migrations/003_ae01_2_relational_core.up.sql', 'packages/shared/migrations/004_ae01_2_rls_and_roles.up.sql', 'packages/shared/src/db/tenantContext.ts', 'apps/api/src/services/backupRecoveryService.ts', 'docs/ai-employees/AE-01.2/PROVA_BACKUP.json', 'docs/ai-employees/AE-01.2/PROVA_RESTAURO.json'],
+    files: ['packages/shared/migrations/003_ae01_2_relational_core.up.sql', 'packages/shared/migrations/004_ae01_2_rls_and_roles.up.sql', 'packages/shared/src/db/tenantContext.ts', 'apps/api/src/routes/authRoutes.ts', 'apps/api/src/services/backupRecoveryService.ts', 'apps/api/src/routes/dataAdminRoutes.ts'],
+    deps: ['Homologação Hetzner/Coolify + WAL/PITR (BLK-01/BLK-02)'],
+    gaps: 'Validação em homologação/produção com roles separadas, migração de auth_identity.db (SQLite) para PG e activação de WAL/PITR + bucket externo 3-2-1 para RPO ≤ 15 min.',
+    risks: 'RSK-03 mitigado localmente (RLS nativo não-superuser, FKs compostas e backup/restauro PG16 separado). Não declarado encerrado em produção até homologação.',
+    fixes: 'Configurar ae_app_runtime e WAL archiving na Hetzner/Coolify e migrar revogações JWT para PostgreSQL no AE-08.',
+    accept: 'Isolamento garantido simultaneamente na camada HTTP, serviço e base de dados (RLS nativo comprovado localmente em D11–D25) e recuperabilidade comprovada em D46–D55.',
     complexity: 'ALTA', priority: 'P0', prompt: 'AE-08',
     history: [
       { fase: 'AE-01', commit: 'dd1e26d', estado: 'VALIDADO_LOCALMENTE', nota: 'Controles HTTP/JS verificados localmente; RSK-03 aberto.' },
       { fase: 'AE-01.1', commit: '8af11c8', data: today, estado: 'PARCIAL', nota: 'Reclassificada para PARCIAL (AE-01.1 §27) até implementação de RLS PostgreSQL e isolamento completo em todas as camadas no AE-01.2 (RSK-03).' },
-      { fase: 'AE-01.1.1', commit: commitSha, data: today, estado: 'PARCIAL', nota: 'Isolamento Alfa/Beta confirmado também em UI real Chrome; mantida PARCIAL até RLS nativo PostgreSQL no AE-01.2 (RSK-03).' }
+      { fase: 'AE-01.1.1', commit: '776f2e2', data: today, estado: 'PARCIAL', nota: 'Isolamento Alfa/Beta confirmado também em UI real Chrome; mantida PARCIAL até RLS nativo PostgreSQL no AE-01.2 (RSK-03).' },
+      { fase: 'AE-01.2', commit: commitSha, data: today, estado: 'VALIDADO_LOCALMENTE', nota: 'RSK-03 mitigado localmente: migrações 003/004, ENABLE/FORCE RLS sob ae_app_runtime não-superuser, multiempresa com revogação imediata, backup encriptado e restauro verificado em PG16 separado (0 divergências).' }
     ]
   }),
 

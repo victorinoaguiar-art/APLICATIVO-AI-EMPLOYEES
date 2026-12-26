@@ -1,0 +1,312 @@
+{
+  "total": 30,
+  "formatos": [
+    "PDF",
+    "DOCX",
+    "XLSX",
+    "TXT"
+  ],
+  "restaurados_e_validados": 30,
+  "documentos": [
+    {
+      "id": "doc_tenant_alfa_01",
+      "tenantId": "tenant_alfa",
+      "filename": "doc_tenant_alfa_01.pdf",
+      "format": "PDF",
+      "sizeBytes": 2587,
+      "storageRef": "tenant_alfa/doc_tenant_alfa_01.pdf",
+      "sha256": "b8b12dc932917a9244655f5a1059ba34d11df1f67b13ffdeb5daef4122ffdc91",
+      "taskId": "task_tenant_alfa_1"
+    },
+    {
+      "id": "doc_tenant_alfa_02",
+      "tenantId": "tenant_alfa",
+      "filename": "doc_tenant_alfa_02.docx",
+      "format": "DOCX",
+      "sizeBytes": 3383,
+      "storageRef": "tenant_alfa/doc_tenant_alfa_02.docx",
+      "sha256": "53c9c0d94e5c321033c3ef4e98b555b62bd956222115f6f23d270cff7edeca62",
+      "taskId": "task_tenant_alfa_1"
+    },
+    {
+      "id": "doc_tenant_alfa_03",
+      "tenantId": "tenant_alfa",
+      "filename": "doc_tenant_alfa_03.xlsx",
+      "format": "XLSX",
+      "sizeBytes": 5472,
+      "storageRef": "tenant_alfa/doc_tenant_alfa_03.xlsx",
+      "sha256": "acaec40ce412d91b92909461e1c9e536f97a9c78697d96b0b5478052c27d7480",
+      "taskId": "task_tenant_alfa_1"
+    },
+    {
+      "id": "doc_tenant_alfa_04",
+      "tenantId": "tenant_alfa",
+      "filename": "doc_tenant_alfa_04.txt",
+      "format": "TXT",
+      "sizeBytes": 806,
+      "storageRef": "tenant_alfa/doc_tenant_alfa_04.txt",
+      "sha256": "2c9f5dd8fc388330ffe0f4f369dc7cc02ff0a1b5fabc8f9f2829b0d25f1f69ac",
+      "taskId": "task_tenant_alfa_1"
+    },
+    {
+      "id": "doc_tenant_alfa_05",
+      "tenantId": "tenant_alfa",
+      "filename": "doc_tenant_alfa_05.pdf",
+      "format": "PDF",
+      "sizeBytes": 2589,
+      "storageRef": "tenant_alfa/doc_tenant_alfa_05.pdf",
+      "sha256": "6c17ea34de0b05f2537e27626b6d9f7791f546dcbd5ad38ee8f4b853f485dd32",
+      "taskId": "task_tenant_alfa_1"
+    },
+    {
+      "id": "doc_tenant_alfa_06",
+      "tenantId": "tenant_alfa",
+      "filename": "doc_tenant_alfa_06.docx",
+      "format": "DOCX",
+      "sizeBytes": 3384,
+      "storageRef": "tenant_alfa/doc_tenant_alfa_06.docx",
+      "sha256": "2e696216ac08f5ba52fd48986b625e8bbbba0cbe0288f319766a5284f4d361fd",
+      "taskId": "task_tenant_alfa_1"
+    },
+    {
+      "id": "doc_tenant_alfa_07",
+      "tenantId": "tenant_alfa",
+      "filename": "doc_tenant_alfa_07.xlsx",
+      "format": "XLSX",
+      "sizeBytes": 5474,
+      "storageRef": "tenant_alfa/doc_tenant_alfa_07.xlsx",
+      "sha256": "cc1a693bee4135c50d08d460d50f9eb97368ebd078baf821ce673b684ba5d5ed",
+      "taskId": "task_tenant_alfa_1"
+    },
+    {
+      "id": "doc_tenant_alfa_08",
+      "tenantId": "tenant_alfa",
+      "filename": "doc_tenant_alfa_08.txt",
+      "format": "TXT",
+      "sizeBytes": 806,
+      "storageRef": "tenant_alfa/doc_tenant_alfa_08.txt",
+      "sha256": "85dcf461f4a3b30f25bb94378ccc7cb72a0d905115ff048f7ac7939026869479",
+      "taskId": "task_tenant_alfa_1"
+    },
+    {
+      "id": "doc_tenant_alfa_09",
+      "tenantId": "tenant_alfa",
+      "filename": "doc_tenant_alfa_09.pdf",
+      "format": "PDF",
+      "sizeBytes": 2589,
+      "storageRef": "tenant_alfa/doc_tenant_alfa_09.pdf",
+      "sha256": "265536d04cca4fe9337104ed5c3bfec9c067e0b2cad2ac71d6a7c8a634ade22f",
+      "taskId": "task_tenant_alfa_1"
+    },
+    {
+      "id": "doc_tenant_alfa_10",
+      "tenantId": "tenant_alfa",
+      "filename": "doc_tenant_alfa_10.txt",
+      "format": "TXT",
+      "sizeBytes": 808,
+      "storageRef": "tenant_alfa/doc_tenant_alfa_10.txt",
+      "sha256": "6900750109e0015381d63d43059ec415ad3f83d0d3aeda19bc1d95420cc7eaf8",
+      "taskId": "task_tenant_alfa_1"
+    },
+    {
+      "id": "doc_tenant_beta_01",
+      "tenantId": "tenant_beta",
+      "filename": "doc_tenant_beta_01.pdf",
+      "format": "PDF",
+      "sizeBytes": 2587,
+      "storageRef": "tenant_beta/doc_tenant_beta_01.pdf",
+      "sha256": "60500bb6f212f964f3a17bb8e5224fb35734755b8609eb5142df5fe996eaa4da",
+      "taskId": "task_tenant_beta_1"
+    },
+    {
+      "id": "doc_tenant_beta_02",
+      "tenantId": "tenant_beta",
+      "filename": "doc_tenant_beta_02.docx",
+      "format": "DOCX",
+      "sizeBytes": 3383,
+      "storageRef": "tenant_beta/doc_tenant_beta_02.docx",
+      "sha256": "e4a83b1acc148cd29fc89197282c013c013b33ae438a26f092d6662ad91cf90a",
+      "taskId": "task_tenant_beta_1"
+    },
+    {
+      "id": "doc_tenant_beta_03",
+      "tenantId": "tenant_beta",
+      "filename": "doc_tenant_beta_03.xlsx",
+      "format": "XLSX",
+      "sizeBytes": 5474,
+      "storageRef": "tenant_beta/doc_tenant_beta_03.xlsx",
+      "sha256": "fec80a357921fe43f3fb69d7752474b4f1fc1d86b37c18aeab170d6aade11e8c",
+      "taskId": "task_tenant_beta_1"
+    },
+    {
+      "id": "doc_tenant_beta_04",
+      "tenantId": "tenant_beta",
+      "filename": "doc_tenant_beta_04.txt",
+      "format": "TXT",
+      "sizeBytes": 806,
+      "storageRef": "tenant_beta/doc_tenant_beta_04.txt",
+      "sha256": "fe9245641e680b520d22c4f9352ebb5c969d1dca32157b52212270b7052eff3c",
+      "taskId": "task_tenant_beta_1"
+    },
+    {
+      "id": "doc_tenant_beta_05",
+      "tenantId": "tenant_beta",
+      "filename": "doc_tenant_beta_05.pdf",
+      "format": "PDF",
+      "sizeBytes": 2589,
+      "storageRef": "tenant_beta/doc_tenant_beta_05.pdf",
+      "sha256": "9b332d590acac4361f3bc62f0150268785d00aed5f543b7b2e8216c4651c55a2",
+      "taskId": "task_tenant_beta_1"
+    },
+    {
+      "id": "doc_tenant_beta_06",
+      "tenantId": "tenant_beta",
+      "filename": "doc_tenant_beta_06.docx",
+      "format": "DOCX",
+      "sizeBytes": 3384,
+      "storageRef": "tenant_beta/doc_tenant_beta_06.docx",
+      "sha256": "6eaa19246478ab80ed531413b50c020dec327b6a74889864b334e76017fd1bab",
+      "taskId": "task_tenant_beta_1"
+    },
+    {
+      "id": "doc_tenant_beta_07",
+      "tenantId": "tenant_beta",
+      "filename": "doc_tenant_beta_07.xlsx",
+      "format": "XLSX",
+      "sizeBytes": 5475,
+      "storageRef": "tenant_beta/doc_tenant_beta_07.xlsx",
+      "sha256": "3ebba83585df2507bbd08f1c19c268c8d075f519680dcdf56e5edaaa4453542d",
+      "taskId": "task_tenant_beta_1"
+    },
+    {
+      "id": "doc_tenant_beta_08",
+      "tenantId": "tenant_beta",
+      "filename": "doc_tenant_beta_08.txt",
+      "format": "TXT",
+      "sizeBytes": 806,
+      "storageRef": "tenant_beta/doc_tenant_beta_08.txt",
+      "sha256": "16c2cf59097582b568a38c298e5a97c445f9d123f948f37247cd751db1d4dac4",
+      "taskId": "task_tenant_beta_1"
+    },
+    {
+      "id": "doc_tenant_beta_09",
+      "tenantId": "tenant_beta",
+      "filename": "doc_tenant_beta_09.pdf",
+      "format": "PDF",
+      "sizeBytes": 2589,
+      "storageRef": "tenant_beta/doc_tenant_beta_09.pdf",
+      "sha256": "c0e0c8712810bc7831c5609ce650d0d70017ffb8adb9195699eea1db8684feeb",
+      "taskId": "task_tenant_beta_1"
+    },
+    {
+      "id": "doc_tenant_beta_10",
+      "tenantId": "tenant_beta",
+      "filename": "doc_tenant_beta_10.txt",
+      "format": "TXT",
+      "sizeBytes": 808,
+      "storageRef": "tenant_beta/doc_tenant_beta_10.txt",
+      "sha256": "b56456c5af368a704dcc11f0a1010d901f75f438d0806cb2feaa678c969b3a09",
+      "taskId": "task_tenant_beta_1"
+    },
+    {
+      "id": "doc_tenant_gama_01",
+      "tenantId": "tenant_gama",
+      "filename": "doc_tenant_gama_01.pdf",
+      "format": "PDF",
+      "sizeBytes": 2587,
+      "storageRef": "tenant_gama/doc_tenant_gama_01.pdf",
+      "sha256": "c48a1c16ec3b19538e83610d2a30e863db666ef3e41234c01ebcca049a1b730f",
+      "taskId": "task_tenant_gama_1"
+    },
+    {
+      "id": "doc_tenant_gama_02",
+      "tenantId": "tenant_gama",
+      "filename": "doc_tenant_gama_02.docx",
+      "format": "DOCX",
+      "sizeBytes": 3383,
+      "storageRef": "tenant_gama/doc_tenant_gama_02.docx",
+      "sha256": "b09f9977b09088baf3347f34010000620a78d27de8cba08ff8ec5305ade432c5",
+      "taskId": "task_tenant_gama_1"
+    },
+    {
+      "id": "doc_tenant_gama_03",
+      "tenantId": "tenant_gama",
+      "filename": "doc_tenant_gama_03.xlsx",
+      "format": "XLSX",
+      "sizeBytes": 5474,
+      "storageRef": "tenant_gama/doc_tenant_gama_03.xlsx",
+      "sha256": "3f955e72b41780ce7d5d40df48f598c4e83bf5333e826da1995d6e175f2785f5",
+      "taskId": "task_tenant_gama_1"
+    },
+    {
+      "id": "doc_tenant_gama_04",
+      "tenantId": "tenant_gama",
+      "filename": "doc_tenant_gama_04.txt",
+      "format": "TXT",
+      "sizeBytes": 806,
+      "storageRef": "tenant_gama/doc_tenant_gama_04.txt",
+      "sha256": "fac45fc3ccc6feb7fbb91788ea8e2b8c8dd63a47c48544d7c34a1dc79ae0dcc2",
+      "taskId": "task_tenant_gama_1"
+    },
+    {
+      "id": "doc_tenant_gama_05",
+      "tenantId": "tenant_gama",
+      "filename": "doc_tenant_gama_05.pdf",
+      "format": "PDF",
+      "sizeBytes": 2589,
+      "storageRef": "tenant_gama/doc_tenant_gama_05.pdf",
+      "sha256": "aac06fd85e9c4ac49e3da80076b9e509dc9ddf84febfcac548cc3f297602a8c7",
+      "taskId": "task_tenant_gama_1"
+    },
+    {
+      "id": "doc_tenant_gama_06",
+      "tenantId": "tenant_gama",
+      "filename": "doc_tenant_gama_06.docx",
+      "format": "DOCX",
+      "sizeBytes": 3384,
+      "storageRef": "tenant_gama/doc_tenant_gama_06.docx",
+      "sha256": "b82ed097bd83e0d5ec24e30b7a261ae04fdf5506f929a4bff17291c31b626e8c",
+      "taskId": "task_tenant_gama_1"
+    },
+    {
+      "id": "doc_tenant_gama_07",
+      "tenantId": "tenant_gama",
+      "filename": "doc_tenant_gama_07.xlsx",
+      "format": "XLSX",
+      "sizeBytes": 5475,
+      "storageRef": "tenant_gama/doc_tenant_gama_07.xlsx",
+      "sha256": "05235f87d99049a2b5c3c3fa4f1fa816f97024795b185fca567544e013d8cd46",
+      "taskId": "task_tenant_gama_1"
+    },
+    {
+      "id": "doc_tenant_gama_08",
+      "tenantId": "tenant_gama",
+      "filename": "doc_tenant_gama_08.txt",
+      "format": "TXT",
+      "sizeBytes": 806,
+      "storageRef": "tenant_gama/doc_tenant_gama_08.txt",
+      "sha256": "8bd9e6fbf8d10987a17e01c4fae97eb628970afb784cac4dfd40897a6880fb8f",
+      "taskId": "task_tenant_gama_1"
+    },
+    {
+      "id": "doc_tenant_gama_09",
+      "tenantId": "tenant_gama",
+      "filename": "doc_tenant_gama_09.pdf",
+      "format": "PDF",
+      "sizeBytes": 2589,
+      "storageRef": "tenant_gama/doc_tenant_gama_09.pdf",
+      "sha256": "ea3d813aa19b32c39e72087e293ee0e52cab9d729e7548a96f2d1e373b06c584",
+      "taskId": "task_tenant_gama_1"
+    },
+    {
+      "id": "doc_tenant_gama_10",
+      "tenantId": "tenant_gama",
+      "filename": "doc_tenant_gama_10.txt",
+      "format": "TXT",
+      "sizeBytes": 808,
+      "storageRef": "tenant_gama/doc_tenant_gama_10.txt",
+      "sha256": "07a6ca406bfb5736c52608527f3a7d4a030ae459bed332f95eb1117f562224e1",
+      "taskId": "task_tenant_gama_1"
+    }
+  ]
+}
