@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "prompt": "AE-01.1.1",
+    "gerado_em": "2026-12-26T15:22:18.433Z",
+    "empresa": "EMPRESA TESTE ALFA",
+    "roleKey": "accounts_payable"
+  },
+  "limite_inicial": "1 000 000,00 Kz",
+  "solicitacao_a": {
+    "valor": "750 000,00 Kz",
+    "approvalId": "appr_41194d37-d90d-4a08-b848-c320f1b6c34f",
+    "reservationId": "fres_6e4f8aa4-f889-4ec2-b6e9-18811a462199",
+    "correlationId": "96ecad21-2f9f-4b20-b329-2188911cc1d8",
+    "status_inicial": "AGUARDA_APROVACAO"
+  },
+  "solicitacao_b_bloqueada": {
+    "valor": "300 000,00 Kz",
+    "status_http": 409,
+    "code": "LIMIT_EXCEEDED",
+    "saldo_preservado": "250 000,00 Kz"
+  },
+  "reinicio_api": {
+    "pid_anterior": 28864,
+    "pid_posterior": 11852
+  },
+  "execucao": {
+    "executionId": "opex_3d46d384-a834-40b9-88a4-30cbdfa9fe3a",
+    "status": "EXECUTED",
+    "replayed_on_repeat": true
+  },
+  "reconciliacao_final": {
+    "utilizado": "750 000,00 Kz",
+    "reservado": "0,00 Kz",
+    "disponivel": "250 000,00 Kz",
+    "duplicacoes": 0
+  },
+  "ok": true
+}

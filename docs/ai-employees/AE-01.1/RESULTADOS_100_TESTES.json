@@ -1,0 +1,819 @@
+{
+  "metadata": {
+    "prompt": "AE-01.1",
+    "executado_em": "2026-12-26T14:25:37.072Z",
+    "commit_referencia": "dd1e26d09e8148cf337d98a518b81fa5e266b376",
+    "node_version": "v22.23.0",
+    "database": "PostgreSQL 16-alpine (ephemeral isolated container)"
+  },
+  "resumo": {
+    "total_preparado": 100,
+    "total_executado": 100,
+    "total_aprovado": 100,
+    "total_reprovado": 0,
+    "total_bloqueado": 0,
+    "total_nao_executado": 0
+  },
+  "testes": [
+    {
+      "id": "T01",
+      "categoria": "AUTORIZACAO",
+      "nome": "Política válida (baixo risco AP.NONE)",
+      "resultado": "APROVADO",
+      "duracao_ms": 7,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T02",
+      "categoria": "AUTORIZACAO",
+      "nome": "Política desconhecida bloqueia (INVALID_POLICY)",
+      "resultado": "APROVADO",
+      "duracao_ms": 1,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T03",
+      "categoria": "AUTORIZACAO",
+      "nome": "Política inexistente bloqueia",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T04",
+      "categoria": "AUTORIZACAO",
+      "nome": "Política desactivada bloqueia",
+      "resultado": "APROVADO",
+      "duracao_ms": 1,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T05",
+      "categoria": "AUTORIZACAO",
+      "nome": "Política expirada bloqueia",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T06",
+      "categoria": "AUTORIZACAO",
+      "nome": "Identidade ausente quando obrigatória",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T07",
+      "categoria": "AUTORIZACAO",
+      "nome": "Empresa ausente bloqueia",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T08",
+      "categoria": "AUTORIZACAO",
+      "nome": "Funcionário inexistente bloqueia",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T09",
+      "categoria": "AUTORIZACAO",
+      "nome": "Funcionário suspenso bloqueia",
+      "resultado": "APROVADO",
+      "duracao_ms": 1,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T10",
+      "categoria": "AUTORIZACAO",
+      "nome": "Permissão insuficiente bloqueia",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T11",
+      "categoria": "AUTORIZACAO",
+      "nome": "Contexto incompleto bloqueia",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T12",
+      "categoria": "AUTORIZACAO",
+      "nome": "Serviço de política indisponível bloqueia",
+      "resultado": "APROVADO",
+      "duracao_ms": 1,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T13",
+      "categoria": "AUTORIZACAO",
+      "nome": "AP.NONE permitido em tarefa de baixo risco autorizada",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T14",
+      "categoria": "AUTORIZACAO",
+      "nome": "AP.NONE exige aprovação em operação financeira sensível",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T15",
+      "categoria": "AUTORIZACAO",
+      "nome": "Aprovação obrigatória ausente retém operação",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T16",
+      "categoria": "AUTORIZACAO",
+      "nome": "Aprovação expirada bloqueia revalidação",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T17",
+      "categoria": "AUTORIZACAO",
+      "nome": "Aprovação revogada bloqueia revalidação",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T18",
+      "categoria": "AUTORIZACAO",
+      "nome": "Delegação sem competência suficiente bloqueia",
+      "resultado": "APROVADO",
+      "duracao_ms": 1,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T19",
+      "categoria": "AUTORIZACAO",
+      "nome": "Alteração de permissões durante a tarefa bloqueia",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T20",
+      "categoria": "AUTORIZACAO",
+      "nome": "Tentativa de elevar própria autonomia bloqueia",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T21",
+      "categoria": "APROVACOES",
+      "nome": "Criação persistente de aprovação no PostgreSQL",
+      "resultado": "APROVADO",
+      "duracao_ms": 73,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T22",
+      "categoria": "APROVACOES",
+      "nome": "Aprovação simples por aprovador distinto",
+      "resultado": "APROVADO",
+      "duracao_ms": 59,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T23",
+      "categoria": "APROVACOES",
+      "nome": "Aprovação dupla (PARTIALLY_APPROVED -> APPROVED)",
+      "resultado": "APROVADO",
+      "duracao_ms": 93,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T24",
+      "categoria": "APROVACOES",
+      "nome": "Rejeição",
+      "resultado": "APROVADO",
+      "duracao_ms": 45,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T25",
+      "categoria": "APROVACOES",
+      "nome": "Cancelamento",
+      "resultado": "APROVADO",
+      "duracao_ms": 50,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T26",
+      "categoria": "APROVACOES",
+      "nome": "Expiração impede aprovação",
+      "resultado": "APROVADO",
+      "duracao_ms": 39,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T27",
+      "categoria": "APROVACOES",
+      "nome": "Revogação antes da execução",
+      "resultado": "APROVADO",
+      "duracao_ms": 81,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T28",
+      "categoria": "APROVACOES",
+      "nome": "Solicitação de esclarecimento mantém PENDING com nota",
+      "resultado": "APROVADO",
+      "duracao_ms": 45,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T29",
+      "categoria": "APROVACOES",
+      "nome": "Auto-aprovação indevida bloqueada",
+      "resultado": "APROVADO",
+      "duracao_ms": 23,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T30",
+      "categoria": "APROVACOES",
+      "nome": "Aprovação duplicada pelo mesmo aprovador bloqueada",
+      "resultado": "APROVADO",
+      "duracao_ms": 63,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T31",
+      "categoria": "APROVACOES",
+      "nome": "Alteração de valor (100 000 -> 150 000 Kz) invalida aprovação",
+      "resultado": "APROVADO",
+      "duracao_ms": 5,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T32",
+      "categoria": "APROVACOES",
+      "nome": "Alteração de beneficiário após aprovação invalida snapshot",
+      "resultado": "APROVADO",
+      "duracao_ms": 5,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T33",
+      "categoria": "APROVACOES",
+      "nome": "Alteração de documento após aprovação invalida snapshot",
+      "resultado": "APROVADO",
+      "duracao_ms": 56,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T34",
+      "categoria": "APROVACOES",
+      "nome": "Aprovações concorrentes seguras via SELECT FOR UPDATE",
+      "resultado": "APROVADO",
+      "duracao_ms": 101,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T35",
+      "categoria": "APROVACOES",
+      "nome": "Clique repetido na criação respeita idempotência",
+      "resultado": "APROVADO",
+      "duracao_ms": 14,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T36",
+      "categoria": "APROVACOES",
+      "nome": "Reenvio da mesma chave com payload diferente é rejeitado",
+      "resultado": "APROVADO",
+      "duracao_ms": 9,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T41",
+      "categoria": "LIMITES_AOA",
+      "nome": "249 999,99 Kz dentro do limite unitário 250 000,00 Kz",
+      "resultado": "APROVADO",
+      "duracao_ms": 60,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T42",
+      "categoria": "LIMITES_AOA",
+      "nome": "250 000,00 Kz exactamente igual ao limite unitário",
+      "resultado": "APROVADO",
+      "duracao_ms": 43,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T43",
+      "categoria": "LIMITES_AOA",
+      "nome": "250 000,01 Kz excede o limite em 0,01 Kz",
+      "resultado": "APROVADO",
+      "duracao_ms": 13,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T44",
+      "categoria": "LIMITES_AOA",
+      "nome": "Valor negativo rejeitado",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T45",
+      "categoria": "LIMITES_AOA",
+      "nome": "Valor inválido rejeitado",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T46",
+      "categoria": "LIMITES_AOA",
+      "nome": "Limite diário ultrapassado bloqueado",
+      "resultado": "APROVADO",
+      "duracao_ms": 70,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T47",
+      "categoria": "LIMITES_AOA",
+      "nome": "Limite semanal ultrapassado bloqueado",
+      "resultado": "APROVADO",
+      "duracao_ms": 50,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T48",
+      "categoria": "LIMITES_AOA",
+      "nome": "Limite mensal ultrapassado bloqueado",
+      "resultado": "APROVADO",
+      "duracao_ms": 73,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T49",
+      "categoria": "LIMITES_AOA",
+      "nome": "Limite por funcionário ultrapassado bloqueado",
+      "resultado": "APROVADO",
+      "duracao_ms": 33,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T50",
+      "categoria": "LIMITES_AOA",
+      "nome": "Limite por departamento ultrapassado bloqueado",
+      "resultado": "APROVADO",
+      "duracao_ms": 51,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T51",
+      "categoria": "LIMITES_AOA",
+      "nome": "Limite da empresa ultrapassado bloqueado",
+      "resultado": "APROVADO",
+      "duracao_ms": 42,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T52",
+      "categoria": "LIMITES_AOA",
+      "nome": "Duas operações simultâneas (600k + 500k vs 1 000 000,00 Kz)",
+      "resultado": "APROVADO",
+      "duracao_ms": 67,
+      "detalhe": "opA=true, opB=false"
+    },
+    {
+      "id": "T53",
+      "categoria": "LIMITES_AOA",
+      "nome": "Reserva de valor persistida",
+      "resultado": "APROVADO",
+      "duracao_ms": 56,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T54",
+      "categoria": "LIMITES_AOA",
+      "nome": "Libertação de reserva repõe saldo",
+      "resultado": "APROVADO",
+      "duracao_ms": 158,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T55",
+      "categoria": "LIMITES_AOA",
+      "nome": "Cancelamento de aprovação liberta reserva associada",
+      "resultado": "APROVADO",
+      "duracao_ms": 195,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T56",
+      "categoria": "LIMITES_AOA",
+      "nome": "Resultado externo incerto mantém reserva prudente (RECONCILIATION_REQUIRED)",
+      "resultado": "APROVADO",
+      "duracao_ms": 121,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T57",
+      "categoria": "LIMITES_AOA",
+      "nome": "Fraccionamento sucessivo bloqueado pelo acumulado diário",
+      "resultado": "APROVADO",
+      "duracao_ms": 138,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T58",
+      "categoria": "LIMITES_AOA",
+      "nome": "Moeda estrangeira sem taxa autorizada bloqueia",
+      "resultado": "APROVADO",
+      "duracao_ms": 5,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T59",
+      "categoria": "LIMITES_AOA",
+      "nome": "Mudança de período em Africa/Luanda (UTC+1)",
+      "resultado": "APROVADO",
+      "duracao_ms": 1,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T60",
+      "categoria": "LIMITES_AOA",
+      "nome": "Precisão monetária exacta em 2 casas decimais",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T37",
+      "categoria": "APROVACOES",
+      "nome": "Actualização F5 mantém aprovação consultável via API",
+      "resultado": "APROVADO",
+      "duracao_ms": 103,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T38",
+      "categoria": "APROVACOES",
+      "nome": "Encerramento e nova sessão JWT recupera aprovação",
+      "resultado": "APROVADO",
+      "duracao_ms": 71,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T61",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão individual persiste e bloqueia",
+      "resultado": "APROVADO",
+      "duracao_ms": 16,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T62",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão departamental",
+      "resultado": "APROVADO",
+      "duracao_ms": 35,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T63",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão empresarial",
+      "resultado": "APROVADO",
+      "duracao_ms": 32,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T64",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão global (apenas SUPER_ADMIN)",
+      "resultado": "APROVADO",
+      "duracao_ms": 45,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T65",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão de ferramenta",
+      "resultado": "APROVADO",
+      "duracao_ms": 24,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T66",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão de integração",
+      "resultado": "APROVADO",
+      "duracao_ms": 28,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T67",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão de tarefa agendada (AUTOMATION)",
+      "resultado": "APROVADO",
+      "duracao_ms": 20,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T68",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão de tipo de operação em execução",
+      "resultado": "APROVADO",
+      "duracao_ms": 26,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T69",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão durante aprovação impede execução (423)",
+      "resultado": "APROVADO",
+      "duracao_ms": 55,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T70",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão antes de execução financeira bloqueada",
+      "resultado": "APROVADO",
+      "duracao_ms": 34,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T74",
+      "categoria": "EMERGENCIA",
+      "nome": "Propagação entre duas instâncias API (LISTEN/NOTIFY)",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "70ms"
+    },
+    {
+      "id": "T79",
+      "categoria": "EMERGENCIA",
+      "nome": "Tempo de propagação medido (< 1 000 ms)",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "70 ms"
+    },
+    {
+      "id": "T39",
+      "categoria": "APROVACOES",
+      "nome": "Reinício efectivo do servidor com PID diferente preserva aprovação",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "PID 5108 -> 10812"
+    },
+    {
+      "id": "T40",
+      "categoria": "APROVACOES",
+      "nome": "Consulta do histórico após reinício",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T71",
+      "categoria": "EMERGENCIA",
+      "nome": "Persistência da suspensão após F5",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T72",
+      "categoria": "EMERGENCIA",
+      "nome": "Persistência da suspensão após reinício da API",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T73",
+      "categoria": "EMERGENCIA",
+      "nome": "Persistência da suspensão para trabalhadores/novos processos",
+      "resultado": "APROVADO",
+      "duracao_ms": 7,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T75",
+      "categoria": "EMERGENCIA",
+      "nome": "Tentativa de reactivação sem autorização (OPERATOR bloqueado)",
+      "resultado": "APROVADO",
+      "duracao_ms": 34,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T76",
+      "categoria": "EMERGENCIA",
+      "nome": "Reactivação autorizada",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T77",
+      "categoria": "EMERGENCIA",
+      "nome": "Revalidação obrigatória de tarefas após reactivação",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T78",
+      "categoria": "EMERGENCIA",
+      "nome": "Preservação do histórico após reactivação",
+      "resultado": "APROVADO",
+      "duracao_ms": 36,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T80",
+      "categoria": "EMERGENCIA",
+      "nome": "Operação irreversível já concluída permanece EXECUTED",
+      "resultado": "APROVADO",
+      "duracao_ms": 38,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T81",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Empresa A consulta apenas as próprias aprovações",
+      "resultado": "APROVADO",
+      "duracao_ms": 34,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T82",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Empresa B consulta apenas as próprias aprovações",
+      "resultado": "APROVADO",
+      "duracao_ms": 28,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T83",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Isolamento de aprovações entre Empresa A e B",
+      "resultado": "APROVADO",
+      "duracao_ms": 32,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T84",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Isolamento dos limites financeiros",
+      "resultado": "APROVADO",
+      "duracao_ms": 17,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T85",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Isolamento dos históricos de auditoria",
+      "resultado": "APROVADO",
+      "duracao_ms": 13,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T86",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Isolamento de configurações de autonomia de funcionários",
+      "resultado": "APROVADO",
+      "duracao_ms": 55,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T87",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Isolamento das suspensões empresariais",
+      "resultado": "APROVADO",
+      "duracao_ms": 65,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T88",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Admin local sem competência para suspensão global",
+      "resultado": "APROVADO",
+      "duracao_ms": 22,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T89",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Corpo com tenantId distinto do JWT é bloqueado (403)",
+      "resultado": "APROVADO",
+      "duracao_ms": 12,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T90",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Acesso sem permissão administrativa rejeitado (403)",
+      "resultado": "APROVADO",
+      "duracao_ms": 14,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T91",
+      "categoria": "REGRESSAO",
+      "nome": "Endpoint de saúde operacional activo",
+      "resultado": "APROVADO",
+      "duracao_ms": 13,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T92",
+      "categoria": "REGRESSAO",
+      "nome": "Catálogo canónico preserva 500 funcionários",
+      "resultado": "APROVADO",
+      "duracao_ms": 2,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T93",
+      "categoria": "REGRESSAO",
+      "nome": "Contratação de funcionário preservada",
+      "resultado": "APROVADO",
+      "duracao_ms": 87,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T94",
+      "categoria": "REGRESSAO",
+      "nome": "Preparação de documento interno (baixo risco)",
+      "resultado": "APROVADO",
+      "duracao_ms": 3,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T95",
+      "categoria": "REGRESSAO",
+      "nome": "Exportação real de documento (PDF/DOCX/XLSX/TXT)",
+      "resultado": "APROVADO",
+      "duracao_ms": 10,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T96",
+      "categoria": "REGRESSAO",
+      "nome": "Tarefas de baixo risco não bloqueadas indevidamente",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T97",
+      "categoria": "REGRESSAO",
+      "nome": "Listagem de rotinas operacionais",
+      "resultado": "APROVADO",
+      "duracao_ms": 25,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T98",
+      "categoria": "REGRESSAO",
+      "nome": "Endpoint de integridade do catálogo",
+      "resultado": "APROVADO",
+      "duracao_ms": 12,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T99",
+      "categoria": "REGRESSAO",
+      "nome": "Validação da matriz das 60 melhorias",
+      "resultado": "APROVADO",
+      "duracao_ms": 337,
+      "detalhe": "OK"
+    },
+    {
+      "id": "T100",
+      "categoria": "REGRESSAO",
+      "nome": "Canonical SnapshotHasher & integridade de pacotes compilados",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    }
+  ]
+}

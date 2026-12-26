@@ -1,0 +1,111 @@
+{
+  "metadata": {
+    "prompt": "AE-01.1",
+    "gerado_em": "2026-12-26T14:29:26.348Z",
+    "commit_referencia_ae01": "dd1e26d09e8148cf337d98a518b81fa5e266b376",
+    "commit_execucao": "dd1e26d09e8148cf337d98a518b81fa5e266b376",
+    "total_entregaveis_incl_manifesto": 21
+  },
+  "entregaveis": [
+    {
+      "ficheiro": "RELATORIO_EXECUTIVO.md",
+      "tamanho_bytes": 3906,
+      "sha256": "14dd3fd993cfcaa0d16839df2017adf7500cab900852a7de8f54e26f72ae2f64"
+    },
+    {
+      "ficheiro": "CORRECCAO_POLICY_ENGINE.md",
+      "tamanho_bytes": 2786,
+      "sha256": "cf7fb37df0768312fca76009829bbce88efd5a1a268cbdb66696cced60b84388"
+    },
+    {
+      "ficheiro": "MATRIZ_POLITICAS_500_FUNCIONARIOS.json",
+      "tamanho_bytes": 357207,
+      "sha256": "d4bf9974e48ed090c1bb715511c8d52beef1797bb9b70c902f29cc9c0b2e6c46"
+    },
+    {
+      "ficheiro": "MODELO_AUTONOMIA.md",
+      "tamanho_bytes": 1609,
+      "sha256": "ed575a96103220f534aae1b07e6d8b2bfe8515b841910272c6107a56409072c5"
+    },
+    {
+      "ficheiro": "PERSISTENCIA_APROVACOES.md",
+      "tamanho_bytes": 1544,
+      "sha256": "2ee97868f59462b3ee3431dd288887c9b3d3bbef626d9c03188db864d511aaf1"
+    },
+    {
+      "ficheiro": "CICLO_VIDA_APROVACOES.md",
+      "tamanho_bytes": 1848,
+      "sha256": "ad7661f3b9241644ba091f4e6b735026a34b8113a7f5267707352d4850ff2783"
+    },
+    {
+      "ficheiro": "SEGREGACAO_FUNCOES.md",
+      "tamanho_bytes": 1369,
+      "sha256": "60d01b034e71bd7f3553788dc32e39a83598c46912bd7bd2648ec631bc7c8411"
+    },
+    {
+      "ficheiro": "LIMITES_FINANCEIROS_AOA.md",
+      "tamanho_bytes": 1578,
+      "sha256": "f0731d86a6e280fbcfe12a55c4586e2d8e7f3e6407610da07791e36af3cd7976"
+    },
+    {
+      "ficheiro": "CONTROLO_CONCORRENCIA.md",
+      "tamanho_bytes": 1672,
+      "sha256": "a988d2ac09d431c6468b6e3e946578953ceaf54dd9e75541bcd1bae9ffb3c0e5"
+    },
+    {
+      "ficheiro": "SUSPENSAO_EMERGENCIA.md",
+      "tamanho_bytes": 1600,
+      "sha256": "0dd1fc9e319ae66823357085cd524a7de72e3cce4d553eaddb06dd98d1d1d8a0"
+    },
+    {
+      "ficheiro": "CENTRO_CONTROLO_SEGURANCA.md",
+      "tamanho_bytes": 2175,
+      "sha256": "05dceebc043fef8aa5857bfb07a90044cdb0f57afe0053a9cfd6d02f03bb60b6"
+    },
+    {
+      "ficheiro": "MIGRACOES_POSTGRESQL.md",
+      "tamanho_bytes": 1624,
+      "sha256": "8dd824355ecc018801911066af5d260737efd5ac7a9e2697209775d5fcac4837"
+    },
+    {
+      "ficheiro": "PLANO_ROLLBACK.md",
+      "tamanho_bytes": 2252,
+      "sha256": "a8ebc1771e3cd0e305fdfbf8644fe57571a7a39dd64183d39041a1e9e8395e89"
+    },
+    {
+      "ficheiro": "PROVA_PERSISTENCIA.json",
+      "tamanho_bytes": 4303,
+      "sha256": "345421887006889ace8fde0097768e385fbe8be4de7c1bd13717a814ae8a2665"
+    },
+    {
+      "ficheiro": "RESULTADOS_100_TESTES.json",
+      "tamanho_bytes": 20919,
+      "sha256": "c532cf27c0bd0686bfd18f0eb51ebf35fe0264c79a29c914429dc81d7f6a1f18"
+    },
+    {
+      "ficheiro": "RELATORIO_TESTES.md",
+      "tamanho_bytes": 11750,
+      "sha256": "e3f6e8dbd639540ca0153801271f22972b541f1fff2b107f09bf8360818d68dc"
+    },
+    {
+      "ficheiro": "MATRIZ_RISCOS_ACTUALIZADA.md",
+      "tamanho_bytes": 1531,
+      "sha256": "884511942ec246eb75c53d0d93e3ba288603f7c7453652e97e11ce2e4f13aa06"
+    },
+    {
+      "ficheiro": "BLOQUEIOS_PENDENTES.md",
+      "tamanho_bytes": 1377,
+      "sha256": "097b282579b34026578fe84dc6ea7e2bb8ccc84c65a2a408757faba17c70077b"
+    },
+    {
+      "ficheiro": "DECISAO_PRONTIDAO.md",
+      "tamanho_bytes": 1146,
+      "sha256": "4599e3d08b7073ef63b4472b5bc752768f5b74c6ebb6808ea4977a868d46d0cf"
+    },
+    {
+      "ficheiro": "PREPARACAO_AE_01_2.md",
+      "tamanho_bytes": 1740,
+      "sha256": "ddb515511d32f7ebad5419ec00a2c36b8063874becb1f7630f6b6e5659c88039"
+    }
+  ]
+}

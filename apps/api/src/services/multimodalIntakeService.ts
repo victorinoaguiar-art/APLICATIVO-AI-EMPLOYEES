@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { ApprovalGateway } from '@ai-employee/approvals';
+import { createOperationalApproval, verifyOperationalApproval } from './operationalApprovalBridge.js';
 import { RolePackRegistry } from '@ai-employee/rolepack';
 import { ModelGateway } from '@ai-employee/runtime';
 import { DatabaseDriver, RolePack } from '@ai-employee/shared';
@@ -361,60 +361,36 @@ export async function executeMultimodalIntake(params: ExecuteMultimodalParams): 
   if (role.approval_policy === 'AP.HUMAN_REQUIRED') {
     let approved = false;
     if (approvalId && typeof approvalId === 'string') {
-      const storedApproval = await db.findById('approvals', approvalId);
-      if (
-        storedApproval &&
-        storedApproval.data.tenantId === tenantId &&
-        storedApproval.data.roleKey === role.role_key &&
-        storedApproval.data.status === 'APPROVED'
-      ) {
-        approved = true;
-      } else {
-        const gwApproval = ApprovalGateway.getApproval(approvalId);
-        if (gwApproval && gwApproval.organizationId === tenantId && gwApproval.status === 'APPROVED') {
-          approved = true;
-        }
-      }
+      const check = await verifyOperationalApproval({
+        approvalId,
+        tenantId,
+        roleKey: role.role_key
+      });
+      approved = check.approved;
     }
 
     if (!approved) {
-      const pendingApprovalId = `appr_${Date.now()}_${randomUUID().slice(0, 8)}`;
-      const approvalRecord = {
-        id: pendingApprovalId,
+      const apprRes = await createOperationalApproval({
         tenantId,
-        organizationId: tenantId,
         taskId,
-        intakeId,
+        employeeId: String(role.id),
         roleKey: role.role_key,
-        riskLevel: role.risk.level,
-        approvalPolicy: role.approval_policy,
+        department: role.department,
+        requestedBy: actorId,
+        operationType: 'multimodal_execute',
+        toolKey: role.tools.required[0] || 'T.RUNTIME.LLM',
+        requestedAction: `Execução de ${role.display_name} (${role.risk.level})`,
         title: params.title || `${channelPt}: ${role.display_name}`,
         instruction: enrichedInstruction,
-        requestedBy: actorId,
-        requestedDelivery: delivery || null,
-        status: 'PENDING',
-        createdAt: now
-      };
-      await db.insert('approvals', pendingApprovalId, approvalRecord);
-      ApprovalGateway.createPendingApproval(
-        {
-          intentId: `intent_${taskId}`,
-          organizationId: tenantId,
-          employeeId: String(role.id),
-          taskId,
-          roleKey: role.role_key,
-          toolKey: role.tools.required[0] || 'T.RUNTIME.LLM',
-          operation: 'execute',
-          arguments: { instruction: enrichedInstruction, intakeId, channel },
-          reason: `Execução multimodal (${channelPt}) de cargo ${role.risk.level} requer aprovação humana`,
-          confidence: 1,
-          idempotencyKey: `idemp_${taskId}`,
-          requestedAt: now
-        },
-        role.risk.level,
-        `Execução de ${role.display_name} (${role.risk.level})`,
-        `Política ${role.approval_policy} exige revisão humana`
-      );
+        requestedDelivery: delivery ? (delivery as unknown as Record<string, unknown>) : null,
+        intakeId,
+        riskLevel: role.risk.level,
+        autonomyLevel: role.autonomy.default,
+        policyKey: role.approval_policy,
+        payload: { instruction: enrichedInstruction, intakeId, channel },
+        reason: `Execução multimodal (${channelPt}) de cargo ${role.risk.level} requer aprovação humana`
+      });
+      const pendingApprovalId = apprRes.approvalId || `appr_${Date.now()}_${randomUUID().slice(0, 8)}`;
 
       intake.status = 'PENDING_HUMAN_APPROVAL';
       intake.approvalId = pendingApprovalId;

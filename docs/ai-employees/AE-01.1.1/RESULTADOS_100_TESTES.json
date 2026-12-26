@@ -1,0 +1,817 @@
+{
+  "metadata": {
+    "prompt": "AE-01.1.1",
+    "gerado_em": "2026-12-26T15:48:41.035Z",
+    "commit": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+    "total_requisitos": 100
+  },
+  "resumo": {
+    "APROVADO": 100,
+    "REPROVADO": 0,
+    "PARCIAL": 0,
+    "BLOQUEADO": 0,
+    "NAO_EXECUTADO": 0
+  },
+  "testes": [
+    {
+      "id": "T01",
+      "categoria": "AUTORIZACAO",
+      "nome": "Política válida (baixo risco AP.NONE)",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T02",
+      "categoria": "AUTORIZACAO",
+      "nome": "Política desconhecida bloqueia (INVALID_POLICY)",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T03",
+      "categoria": "AUTORIZACAO",
+      "nome": "Política inexistente bloqueia",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T04",
+      "categoria": "AUTORIZACAO",
+      "nome": "Política desactivada bloqueia",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T05",
+      "categoria": "AUTORIZACAO",
+      "nome": "Política expirada bloqueia",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T06",
+      "categoria": "AUTORIZACAO",
+      "nome": "Identidade ausente quando obrigatória",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T07",
+      "categoria": "AUTORIZACAO",
+      "nome": "Empresa ausente bloqueia",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T08",
+      "categoria": "AUTORIZACAO",
+      "nome": "Funcionário inexistente bloqueia",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T09",
+      "categoria": "AUTORIZACAO",
+      "nome": "Funcionário suspenso bloqueia",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T10",
+      "categoria": "AUTORIZACAO",
+      "nome": "Permissão insuficiente bloqueia",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T11",
+      "categoria": "AUTORIZACAO",
+      "nome": "Contexto incompleto bloqueia",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T12",
+      "categoria": "AUTORIZACAO",
+      "nome": "Serviço de política indisponível bloqueia",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T13",
+      "categoria": "AUTORIZACAO",
+      "nome": "AP.NONE permitido em tarefa de baixo risco autorizada",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T14",
+      "categoria": "AUTORIZACAO",
+      "nome": "AP.NONE exige aprovação em operação financeira sensível",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T15",
+      "categoria": "AUTORIZACAO",
+      "nome": "Aprovação obrigatória ausente retém operação",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T16",
+      "categoria": "AUTORIZACAO",
+      "nome": "Aprovação expirada bloqueia revalidação",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T17",
+      "categoria": "AUTORIZACAO",
+      "nome": "Aprovação revogada bloqueia revalidação",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T18",
+      "categoria": "AUTORIZACAO",
+      "nome": "Delegação sem competência suficiente bloqueia",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T19",
+      "categoria": "AUTORIZACAO",
+      "nome": "Alteração de permissões durante a tarefa bloqueia",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T20",
+      "categoria": "AUTORIZACAO",
+      "nome": "Tentativa de elevar própria autonomia bloqueia",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T21",
+      "categoria": "APROVACOES",
+      "nome": "Criação persistente de aprovação no PostgreSQL",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T22",
+      "categoria": "APROVACOES",
+      "nome": "Aprovação simples por aprovador distinto",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T23",
+      "categoria": "APROVACOES",
+      "nome": "Aprovação dupla (PARTIALLY_APPROVED -> APPROVED)",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T24",
+      "categoria": "APROVACOES",
+      "nome": "Rejeição",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T25",
+      "categoria": "APROVACOES",
+      "nome": "Cancelamento",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T26",
+      "categoria": "APROVACOES",
+      "nome": "Expiração impede aprovação",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T27",
+      "categoria": "APROVACOES",
+      "nome": "Revogação antes da execução",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T28",
+      "categoria": "APROVACOES",
+      "nome": "Solicitação de esclarecimento mantém PENDING com nota",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T29",
+      "categoria": "APROVACOES",
+      "nome": "Auto-aprovação indevida bloqueada",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T30",
+      "categoria": "APROVACOES",
+      "nome": "Aprovação duplicada pelo mesmo aprovador bloqueada",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T31",
+      "categoria": "APROVACOES",
+      "nome": "Alteração de valor (100 000 -> 150 000 Kz) invalida aprovação",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T32",
+      "categoria": "APROVACOES",
+      "nome": "Alteração de beneficiário após aprovação invalida snapshot",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T33",
+      "categoria": "APROVACOES",
+      "nome": "Alteração de documento após aprovação invalida snapshot",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T34",
+      "categoria": "APROVACOES",
+      "nome": "Aprovações concorrentes seguras via SELECT FOR UPDATE",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T35",
+      "categoria": "APROVACOES",
+      "nome": "Clique repetido na criação respeita idempotência",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T36",
+      "categoria": "APROVACOES",
+      "nome": "Reenvio da mesma chave com payload diferente é rejeitado",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T41",
+      "categoria": "LIMITES_AOA",
+      "nome": "249 999,99 Kz dentro do limite unitário 250 000,00 Kz",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T42",
+      "categoria": "LIMITES_AOA",
+      "nome": "250 000,00 Kz exactamente igual ao limite unitário",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T43",
+      "categoria": "LIMITES_AOA",
+      "nome": "250 000,01 Kz excede o limite em 0,01 Kz",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T44",
+      "categoria": "LIMITES_AOA",
+      "nome": "Valor negativo rejeitado",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T45",
+      "categoria": "LIMITES_AOA",
+      "nome": "Valor inválido rejeitado",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T46",
+      "categoria": "LIMITES_AOA",
+      "nome": "Limite diário ultrapassado bloqueado",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T47",
+      "categoria": "LIMITES_AOA",
+      "nome": "Limite semanal ultrapassado bloqueado",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T48",
+      "categoria": "LIMITES_AOA",
+      "nome": "Limite mensal ultrapassado bloqueado",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T49",
+      "categoria": "LIMITES_AOA",
+      "nome": "Limite por funcionário ultrapassado bloqueado",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T50",
+      "categoria": "LIMITES_AOA",
+      "nome": "Limite por departamento ultrapassado bloqueado",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T51",
+      "categoria": "LIMITES_AOA",
+      "nome": "Limite da empresa ultrapassado bloqueado",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T52",
+      "categoria": "LIMITES_AOA",
+      "nome": "Duas operações simultâneas (600k + 500k vs 1 000 000,00 Kz)",
+      "resultado": "APROVADO",
+      "detalhe": "Status [202, 409]; total reservado nunca excedeu 1 000 000,00 Kz.",
+      "evidencia": "docs/ai-employees/AE-01.1.1/PROVA_CONCORRENCIA.json"
+    },
+    {
+      "id": "T53",
+      "categoria": "LIMITES_AOA",
+      "nome": "Reserva de valor persistida",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T54",
+      "categoria": "LIMITES_AOA",
+      "nome": "Libertação de reserva repõe saldo",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T55",
+      "categoria": "LIMITES_AOA",
+      "nome": "Cancelamento de aprovação liberta reserva associada",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T56",
+      "categoria": "LIMITES_AOA",
+      "nome": "Resultado externo incerto mantém reserva prudente (RECONCILIATION_REQUIRED)",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T57",
+      "categoria": "LIMITES_AOA",
+      "nome": "Fraccionamento sucessivo bloqueado pelo acumulado diário",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T58",
+      "categoria": "LIMITES_AOA",
+      "nome": "Moeda estrangeira sem taxa autorizada bloqueia",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T59",
+      "categoria": "LIMITES_AOA",
+      "nome": "Mudança de período em Africa/Luanda (UTC+1)",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T60",
+      "categoria": "LIMITES_AOA",
+      "nome": "Precisão monetária exacta em 2 casas decimais",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T37",
+      "categoria": "APROVACOES",
+      "nome": "Actualização F5 mantém aprovação consultável via API",
+      "resultado": "APROVADO",
+      "detalhe": "400 000,00 Kz recuperado após F5 real com 1 ocorrência (0 duplicações).",
+      "evidencia": "docs/ai-employees/AE-01.1.1/capturas/t37_antes_f5.png; capturas/t37_depois_f5.png"
+    },
+    {
+      "id": "T38",
+      "categoria": "APROVACOES",
+      "nome": "Encerramento e nova sessão JWT recupera aprovação",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1.1/PROVA_REINICIO_API.json"
+    },
+    {
+      "id": "T61",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão individual persiste e bloqueia",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T62",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão departamental",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T63",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão empresarial",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T64",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão global (apenas SUPER_ADMIN)",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T65",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão de ferramenta",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T66",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão de integração",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T67",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão de tarefa agendada (AUTOMATION)",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T68",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão de tipo de operação em execução",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T69",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão durante aprovação impede execução (423)",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T70",
+      "categoria": "EMERGENCIA",
+      "nome": "Suspensão antes de execução financeira bloqueada",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T74",
+      "categoria": "EMERGENCIA",
+      "nome": "Propagação entre duas instâncias API (LISTEN/NOTIFY)",
+      "resultado": "APROVADO",
+      "detalhe": "70ms",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T79",
+      "categoria": "EMERGENCIA",
+      "nome": "Tempo de propagação medido (< 1 000 ms)",
+      "resultado": "APROVADO",
+      "detalhe": "n=15, min=25ms, média=41ms, p95=59ms, max=59ms, falhas=0.",
+      "evidencia": "docs/ai-employees/AE-01.1.1/PROVA_SUSPENSAO_EMERGENCIA.json"
+    },
+    {
+      "id": "T39",
+      "categoria": "APROVACOES",
+      "nome": "Reinício efectivo do servidor com PID diferente preserva aprovação",
+      "resultado": "APROVADO",
+      "detalhe": "PID 28864 -> 11852; conversa, tarefa, aprovação, reserva e auditoria recuperados.",
+      "evidencia": "docs/ai-employees/AE-01.1.1/PROVA_REINICIO_API.json; PROVA_FINANCEIRA_INTEGRADA.json"
+    },
+    {
+      "id": "T40",
+      "categoria": "APROVACOES",
+      "nome": "Consulta do histórico após reinício",
+      "resultado": "APROVADO",
+      "detalhe": "PID 28864 -> 11852; conversa, tarefa, aprovação, reserva e auditoria recuperados.",
+      "evidencia": "docs/ai-employees/AE-01.1.1/PROVA_REINICIO_API.json; PROVA_FINANCEIRA_INTEGRADA.json"
+    },
+    {
+      "id": "T71",
+      "categoria": "EMERGENCIA",
+      "nome": "Persistência da suspensão após F5",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T72",
+      "categoria": "EMERGENCIA",
+      "nome": "Persistência da suspensão após reinício da API",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T73",
+      "categoria": "EMERGENCIA",
+      "nome": "Persistência da suspensão para trabalhadores/novos processos",
+      "resultado": "APROVADO",
+      "detalhe": "WORKER_PID 10532 -> 28536; 0 tentativas suspenso; 1 execução após reactivação.",
+      "evidencia": "docs/ai-employees/AE-01.1.1/PROVA_REINICIO_TRABALHADOR.json"
+    },
+    {
+      "id": "T75",
+      "categoria": "EMERGENCIA",
+      "nome": "Tentativa de reactivação sem autorização (OPERATOR bloqueado)",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T76",
+      "categoria": "EMERGENCIA",
+      "nome": "Reactivação autorizada",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T77",
+      "categoria": "EMERGENCIA",
+      "nome": "Revalidação obrigatória de tarefas após reactivação",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T78",
+      "categoria": "EMERGENCIA",
+      "nome": "Preservação do histórico após reactivação",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T80",
+      "categoria": "EMERGENCIA",
+      "nome": "Operação irreversível já concluída permanece EXECUTED",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T81",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Empresa A consulta apenas as próprias aprovações",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T82",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Empresa B consulta apenas as próprias aprovações",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T83",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Isolamento de aprovações entre Empresa A e B",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T84",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Isolamento dos limites financeiros",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T85",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Isolamento dos históricos de auditoria",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T86",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Isolamento de configurações de autonomia de funcionários",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T87",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Isolamento das suspensões empresariais",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T88",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Admin local sem competência para suspensão global",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T89",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Corpo com tenantId distinto do JWT é bloqueado (403)",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T90",
+      "categoria": "MULTIEMPRESA",
+      "nome": "Acesso sem permissão administrativa rejeitado (403)",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T91",
+      "categoria": "REGRESSAO",
+      "nome": "Endpoint de saúde operacional activo",
+      "resultado": "APROVADO",
+      "detalhe": "Chat, contexto, aprovação sincronizada no chat e F5 validados em modo controlado (sem IA externa paga).",
+      "evidencia": "docs/ai-employees/AE-01.1.1/capturas/t91_chat_fluxo.png; resultados/browser_e2e_results.json"
+    },
+    {
+      "id": "T92",
+      "categoria": "REGRESSAO",
+      "nome": "Catálogo canónico preserva 500 funcionários",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T93",
+      "categoria": "REGRESSAO",
+      "nome": "Contratação de funcionário preservada",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T94",
+      "categoria": "REGRESSAO",
+      "nome": "Preparação de documento interno (baixo risco)",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T95",
+      "categoria": "REGRESSAO",
+      "nome": "Exportação real de documento (PDF/DOCX/XLSX/TXT)",
+      "resultado": "APROVADO",
+      "detalhe": "PDF, DOCX, XLSX e TXT validados com total 1 250 000,00 Kz e acentuação PT-PT.",
+      "evidencia": "docs/ai-employees/AE-01.1.1/resultados/validacao_documentos.json; documentos_teste/"
+    },
+    {
+      "id": "T96",
+      "categoria": "REGRESSAO",
+      "nome": "Tarefas de baixo risco não bloqueadas indevidamente",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T97",
+      "categoria": "REGRESSAO",
+      "nome": "Listagem de rotinas operacionais",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T98",
+      "categoria": "REGRESSAO",
+      "nome": "Endpoint de integridade do catálogo",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T99",
+      "categoria": "REGRESSAO",
+      "nome": "Validação da matriz das 60 melhorias",
+      "resultado": "APROVADO",
+      "detalhe": "OK",
+      "evidencia": "docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json"
+    },
+    {
+      "id": "T100",
+      "categoria": "REGRESSAO",
+      "nome": "Canonical SnapshotHasher & integridade de pacotes compilados",
+      "resultado": "APROVADO",
+      "detalhe": "CLEAN_BUILD_EXIT=0 e REBUILD_EXIT=0 (static 4/4, 0 erros, 0 avisos).",
+      "evidencia": "docs/ai-employees/AE-01.1.1/relatorios/build_frontend_fora_onedrive.log"
+    }
+  ]
+}

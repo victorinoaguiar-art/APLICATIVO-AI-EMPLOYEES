@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { ApprovalGateway } from '@ai-employee/approvals';
+import { createOperationalApproval, verifyOperationalApproval } from './operationalApprovalBridge.js';
 import { ModelGateway, LLMGroundingSource, ModelProvider } from '@ai-employee/runtime';
 import { RolePackRegistry } from '@ai-employee/rolepack';
 import { DatabaseDriver } from '@ai-employee/shared';
@@ -542,64 +542,40 @@ export async function executeComplexDocumentPipeline(
   if (role.approval_policy === 'AP.HUMAN_REQUIRED' && !params._preValidatedSkipHitl) {
     let approved = false;
     if (params.approvalId && typeof params.approvalId === 'string') {
-      const storedApproval = await db.findById('approvals', params.approvalId);
-      if (
-        storedApproval &&
-        storedApproval.data.tenantId === tenantId &&
-        storedApproval.data.roleKey === role.role_key &&
-        storedApproval.data.status === 'APPROVED'
-      ) {
-        approved = true;
-      } else {
-        const gwApproval = ApprovalGateway.getApproval(params.approvalId);
-        if (gwApproval && gwApproval.organizationId === tenantId && gwApproval.status === 'APPROVED') {
-          approved = true;
-        }
-      }
+      const check = await verifyOperationalApproval({
+        approvalId: params.approvalId,
+        tenantId: tenantId || '',
+        roleKey: role.role_key
+      });
+      approved = check.approved;
     }
 
     if (!approved) {
-      const pendingApprovalId = `appr_${Date.now()}_${randomUUID().slice(0, 8)}`;
-      const approvalRecord = {
-        id: pendingApprovalId,
-        tenantId,
-        organizationId: tenantId,
+      const apprRes = await createOperationalApproval({
+        tenantId: tenantId || 'default_org',
         taskId,
+        employeeId: String(role.id),
         roleKey: role.role_key,
-        riskLevel: role.risk.level,
-        approvalPolicy: role.approval_policy,
+        department: role.department,
+        requestedBy: params.userId || 'operator',
+        operationType: 'complex_document',
+        toolKey: role.tools.required[0] || 'T.RUNTIME.LLM',
+        requestedAction: `Documento Complexo: ${docTitle} (${role.risk.level})`,
         title: docTitle,
         instruction: cleanInstruction,
-        requestedBy: params.userId,
-        requestedDelivery: params.delivery || null,
+        requestedDelivery: params.delivery ? (params.delivery as unknown as Record<string, unknown>) : null,
         requestedDocumentIds,
         templateKey: template.key,
         sections,
         outputFormat: finalOutputFormat,
         isComplexDocument: true,
-        status: 'PENDING',
-        createdAt: new Date().toISOString()
-      };
-      await db.insert('approvals', pendingApprovalId, approvalRecord);
-      ApprovalGateway.createPendingApproval(
-        {
-          intentId: `intent_${taskId}`,
-          organizationId: tenantId || 'default_org',
-          employeeId: String(role.id),
-          taskId,
-          roleKey: role.role_key,
-          toolKey: role.tools.required[0] || 'T.RUNTIME.LLM',
-          operation: 'complex_document',
-          arguments: { instruction: cleanInstruction, templateKey: template.key, sectionsCount: sections.length },
-          reason: `Documento complexo (${template.label}) por cargo ${role.risk.level} requer aprovação humana`,
-          confidence: 1,
-          idempotencyKey: `idemp_${taskId}`,
-          requestedAt: new Date().toISOString()
-        },
-        role.risk.level,
-        `Documento Complexo: ${docTitle} (${role.risk.level})`,
-        `Política ${role.approval_policy} exige revisão humana`
-      );
+        riskLevel: role.risk.level,
+        autonomyLevel: role.autonomy.default,
+        policyKey: role.approval_policy,
+        payload: { instruction: cleanInstruction, templateKey: template.key, sectionsCount: sections.length },
+        reason: `Documento complexo (${template.label}) por cargo ${role.risk.level} requer aprovação humana`
+      });
+      const pendingApprovalId = apprRes.approvalId || `appr_${Date.now()}_${randomUUID().slice(0, 8)}`;
 
       updateProgress({
         status: 'PENDING_HUMAN_APPROVAL',
@@ -1046,20 +1022,12 @@ export async function startComplexDocumentAsyncJob(
   if (role.approval_policy === 'AP.HUMAN_REQUIRED') {
     let approved = false;
     if (params.approvalId && typeof params.approvalId === 'string') {
-      const storedApproval = await db.findById('approvals', params.approvalId);
-      if (
-        storedApproval &&
-        storedApproval.data.tenantId === tenantId &&
-        storedApproval.data.roleKey === role.role_key &&
-        storedApproval.data.status === 'APPROVED'
-      ) {
-        approved = true;
-      } else {
-        const gwApproval = ApprovalGateway.getApproval(params.approvalId);
-        if (gwApproval && gwApproval.organizationId === tenantId && gwApproval.status === 'APPROVED') {
-          approved = true;
-        }
-      }
+      const check = await verifyOperationalApproval({
+        approvalId: params.approvalId,
+        tenantId: tenantId || '',
+        roleKey: role.role_key
+      });
+      approved = check.approved;
     }
     if (!approved) {
       // Delegate to synchronous pipeline to persist the pending HITL approval record cleanly

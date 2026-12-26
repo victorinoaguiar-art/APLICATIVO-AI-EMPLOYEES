@@ -1,0 +1,49 @@
+{
+  "gerado_em": "2026-12-26T15:22:24.758Z",
+  "referencia_valores": {
+    "servico_a": "450 000,00 Kz",
+    "servico_b": "325 000,00 Kz",
+    "servico_c": "475 000,00 Kz",
+    "total": "1 250 000,00 Kz"
+  },
+  "formatos": {
+    "pdf": {
+      "ficheiro": "documentos_teste/exemplo_ae01_1_1.pdf",
+      "bytes": 4840,
+      "paginas": 1,
+      "sha256": "sha256:bed8ea0fe3c8dfee87566dc70d17aa7c886c96821f4f6bdc9c8754b0ca315df0",
+      "texto_extraivel": true,
+      "ok": true
+    },
+    "docx": {
+      "ficheiro": "documentos_teste/exemplo_ae01_1_1.docx",
+      "bytes": 6469,
+      "sha256": "sha256:522966ea8cd5bad987ad77c22dc3e8afe382287be327cfdec65c127e91fcef64",
+      "contem_tabela_word": true,
+      "acentos_pt": true,
+      "ok": true
+    },
+    "xlsx": {
+      "ficheiro": "documentos_teste/exemplo_ae01_1_1.xlsx",
+      "bytes": 5793,
+      "sha256": "sha256:21342fd6be5c35fec399d2d6efac7c81232ea804853e752e0e511b80f4a69fe5",
+      "celulas_numericas_reais": [
+        450000,
+        325000,
+        475000
+      ],
+      "formula_sum": true,
+      "larguras_explicitas": true,
+      "total_calculado": 1250000,
+      "ok": true
+    },
+    "txt": {
+      "ficheiro": "documentos_teste/exemplo_ae01_1_1.txt",
+      "bytes": 1253,
+      "sha256": "sha256:852e85ae613136b0916b5eaa9dc2196e396263210b9ae4662f2fd0eefb86a307",
+      "codificacao": "UTF-8",
+      "acentos_pt": true,
+      "ok": true
+    }
+  }
+}

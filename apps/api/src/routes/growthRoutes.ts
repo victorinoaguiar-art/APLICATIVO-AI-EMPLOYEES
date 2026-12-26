@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { DatabaseDriver } from '@ai-employee/shared';
 import { RolePackRegistry } from '@ai-employee/rolepack';
-import { ApprovalGateway } from '@ai-employee/approvals';
+import { decideOperationalApproval } from '../services/operationalApprovalBridge.js';
 import { ModelGateway } from '@ai-employee/runtime';
 import { getAuthenticatedTenantId } from '../middleware/rbacGuard.js';
 import {
@@ -487,17 +487,13 @@ export function createPublicWhatsAppWebhookRouter(): Router {
         });
       }
       const decision = isApprove ? 'APPROVED' : 'REJECTED';
-      await db.update('approvals', approvalId, {
-        status: decision,
-        decidedBy: `whatsapp:${fromPhone}`,
-        decidedVia: 'WHATSAPP_WEBHOOK',
-        decidedAt: now
+      await decideOperationalApproval({
+        approvalId,
+        tenantId: String(storedApproval.data.tenantId || tenantId || ''),
+        actorId: `whatsapp:${fromPhone}`,
+        decision,
+        note: 'Decisão via webhook WhatsApp'
       });
-      try {
-        ApprovalGateway.decideApproval(approvalId, decision, `whatsapp:${fromPhone}`);
-      } catch {
-        // Approval may exist solely in PostgreSQL after restart
-      }
       await db.insert('audit_events', `audit_wa_hitl_${approvalId}_${Date.now()}`, {
         tenantId: storedApproval.data.tenantId || tenantId,
         approvalId,

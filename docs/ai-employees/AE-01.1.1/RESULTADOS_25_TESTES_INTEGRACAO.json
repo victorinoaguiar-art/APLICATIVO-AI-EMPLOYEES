@@ -1,0 +1,193 @@
+{
+  "metadata": {
+    "prompt": "AE-01.1.1",
+    "gerado_em": "2026-12-26T15:48:41.031Z",
+    "commit": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8",
+    "nota": "Apresentado separadamente dos 100 testes originais."
+  },
+  "resumo": {
+    "total": 25,
+    "APROVADO": 25,
+    "REPROVADO": 0,
+    "PARCIAL": 0,
+    "BLOQUEADO": 0,
+    "NAO_EXECUTADO": 0
+  },
+  "testes": [
+    {
+      "id": "I01",
+      "nome": "Criação de aprovação pelo orquestrador",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I02",
+      "nome": "Persistência automática do pedido em PostgreSQL",
+      "resultado": "APROVADO",
+      "duracao_ms": 6,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I03",
+      "nome": "Recuperação da aprovação pelo painel (/security-control/approvals)",
+      "resultado": "APROVADO",
+      "duracao_ms": 27,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I04",
+      "nome": "Associação entre conversa, tarefa e aprovação (correlationId)",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I05",
+      "nome": "Retoma da tarefa após aprovação pelo orquestrador",
+      "resultado": "APROVADO",
+      "duracao_ms": 221,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I06",
+      "nome": "Interrupção da tarefa após rejeição",
+      "resultado": "APROVADO",
+      "duracao_ms": 134,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I07",
+      "nome": "Expiração da aprovação impede execução",
+      "resultado": "APROVADO",
+      "duracao_ms": 91,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I08",
+      "nome": "Revogação antes da execução impede execução",
+      "resultado": "APROVADO",
+      "duracao_ms": 236,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I09",
+      "nome": "Alteração do conteúdo aprovado bloqueia retoma",
+      "resultado": "APROVADO",
+      "duracao_ms": 201,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I10",
+      "nome": "Reserva financeira criada pelo fluxo operacional normal",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I11",
+      "nome": "Libertação única da reserva após rejeição/cancelamento/expiração/revogação",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I12",
+      "nome": "Reconciliação final exacta (750k usado, 0 reservado, 250k disponível)",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I13",
+      "nome": "Duas tarefas financeiras concorrentes respeitam tecto via 2 APIs",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I14",
+      "nome": "Prevenção de execução duplicada (replay idempotente)",
+      "resultado": "APROVADO",
+      "duracao_ms": 31,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I15",
+      "nome": "Reinício real da API preserva tarefa, aprovação, reserva e auditoria",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I16",
+      "nome": "Reinício real de trabalhador independente preserva suspensão",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I17",
+      "nome": "Suspensão de tarefa pendente bloqueia execução",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I18",
+      "nome": "Suspensão antes de efeito externo simulado bloqueia via Orchestrator",
+      "resultado": "APROVADO",
+      "duracao_ms": 20,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I19",
+      "nome": "Retoma após reactivação autorizada e revalidação",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I20",
+      "nome": "Persistência após actualização real do navegador (F5)",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "Chrome headless Page.reload(): 400 000,00 Kz, ocorrências após F5=1"
+    },
+    {
+      "id": "I21",
+      "nome": "Recuperação da conversa após novo início de sessão/F5",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "Modo=TEST_DETERMINISTIC_CONTROLLED (sem IA externa paga), contexto msgs=2, aprovação reflectida no chat=true"
+    },
+    {
+      "id": "I22",
+      "nome": "Exportação e abertura real de PDF, DOCX, XLSX e TXT (1 250 000,00 Kz)",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I23",
+      "nome": "Funcionamento integrado dos 11 separadores do Centro de Controlo",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "11/11 separadores verificados em Chrome real + OPERATOR bloqueado 403"
+    },
+    {
+      "id": "I24",
+      "nome": "Regressão do catálogo dos 500 funcionários e AP.NONE restrito",
+      "resultado": "APROVADO",
+      "duracao_ms": 1,
+      "detalhe": "OK"
+    },
+    {
+      "id": "I25",
+      "nome": "Build completo do frontend Next.js fora do OneDrive e integração geral",
+      "resultado": "APROVADO",
+      "duracao_ms": 0,
+      "detalhe": "CLEAN_BUILD_EXIT=0 & REBUILD_EXIT=0 (Next.js 15.5.31, static 4/4, eslint --max-warnings=0)"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "prompt": "AE-01.1.1",
+    "gerado_em": "2026-12-26T15:22:24.688Z",
+    "portas_api": [
+      4093,
+      4094
+    ],
+    "canal_pg": "ae_emergency_suspension"
+  },
+  "estatisticas_propagacao": {
+    "quantidade": 15,
+    "min_ms": 25,
+    "media_ms": 41,
+    "p95_ms": 59,
+    "max_ms": 59,
+    "falhas": 0,
+    "amostras_ms": [
+      41,
+      30,
+      38,
+      33,
+      46,
+      47,
+      33,
+      50,
+      52,
+      59,
+      44,
+      25,
+      35,
+      53,
+      36
+    ]
+  },
+  "ok": true
+}

@@ -186,6 +186,7 @@ import {
   SettingsSchedulerScreen,
   MasterPromptRegistryScreen
 } from '../components/screens/PlatformScreens';
+import { SecurityControlCenterPanel } from '../components/ui/SecurityControlCenterPanel';
 
 export default function PlatformMasterPage() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
@@ -204,6 +205,11 @@ export default function PlatformMasterPage() {
   const [advancedMode, setAdvancedMode] = useState<boolean>(false);
   const [apiHealth, setApiHealth] = useState<ApiHealthResponse | null>(null);
   const [apiOnline, setApiOnline] = useState<boolean>(false);
+  const [apiBaseUrlLabel, setApiBaseUrlLabel] = useState<string>('');
+
+  useEffect(() => {
+    setApiBaseUrlLabel(apiClient.baseUrl);
+  }, []);
   const [authUser, setAuthUser] = useState<ApiUserProfile | null>(null);
   const [authInput, setAuthInput] = useState<string>('');
   const [authError, setAuthError] = useState<string | null>(null);
@@ -404,7 +410,7 @@ export default function PlatformMasterPage() {
 
   return (
     <NavigationContext.Provider value={navContextValue}>
-      <div style={{ display: 'flex', minHeight: '100vh', background: 'transparent', color: isDark ? '#f1f5f9' : '#0b1120', fontFamily: "'Outfit', system-ui, sans-serif" }}>
+      <div className="platform-shell" style={{ display: 'flex', minHeight: '100vh', background: 'transparent', color: isDark ? '#f1f5f9' : '#0b1120', fontFamily: "'Outfit', system-ui, sans-serif" }}>
       
       {/* COMMAND PALETTE (Cmd+K / Ctrl+K) */}
       {activeTopModal === 'palette' && (() => {
@@ -933,7 +939,7 @@ export default function PlatformMasterPage() {
       )}
 
       {/* GLOBAL SIDEBAR (OBSIDIAN AURORA / PORCELAIN TITANIUM) */}
-      <aside style={{
+      <aside className="platform-sidebar" style={{
         width: '276px',
         borderRight: isDark ? '1px solid rgba(148,163,184,0.12)' : '1px solid rgba(15,23,42,0.08)',
         background: isDark ? 'rgba(6, 11, 24, 0.88)' : 'rgba(255, 255, 255, 0.92)',
@@ -1125,6 +1131,9 @@ export default function PlatformMasterPage() {
               <button onClick={() => setActiveTab('security_permissions')} style={navItemStyle('security_permissions')}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Shield size={15} /> Utilizadores & Permissões</span>
               </button>
+              <button onClick={() => setActiveTab('security_control_center')} style={navItemStyle('security_control_center')}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><ShieldCheck size={15} color="#3b82f6" /> Centro de Controlo & Segurança</span>
+              </button>
               <button onClick={() => setActiveTab('plans_subscriptions')} style={navItemStyle('plans_subscriptions')}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Coins size={15} /> Plano & Facturação</span>
               </button>
@@ -1239,8 +1248,8 @@ export default function PlatformMasterPage() {
             <div
               title={
                 apiOnline && apiHealth?.readiness
-                  ? `API Ligada (${apiClient.baseUrl}) | BD: ${apiHealth.readiness.database.driver} | Fila: ${apiHealth.readiness.queue.provider}`
-                  : `API Desligada (${apiClient.baseUrl}) — a operar em modo de visualização local`
+                  ? `API Ligada (${apiBaseUrlLabel}) | BD: ${apiHealth.readiness.database.driver} | Fila: ${apiHealth.readiness.queue.provider}`
+                  : `API Desligada (${apiBaseUrlLabel}) — a operar em modo de visualização local`
               }
               style={{
                 padding: '5px 10px',
@@ -1368,6 +1377,7 @@ export default function PlatformMasterPage() {
           {activeTab === 'company_detail' && <CompanyDetail360Screen />}
           {activeTab === 'company_provisioning' && <ProvisioningWizardScreen />}
           {activeTab === 'security_permissions' && <SecurityPermissionsScreen />}
+          {activeTab === 'security_control_center' && <SecurityControlCenterPanel isDark={isDark} />}
           {activeTab === 'plans_subscriptions' && <PlansSubscriptionsScreen />}
           {activeTab === 'billing_payments' && <BillingPaymentsScreen />}
           {activeTab === 'discovery_expansion' && <DiscoveryExpansionScreen />}

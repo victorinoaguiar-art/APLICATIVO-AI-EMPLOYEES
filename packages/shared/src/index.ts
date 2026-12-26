@@ -4,6 +4,8 @@ export * from './utils/crypto.js';
 export * from './crypto/canonicalHash.js';
 export * from './releaseReadiness.js';
 export * from './db/dbDriver.js';
+export * from './db/migrations/operationalSecurityMigrations.js';
+export * from './db/migrations/workerQueueMigrations.js';
 export * from './workContracts/workContractRegistry.js';
 export * from './connections/connectionProfileManager.js';
 export * from './document/documentServiceTypes.js';

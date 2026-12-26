@@ -4,12 +4,23 @@ import { SnapshotHasher } from '@ai-employee/policies';
 export class ApprovalGateway {
   private static pendingApprovals: Map<string, ApprovalRecord> = new Map();
 
+  private static assertInMemoryAllowed(): void {
+    const isProd = typeof process !== 'undefined' && process.env?.NODE_ENV === 'production';
+    const allowSim = typeof process !== 'undefined' && process.env?.ALLOW_IN_MEMORY_APPROVALS === 'true';
+    if (isProd && !allowSim) {
+      throw new Error(
+        'OPERATIONAL_PERSISTENCE_REQUIRED: ApprovalGateway in-memory Map is forbidden in production. Use PersistentApprovalService backed by PostgreSQL.'
+      );
+    }
+  }
+
   public static createPendingApproval(
     intent: ToolCallIntent,
     riskLevel: RiskLevel,
     impact: string,
     reason: string
   ): ApprovalRecord {
+    this.assertInMemoryAllowed();
     const snapshotHash = SnapshotHasher.hashIntent(intent);
     const approvalId = `app_${safeUUID()}`;
 

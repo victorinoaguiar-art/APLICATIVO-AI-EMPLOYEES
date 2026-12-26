@@ -159,15 +159,16 @@ describe('AE-01 Characterization & Regression Suite', () => {
     });
     assert.equal(explicitHitl.requiresApproval, true);
 
-    // Characterizes AE-01 P0 finding: unknown approvalPolicy currently falls through to POL_DEFAULT_ALLOW (fail-open)
+    // AE-01 historical finding RSK-01 (previously POL_DEFAULT_ALLOW fail-open) — resolved in AE-01.1 (fail-closed INVALID_POLICY)
     const unknownPolicy = PolicyEngine.evaluatePolicy({
       intent: baseIntent,
       riskLevel: 'R2',
       autonomyLevel: 'L3',
       approvalPolicy: 'AP.UNKNOWN_FUTURE_POLICY'
     });
-    assert.equal(unknownPolicy.requiresApproval, false);
-    assert.equal(unknownPolicy.policyName, 'POL_DEFAULT_ALLOW');
+    assert.equal(unknownPolicy.allowed, false);
+    assert.equal(unknownPolicy.outcome, 'INVALID_POLICY');
+    assert.equal(unknownPolicy.policyName, 'POL_UNKNOWN_POLICY_FAIL_CLOSED');
 
     // ApprovalGateway snapshot tamper protection
     const appRec = ApprovalGateway.createPendingApproval(baseIntent, 'R4', 'AE-01 test', 'HITL');

@@ -1,0 +1,92 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 6243 >>
+stream
+0.118 0.227 0.541 rg 0 833.89 595.28 8 re f
+0.118 0.227 0.541 rg 46 783.89 38 38 re f
+1 1 1 rg BT /F2 15 Tf 55 797.89 Td (AI) Tj ET
+0.118 0.227 0.541 rg BT /F2 15 Tf 96.00 807.89 Td (AI Employees Platform) Tj ET
+0.35 0.39 0.45 rg BT /F1 7.6 Tf 96.00 793.89 Td (Luanda, Angola) Tj ET
+0.118 0.227 0.541 RG 1.2 w 46 773.89 m 549.28 773.89 l S
+0.96 0.97 0.99 rg 46 707.89 503.28 56 re f
+0.82 0.86 0.92 RG 0.6 w 46 707.89 503.28 56 re S
+0.07 0.10 0.18 rg BT /F2 11.5 Tf 56 745.89 Td (Relat\363rio Executivo - AE-01.1.1 Integra\347\343o Operacional) Tj ET
+0.28 0.33 0.41 rg BT /F1 8.5 Tf 56 729.89 Td (Funcion\341rio: Funcion\341rio de IA  |  Depto: Geral) Tj ET
+0.28 0.33 0.41 rg BT /F1 8.5 Tf 56 716.89 Td (Data: 26/12/2026  |  Ref.: ae01_1_1_exec) Tj ET
+0.118 0.227 0.541 rg BT /F2 12.5 Tf 46 683.89 Td (Relat\363rio Executivo - AE-01.1.1 \(Integra\347\343o Operacional e Valida\347\343o) Tj ET
+0.118 0.227 0.541 rg BT /F2 12.5 Tf 46 666.39 Td (Ponta-a-Ponta\)) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 650.89 m 549.28 650.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 644.89 Td (\225  Branch / PR \(rascunho\): fix/ae-01-1-operational-security-and-approvals / PR #8 \(base:) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 631.89 Td (    audit/ae-01-integral-audit-60-improvements, PR #7 preservado em rascunho\)) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 616.89 Td (\225  Commit de refer\352ncia inicial: 8af11c8) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 601.89 Td (\225  Data: 2026-12-26) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 586.89 Td (\225  Sem merge, sem deploy em produ\347\343o, sem dados reais, sem consumo pago de IA.) Tj ET
+0.118 0.227 0.541 rg BT /F2 11 Tf 46 565.89 Td (Principais Resultados Comprovados) Tj ET
+0.85 0.88 0.93 RG 0.5 w 46 551.89 m 549.28 551.89 l S
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 545.89 Td (\225  1. Integra\347\343o real do Orchestrator e elimina\347\343o de ApprovalGateway RAM em apps/api/src/:) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 530.89 Td (\225  Orchestrator.ts injecta e utiliza PersistentApprovalService, FinancialLimitEngine e) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 517.89 Td (    EmergencySuspensionService, incluindo novo m\351todo resumeApprovedTask\(...\) com) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 504.89 Td (    revalida\347\343o SHA-256, idempot\352ncia e estados PT-PT \(OperationalTaskStatus\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 489.89 Td (\225  Criado operationalApprovalBridge.ts, eliminando 100% das chamadas operacionais a) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 476.89 Td (    ApprovalGateway em approvalRoutes.ts, employeeRoutes.ts, growthRoutes.ts,) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 463.89 Td (    complexDocumentService.ts, multimodalIntakeService.ts e routineSchedulerService.ts.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 448.89 Td (\225  2. Bug real apanhado e corrigido durante o teste integrado: parseAmountToCentimos) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 435.89 Td (    tratava strings num\351ricas de c\352ntimos como Kz \(ex.: "75000000" como 75 000 000,00 Kz\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 422.89 Td (    Corrigido em employeeRoutes.ts, operationalApprovalBridge.ts, securityControlRoutes.ts e) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 409.89 Td (    Orchestrator.ts.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 394.89 Td (\225  3. Fluxo financeiro integrado \(EMPRESA TESTE ALFA\): limite 1 000 000,00 Kz -> reserva 750) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 381.89 Td (    000,00 Kz \(via rota normal /employees/accounts_payable/execute\) -> bloqueio 300 000,00 Kz) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 368.89 Td (    \(409 LIMIT_EXCEEDED\) -> rein\355cio real da API \(PID 28864 -> 11852\) -> aprova\347\343o por 2.\272) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 355.89 Td (    utilizador -> execu\347\343o \372nica \(750 000,00 Kz usado, 0,00 Kz reservado, 250 000,00 Kz) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 342.89 Td (    dispon\355vel\) -> replay idempotente \(0 duplica\347\365es\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 327.89 Td (\225  4. Trabalhador independente real \(T73\): processo filho operationalWorker.js \(WORKER_PID) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 314.89 Td (    10532 -> 28536\), suspens\343o preservada com 0 tentativas ap\363s rein\355cio, execu\347\343o \372nica ap\363s) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 301.89 Td (    reactiva\347\343o.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 286.89 Td (\225  5. Propaga\347\343o de suspens\343o \(15 amostras LISTEN/NOTIFY\): min=25 ms, m\351dia=41 ms, p95=59) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 273.89 Td (    ms, max=59 ms, 0 falhas.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 258.89 Td (\225  6. Build completo do frontend fora do OneDrive \(T100\): CLEAN_BUILD_EXIT=0 e) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 245.89 Td (    REBUILD_EXIT=0 \(Next.js 15.5.31, static 4/4, eslint --max-warnings=0\).) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 230.89 Td (\225  7. Valida\347\343o real no Google Chrome headless CDP: T37 F5 real PASS, I23 11/11 separadores) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 217.89 Td (    PASS \(OPERATOR bloqueado 403\), T91 chat funcional controlado PASS, multiempresa) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 204.89 Td (    Alfa/Beta PASS, responsividade mobile < 768px corrigida e verificada visualmente em) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 191.89 Td (    360x800 e 390x844.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 176.89 Td (\225  8. Documentos reais \(T95\): PDF, DOCX, XLSX \(c\351lulas num\351ricas reais + f\363rmula SUM +) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 163.89 Td (    larguras expl\355citas\) e TXT UTF-8 validados com total exacto 1 250 000,00 Kz.) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 148.89 Td (\225  9. Testes: 100/100 originais reconciliados + 25/25 complementares I01-I25 aprovados) Tj ET
+0.14 0.17 0.24 rg BT /F1 9.2 Tf 54 135.89 Td (    separadamente.) Tj ET
+0.82 0.86 0.92 RG 0.5 w 46 40 m 549.28 40 l S
+0.42 0.47 0.54 rg BT /F1 7.2 Tf 46 28 Td (Documento emitido digitalmente pela Plataforma de Funcion\341rios de IA) Tj ET
+0.42 0.47 0.54 rg BT /F1 7.0 Tf 46 18 Td (SHA-256: sha256:459965e4c290412...) Tj ET
+0.35 0.40 0.48 rg BT /F2 7.4 Tf 491.28 23 Td (P\341gina 1 de 1) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000006615 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+6757
+%%EOF

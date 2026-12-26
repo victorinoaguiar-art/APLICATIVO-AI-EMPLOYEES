@@ -46,6 +46,10 @@ export class DurableWorkerEngine {
           task: item.task,
           success: true,
           approvalRequired: false,
+          operationalStatus: 'CONCLUIDA',
+          userMessagePt: 'A tarefa já foi concluída anteriormente (duplicação evitada).',
+          correlationId: item.task.correlationId || `corr_${item.task.id}`,
+          replayed: true,
           decisionTrace: {
             traceId: `tr_idemp_${item.task.id}`,
             taskId: item.task.id,

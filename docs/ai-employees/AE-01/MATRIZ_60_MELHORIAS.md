@@ -1,6 +1,6 @@
 # Matriz Oficial das 60 Melhorias (M01–M60) — AE-01
 
-- **Commit de referência:** `34caf51a15774912ecca302105c2ceb23dc4ac23`
+- **Commit de referência:** `8af11c862f0caab3b6427bb8c888ceda4fe59bd8`
 - **Data da verificação:** `2026-12-26`
 - **Total de requisitos:** **60** (soma de estados: **60**)
 - **Fonte única de verdade:** `docs/ai-employees/AE-01/MATRIZ_60_MELHORIAS.json`
@@ -12,9 +12,9 @@
 | `NAO_IMPLEMENTADO` | 22 | 36.7% |
 | `APENAS_INTERFACE` | 3 | 5.0% |
 | `SIMULADO` | 2 | 3.3% |
-| `PARCIAL` | 30 | 50.0% |
+| `PARCIAL` | 27 | 45.0% |
 | `IMPLEMENTADO_NAO_VALIDADO` | 1 | 1.7% |
-| `VALIDADO_LOCALMENTE` | 2 | 3.3% |
+| `VALIDADO_LOCALMENTE` | 5 | 8.3% |
 | `VALIDADO_EM_HOMOLOGACAO` | 0 | 0.0% |
 | `VALIDADO_EM_PRODUCAO` | 0 | 0.0% |
 | `BLOQUEADO` | 0 | 0.0% |
@@ -65,14 +65,14 @@
 | **M38** | E | Gestão da carga de trabalho | `NAO_IMPLEMENTADO` | P2 | MEDIA | AE-07 | Nenhuma |
 | **M39** | E | Histórico profissional | `PARCIAL` | P3 | BAIXA | AE-07 | Nenhuma |
 | **M40** | E | Plano individual de melhoria | `NAO_IMPLEMENTADO` | P3 | BAIXA | AE-07 | Nenhuma |
-| **M41** | F | Níveis de autonomia configuráveis | `PARCIAL` | P0 | MEDIA | AE-08 | Nenhuma |
-| **M42** | F | Limites financeiros e operacionais | `PARCIAL` | P0 | MEDIA | AE-08 | Nenhuma |
-| **M43** | F | Aprovação por excepção | `PARCIAL` | P0 | MEDIA | AE-08 | Nenhuma |
+| **M41** | F | Níveis de autonomia configuráveis | `VALIDADO_LOCALMENTE` | P0 | MEDIA | AE-08 | Nenhuma |
+| **M42** | F | Limites financeiros e operacionais | `VALIDADO_LOCALMENTE` | P0 | MEDIA | AE-08 | Nenhuma |
+| **M43** | F | Aprovação por excepção | `VALIDADO_LOCALMENTE` | P0 | MEDIA | AE-08 | Nenhuma |
 | **M44** | F | Auditoria completa das operações | `VALIDADO_LOCALMENTE` | P1 | MEDIA | AE-08 | Nenhuma |
-| **M45** | F | Botão de emergência | `PARCIAL` | P0 | BAIXA | AE-08 | Nenhuma |
+| **M45** | F | Botão de emergência | `VALIDADO_LOCALMENTE` | P0 | BAIXA | AE-08 | Nenhuma |
 | **M46** | F | Ambiente de simulação | `PARCIAL` | P2 | MEDIA | AE-08 | Nenhuma |
 | **M47** | F | Reversão e compensação de operações | `NAO_IMPLEMENTADO` | P2 | ALTA | AE-08 | Nenhuma |
-| **M48** | F | Protecção de dados empresariais | `VALIDADO_LOCALMENTE` | P0 | ALTA | AE-08 | Nenhuma |
+| **M48** | F | Protecção de dados empresariais | `PARCIAL` | P0 | ALTA | AE-08 | Nenhuma |
 | **M49** | G | Microsoft 365 | `NAO_IMPLEMENTADO` | P2 | ALTA | AE-09 | Nenhuma |
 | **M50** | G | Google Workspace | `SIMULADO` | P2 | ALTA | AE-09 | Nenhuma |
 | **M51** | G | Primavera e outros ERP | `NAO_IMPLEMENTADO` | P1 | ALTA | AE-09 | Nenhuma |
@@ -110,7 +110,7 @@
 - **Correcções necessárias:** Criar serviço MemoryService multi-scope com versionamento, eliminação auditada e filtro obrigatório por tenant_id.
 - **Critérios de aceitação:** Memória sobrevive a F5, logout, reinício de backend e troca de modelo sem fuga cross-tenant.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P1** / **AE-02**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M02 — Aprendizagem através de correcções aprovadas
 
@@ -134,7 +134,7 @@
 - **Correcções necessárias:** Criar fluxo Feedback -> Proposta de Regra -> Aprovação Humana -> Inclusão no contexto versionado.
 - **Critérios de aceitação:** Correcção aprovada altera deterministicamente o comportamento em cenário equivalente seguinte.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P1** / **AE-02**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M03 — Formação personalizada com documentos e conteúdos
 
@@ -158,7 +158,7 @@
 - **Correcções necessárias:** Implementar chunking, embeddings/pgvector (ou índice BM25 melhorado) e trilhas de formação com validação.
 - **Critérios de aceitação:** Upload de manual interno passa a fundamentar respostas com citação de página/excerto.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P1** / **AE-02**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M04 — Avaliação de competências profissionais
 
@@ -182,7 +182,7 @@
 - **Correcções necessárias:** Persistir notas 0–100, vetos críticos e relatórios de revisão por funcionário.
 - **Critérios de aceitação:** Cada um dos 15 prioritários avaliado com nota auditável e evidência determinística.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P1** / **AE-02**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M05 — Especialização progressiva
 
@@ -206,7 +206,7 @@
 - **Correcções necessárias:** Criar playbooks individuais graduais começando pelos 15 prioritários e expandir por departamento.
 - **Critérios de aceitação:** Instruções e checklists materialmente distintos e verificados para os 15 prioritários.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P1** / **AE-02**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M06 — Identificação de limitações e informação insuficiente
 
@@ -230,7 +230,7 @@
 - **Correcções necessárias:** Adicionar validação estruturada de pré-requisitos por tarefa e estado WAITING_USER_INPUT.
 - **Critérios de aceitação:** 100% dos cenários INFO_INSUFICIENTE nos 15 prioritários abstêm-se de inventar valores.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P1** / **AE-02**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M07 — Fundamentação das respostas e identificação das fontes
 
@@ -254,7 +254,7 @@
 - **Correcções necessárias:** Estruturar saída com citações ancoradas [DOC-ID#pág] e verificação pós-geração.
 - **Critérios de aceitação:** Cada afirmação numérica/legal crítica liga a uma fonte verificada ou é marcada para revisão humana.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P1** / **AE-02**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M08 — Personalidade e comunicação configuráveis
 
@@ -278,7 +278,7 @@
 - **Correcções necessárias:** Adicionar schema communicationProfile em company_instances e injectar no contextBuilder.
 - **Critérios de aceitação:** Alteração de perfil muda comprovadamente saudação, concisão e terminologia nas respostas.
 - **Complexidade / Prioridade / Prompt:** BAIXA / **P3** / **AE-02**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M09 — Organograma interactivo
 
@@ -302,7 +302,7 @@
 - **Correcções necessárias:** Adicionar relações parentInstanceId/departmentId em DB e componente interactivo ligado à API.
 - **Critérios de aceitação:** ADMIN cria/edita organograma e alterações persistem após reinício e reflectem nas delegações.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P2** / **AE-03**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M10 — Director-geral digital
 
@@ -326,7 +326,7 @@
 - **Correcções necessárias:** Adicionar decomposição de plano, criação de subtarefas ligadas e relatório executivo consolidado.
 - **Critérios de aceitação:** Um pedido ao Director-geral cria e monitoriza subtarefas reais para ≥2 departamentos.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P1** / **AE-03**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M11 — Delegação automática de tarefas
 
@@ -350,7 +350,7 @@
 - **Correcções necessárias:** Implementar DelegationEngine com maxDepth, budget guard e registo em audit_events.
 - **Critérios de aceitação:** Delegação executada, auditada e bloqueada automaticamente ao exceder maxDepth ou permissão.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P1** / **AE-03**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M12 — Equipas multidisciplinares
 
@@ -374,7 +374,7 @@
 - **Correcções necessárias:** Criar entidade WorkTeam/WorkflowRun com DAG sequencial e paralelo.
 - **Critérios de aceitação:** Execução real de equipa de 3 especialistas com entregas consolidadas e rastreáveis.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P2** / **AE-03**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M13 — Reuniões e colaboração entre agentes
 
@@ -398,7 +398,7 @@
 - **Correcções necessárias:** Protocolo limitado (máx. 2–3 rondas) com acta estruturada persistida.
 - **Critérios de aceitação:** Reunião gera acta auditada respeitando tecto de tokens e tempo.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P3** / **AE-03**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M14 — Revisão independente entre funcionários
 
@@ -422,7 +422,7 @@
 - **Correcções necessárias:** Implementar step de peer-review determinístico + LLM distinto com relatório de divergências.
 - **Critérios de aceitação:** Revisor detecta erro deliberado introduzido na tarefa de referência.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P1** / **AE-03**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M15 — Gestão de conflitos entre conclusões
 
@@ -446,7 +446,7 @@
 - **Correcções necessárias:** Criar ConflictRecord com comparação de evidências e fila de decisão humana.
 - **Critérios de aceitação:** Divergência > limiar cria registo de conflito e impede encerramento silencioso.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P2** / **AE-03**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M16 — Substituição e redistribuição automática de tarefas
 
@@ -470,7 +470,7 @@
 - **Correcções necessárias:** Adicionar substituto configurado e auditoria de redistribuição.
 - **Critérios de aceitação:** Pausa de instância activa redistribui rotina para substituto autorizado sem duplicação.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P2** / **AE-03**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M17 — Operação de aplicações empresariais autorizadas
 
@@ -494,7 +494,7 @@
 - **Correcções necessárias:** Criar CredentialVault encriptado (AES-256-GCM) por tenant e refresh OAuth seguro.
 - **Critérios de aceitação:** Duas empresas ligam contas distintas sem cruzamento de tokens.
 - **Complexidade / Prioridade / Prompt:** MUITO_ALTA / **P1** / **AE-04**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M18 — Gestão inteligente de e-mails
 
@@ -518,7 +518,7 @@
 - **Correcções necessárias:** Implementar sync inbound via Gmail/Graph API com aprovação de envio externo.
 - **Critérios de aceitação:** Recebe e-mail sintético, classifica, gera rascunho e envia após aprovação humana.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P1** / **AE-04**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M19 — Atendimento através do WhatsApp oficial
 
@@ -542,7 +542,7 @@
 - **Correcções necessárias:** Configurar credenciais em homologação e validar envio/recepção e aprovação HITL real.
 - **Critérios de aceitação:** Mensagem recebida no número oficial gera resposta auditada e botão HITL funcional.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P1** / **AE-04**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M20 — Operação avançada de Excel
 
@@ -566,7 +566,7 @@
 - **Correcções necessárias:** Adicionar biblioteca OOXML completa/validador de fórmulas (ex.: ExcelJS/HyperFormula) após aprovação de dependências.
 - **Critérios de aceitação:** Reconciliação de extracto real gera XLSX multi-folha com fórmulas sem erros #REF!/#VALUE!.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P1** / **AE-04**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M21 — Gestão documental automática
 
@@ -590,7 +590,7 @@
 - **Correcções necessárias:** Adoptar object storage S3-compatível, adicionar exportador PPTX e retenção/arquivo.
 - **Critérios de aceitação:** Documentos produzidos abrem sem avisos em Word/Excel/PowerPoint/Acrobat com paginação limpa.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P2** / **AE-05**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M22 — Preenchimento de formulários
 
@@ -614,7 +614,7 @@
 - **Correcções necessárias:** Construir mapeamento schema -> AcroForm PDF / rascunho de formulário com diff visual para aprovação humana.
 - **Critérios de aceitação:** Preenche formulário PDF de teste com 100% de exactidão de campos e aguarda assinatura humana.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P2** / **AE-05**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M23 — Monitorização de portais autorizados
 
@@ -638,7 +638,7 @@
 - **Correcções necessárias:** Adicionar hashing de conteúdo, alertas de alteração e revisão humana antes de publicar na base de conhecimento.
 - **Critérios de aceitação:** Alteração simulada de fonte gera alerta com diff e pedido de validação.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P2** / **AE-05**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M24 — Retoma de tarefas interrompidas sem duplicações
 
@@ -662,7 +662,7 @@
 - **Correcções necessárias:** Persistir fila de jobs e checkpoints em tabela PostgreSQL com FOR UPDATE SKIP LOCKED.
 - **Critérios de aceitação:** Reinício abrupto do backend retoma job pendente exactamente do último passo sem duplicação.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P1** / **AE-05**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M25 — Funcionários proactivos
 
@@ -686,7 +686,7 @@
 - **Correcções necessárias:** Adicionar distributed lease/SKIP LOCKED no claim de rotinas e gatilhos por evento.
 - **Critérios de aceitação:** Com 2 réplicas da API simultâneas, cada rotina corre exactamente 1 vez.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P1** / **AE-06**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M26 — Diagnóstico empresarial periódico
 
@@ -710,7 +710,7 @@
 - **Correcções necessárias:** Criar motor de diagnóstico combinando dados de tarefas, documentos fiscais, tesouraria e KPIs.
 - **Critérios de aceitação:** Gera relatório mensal comparando evolução face ao mês anterior com evidência.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P2** / **AE-06**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M27 — Detecção de desperdícios
 
@@ -734,7 +734,7 @@
 - **Correcções necessárias:** Implementar analisador determinístico sobre extractos/facturas carregados (CSV/XLSX).
 - **Critérios de aceitação:** Detecta duplicados e desvios >15% num ficheiro de despesas de teste.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P2** / **AE-06**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M28 — Previsão de tesouraria
 
@@ -758,7 +758,7 @@
 - **Correcções necessárias:** Reutilizar motor determinístico financeiro para gerar previsão móvel 30/60/90 dias.
 - **Critérios de aceitação:** Detecta défice exacto de tesouraria em cenário sintético de referência.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P1** / **AE-06**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M29 — Detecção de anomalias
 
@@ -782,7 +782,7 @@
 - **Correcções necessárias:** Adicionar motor de regras de anomalia sobre CSV/XLSX/extractos e gerar alertas HITL.
 - **Critérios de aceitação:** Identifica 100% de facturas duplicadas e pagamentos fora de padrão em dataset sintético.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P1** / **AE-06**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M30 — Identificação de oportunidades de negócio
 
@@ -806,7 +806,7 @@
 - **Correcções necessárias:** Criar relatório trimestral de oportunidades baseado em histórico comercial carregado.
 - **Critérios de aceitação:** Produz recomendações rastreáveis aos dados carregados sem inventar clientes/números.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P3** / **AE-06**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M31 — Simulação de decisões
 
@@ -830,7 +830,7 @@
 - **Correcções necessárias:** Estender motor determinístico para matriz de sensibilidade e impacto em caixa.
 - **Critérios de aceitação:** Recalcula cenários ±10%/±20% deterministicamente e exporta comparação PDF/XLSX.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P2** / **AE-06**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M32 — Relatório diário do administrador
 
@@ -854,7 +854,7 @@
 - **Correcções necessárias:** Ligar daily_briefing exclusivamente a dados reais PostgreSQL e agendar envio diário.
 - **Critérios de aceitação:** Briefing reflecte exactamente tarefas, aprovações e custos do dia em PostgreSQL.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P1** / **AE-06**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M33 — Avaliação individual de desempenho
 
@@ -878,7 +878,7 @@
 - **Correcções necessárias:** Criar endpoint /api/v1/analytics/employees/:instanceId/scorecard.
 - **Critérios de aceitação:** Scorecard bate certo com contagem real de tarefas e feedback em PostgreSQL.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P2** / **AE-07**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M34 — Medição de produtividade
 
@@ -902,7 +902,7 @@
 - **Correcções necessárias:** Permitir tabela configurável de tempos humanos base por tarefa e medir retrabalho real.
 - **Critérios de aceitação:** Relatório distingue tempo medido vs tempo humano de referência configurado.
 - **Complexidade / Prioridade / Prompt:** BAIXA / **P2** / **AE-07**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M35 — Taxa de erros e retrabalho
 
@@ -926,7 +926,7 @@
 - **Correcções necessárias:** Calcular taxa de rejeição HITL, pedidos de revisão e falhas de API por funcionário/departamento.
 - **Critérios de aceitação:** Taxa bate 100% com eventos persistidos em approvals e task_feedback.
 - **Complexidade / Prioridade / Prompt:** BAIXA / **P2** / **AE-07**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M36 — Custo individual por funcionário
 
@@ -950,7 +950,7 @@
 - **Correcções necessárias:** Implementar tabela de preços por modelo/fornecedor e taxa de câmbio com data/fonte.
 - **Critérios de aceitação:** Soma de custos individuais iguala custo total da empresa com diferença zero.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P1** / **AE-07**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M37 — Retorno do investimento
 
@@ -974,7 +974,7 @@
 - **Correcções necessárias:** Incluir custo de subscrição, custo humano de revisão e premissas explícitas editáveis pelo cliente.
 - **Critérios de aceitação:** ROI inclui 100% dos custos directos + assinatura + revisão humana em AOA.
 - **Complexidade / Prioridade / Prompt:** BAIXA / **P1** / **AE-07**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M38 — Gestão da carga de trabalho
 
@@ -998,7 +998,7 @@
 - **Correcções necessárias:** Implementar limites de concorrência e quota de tokens por tenant/instância.
 - **Critérios de aceitação:** Carga sintética excedendo quota é colocada em fila controlada sem erro 500.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P2** / **AE-07**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M39 — Histórico profissional
 
@@ -1022,7 +1022,7 @@
 - **Correcções necessárias:** Criar vista consolidada /api/v1/employees/:instanceId/timeline.
 - **Critérios de aceitação:** Timeline agrega cronologicamente tarefas, aprovações, feedback e revisões.
 - **Complexidade / Prioridade / Prompt:** BAIXA / **P3** / **AE-07**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M40 — Plano individual de melhoria
 
@@ -1046,79 +1046,79 @@
 - **Correcções necessárias:** Gerar tarefas de formação/revisão vinculadas às falhas detectadas na rubrica 0–100.
 - **Critérios de aceitação:** Nota < 80 gera automaticamente plano ligado aos critérios que perderam pontos.
 - **Complexidade / Prioridade / Prompt:** BAIXA / **P3** / **AE-07**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M41 — Níveis de autonomia configuráveis
 
 - **Grupo:** GRUPO F — SEGURANÇA E AUTONOMIA
-- **Estado actual:** `PARCIAL`
+- **Estado actual:** `VALIDADO_LOCALMENTE`
 - **Descrição funcional:** Matriz real L0 (Observador) a L5 (Gestor Digital) aplicada deterministicamente pelo servidor.
 - **Objectivo empresarial:** Permitir escalar autonomia gradualmente com segurança total.
-- **Frontend existente:** Separador Autonomia informativo em PlatformScreens.tsx.
-- **Backend existente:** Tipos definem L0–L4 (não existe L5); PolicyEngine tem falha fail-open para políticas desconhecidas e AP.NONE é o padrão para não-R4/R5.
-- **Persistência existente:** company_instances não impõe matriz de autonomia por operação.
-- **APIs existentes:** Sem API de configuração granular L0–L5 por operação.
+- **Frontend existente:** Separador "Níveis de autonomia" em SecurityControlCenterPanel.tsx (Centro de Controlo e Segurança) ligado à API live.
+- **Backend existente:** AutonomyModel.ts (L0–L5), PolicyEngine.ts estritamente fail-closed (9 resultados centralizados, 20 campos de decisão), AP.NONE restrito a baixo risco nas 400 funções e 100 AP.HUMAN_REQUIRED preservadas.
+- **Persistência existente:** Tabela PostgreSQL employee_autonomy_configs e policy_decisions_audit (migração 001_ae01_1_operational_security).
+- **APIs existentes:** GET/PUT /api/v1/security-control/autonomy; POST /api/v1/security-control/evaluate
 - **Integrações existentes:** Nenhuma.
 - **Dependência externa:** Nenhuma
-- **Permissões aplicáveis:** ADMIN com dupla aprovação para elevar autonomia.
-- **Testes existentes:** ae01-characterization.test.mjs documenta o comportamento actual fail-open de PolicyEngine.
-- **Evidências verificadas:** packages/policies/src/PolicyEngine.ts; packages/rolepack/src/catalog/catalogDefinitions.ts
-- **Ficheiros relacionados:** `packages/policies/src/PolicyEngine.ts`, `packages/shared/src/types/index.ts`
+- **Permissões aplicáveis:** ADMIN com auditoria; funcionário não pode elevar a própria autonomia (T20).
+- **Testes existentes:** Bateria T01–T20 executada em PostgreSQL 16 (100/100 PASS) + ae01-characterization.test.mjs actualizado.
+- **Evidências verificadas:** packages/policies/src/AutonomyModel.ts; packages/policies/src/PolicyEngine.ts; docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json; docs/ai-employees/AE-01.1/MATRIZ_POLITICAS_500_FUNCIONARIOS.json
+- **Ficheiros relacionados:** `packages/policies/src/AutonomyModel.ts`, `packages/policies/src/PolicyEngine.ts`, `packages/shared/src/types/index.ts`, `apps/api/src/routes/securityControlRoutes.ts`, `apps/web/components/ui/SecurityControlCenterPanel.tsx`
 - **Dependências:** Pré-requisito de segurança para AE-03, AE-04, AE-06 e AE-09
-- **Lacunas:** Falta nível L5, política fail-closed para valores desconhecidos e configuração persistida por empresa/operação.
-- **Riscos:** RISCO P0/P1: política desconhecida ou erro de configuração pode permitir execução sem aprovação.
-- **Correcções necessárias:** Alterar PolicyEngine para fail-closed (default = exige aprovação) e adicionar L0–L5 persistido.
-- **Critérios de aceitação:** Política inválida/desconhecida é sempre bloqueada/encaminhada para aprovação humana.
+- **Lacunas:** Validação em homologação/produção e dupla aprovação administrativa para promoção L4→L5 pendentes do AE-08/AE-12.
+- **Riscos:** RSK-01 mitigado localmente; permanece risco residual até implantação em homologação/produção.
+- **Correcções necessárias:** Validar em homologação no AE-08 e adicionar workflow de dupla aprovação para alterações de autonomia crítica.
+- **Critérios de aceitação:** Política inválida/desconhecida é sempre bloqueada/encaminhada para aprovação humana (comprovado localmente em T02–T12).
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P0** / **AE-08**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M42 — Limites financeiros e operacionais
 
 - **Grupo:** GRUPO F — SEGURANÇA E AUTONOMIA
-- **Estado actual:** `PARCIAL`
+- **Estado actual:** `VALIDADO_LOCALMENTE`
 - **Descrição funcional:** Tectos diários/mensais e por transacção em AOA (e USD/EUR) por empresa, departamento e funcionário.
 - **Objectivo empresarial:** Impedir perdas financeiras acidentais ou abusos.
-- **Frontend existente:** Sem ecrã funcional de limites em AOA.
-- **Backend existente:** PolicyEngine.ts tem limite fixo hardcoded de EUR 1 000.
-- **Persistência existente:** Sem tabela de limites financeiros por tenant/instância.
-- **APIs existentes:** Nenhuma.
+- **Frontend existente:** Separador "Limites financeiros" em SecurityControlCenterPanel.tsx com criação, edição, suspensão e saldo reservado/utilizado/disponível em Kz.
+- **Backend existente:** FinancialLimitEngine.ts com aritmética exacta BigInt em cêntimos AOA, fuso horário Africa/Luanda (UTC+1), reservas atómicas SELECT FOR UPDATE, políticas FX explícitas e eliminação do tecto fixo EUR 1 000.
+- **Persistência existente:** Tabelas PostgreSQL financial_limit_policies, financial_limit_reservations e fx_conversion_policies.
+- **APIs existentes:** GET/POST/PUT /api/v1/security-control/financial-limits; /fx-policies
 - **Integrações existentes:** Nenhuma.
 - **Dependência externa:** Nenhuma
-- **Permissões aplicáveis:** ADMIN com auditoria.
-- **Testes existentes:** Testado apenas limite fixo EUR 1 000.
-- **Evidências verificadas:** packages/policies/src/PolicyEngine.ts
-- **Ficheiros relacionados:** `packages/policies/src/PolicyEngine.ts`, `packages/permissions/src/PermissionEngine.ts`
+- **Permissões aplicáveis:** ADMIN com auditoria e validação server-side; funcionário não pode aumentar o próprio limite.
+- **Testes existentes:** Bateria T41–T60 executada em PostgreSQL 16 (incl. concorrência T52 600k+500k vs 1 000 000,00 Kz, fraccionamento T57 e precisão 0,01 Kz).
+- **Evidências verificadas:** packages/approvals/src/FinancialLimitEngine.ts; docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json; docs/ai-employees/AE-01.1/PROVA_PERSISTENCIA.json
+- **Ficheiros relacionados:** `packages/approvals/src/FinancialLimitEngine.ts`, `packages/policies/src/PolicyEngine.ts`, `apps/api/src/routes/securityControlRoutes.ts`, `apps/web/components/ui/SecurityControlCenterPanel.tsx`
 - **Dependências:** M41
-- **Lacunas:** Moeda fixa em EUR, valor hardcoded e sem acumulador diário/mensal em DB.
-- **Riscos:** Inadequado para empresas angolanas operando em AOA com limites distintos.
-- **Correcções necessárias:** Persistir tectos em AOA por operação/período e validar atomicamente antes de executar.
-- **Critérios de aceitação:** Acção de 1 Kz acima do tecto configurado é bloqueada no servidor com registo de auditoria.
+- **Lacunas:** Integração com feed automático de taxas BNA e validação em homologação/produção pendentes.
+- **Riscos:** RSK-04 (parte financeira) mitigado localmente; operações reais em moeda estrangeira exigem taxa FX configurada.
+- **Correcções necessárias:** Configurar limites reais por empresa durante onboarding e validar em homologação antes de produção.
+- **Critérios de aceitação:** Acção de 0,01 Kz acima do tecto configurado é bloqueada atomicamente no servidor (comprovado localmente em T43/T52).
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P0** / **AE-08**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M43 — Aprovação por excepção
 
 - **Grupo:** GRUPO F — SEGURANÇA E AUTONOMIA
-- **Estado actual:** `PARCIAL`
+- **Estado actual:** `VALIDADO_LOCALMENTE`
 - **Descrição funcional:** Fila persistente HITL com snapshot criptográfico SHA-256, dupla aprovação (two-person rule) e expiração.
 - **Objectivo empresarial:** Equilibrar velocidade operacional e controlo humano nas operações sensíveis.
-- **Frontend existente:** Aprovação inline no ChatboxWorkspace.tsx e ecrã approvals_center.
-- **Backend existente:** ApprovalGateway.ts valida snapshotHash, MAS armazena aprovações em Map em memória RAM!
-- **Persistência existente:** Tabela lógica approvals existe em dbDriver.ts mas ApprovalGateway não é backed por PostgreSQL directamente.
-- **APIs existentes:** GET/POST /api/v1/approvals/*
+- **Frontend existente:** Separadores "Aprovações pendentes" e "Histórico de aprovações" em SecurityControlCenterPanel.tsx ligados às APIs persistentes.
+- **Backend existente:** PersistentApprovalService.ts em PostgreSQL com 13 estados válidos, SnapshotHasher recursivo determinístico SHA-256, segregação de funções (actorId !== requestedBy), aprovação simples/dupla/sequencial, delegações revogáveis e idempotência de execução.
+- **Persistência existente:** Tabelas PostgreSQL approval_policies, approval_requests, approval_decisions, approval_events, approval_delegations e operation_executions.
+- **APIs existentes:** GET/POST /api/v1/security-control/approvals/*; /delegations/*; /executions
 - **Integrações existentes:** Nenhuma.
 - **Dependência externa:** Nenhuma
-- **Permissões aplicáveis:** Papel APPROVER/ADMIN obrigatório.
-- **Testes existentes:** Snapshot tamper rejection validado; risco de perda após reinício caracterizado no AE-01.
-- **Evidências verificadas:** packages/approvals/src/ApprovalGateway.ts; apps/api/src/routes/approvalRoutes.ts
-- **Ficheiros relacionados:** `packages/approvals/src/ApprovalGateway.ts`, `apps/api/src/routes/approvalRoutes.ts`
+- **Permissões aplicáveis:** APPROVER/ADMIN obrigatório; bloqueio de auto-aprovação e aprovação duplicada.
+- **Testes existentes:** Bateria T21–T40 em PostgreSQL 16 + Prova de Persistência de 25 passos com reinício real de processo (PID diferente).
+- **Evidências verificadas:** packages/approvals/src/PersistentApprovalService.ts; packages/policies/src/SnapshotHasher.ts; docs/ai-employees/AE-01.1/PROVA_PERSISTENCIA.json; docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json
+- **Ficheiros relacionados:** `packages/approvals/src/PersistentApprovalService.ts`, `packages/approvals/src/ApprovalGateway.ts`, `apps/api/src/routes/securityControlRoutes.ts`, `apps/web/components/ui/SecurityControlCenterPanel.tsx`
 - **Dependências:** M41; M42
-- **Lacunas:** Estado em memória no ApprovalGateway, sem expiração TTL nem regra de dois aprovadores reais distintos.
-- **Riscos:** Reinício do contentor invalida ou perde aprovações pendentes.
-- **Correcções necessárias:** Persistir ApprovalGateway directamente em PostgreSQL com verificação obrigatória decidedBy !== requestedBy.
-- **Critérios de aceitação:** Aprovação sobrevive a reinício completo da API e bloqueia alteração pós-aprovação.
+- **Lacunas:** Migração segura de eventuais aprovações pendentes em RAM legadas antes do deploy e validação em homologação.
+- **Riscos:** RSK-02 mitigado localmente; exige execução do plano de migração/rollback em homologação antes de produção.
+- **Correcções necessárias:** Validar fluxo completo em homologação com dois aprovadores reais.
+- **Critérios de aceitação:** Aprovação sobrevive a reinício completo da API (PID distinto) e bloqueia alteração pós-aprovação (comprovado localmente em T31–T40).
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P0** / **AE-08**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M44 — Auditoria completa das operações
 
@@ -1126,47 +1126,47 @@
 - **Estado actual:** `VALIDADO_LOCALMENTE`
 - **Descrição funcional:** Trilha imutável append-only de acções humanas e de IA com hash encadeado, correlationId, actor e snapshot.
 - **Objectivo empresarial:** Garantir responsabilização legal e conformidade regulatória.
-- **Frontend existente:** Ecrãs AuditEvidenceReceiptsScreen em PlatformScreens.tsx.
-- **Backend existente:** structuredLogger.ts + audit_events em DB + AuditStream.ts.
-- **Persistência existente:** audit_events em platform_records (JSONB).
-- **APIs existentes:** Rotas de consulta de auditoria/evidências.
+- **Frontend existente:** Ecrãs AuditEvidenceReceiptsScreen em PlatformScreens.tsx e separador "Histórico de auditoria" em SecurityControlCenterPanel.tsx.
+- **Backend existente:** structuredLogger.ts + audit_events em DB + AuditStream.ts + registo relacional AE-01.1 em policy_decisions_audit, approval_events e histórico de suspensões/limites.
+- **Persistência existente:** audit_events em platform_records (JSONB) + tabelas relacionais policy_decisions_audit e approval_events.
+- **APIs existentes:** GET /api/v1/security-control/audit e rotas de consulta de auditoria/evidências.
 - **Integrações existentes:** Nenhuma.
 - **Dependência externa:** Nenhuma
-- **Permissões aplicáveis:** Leitura restrita a ADMIN/AUDITOR.
-- **Testes existentes:** verify:security (5/5 PASS) e logs JSON com x-correlation-id verificados.
-- **Evidências verificadas:** apps/api/src/middleware/structuredLogger.ts; scripts/verify-security.mjs
-- **Ficheiros relacionados:** `apps/api/src/middleware/structuredLogger.ts`, `packages/runtime/src/durable/AuditStream.ts`
+- **Permissões aplicáveis:** Leitura restrita a ADMIN/AUDITOR com filtro tenant_id.
+- **Testes existentes:** verify:security (5/5 PASS), T85 (isolamento de auditoria entre tenants) e logs JSON com x-correlation-id verificados.
+- **Evidências verificadas:** apps/api/src/middleware/structuredLogger.ts; scripts/verify-security.mjs; packages/shared/migrations/001_ae01_1_operational_security.up.sql; docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json
+- **Ficheiros relacionados:** `apps/api/src/middleware/structuredLogger.ts`, `packages/runtime/src/durable/AuditStream.ts`, `apps/api/src/routes/securityControlRoutes.ts`
 - **Dependências:** M48
-- **Lacunas:** Falta imutabilidade real (REVOKE UPDATE/DELETE no PostgreSQL) e hash-chain verificável para tamper-evidence.
-- **Riscos:** Registos em JSONB genérico poderiam ser alterados por acesso directo DB sem detecção.
-- **Correcções necessárias:** Adicionar hash encadeado (prevHash) e política append-only no PostgreSQL.
+- **Lacunas:** Falta imutabilidade real (REVOKE UPDATE/DELETE no PostgreSQL) e hash-chain verificável (prevHash) para tamper-evidence no AE-08.
+- **Riscos:** Registos poderiam ser alterados por acesso privilegiado directo à DB sem detecção criptográfica.
+- **Correcções necessárias:** Adicionar hash encadeado (prevHash) e política append-only estrita no PostgreSQL.
 - **Critérios de aceitação:** Qualquer adulteração num evento de auditoria quebra a verificação da cadeia SHA-256.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P1** / **AE-08**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M45 — Botão de emergência
 
 - **Grupo:** GRUPO F — SEGURANÇA E AUTONOMIA
-- **Estado actual:** `PARCIAL`
+- **Estado actual:** `VALIDADO_LOCALMENTE`
 - **Descrição funcional:** Kill-switch global por empresa, por departamento e por funcionário que suspende execuções e filas imediatamente.
 - **Objectivo empresarial:** Permitir travagem instantânea perante anomalia ou suspeita de incidente.
-- **Frontend existente:** Pausa individual de funcionário em WorkforceScreens.tsx.
-- **Backend existente:** companyRoutes.ts altera status para PAUSED.
-- **Persistência existente:** company_instances.
-- **APIs existentes:** PUT /api/v1/companies/:id/instances/:roleKey/status
+- **Frontend existente:** Separador "Suspensão de emergência" em SecurityControlCenterPanel.tsx com 8 âmbitos, solicitação/autorização de reactivação e histórico.
+- **Backend existente:** EmergencySuspensionService.ts cobrindo 8 âmbitos (EMPLOYEE, DEPARTMENT, TENANT, TOOL, INTEGRATION, OPERATION_TYPE, AUTOMATION, PLATFORM) com propagação PostgreSQL LISTEN/NOTIFY entre instâncias e bloqueio em employeeRoutes/routineSchedulerService.
+- **Persistência existente:** Tabela PostgreSQL emergency_suspensions persistente após reinício.
+- **APIs existentes:** GET/POST /api/v1/security-control/suspensions; /check; /request-reactivation; /reactivate
 - **Integrações existentes:** Nenhuma.
 - **Dependência externa:** Nenhuma
-- **Permissões aplicáveis:** ADMIN.
-- **Testes existentes:** Sem kill-switch global nem cancelamento de jobs em curso.
-- **Evidências verificadas:** apps/api/src/routes/companyRoutes.ts
-- **Ficheiros relacionados:** `apps/api/src/routes/companyRoutes.ts`, `apps/api/src/services/routineSchedulerService.ts`
+- **Permissões aplicáveis:** ADMIN local (âmbitos da própria empresa) vs SUPER_ADMIN obrigatório para suspensão PLATFORM.
+- **Testes existentes:** Bateria T61–T80 executada em PostgreSQL 16 + propagação medida entre duas instâncias API (< 1 000 ms) + persistência após PID restart.
+- **Evidências verificadas:** packages/approvals/src/EmergencySuspensionService.ts; docs/ai-employees/AE-01.1/PROVA_PERSISTENCIA.json; docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json
+- **Ficheiros relacionados:** `packages/approvals/src/EmergencySuspensionService.ts`, `apps/api/src/routes/securityControlRoutes.ts`, `apps/api/src/routes/employeeRoutes.ts`, `apps/api/src/services/routineSchedulerService.ts`
 - **Dependências:** M24; M41
-- **Lacunas:** Inexiste paragem global instantânea por tenant que bloqueie execuções, rotinas e webhooks externos.
-- **Riscos:** Em incidente activo seria necessário pausar funcionário a funcionário.
-- **Correcções necessárias:** Adicionar flag tenant.emergencyStop verificada no middleware de execução, scheduler e webhooks.
-- **Critérios de aceitação:** Activar botão de emergência bloqueia 100% das novas execuções e rotinas em <1s.
+- **Lacunas:** Validação de propagação multi-contentor em ambiente Docker de homologação/produção e interrupção cooperativa de streaming LLM em curso.
+- **Riscos:** RSK-04 (kill-switch) mitigado localmente; requer teste em homologação com múltiplas réplicas reais.
+- **Correcções necessárias:** Validar cancelamento cooperativo de chamadas externas longas no AE-08.
+- **Critérios de aceitação:** Activar botão de emergência bloqueia 100% das novas execuções e rotinas em < 1s (comprovado localmente em 70 ms via LISTEN/NOTIFY).
 - **Complexidade / Prioridade / Prompt:** BAIXA / **P0** / **AE-08**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M46 — Ambiente de simulação
 
@@ -1190,7 +1190,7 @@
 - **Correcções necessárias:** Implementar header/flag executionMode=SANDBOX que bloqueia writes externos e marca artefactos.
 - **Critérios de aceitação:** Execução SANDBOX nunca dispara APIs externas nem altera registos operacionais.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P2** / **AE-08**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M47 — Reversão e compensação de operações
 
@@ -1199,46 +1199,46 @@
 - **Descrição funcional:** Registo de acções compensatórias/rollback para operações reversíveis e sinalização explícita de irreversíveis.
 - **Objectivo empresarial:** Reduzir o impacto de falhas operacionais em workflows automatizados.
 - **Frontend existente:** Nenhuma.
-- **Backend existente:** Nenhuma.
-- **Persistência existente:** Nenhuma.
-- **APIs existentes:** Nenhuma.
+- **Backend existente:** Estado preparatório RECONCILIATION_REQUIRED adicionado em PersistentApprovalService.ts e FinancialLimitEngine.ts para resultados externos incertos (T56), sem motor Saga completo.
+- **Persistência existente:** Coluna de estado RECONCILIATION_REQUIRED em approval_requests, operation_executions e financial_limit_reservations.
+- **APIs existentes:** Visualização "Operações em reconciliação" em SecurityControlCenterPanel.tsx.
 - **Integrações existentes:** Nenhuma.
 - **Dependência externa:** Nenhuma
 - **Permissões aplicáveis:** ADMIN/APPROVER.
-- **Testes existentes:** Nenhum.
-- **Evidências verificadas:** Inspecção do repositório no commit 34caf51
-- **Ficheiros relacionados:** `packages/runtime/src/orchestrator/Orchestrator.ts`
+- **Testes existentes:** T56 valida retenção prudente de reserva em resultado incerto; sem testes de Saga/undo.
+- **Evidências verificadas:** packages/approvals/src/PersistentApprovalService.ts; docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json
+- **Ficheiros relacionados:** `packages/runtime/src/orchestrator/Orchestrator.ts`, `packages/approvals/src/PersistentApprovalService.ts`
 - **Dependências:** M17; M24; M44
-- **Lacunas:** Inexistente.
+- **Lacunas:** Falta motor de acções compensatórias/undoAction automático para workflows multi-etapa.
 - **Riscos:** Acções parciais deixam estado inconsistente em falhas de meio de processo.
 - **Correcções necessárias:** Implementar padrão Saga leve com undoAction opcional e rótulo IRREVERSIBLE obrigatório.
 - **Critérios de aceitação:** Falha no passo 3 desfaz passo 2 reversível e documenta resultado na auditoria.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P2** / **AE-08**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M48 — Protecção de dados empresariais
 
 - **Grupo:** GRUPO F — SEGURANÇA E AUTONOMIA
-- **Estado actual:** `VALIDADO_LOCALMENTE`
+- **Estado actual:** `PARCIAL`
 - **Descrição funcional:** Isolamento multiempresa rigoroso, encriptação de segredos em repouso, mascaramento PII e defesa contra prompt injection.
 - **Objectivo empresarial:** Cumprir Lei n.º 22/11 (APD Angola) e garantir confiança empresarial.
-- **Frontend existente:** Gestão de sessões e RBAC em TeamAccessPanel.tsx.
-- **Backend existente:** scryptSync + timingSafeEqual, CORS fail-closed, security headers, TenantIsolationGuard, PromptSanitizer, verify-security.mjs.
-- **Persistência existente:** platform_records filtra por tenantId em código JS (sem PostgreSQL Row-Level Security).
-- **APIs existentes:** verify:auth (30/30) e verify:security (5/5).
+- **Frontend existente:** Gestão de sessões e RBAC em TeamAccessPanel.tsx + vistas isoladas por tenant em SecurityControlCenterPanel.tsx.
+- **Backend existente:** scryptSync + timingSafeEqual, CORS fail-closed, security headers, TenantIsolationGuard, PromptSanitizer, verify-security.mjs e isolamento server-side verificado nas novas tabelas AE-01.1 (T81–T90).
+- **Persistência existente:** platform_records continua a filtrar por tenantId em código JS (sem PostgreSQL Row-Level Security nativo); novas tabelas AE-01.1 possuem índices e FKs por tenant_id, mas sem políticas RLS.
+- **APIs existentes:** verify:auth (30/30), verify:security (5/5) e T81–T90 (10/10 PASS).
 - **Integrações existentes:** Nenhuma.
 - **Dependência externa:** Nenhuma
 - **Permissões aplicáveis:** RBAC: ADMIN, APPROVER, OPERATOR, AUDITOR.
-- **Testes existentes:** verify:auth, verify:security e redTeam.test.ts aprovados localmente.
-- **Evidências verificadas:** apps/api/src/routes/authRoutes.ts; packages/policies/src/TenantIsolationGuard.ts; packages/policies/src/PromptSanitizer.ts; scripts/verify-security.mjs
-- **Ficheiros relacionados:** `apps/api/src/server.ts`, `apps/api/src/routes/authRoutes.ts`, `packages/policies/src/TenantIsolationGuard.ts`
-- **Dependências:** Base de dados PostgreSQL relacional
-- **Lacunas:** Sem RLS nativo PostgreSQL, sem encriptação em repouso de colunas sensíveis/PII nem rotação automática de tokens/refresh tokens.
-- **Riscos:** Um bug de filtro findWhere() sem tenantId poderia expor dados entre empresas.
-- **Correcções necessárias:** Adoptar RLS PostgreSQL, refresh tokens curtos, encriptação de segredos de integrações e scanner de PII.
-- **Critérios de aceitação:** Isolamento garantido simultaneamente na camada HTTP, serviço e base de dados.
+- **Testes existentes:** verify:auth, verify:security, redTeam.test.ts e bateria T81–T90 em PostgreSQL 16.
+- **Evidências verificadas:** apps/api/src/routes/authRoutes.ts; packages/policies/src/TenantIsolationGuard.ts; packages/policies/src/PromptSanitizer.ts; scripts/verify-security.mjs; docs/ai-employees/AE-01.1/RESULTADOS_100_TESTES.json
+- **Ficheiros relacionados:** `apps/api/src/server.ts`, `apps/api/src/routes/authRoutes.ts`, `packages/policies/src/TenantIsolationGuard.ts`, `packages/shared/src/db/dbDriver.ts`
+- **Dependências:** Base de dados PostgreSQL relacional; AE-01.2 (RSK-03)
+- **Lacunas:** Sem RLS nativo PostgreSQL em todas as tabelas, sem encriptação em repouso de colunas sensíveis/PII nem rotação automática de tokens/refresh tokens (RSK-03 aberto para AE-01.2).
+- **Riscos:** RISCO P0 (RSK-03): um bug de filtro findWhere() sem tenantId em platform_records poderia expor dados entre empresas.
+- **Correcções necessárias:** No AE-01.2: adoptar RLS PostgreSQL nativo, normalizar tabelas críticas de platform_records, refresh tokens curtos, encriptação de segredos e scanner de PII.
+- **Critérios de aceitação:** Isolamento garantido simultaneamente na camada HTTP, serviço e base de dados (RLS nativo).
 - **Complexidade / Prioridade / Prompt:** ALTA / **P0** / **AE-08**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M49 — Microsoft 365
 
@@ -1262,7 +1262,7 @@
 - **Correcções necessárias:** Implementar MicrosoftGraphAdapter com OAuth2 PKCE e cofre por tenant.
 - **Critérios de aceitação:** Lê/grava ficheiro OneDrive e envia rascunho Outlook em tenant de teste.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P2** / **AE-09**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M50 — Google Workspace
 
@@ -1286,7 +1286,7 @@
 - **Correcções necessárias:** Implementar adaptador completo OAuth2 Google Workspace com persistência encriptada.
 - **Critérios de aceitação:** Sincroniza folha Sheets e envia rascunho Gmail em conta de homologação.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P2** / **AE-09**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M51 — Primavera e outros ERP
 
@@ -1310,7 +1310,7 @@
 - **Correcções necessárias:** Começar por importador determinístico SAF-T (AO) XML + adaptador API opcional.
 - **Critérios de aceitação:** Importa SAF-T (AO) sintético reconciliando facturas e totais IVA sem erro.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P1** / **AE-09**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M52 — Marvine Suite Fiscal
 
@@ -1334,7 +1334,7 @@
 - **Correcções necessárias:** Solicitar contrato/API oficial ou definir intercâmbio via ficheiros SAF-T/CSV auditados.
 - **Critérios de aceitação:** Especificação oficial validada e adaptador testado em sandbox.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P2** / **AE-09**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M53 — KwanzaControl ERP
 
@@ -1358,7 +1358,7 @@
 - **Correcções necessárias:** Definir contrato REST/webhook OpenAPI e implementar adaptador somente leitura + HITL escrita.
 - **Critérios de aceitação:** Sincronização de clientes/facturas em sandbox sem duplicações.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P2** / **AE-09**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M54 — Bancos e meios de pagamento
 
@@ -1382,7 +1382,7 @@
 - **Correcções necessárias:** Validar webhook em sandbox ExpressPay/Stripe e criar importador CSV/OFX de extractos bancários.
 - **Critérios de aceitação:** Pagamento sandbox activa subscrição idempotente e extracto reconcilia deterministicamente.
 - **Complexidade / Prioridade / Prompt:** MUITO_ALTA / **P1** / **AE-09**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M55 — Contratação através de entrevista
 
@@ -1406,7 +1406,7 @@
 - **Correcções necessárias:** Criar wizard conversacional de 5 perguntas que gera perfil de missão, tom e rotina inicial.
 - **Critérios de aceitação:** Entrevista produz instância configurada com memória inicial e rotina sugerida.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P2** / **AE-10**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M56 — Criação de funcionários personalizados
 
@@ -1430,7 +1430,7 @@
 - **Correcções necessárias:** Criar custom_rolepacks isolados por tenant com validação de schema e limites de autonomia.
 - **Critérios de aceitação:** ADMIN cria funcionário personalizado sem ultrapassar as permissões máximas do tenant.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P2** / **AE-10**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M57 — Comunicação por voz
 
@@ -1454,7 +1454,7 @@
 - **Correcções necessárias:** Validar webhook Twilio em homologação e adicionar TTS opcional.
 - **Critérios de aceitação:** Áudio enviado em PT-PT é transcrito, executado e devolve resposta escrita/áudio.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P3** / **AE-10**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M58 — Aplicação móvel
 
@@ -1478,7 +1478,7 @@
 - **Correcções necessárias:** Evoluir primeiro para PWA responsiva com Web Push e avaliar app nativa após piloto.
 - **Critérios de aceitação:** Instalável em Android/iOS, sem scroll horizontal em 360×800 e com aprovação HITL em 2 toques.
 - **Complexidade / Prioridade / Prompt:** ALTA / **P2** / **AE-10**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M59 — Mercado de profissionais digitais
 
@@ -1502,7 +1502,7 @@
 - **Correcções necessárias:** Ligar contratação paga ao ExpressPay/Stripe e exibir nota 0–100 certificada.
 - **Critérios de aceitação:** Fluxo completo descoberta -> teste -> pagamento sandbox -> activação automática.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P2** / **AE-10**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26
 
 ### M60 — Configuração empresarial inteligente
 
@@ -1526,4 +1526,4 @@
 - **Correcções necessárias:** Wizard guiado em 4 passos: empresa/regime fiscal -> equipa recomendada -> documentos base -> limites AOA.
 - **Critérios de aceitação:** Nova empresa completa onboarding e executa primeira tarefa útil com dados próprios em <10 min.
 - **Complexidade / Prioridade / Prompt:** MEDIA / **P1** / **AE-10**
-- **Último commit / Data:** `34caf51` / 2026-12-26
+- **Último commit / Data:** `8af11c8` / 2026-12-26

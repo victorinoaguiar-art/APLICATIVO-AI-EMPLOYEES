@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "prompt": "AE-01.1.1",
+    "gerado_em": "2026-12-26T15:22:18.163Z",
+    "commit": "8af11c862f0caab3b6427bb8c888ceda4fe59bd8"
+  },
+  "pid_anterior": 28864,
+  "pid_posterior": 11852,
+  "recuperacoes": {
+    "conversa_recuperada": true,
+    "tarefa_recuperada": true,
+    "aprovacao_recuperada": true,
+    "reserva_recuperada": "750 000,00 Kz",
+    "disponivel_recuperado": "250 000,00 Kz",
+    "auditoria_eventos": 0
+  },
+  "ok": true
+}
