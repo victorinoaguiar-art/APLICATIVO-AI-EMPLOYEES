@@ -178,7 +178,7 @@ export async function applyBackupRetentionPolicy(
       }
     }
     await pool.query(
-      `UPDATE backup_runs SET metadata_json = COALESCE(metadata_json, '{}'::jsonb) || '{"prunedByRetention":true}'::jsonb WHERE id = $1`,
+      `UPDATE backup_runs SET manifest_json = COALESCE(manifest_json, '{}'::jsonb) || '{"prunedByRetention":true}'::jsonb WHERE id = $1`,
       [row.id]
     ).catch(() => {});
     deletedIds.push(String(row.id));

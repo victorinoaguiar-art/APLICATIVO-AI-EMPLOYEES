@@ -590,8 +590,8 @@ async function main() {
       );
       if (i <= 50) {
         await srcAdminPool.query(
-          `INSERT INTO approval_decisions (id, approval_id, tenant_id, actor_id, action, note, decided_at)
-           VALUES ($1,$2,$3,'approver@teste.ao',$4,'Decisão histórica migrada',NOW())
+          `INSERT INTO approval_decisions (id, approval_id, tenant_id, approver_id, decision, note, is_independent)
+           VALUES ($1,$2,$3,'approver@teste.ao',$4,'Decisão histórica migrada',TRUE)
            ON CONFLICT (id) DO NOTHING`,
           [`adec_mig_${i}`, apprId, c.tenantId, status === 'REJECTED' ? 'REJECTED' : 'APPROVED']
         );
@@ -601,7 +601,7 @@ async function main() {
     for (let i = 1; i <= 10; i++) {
       const c = ALL_TEN_COMPANIES[i - 1];
       await srcAdminPool.query(
-        `INSERT INTO emergency_suspensions (id, scope, tenant_id, target_id, reason, status, created_by)
+        `INSERT INTO emergency_suspensions (id, scope, tenant_id, target_id, reason, status, suspended_by)
          VALUES ($1,'EMPLOYEE',$2,'legacy_role_test',$3,'REACTIVATED','admin@teste.ao')
          ON CONFLICT (id) DO NOTHING`,
         [`susp_mig_${i}`, c.tenantId, `Suspensão histórica de teste ${i}`]
@@ -611,25 +611,25 @@ async function main() {
     // Seed exact 5-Company Financial Ledger (§13: Total = 19 500 000,00 = 6 775 000,00 + 4 825 000,00 + 7 900 000,00 Kz)
     for (const fc of FIVE_COMPANIES_FINANCE) {
       await srcAdminPool.query(
-        `INSERT INTO financial_limit_policies (id, tenant_id, scope_type, scope_id, currency, unit_limit_centimos, daily_limit_centimos, monthly_limit_centimos, status, created_by)
+        `INSERT INTO financial_limit_policies (id, tenant_id, scope_type, scope_id, currency, unit_limit_centimos, daily_limit_centimos, monthly_limit_centimos, status, updated_by)
          VALUES ($1,$2,'TENANT',$2,'AOA',$3,$3,$4,'ACTIVE','admin@teste.ao')
          ON CONFLICT (id) DO NOTHING`,
         [`lim_${fc.tenantId}`, fc.tenantId, fc.limit.toString(), (fc.limit * 10n).toString()]
       );
       if (fc.used > 0n) {
         await srcAdminPool.query(
-          `INSERT INTO financial_limit_reservations (id, tenant_id, policy_id, amount_centimos, currency, period_day, period_month, status, idempotency_key)
-           VALUES ($1,$2,$3,$4,'AOA','2026-12-26','2026-12','CONSUMED',$5)
+          `INSERT INTO financial_limit_reservations (id, limit_id, tenant_id, amount_centimos, currency, period_day, period_week, period_month, status, idempotency_key)
+           VALUES ($1,$2,$3,$4,'AOA','2026-12-26','2026-W52','2026-12','CONSUMED',$5)
            ON CONFLICT (id) DO NOTHING`,
-          [`res_used_${fc.tenantId}`, fc.tenantId, `lim_${fc.tenantId}`, fc.used.toString(), `idem_used_${fc.tenantId}`]
+          [`res_used_${fc.tenantId}`, `lim_${fc.tenantId}`, fc.tenantId, fc.used.toString(), `idem_used_${fc.tenantId}`]
         );
       }
       if (fc.reserved > 0n) {
         await srcAdminPool.query(
-          `INSERT INTO financial_limit_reservations (id, tenant_id, policy_id, amount_centimos, currency, period_day, period_month, status, idempotency_key)
-           VALUES ($1,$2,$3,$4,'AOA','2026-12-26','2026-12','RESERVED',$5)
+          `INSERT INTO financial_limit_reservations (id, limit_id, tenant_id, amount_centimos, currency, period_day, period_week, period_month, status, idempotency_key)
+           VALUES ($1,$2,$3,$4,'AOA','2026-12-26','2026-W52','2026-12','RESERVED',$5)
            ON CONFLICT (id) DO NOTHING`,
-          [`res_hold_${fc.tenantId}`, fc.tenantId, `lim_${fc.tenantId}`, fc.reserved.toString(), `idem_hold_${fc.tenantId}`]
+          [`res_hold_${fc.tenantId}`, `lim_${fc.tenantId}`, fc.tenantId, fc.reserved.toString(), `idem_hold_${fc.tenantId}`]
         );
       }
     }
@@ -637,23 +637,23 @@ async function main() {
     for (let i = 1; i <= 21; i++) {
       const c = EXTRA_COMPANIES[(i - 1) % EXTRA_COMPANIES.length];
       await srcAdminPool.query(
-        `INSERT INTO financial_limit_policies (id, tenant_id, scope_type, scope_id, currency, unit_limit_centimos, daily_limit_centimos, monthly_limit_centimos, status, created_by)
+        `INSERT INTO financial_limit_policies (id, tenant_id, scope_type, scope_id, currency, unit_limit_centimos, daily_limit_centimos, monthly_limit_centimos, status, updated_by)
          VALUES ($1,$2,'TENANT',$2,'AOA',500000000,500000000,5000000000,'ACTIVE','admin@teste.ao')
          ON CONFLICT (id) DO NOTHING`,
         [`lim_${c.tenantId}`, c.tenantId]
       );
       await srcAdminPool.query(
-        `INSERT INTO financial_limit_reservations (id, tenant_id, policy_id, amount_centimos, currency, period_day, period_month, status, idempotency_key)
-         VALUES ($1,$2,$3,1000000,'AOA','2026-12-26','2026-12',$4,$5)
+        `INSERT INTO financial_limit_reservations (id, limit_id, tenant_id, amount_centimos, currency, period_day, period_week, period_month, status, idempotency_key)
+         VALUES ($1,$2,$3,1000000,'AOA','2026-12-26','2026-W52','2026-12',$4,$5)
          ON CONFLICT (id) DO NOTHING`,
-        [`res_extra_${i}`, c.tenantId, `lim_${c.tenantId}`, i % 2 === 0 ? 'CONSUMED' : 'RELEASED', `idem_extra_${i}`]
+        [`res_extra_${i}`, `lim_${c.tenantId}`, c.tenantId, i % 2 === 0 ? 'CONSUMED' : 'RELEASED', `idem_extra_${i}`]
       );
     }
     // 20 internal operation executions
     for (let i = 1; i <= 20; i++) {
       const c = ALL_TEN_COMPANIES[(i - 1) % 10];
       await srcAdminPool.query(
-        `INSERT INTO operation_executions (id, tenant_id, idempotency_key, payload_hash, approval_id, role_key, operation_type, status, result, started_by, completed_at)
+        `INSERT INTO operation_executions (id, tenant_id, idempotency_key, payload_hash, approval_id, role_key, operation_type, status, result_json, started_by, completed_at)
          VALUES ($1,$2,$3,$4,$5,'accounts_payable','payment_order','EXECUTED','{"mode":"INTERNAL_SAFE"}'::jsonb,'system',NOW())
          ON CONFLICT (id) DO NOTHING`,
         [`exec_mig_${i}`, c.tenantId, `exec_idem_mig_${i}`, crypto.createHash('sha256').update(`e${i}`).digest('hex'), `appr_mig_${String(i + 70).padStart(3, '0')}`]
@@ -912,7 +912,7 @@ async function main() {
       );
     }
     await srcAdminPool.query(
-      `INSERT INTO financial_limit_policies (id, tenant_id, scope_type, scope_id, currency, unit_limit_centimos, daily_limit_centimos, monthly_limit_centimos, status, created_by)
+      `INSERT INTO financial_limit_policies (id, tenant_id, scope_type, scope_id, currency, unit_limit_centimos, daily_limit_centimos, monthly_limit_centimos, status, updated_by)
        VALUES ('lim_c_suite',$1,'TENANT',$1,'AOA',100000000,100000000,500000000,'ACTIVE','test') ON CONFLICT DO NOTHING`,
       [cTenant]
     );

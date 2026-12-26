@@ -343,7 +343,7 @@ async function main() {
       [zetaTenant]
     );
     await adminPool.query(
-      `INSERT INTO financial_limit_policies (id, tenant_id, scope_type, scope_id, currency, unit_limit_centimos, daily_limit_centimos, monthly_limit_centimos, status, created_by)
+      `INSERT INTO financial_limit_policies (id, tenant_id, scope_type, scope_id, currency, unit_limit_centimos, daily_limit_centimos, monthly_limit_centimos, status, updated_by)
        VALUES ('lim_zeta_daily',$1,'TENANT',$1,'AOA',200000000,200000000,1000000000,'ACTIVE','setup')`,
       [zetaTenant]
     );
