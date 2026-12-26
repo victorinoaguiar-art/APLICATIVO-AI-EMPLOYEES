@@ -1656,6 +1656,18 @@ export const apiClient = {
       method: 'POST',
       body: JSON.stringify(payload)
     }),
+  getSecurityApprovalDetail: (id: string) =>
+    fetchJson<{ request: Record<string, unknown>; decisions: Array<Record<string, unknown>>; events: Array<Record<string, unknown>> }>(
+      `/api/v1/security-control/approvals/${encodeURIComponent(id)}`
+    ),
+  executeSecurityApproval: (id: string, payload?: Record<string, unknown>) =>
+    fetchJson<{ replayed: boolean; execution: Record<string, unknown> }>(
+      `/api/v1/security-control/approvals/${encodeURIComponent(id)}/execute`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload || {})
+      }
+    ),
   listFinancialLimits: () =>
     fetchJson<{ count: number; limits: Array<Record<string, unknown>> }>('/api/v1/security-control/financial-limits'),
   saveFinancialLimit: (payload: Record<string, unknown>) =>

@@ -480,3 +480,17 @@ body.theme-light .kpi-card {
   color: #0b1120 !important;
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.055) !important;
 }
+
+/* AE-01.1.1 Responsive mobile shell (< 768px) */
+@media (max-width: 768px) {
+  .platform-shell {
+    flex-direction: column !important;
+  }
+  .platform-sidebar {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 210px !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18) !important;
+  }
+}
