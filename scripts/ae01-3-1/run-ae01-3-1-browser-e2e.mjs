@@ -395,7 +395,7 @@ async function main() {
           const dr = await fetch(${JSON.stringify(`http://127.0.0.1:${apiPort}/api/v1/security-control/approvals/`)} + j.approvalId + '/decide', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + apprTok },
-            body: JSON.stringify({ action: 'APPROVE', note: 'Aprovação independente Browser E2E' })
+            body: JSON.stringify({ action: 'APPROVED', note: 'Aprovação independente Browser E2E' })
           });
           if (!dr.ok) return { ok: false, status: dr.status, taskId: null, hasOutput: false, profileVersion: null, realAiUsed: null, requiredApproval: true, error: 'APPROVE_FAILED' };
           r = await fetch(url, {

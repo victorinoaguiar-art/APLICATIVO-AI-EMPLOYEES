@@ -114,7 +114,7 @@ async function executeWithApprovalFlow(apiBase, actorToken, approverToken, roleK
     const decRes = await fetch(`${apiBase}/api/v1/security-control/approvals/${approvalIdUsed}/decide`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${approverToken}` },
-      body: JSON.stringify({ action: 'APPROVE', note: noteLabel })
+      body: JSON.stringify({ action: 'APPROVED', note: noteLabel })
     });
     if (!decRes.ok) {
       throw new Error(`APPROVAL_DECIDE_FAIL (${roleKey}/${approvalIdUsed}): ${decRes.status} ${await decRes.text()}`);
@@ -565,7 +565,7 @@ async function main() {
     const decRes = apprId ? await fetch(`${apiBase}/api/v1/security-control/approvals/${apprId}/decide`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tokHorApprover}` },
-      body: JSON.stringify({ action: 'APPROVE', note: 'Aprovação independente P73' })
+      body: JSON.stringify({ action: 'APPROVED', note: 'Aprovação independente P73' })
     }) : { ok: false };
     const execP73 = apprId && decRes.ok ? await fetch(`${apiBase}/api/v1/security-control/approvals/${apprId}/execute`, {
       method: 'POST',
