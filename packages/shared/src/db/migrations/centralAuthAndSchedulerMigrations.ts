@@ -2,6 +2,7 @@ import type { PgPoolLike } from '../dbDriver.js';
 
 export const AE01_2_1_MIGRATION_VERSION = '005_ae01_2_1_central_auth_and_scheduler';
 export const AE01_3_MIGRATION_VERSION = '006_ae01_3_professional_specialization';
+export const AE01_3_1_MIGRATION_VERSION = '007_ae01_3_1_maturity_and_scenario_runs';
 
 export const REQUIRED_SCHEMA_MIGRATIONS = [
   '001_ae01_1_operational_security',
@@ -9,7 +10,8 @@ export const REQUIRED_SCHEMA_MIGRATIONS = [
   '003_ae01_2_relational_core',
   '004_ae01_2_rls_and_roles',
   '005_ae01_2_1_central_auth_and_scheduler',
-  '006_ae01_3_professional_specialization'
+  '006_ae01_3_professional_specialization',
+  '007_ae01_3_1_maturity_and_scenario_runs'
 ];
 
 function readMigrationSql(filename: string): string {
@@ -108,4 +110,36 @@ export async function applyProfessionalSpecializationMigrations(
 export async function rollbackProfessionalSpecializationMigrations(pool: PgPoolLike): Promise<void> {
   const down006 = readMigrationSql('006_ae01_3_professional_specialization.down.sql');
   await pool.query(down006);
+}
+
+export async function applyMaturityAndScenarioRunsMigrations(
+  pool: PgPoolLike,
+  options?: { skipIfUnprivileged?: boolean }
+): Promise<{ applied: boolean; version: string; warning?: string }> {
+  if (!pool) {
+    throw new Error('POSTGRES_REQUIRED: Cannot apply AE-01.3.1 migration without PostgreSQL pool.');
+  }
+
+  try {
+    const prev = await pool.query(`SELECT version FROM schema_migrations WHERE version = $1`, [
+      AE01_3_1_MIGRATION_VERSION
+    ]);
+    const up007 = readMigrationSql('007_ae01_3_1_maturity_and_scenario_runs.up.sql');
+    await pool.query(up007);
+    return { applied: prev.rows.length === 0, version: AE01_3_1_MIGRATION_VERSION };
+  } catch (err) {
+    if (options?.skipIfUnprivileged) {
+      return {
+        applied: false,
+        version: AE01_3_1_MIGRATION_VERSION,
+        warning: err instanceof Error ? err.message : String(err)
+      };
+    }
+    throw err;
+  }
+}
+
+export async function rollbackMaturityAndScenarioRunsMigrations(pool: PgPoolLike): Promise<void> {
+  const down007 = readMigrationSql('007_ae01_3_1_maturity_and_scenario_runs.down.sql');
+  await pool.query(down007);
 }

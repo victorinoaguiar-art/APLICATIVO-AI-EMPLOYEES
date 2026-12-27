@@ -6,6 +6,7 @@ import {
   applyDataConsolidationMigrations,
   applyCentralAuthAndSchedulerMigrations,
   applyProfessionalSpecializationMigrations,
+  applyMaturityAndScenarioRunsMigrations,
   getAppliedSchemaMigrations
 } from '@ai-employee/shared';
 
@@ -50,6 +51,7 @@ async function main() {
     const r3 = await applyDataConsolidationMigrations(pool, { skipRlsIfUnprivileged: false });
     const r5 = await applyCentralAuthAndSchedulerMigrations(pool, { skipIfUnprivileged: false });
     const r6 = await applyProfessionalSpecializationMigrations(pool, { skipIfUnprivileged: false });
+    const r7 = await applyMaturityAndScenarioRunsMigrations(pool, { skipIfUnprivileged: false });
 
     const generatedCreds = {};
     if (args['provision-test-roles']) {
@@ -68,9 +70,10 @@ async function main() {
         await pool.query(`ALTER ROLE ${spec.role} WITH LOGIN PASSWORD '${safePwd}' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS`);
         generatedCreds[spec.role] = pwd;
       }
-      // Re-run 005 & 006 grants/policies idempotently now that roles exist with LOGIN
+      // Re-run 005, 006 & 007 grants/policies idempotently now that roles exist with LOGIN
       await applyCentralAuthAndSchedulerMigrations(pool, { skipIfUnprivileged: false });
       await applyProfessionalSpecializationMigrations(pool, { skipIfUnprivileged: false });
+      await applyMaturityAndScenarioRunsMigrations(pool, { skipIfUnprivileged: false });
     }
 
     const applied = Array.from(await getAppliedSchemaMigrations(pool)).sort();
@@ -81,6 +84,7 @@ async function main() {
       r3,
       r5,
       r6,
+      r7,
       appliedVersions: applied,
       ...(args['emit-role-creds'] ? { roleCredentials: generatedCreds } : {})
     }));
