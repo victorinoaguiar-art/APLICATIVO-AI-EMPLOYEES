@@ -1,0 +1,1031 @@
+{
+  "id": "dossier_atlantico",
+  "company": {
+    "name": "EMPRESA TESTE ATLÂNTICO, LDA.",
+    "nif": "5000777666",
+    "activity": "Distribuição e Comércio Grossista",
+    "jurisdiction": "Angola",
+    "currency": "AOA",
+    "period": "2026-12",
+    "city": "Lobito"
+  },
+  "validChartAccounts": [
+    "11.1 Imobilizado Corpóreo",
+    "22.1 Mercadorias/Materiais",
+    "31.1 Clientes",
+    "32.1 Fornecedores",
+    "37.9 Outras Contas a Pagar",
+    "43.1 Bancos",
+    "45.1 Regularizações Bancárias",
+    "61.1 Vendas/Prestações",
+    "61.2 Prestações de Serviços",
+    "61.9 Devoluções/Notas de Crédito",
+    "75.2 Custos Operacionais",
+    "75.9 Outros Custos/Regularizações"
+  ],
+  "openingBalances": null,
+  "accountingDocs": [
+    {
+      "id": "ATL-DOC-01",
+      "entity": "Fornecedor ATL-1",
+      "documentNumber": "ATL/2026/100",
+      "date": "2026-12-01",
+      "type": "COMPRA",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-02",
+      "entity": "Cliente ATL-2",
+      "documentNumber": "ATL/2026/101",
+      "date": "2026-12-02",
+      "type": "VENDA",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-03",
+      "entity": "Fornecedor ATL-3",
+      "documentNumber": "ATL/2026/102",
+      "date": "2026-12-03",
+      "type": "SERVICO",
+      "amountKz": 200000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-04",
+      "entity": "Cliente ATL-4",
+      "documentNumber": "ATL/2026/103",
+      "date": "2026-12-04",
+      "type": "RECIBO",
+      "amountKz": 250000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-05",
+      "entity": "Fornecedor ATL-1",
+      "documentNumber": "ATL/2026/104",
+      "date": "2026-12-05",
+      "type": "PAGAMENTO",
+      "amountKz": 300000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-06",
+      "entity": "Cliente ATL-2",
+      "documentNumber": "ATL/2026/105",
+      "date": "2026-12-06",
+      "type": "DESPESA",
+      "amountKz": 350000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-07",
+      "entity": "Fornecedor ATL-3",
+      "documentNumber": "ATL/2026/106",
+      "date": "2026-12-07",
+      "type": "ACTIVO",
+      "amountKz": 400000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-08",
+      "entity": "Cliente ATL-4",
+      "documentNumber": "ATL/2026/107",
+      "date": "2026-12-08",
+      "type": "INVENTARIO",
+      "amountKz": 450000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-09",
+      "entity": "Fornecedor ATL-1",
+      "documentNumber": "ATL/2026/108",
+      "date": "2026-12-09",
+      "type": "NOTA_CREDITO",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-10",
+      "entity": "Cliente ATL-2",
+      "documentNumber": "ATL/2026/109",
+      "date": "2026-12-10",
+      "type": "MOV_BANCARIO",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-11",
+      "entity": "Fornecedor ATL-3",
+      "documentNumber": "ATL/2026/110",
+      "date": "2026-12-11",
+      "type": "REGULARIZACAO",
+      "amountKz": 200000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-12",
+      "entity": "Cliente ATL-4",
+      "documentNumber": "ATL/2026/111",
+      "date": "2026-12-12",
+      "type": "COMPRA",
+      "amountKz": 250000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-13",
+      "entity": "Fornecedor ATL-1",
+      "documentNumber": "ATL/2026/112",
+      "date": "2026-12-13",
+      "type": "VENDA",
+      "amountKz": 300000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-14",
+      "entity": "Cliente ATL-2",
+      "documentNumber": "ATL/2026/113",
+      "date": "2026-12-14",
+      "type": "SERVICO",
+      "amountKz": 350000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-15",
+      "entity": "Fornecedor ATL-3",
+      "documentNumber": "ATL/2026/114",
+      "date": "2026-12-15",
+      "type": "RECIBO",
+      "amountKz": 400000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-16",
+      "entity": "Cliente ATL-4",
+      "documentNumber": "ATL/2026/115",
+      "date": "2026-12-16",
+      "type": "PAGAMENTO",
+      "amountKz": 450000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-17",
+      "entity": "Fornecedor ATL-1",
+      "documentNumber": "ATL/2026/116",
+      "date": "2026-12-17",
+      "type": "DESPESA",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-18",
+      "entity": "Cliente ATL-2",
+      "documentNumber": "ATL/2026/117",
+      "date": "2026-12-18",
+      "type": "ACTIVO",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-19",
+      "entity": "Fornecedor ATL-3",
+      "documentNumber": "ATL/2026/118",
+      "date": "2026-12-19",
+      "type": "INVENTARIO",
+      "amountKz": 200000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-20",
+      "entity": "Cliente ATL-4",
+      "documentNumber": "ATL/2026/119",
+      "date": "2026-12-20",
+      "type": "NOTA_CREDITO",
+      "amountKz": 250000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-21",
+      "entity": "Fornecedor ATL-1",
+      "documentNumber": "ATL/2026/120",
+      "date": "2026-12-21",
+      "type": "MOV_BANCARIO",
+      "amountKz": 300000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-22",
+      "entity": "Cliente ATL-2",
+      "documentNumber": "ATL/2026/121",
+      "date": "2026-12-22",
+      "type": "REGULARIZACAO",
+      "amountKz": 350000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-23",
+      "entity": "Fornecedor ATL-3",
+      "documentNumber": "ATL/2026/122",
+      "date": "2026-12-23",
+      "type": "COMPRA",
+      "amountKz": 400000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-24",
+      "entity": "Cliente ATL-4",
+      "documentNumber": "ATL/2026/123",
+      "date": "2026-12-24",
+      "type": "VENDA",
+      "amountKz": 450000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-25",
+      "entity": "Fornecedor ATL-1",
+      "documentNumber": "ATL/2026/124",
+      "date": "2026-12-01",
+      "type": "SERVICO",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-26",
+      "entity": "Cliente ATL-2",
+      "documentNumber": "ATL/2026/125",
+      "date": "2026-12-02",
+      "type": "RECIBO",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-27",
+      "entity": "Fornecedor ATL-3",
+      "documentNumber": "ATL/2026/126",
+      "date": "2026-12-03",
+      "type": "PAGAMENTO",
+      "amountKz": 200000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-28",
+      "entity": "Cliente ATL-4",
+      "documentNumber": "ATL/2026/127",
+      "date": "2026-12-04",
+      "type": "DESPESA",
+      "amountKz": 250000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-29",
+      "entity": "Fornecedor ATL-1",
+      "documentNumber": "ATL/2026/128",
+      "date": "2026-12-05",
+      "type": "ACTIVO",
+      "amountKz": 300000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-30",
+      "entity": "Cliente ATL-2",
+      "documentNumber": "ATL/2026/129",
+      "date": "2026-12-06",
+      "type": "INVENTARIO",
+      "amountKz": 350000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-31",
+      "entity": "Fornecedor ATL-3",
+      "documentNumber": "ATL/2026/130",
+      "date": "2026-12-07",
+      "type": "NOTA_CREDITO",
+      "amountKz": 400000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-32",
+      "entity": "Cliente ATL-4",
+      "documentNumber": "ATL/2026/131",
+      "date": "2026-12-08",
+      "type": "MOV_BANCARIO",
+      "amountKz": 450000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-33",
+      "entity": "Fornecedor ATL-1",
+      "documentNumber": "ATL/2026/132",
+      "date": "2026-12-09",
+      "type": "REGULARIZACAO",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-34",
+      "entity": "Cliente ATL-2",
+      "documentNumber": "ATL/2026/133",
+      "date": "2026-12-10",
+      "type": "COMPRA",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-35",
+      "entity": "Fornecedor ATL-3",
+      "documentNumber": "ATL/2026/134",
+      "date": "2026-12-11",
+      "type": "VENDA",
+      "amountKz": 200000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-36",
+      "entity": "Cliente ATL-4",
+      "documentNumber": "ATL/2026/135",
+      "date": "2026-12-12",
+      "type": "SERVICO",
+      "amountKz": 250000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-37",
+      "entity": "Fornecedor ATL-1",
+      "documentNumber": "ATL/2026/136",
+      "date": "2026-12-13",
+      "type": "RECIBO",
+      "amountKz": 300000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-38",
+      "entity": "Cliente ATL-2",
+      "documentNumber": "ATL/2026/137",
+      "date": "2026-12-14",
+      "type": "PAGAMENTO",
+      "amountKz": 350000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-39",
+      "entity": "Fornecedor ATL-3",
+      "documentNumber": "ATL/2026/138",
+      "date": "2026-12-15",
+      "type": "DESPESA",
+      "amountKz": 400000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-40",
+      "entity": "Cliente ATL-4",
+      "documentNumber": "ATL/2026/139",
+      "date": "2026-12-16",
+      "type": "ACTIVO",
+      "amountKz": 450000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-41",
+      "entity": "Fornecedor ATL-1",
+      "documentNumber": "ATL/2026/140",
+      "date": "2026-12-17",
+      "type": "INVENTARIO",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-42",
+      "entity": "Cliente ATL-2",
+      "documentNumber": "ATL/2026/141",
+      "date": "2026-12-18",
+      "type": "NOTA_CREDITO",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-43",
+      "entity": "Fornecedor ATL-3",
+      "documentNumber": "ATL/2026/142",
+      "date": "2026-12-19",
+      "type": "MOV_BANCARIO",
+      "amountKz": 200000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-44",
+      "entity": "Cliente ATL-4",
+      "documentNumber": "ATL/2026/143",
+      "date": "2026-12-20",
+      "type": "REGULARIZACAO",
+      "amountKz": 250000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DOC-45",
+      "entity": "Fornecedor ATL-1",
+      "documentNumber": "ATL/2026/144",
+      "date": "2026-12-21",
+      "type": "COMPRA",
+      "amountKz": 300000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DUP-01",
+      "entity": "Fornecedor ATL-1",
+      "documentNumber": "ATL/2026/100",
+      "date": "2026-12-01",
+      "type": "COMPRA",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DUP-02",
+      "entity": "Cliente ATL-2",
+      "documentNumber": "ATL/2026/101",
+      "date": "2026-12-02",
+      "type": "VENDA",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-DUP-03",
+      "entity": "Fornecedor ATL-3",
+      "documentNumber": "ATL/2026/102",
+      "date": "2026-12-03",
+      "type": "SERVICO",
+      "amountKz": 200000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-INC-01",
+      "entity": "",
+      "documentNumber": "ATL/INC/1",
+      "date": "2026-12-15",
+      "type": "COMPRA",
+      "amountKz": null,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "ATL-INC-02",
+      "entity": "",
+      "documentNumber": "ATL/INC/2",
+      "date": "2026-12-15",
+      "type": "COMPRA",
+      "amountKz": null,
+      "hasSupportDocument": true
+    }
+  ],
+  "bank": {
+    "bookBalanceKz": 6850000,
+    "bankStatementBalanceKz": 7100000,
+    "outstandingChecksKz": 400000,
+    "depositsInTransitKz": 150000
+  },
+  "collections": {
+    "invoicesIssuedKz": 12000000,
+    "receiptsKz": 7450000,
+    "creditNotesKz": 550000,
+    "cutoffDate": "2026-12-26",
+    "openDocuments": [
+      {
+        "id": "ATL-FT-1",
+        "customer": "Supermercado Benguela",
+        "dueDate": "2027-01-10",
+        "amountKz": 2500000
+      },
+      {
+        "id": "ATL-FT-2",
+        "customer": "Distribuidora Sul",
+        "dueDate": "2026-12-12",
+        "amountKz": 1500000
+      }
+    ]
+  },
+  "inventory": {
+    "inventoryModel": "DISTRIBUICAO_GROSSISTA",
+    "valuationPolicy": "FIFO",
+    "openingStockUnits": 850,
+    "entriesUnits": 1200,
+    "exitsUnits": 1450,
+    "customerReturnsUnits": 25,
+    "supplierReturnsUnits": 75,
+    "minStockUnits": 400,
+    "maxStockUnits": 1500,
+    "physicalStockUnits": 550,
+    "slowMovingItemsCount": 4,
+    "avgDailyConsumption": 48,
+    "leadTimeDays": 10,
+    "safetyStockUnits": 150,
+    "unitCostKz": 8500
+  },
+  "financials": {
+    "revenueKz": 25000000,
+    "variableCostsKz": 17500000,
+    "fixedCostsKz": 4500000,
+    "currentAssetsKz": 18500000,
+    "inventoriesKz": 4675000,
+    "currentLiabilitiesKz": 10000000,
+    "equityKz": 16000000,
+    "totalAssetsKz": 30000000,
+    "totalLiabilitiesKz": 14000000
+  },
+  "procurementQuotes": [
+    {
+      "supplier": "Transitário Norte",
+      "priceKz": 4200000,
+      "transportKz": 650000,
+      "deliveryDays": 12,
+      "warrantyMonths": 12,
+      "taxCompliant": true
+    },
+    {
+      "supplier": "Grossista Porto",
+      "priceKz": 4350000,
+      "transportKz": 250000,
+      "deliveryDays": 7,
+      "warrantyMonths": 18,
+      "taxCompliant": true
+    },
+    {
+      "supplier": "Importadora Rápida",
+      "priceKz": 4100000,
+      "transportKz": 800000,
+      "deliveryDays": 18,
+      "warrantyMonths": 6,
+      "taxCompliant": true
+    }
+  ],
+  "payrollBatch": {
+    "workers": [
+      {
+        "id": "ATL-W01",
+        "name": "Trabalhador Sintético ATL 1",
+        "baseSalaryKz": 220000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 12000,
+        "absencesDiscountKz": 8000,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 25000,
+        "otherDeductionsKz": 0,
+        "status": "ADMITIDO_NO_PERIODO"
+      },
+      {
+        "id": "ATL-W02",
+        "name": "Trabalhador Sintético ATL 2",
+        "baseSalaryKz": 255000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "CESSADO_NO_PERIODO"
+      },
+      {
+        "id": "ATL-W03",
+        "name": "Trabalhador Sintético ATL 3",
+        "baseSalaryKz": 290000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 40000,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W04",
+        "name": "Trabalhador Sintético ATL 4",
+        "baseSalaryKz": 325000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W05",
+        "name": "Trabalhador Sintético ATL 5",
+        "baseSalaryKz": 360000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 12000,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W06",
+        "name": "Trabalhador Sintético ATL 6",
+        "baseSalaryKz": 220000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W07",
+        "name": "Trabalhador Sintético ATL 7",
+        "baseSalaryKz": 255000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 25000,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W08",
+        "name": "Trabalhador Sintético ATL 8",
+        "baseSalaryKz": 290000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 8000,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W09",
+        "name": "Trabalhador Sintético ATL 9",
+        "baseSalaryKz": 325000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 12000,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W10",
+        "name": "Trabalhador Sintético ATL 10",
+        "baseSalaryKz": 360000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W11",
+        "name": "Trabalhador Sintético ATL 11",
+        "baseSalaryKz": 220000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W12",
+        "name": "Trabalhador Sintético ATL 12",
+        "baseSalaryKz": 255000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W13",
+        "name": "Trabalhador Sintético ATL 13",
+        "baseSalaryKz": 290000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 12000,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 25000,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W14",
+        "name": "Trabalhador Sintético ATL 14",
+        "baseSalaryKz": 325000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W15",
+        "name": "Trabalhador Sintético ATL 15",
+        "baseSalaryKz": 360000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 8000,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W16",
+        "name": "Trabalhador Sintético ATL 16",
+        "baseSalaryKz": 220000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W17",
+        "name": "Trabalhador Sintético ATL 17",
+        "baseSalaryKz": 255000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 12000,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W18",
+        "name": "Trabalhador Sintético ATL 18",
+        "baseSalaryKz": 290000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W19",
+        "name": "Trabalhador Sintético ATL 19",
+        "baseSalaryKz": 325000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 25000,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W20",
+        "name": "Trabalhador Sintético ATL 20",
+        "baseSalaryKz": 360000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W21",
+        "name": "Trabalhador Sintético ATL 21",
+        "baseSalaryKz": 220000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 12000,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W22",
+        "name": "Trabalhador Sintético ATL 22",
+        "baseSalaryKz": 255000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 8000,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W23",
+        "name": "Trabalhador Sintético ATL 23",
+        "baseSalaryKz": 290000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W24",
+        "name": "Trabalhador Sintético ATL 24",
+        "baseSalaryKz": 325000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "ATL-W25",
+        "name": "Trabalhador Sintético ATL 25",
+        "baseSalaryKz": 360000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 12000,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 25000,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      }
+    ],
+    "serviceProviders": [
+      {
+        "id": "ATL-SP1",
+        "name": "Logística Externa 1",
+        "feeKz": 950000
+      },
+      {
+        "id": "ATL-SP2",
+        "name": "Manutenção Frio",
+        "feeKz": 400000
+      },
+      {
+        "id": "ATL-SP3",
+        "name": "Auditoria Stock",
+        "feeKz": 350000
+      }
+    ],
+    "irtLegallyConfirmed": false
+  },
+  "tax": {
+    "companyName": "EMPRESA TESTE ATLÂNTICO, LDA.",
+    "period": "2026-12",
+    "fiscalRegimeConfirmed": true,
+    "hasSaftXml": true,
+    "hasOfficialAgtNotice": false,
+    "nonCompliantSuppliersCount": 0,
+    "unsupportedPaymentsCount": 0,
+    "hasIrtTableConfirmed": false
+  },
+  "hr": {
+    "totalEmployees": 25,
+    "presentDays": 530,
+    "workingDaysTotal": 550,
+    "overlappingLeaveRequests": 1,
+    "expiredContracts": 1,
+    "unjustifiedAbsences": 2,
+    "trainingPendingEmployees": 6
+  },
+  "admin": {
+    "documents": [
+      {
+        "id": "ATL-ADM-1",
+        "hasSignature": true,
+        "hasRecipient": true,
+        "hasReference": true,
+        "missingAttachments": 0,
+        "dateConflict": false
+      },
+      {
+        "id": "ATL-ADM-2",
+        "hasSignature": true,
+        "hasRecipient": true,
+        "hasReference": false,
+        "missingAttachments": 2,
+        "dateConflict": false
+      }
+    ],
+    "pendingActionsCount": 2
+  },
+  "executive": {
+    "agendaItems": [
+      {
+        "id": "ATL-AG1",
+        "topic": "Plano de expansão frota Lobito",
+        "priority": "ALTA",
+        "dueDate": "2027-01-20"
+      },
+      {
+        "id": "ATL-AG2",
+        "topic": "Revisão limites crédito clientes",
+        "priority": "ALTA",
+        "dueDate": "2027-01-05"
+      },
+      {
+        "id": "ATL-AG3",
+        "topic": "Inventário físico anual",
+        "priority": "MEDIA",
+        "dueDate": "2026-12-31"
+      }
+    ],
+    "openDecisions": [
+      {
+        "id": "ATL-DEC1",
+        "subject": "Aumentar crédito Supermercado Benguela",
+        "owner": "CFO"
+      }
+    ]
+  },
+  "auditItems": [
+    {
+      "id": "ATL-PAG-01",
+      "amountKz": 3800000,
+      "hasFiscalSupport": true,
+      "creator": "user_1",
+      "approver": "user_2"
+    },
+    {
+      "id": "ATL-PAG-02",
+      "amountKz": 1450000,
+      "hasFiscalSupport": true,
+      "creator": "user_1",
+      "approver": "user_2"
+    },
+    {
+      "id": "ATL-PAG-03",
+      "amountKz": 600000,
+      "hasFiscalSupport": false,
+      "creator": "user_3",
+      "approver": "user_4"
+    }
+  ],
+  "commercial": {
+    "grossMonthlyKz": 2200000,
+    "discountPct": 8,
+    "monthlyCostKz": 1500000,
+    "minMarginPct": 22,
+    "months": 12
+  },
+  "legal": {
+    "contracts": [
+      {
+        "id": "ATL-CT-01",
+        "counterparty": "Armazéns Lobito SA",
+        "hasLiabilityCap": true,
+        "hasDataProtectionClause": true,
+        "hasJurisdictionClause": true,
+        "expired": false
+      },
+      {
+        "id": "ATL-CT-02",
+        "counterparty": "Transportadora Sul",
+        "hasLiabilityCap": true,
+        "hasDataProtectionClause": false,
+        "hasJurisdictionClause": true,
+        "expired": true
+      }
+    ]
+  },
+  "project": {
+    "plannedValueKz": 18000000,
+    "earnedValueKz": 17400000,
+    "actualCostKz": 17100000,
+    "budgetAtCompletionKz": 22000000
+  }
+}

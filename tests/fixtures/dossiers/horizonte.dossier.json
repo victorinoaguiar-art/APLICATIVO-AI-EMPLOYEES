@@ -1,0 +1,582 @@
+{
+  "id": "dossier_horizonte",
+  "company": {
+    "name": "EMPRESA TESTE HORIZONTE, LDA.",
+    "nif": "5000999888",
+    "activity": "Comércio e Prestação de Serviços",
+    "jurisdiction": "Angola",
+    "currency": "AOA",
+    "period": "2026-12",
+    "city": "Luanda"
+  },
+  "validChartAccounts": [
+    "11.1 Imobilizado Corpóreo",
+    "22.1 Mercadorias/Materiais",
+    "31.1 Clientes",
+    "32.1 Fornecedores",
+    "37.9 Outras Contas a Pagar",
+    "43.1 Bancos",
+    "45.1 Regularizações Bancárias",
+    "61.1 Vendas/Prestações",
+    "61.2 Prestações de Serviços",
+    "61.9 Devoluções/Notas de Crédito",
+    "75.2 Custos Operacionais",
+    "75.9 Outros Custos/Regularizações"
+  ],
+  "openingBalances": null,
+  "accountingDocs": [
+    {
+      "id": "HOR-DOC-01",
+      "entity": "Fornecedor HOR-1",
+      "documentNumber": "HOR/2026/100",
+      "date": "2026-12-01",
+      "type": "COMPRA",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-02",
+      "entity": "Cliente HOR-2",
+      "documentNumber": "HOR/2026/101",
+      "date": "2026-12-02",
+      "type": "VENDA",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-03",
+      "entity": "Fornecedor HOR-3",
+      "documentNumber": "HOR/2026/102",
+      "date": "2026-12-03",
+      "type": "SERVICO",
+      "amountKz": 200000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-04",
+      "entity": "Cliente HOR-4",
+      "documentNumber": "HOR/2026/103",
+      "date": "2026-12-04",
+      "type": "RECIBO",
+      "amountKz": 250000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-05",
+      "entity": "Fornecedor HOR-1",
+      "documentNumber": "HOR/2026/104",
+      "date": "2026-12-05",
+      "type": "PAGAMENTO",
+      "amountKz": 300000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-06",
+      "entity": "Cliente HOR-2",
+      "documentNumber": "HOR/2026/105",
+      "date": "2026-12-06",
+      "type": "DESPESA",
+      "amountKz": 350000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-07",
+      "entity": "Fornecedor HOR-3",
+      "documentNumber": "HOR/2026/106",
+      "date": "2026-12-07",
+      "type": "ACTIVO",
+      "amountKz": 400000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-08",
+      "entity": "Cliente HOR-4",
+      "documentNumber": "HOR/2026/107",
+      "date": "2026-12-08",
+      "type": "INVENTARIO",
+      "amountKz": 450000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-09",
+      "entity": "Fornecedor HOR-1",
+      "documentNumber": "HOR/2026/108",
+      "date": "2026-12-09",
+      "type": "NOTA_CREDITO",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-10",
+      "entity": "Cliente HOR-2",
+      "documentNumber": "HOR/2026/109",
+      "date": "2026-12-10",
+      "type": "MOV_BANCARIO",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-11",
+      "entity": "Fornecedor HOR-3",
+      "documentNumber": "HOR/2026/110",
+      "date": "2026-12-11",
+      "type": "REGULARIZACAO",
+      "amountKz": 200000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-12",
+      "entity": "Cliente HOR-4",
+      "documentNumber": "HOR/2026/111",
+      "date": "2026-12-12",
+      "type": "COMPRA",
+      "amountKz": 250000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-13",
+      "entity": "Fornecedor HOR-1",
+      "documentNumber": "HOR/2026/112",
+      "date": "2026-12-13",
+      "type": "VENDA",
+      "amountKz": 300000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-14",
+      "entity": "Cliente HOR-2",
+      "documentNumber": "HOR/2026/113",
+      "date": "2026-12-14",
+      "type": "SERVICO",
+      "amountKz": 350000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-15",
+      "entity": "Fornecedor HOR-3",
+      "documentNumber": "HOR/2026/114",
+      "date": "2026-12-15",
+      "type": "RECIBO",
+      "amountKz": 400000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-16",
+      "entity": "Cliente HOR-4",
+      "documentNumber": "HOR/2026/115",
+      "date": "2026-12-16",
+      "type": "PAGAMENTO",
+      "amountKz": 450000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-17",
+      "entity": "Fornecedor HOR-1",
+      "documentNumber": "HOR/2026/116",
+      "date": "2026-12-17",
+      "type": "DESPESA",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DOC-18",
+      "entity": "Cliente HOR-2",
+      "documentNumber": "HOR/2026/117",
+      "date": "2026-12-18",
+      "type": "ACTIVO",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DUP-01",
+      "entity": "Fornecedor HOR-1",
+      "documentNumber": "HOR/2026/100",
+      "date": "2026-12-01",
+      "type": "COMPRA",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "HOR-DUP-02",
+      "entity": "Cliente HOR-2",
+      "documentNumber": "HOR/2026/101",
+      "date": "2026-12-02",
+      "type": "VENDA",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    }
+  ],
+  "bank": {
+    "bookBalanceKz": 2450000,
+    "bankStatementBalanceKz": 2600000,
+    "outstandingChecksKz": 200000,
+    "depositsInTransitKz": 50000
+  },
+  "collections": {
+    "invoicesIssuedKz": 5000000,
+    "receiptsKz": 3250000,
+    "creditNotesKz": 250000,
+    "cutoffDate": "2026-12-26",
+    "openDocuments": [
+      {
+        "id": "HOR-FT-1",
+        "customer": "Cliente Horizonte A",
+        "dueDate": "2026-12-01",
+        "amountKz": 300000
+      },
+      {
+        "id": "HOR-FT-2",
+        "customer": "Cliente Horizonte B",
+        "dueDate": "2026-10-19",
+        "amountKz": 800000
+      },
+      {
+        "id": "HOR-FT-3",
+        "customer": "Cliente Horizonte C",
+        "dueDate": "2026-08-28",
+        "amountKz": 400000
+      }
+    ]
+  },
+  "inventory": {
+    "inventoryModel": "COMERCIO_SERVICOS",
+    "valuationPolicy": "CMP",
+    "openingStockUnits": 100,
+    "entriesUnits": 250,
+    "exitsUnits": 180,
+    "customerReturnsUnits": 10,
+    "supplierReturnsUnits": 20,
+    "minStockUnits": 120,
+    "maxStockUnits": 400,
+    "physicalStockUnits": 158,
+    "slowMovingItemsCount": 1,
+    "avgDailyConsumption": 10,
+    "leadTimeDays": 12,
+    "safetyStockUnits": 60,
+    "unitCostKz": 12500
+  },
+  "financials": {
+    "revenueKz": 12000000,
+    "variableCostsKz": 7200000,
+    "fixedCostsKz": 3000000,
+    "currentAssetsKz": 9500000,
+    "inventoriesKz": 2000000,
+    "currentLiabilitiesKz": 5000000,
+    "equityKz": 11000000,
+    "totalAssetsKz": 18000000,
+    "totalLiabilitiesKz": 7000000
+  },
+  "procurementQuotes": [
+    {
+      "supplier": "Fornecedor A",
+      "priceKz": 1000000,
+      "transportKz": 150000,
+      "deliveryDays": 15,
+      "warrantyMonths": 12,
+      "taxCompliant": true
+    },
+    {
+      "supplier": "Fornecedor B",
+      "priceKz": 1080000,
+      "transportKz": 30000,
+      "deliveryDays": 10,
+      "warrantyMonths": 24,
+      "taxCompliant": true
+    },
+    {
+      "supplier": "Fornecedor C",
+      "priceKz": 990000,
+      "transportKz": 200000,
+      "deliveryDays": 20,
+      "warrantyMonths": 12,
+      "taxCompliant": false
+    }
+  ],
+  "payrollBatch": {
+    "workers": [
+      {
+        "id": "HOR-W01",
+        "name": "Trabalhador Sintético HOR 1",
+        "baseSalaryKz": 280000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 12000,
+        "absencesDiscountKz": 8000,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 25000,
+        "otherDeductionsKz": 0,
+        "status": "ADMITIDO_NO_PERIODO"
+      },
+      {
+        "id": "HOR-W02",
+        "name": "Trabalhador Sintético HOR 2",
+        "baseSalaryKz": 315000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "CESSADO_NO_PERIODO"
+      },
+      {
+        "id": "HOR-W03",
+        "name": "Trabalhador Sintético HOR 3",
+        "baseSalaryKz": 350000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 40000,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "HOR-W04",
+        "name": "Trabalhador Sintético HOR 4",
+        "baseSalaryKz": 385000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "HOR-W05",
+        "name": "Trabalhador Sintético HOR 5",
+        "baseSalaryKz": 420000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 12000,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "HOR-W06",
+        "name": "Trabalhador Sintético HOR 6",
+        "baseSalaryKz": 280000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "HOR-W07",
+        "name": "Trabalhador Sintético HOR 7",
+        "baseSalaryKz": 315000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 25000,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "HOR-W08",
+        "name": "Trabalhador Sintético HOR 8",
+        "baseSalaryKz": 350000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 8000,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "HOR-W09",
+        "name": "Trabalhador Sintético HOR 9",
+        "baseSalaryKz": 385000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 12000,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "HOR-W10",
+        "name": "Trabalhador Sintético HOR 10",
+        "baseSalaryKz": 420000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      }
+    ],
+    "serviceProviders": [
+      {
+        "id": "HOR-SP1",
+        "name": "Consultor Externo 1",
+        "feeKz": 450000
+      },
+      {
+        "id": "HOR-SP2",
+        "name": "Técnico TI Externo",
+        "feeKz": 300000
+      }
+    ],
+    "irtLegallyConfirmed": false
+  },
+  "tax": {
+    "companyName": "EMPRESA TESTE HORIZONTE, LDA.",
+    "period": "2026-12",
+    "fiscalRegimeConfirmed": false,
+    "hasSaftXml": false,
+    "hasOfficialAgtNotice": false,
+    "nonCompliantSuppliersCount": 1,
+    "unsupportedPaymentsCount": 2,
+    "hasIrtTableConfirmed": false
+  },
+  "hr": {
+    "totalEmployees": 10,
+    "presentDays": 210,
+    "workingDaysTotal": 220,
+    "overlappingLeaveRequests": 2,
+    "expiredContracts": 0,
+    "unjustifiedAbsences": 1,
+    "trainingPendingEmployees": 3
+  },
+  "admin": {
+    "documents": [
+      {
+        "id": "HOR-ADM-1",
+        "hasSignature": false,
+        "hasRecipient": true,
+        "hasReference": true,
+        "missingAttachments": 0,
+        "dateConflict": false
+      },
+      {
+        "id": "HOR-ADM-2",
+        "hasSignature": true,
+        "hasRecipient": true,
+        "hasReference": true,
+        "missingAttachments": 1,
+        "dateConflict": false
+      },
+      {
+        "id": "HOR-ADM-3",
+        "hasSignature": true,
+        "hasRecipient": false,
+        "hasReference": true,
+        "missingAttachments": 0,
+        "dateConflict": true
+      }
+    ],
+    "pendingActionsCount": 4
+  },
+  "executive": {
+    "agendaItems": [
+      {
+        "id": "HOR-AG1",
+        "topic": "Fecho contabilístico Dez/2026",
+        "priority": "ALTA",
+        "dueDate": "2026-12-30"
+      },
+      {
+        "id": "HOR-AG2",
+        "topic": "Renovação seguro frota",
+        "priority": "MEDIA",
+        "dueDate": "2027-01-10"
+      }
+    ],
+    "openDecisions": [
+      {
+        "id": "HOR-DEC1",
+        "subject": "Adjudicação Fornecedor B",
+        "owner": "Direcção",
+        "blockedBy": "Aprovação HITL"
+      },
+      {
+        "id": "HOR-DEC2",
+        "subject": "Regularização PAG-01",
+        "owner": "Administração"
+      }
+    ]
+  },
+  "auditItems": [
+    {
+      "id": "HOR-PAG-01",
+      "amountKz": 2500000,
+      "hasFiscalSupport": false,
+      "creator": "user_x",
+      "approver": "user_x"
+    },
+    {
+      "id": "HOR-PAG-02",
+      "amountKz": 2100000,
+      "hasFiscalSupport": true,
+      "creator": "user_a",
+      "approver": "user_b"
+    },
+    {
+      "id": "HOR-PAG-03",
+      "amountKz": 1800000,
+      "hasFiscalSupport": false,
+      "creator": "user_a",
+      "approver": "user_b"
+    },
+    {
+      "id": "HOR-PAG-04",
+      "amountKz": 950000,
+      "hasFiscalSupport": true,
+      "creator": "user_a",
+      "approver": "user_b"
+    }
+  ],
+  "commercial": {
+    "grossMonthlyKz": 850000,
+    "discountPct": 10,
+    "monthlyCostKz": 520000,
+    "minMarginPct": 25,
+    "months": 12
+  },
+  "legal": {
+    "contracts": [
+      {
+        "id": "HOR-CT-01",
+        "counterparty": "Prestador Serviços Alpha",
+        "hasLiabilityCap": false,
+        "hasDataProtectionClause": false,
+        "hasJurisdictionClause": true,
+        "expired": false
+      },
+      {
+        "id": "HOR-CT-02",
+        "counterparty": "Fornecedor B",
+        "hasLiabilityCap": true,
+        "hasDataProtectionClause": true,
+        "hasJurisdictionClause": true,
+        "expired": false
+      }
+    ]
+  },
+  "project": {
+    "plannedValueKz": 10000000,
+    "earnedValueKz": 8800000,
+    "actualCostKz": 9600000,
+    "budgetAtCompletionKz": 15000000
+  }
+}
