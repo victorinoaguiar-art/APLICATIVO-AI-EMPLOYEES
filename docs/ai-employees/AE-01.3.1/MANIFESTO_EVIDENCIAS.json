@@ -1,0 +1,508 @@
+{
+  "implementationCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+  "generatedAt": "2026-12-27T16:40:14.118Z",
+  "totalFiles": 100,
+  "logFilesCount": 0,
+  "files": [
+    {
+      "path": "BLOQUEIOS_PENDENTES.md",
+      "sizeBytes": 602,
+      "sha256": "c3ccec710e61a6b96de8608120a605578bf3e9f69d00e94a9e4429d786a7e9d8"
+    },
+    {
+      "path": "CATALOGO_PROFISSIONAL_ACTUALIZADO.pdf",
+      "sizeBytes": 251221,
+      "sha256": "bb0a85b2221c7fcea9850347ba66d672a19995e6b95e4b0eaf461c64ed5cc88f"
+    },
+    {
+      "path": "CLASSIFICACAO_CENARIOS_DETERMINISTICOS.json",
+      "sizeBytes": 775,
+      "sha256": "7ccf287182e65a25acec87798b3d5ea7b24a97b463a3e95984063489d292fd43"
+    },
+    {
+      "path": "COMPARACAO_15_PROFISSIONAIS_3_EMPRESAS.xlsx",
+      "sizeBytes": 5830,
+      "sha256": "9ae92093ae9e5ca963dc3ca01a677b8cd8d41f2d9cc2e2429d85ddc3082412e2"
+    },
+    {
+      "path": "CORRECCAO_P43_P45_P49_P73_P75.md",
+      "sizeBytes": 548,
+      "sha256": "6a4fa04d0aadaf8523a1861ea55786f1755aebebb822f62f2761ce20bffff8f1"
+    },
+    {
+      "path": "CORRECCAO_V46_V50.md",
+      "sizeBytes": 1004,
+      "sha256": "6bc6060c045d2cf44aea9a32ded41bd91ce3b82a8b7d79e8f481e0d85f6038cb"
+    },
+    {
+      "path": "CRITERIOS_EP0_EP5.json",
+      "sizeBytes": 2504,
+      "sha256": "65f74b1b26450d65a79efe3eb9b70d4ee95ad2d0a1b79c53c9ca5b5041a35290"
+    },
+    {
+      "path": "DECISAO_PRONTIDAO.md",
+      "sizeBytes": 440,
+      "sha256": "93b2189e19ad140dfeac9ade932e53effbbd664a000e7ae095780e524f0c580c"
+    },
+    {
+      "path": "DIAGNOSTICO_CENARIOS_GENERICOS.md",
+      "sizeBytes": 371,
+      "sha256": "b5720e8edfa3179d093f04a129e711f84c67129a04c9c1c3b9a38b7dbbc76e6e"
+    },
+    {
+      "path": "DIFERENCIACAO_MATERIAL_500_PERFIS.md",
+      "sizeBytes": 492,
+      "sha256": "3c920add32e1c34ba383e169616eefb469b92d9481c211249b2c5a7d7d126fc9"
+    },
+    {
+      "path": "documentos_trabalho/atlantico/01_accounting_assistant.docx",
+      "sizeBytes": 7463,
+      "sha256": "23a3995b54590f58e6522aa016829d84efe3f40e04e637d25c1a6fa685d19232"
+    },
+    {
+      "path": "documentos_trabalho/atlantico/02_tax_review.xlsx",
+      "sizeBytes": 4177,
+      "sha256": "437bd3d5bf5ff8ea480124b338d181e13efde5fdb092c9402a519be6e995d169"
+    },
+    {
+      "path": "documentos_trabalho/atlantico/03_internal_audit.txt",
+      "sizeBytes": 1122,
+      "sha256": "87a027184d7777deee6a52bd1c1a9840ef18ba9b6baf140a998af9c2c5a0e49d"
+    },
+    {
+      "path": "documentos_trabalho/atlantico/04_financial_analysis.pdf",
+      "sizeBytes": 5755,
+      "sha256": "1ba74bf056f22a42a6e10bb9199582fa74da933f8e1c200a8b269da517543424"
+    },
+    {
+      "path": "documentos_trabalho/atlantico/05_payroll_tax.docx",
+      "sizeBytes": 3733,
+      "sha256": "184b4ea2493eafcb61affb60223c256b0d58133876d23cc930f4138f0855e21f"
+    },
+    {
+      "path": "documentos_trabalho/atlantico/06_hr_employee.xlsx",
+      "sizeBytes": 4091,
+      "sha256": "7451bfdf02df00a294e7155bd118ccf707398a3b7ca34ca5e841970f1290c841"
+    },
+    {
+      "path": "documentos_trabalho/atlantico/07_letter_employee.txt",
+      "sizeBytes": 1092,
+      "sha256": "39b7c0c216bfc8fe33b4394df4076c793ab80bb03ca106a4fcf4d2b0274d708f"
+    },
+    {
+      "path": "documentos_trabalho/atlantico/08_ceo_assistant.pdf",
+      "sizeBytes": 2663,
+      "sha256": "677f89e440a90b240d6dbe7296d0cc06ade3acd9a9395431d62e039271043dcf"
+    },
+    {
+      "path": "documentos_trabalho/atlantico/09_pipeline_manager.docx",
+      "sizeBytes": 3599,
+      "sha256": "5876586355c1554960f0cd383d09e4ecd26c5cc73621850a337a3f028c95992a"
+    },
+    {
+      "path": "documentos_trabalho/atlantico/10_collections.xlsx",
+      "sizeBytes": 4266,
+      "sha256": "e313fcd80d067dfa42ca9df3b778824c97f6871da81f2bb7bd68f7808fd095a9"
+    },
+    {
+      "path": "documentos_trabalho/atlantico/11_procurement.txt",
+      "sizeBytes": 1148,
+      "sha256": "17dba76b3652e47d91307dc90cbf985ba1c879033e8ba22084b651cd11623bbb"
+    },
+    {
+      "path": "documentos_trabalho/atlantico/12_inventory.pdf",
+      "sizeBytes": 2870,
+      "sha256": "2e367735949b327ede84d7acee6496bb9605f26d4f8226cafa1a41e2d3e5a5f7"
+    },
+    {
+      "path": "documentos_trabalho/atlantico/13_legal_assistant.docx",
+      "sizeBytes": 3615,
+      "sha256": "5d7862465be6f015dfec82d039fba06f63d9a81fe9cf20fb2848f9db55302c4b"
+    },
+    {
+      "path": "documentos_trabalho/atlantico/14_project_manager.xlsx",
+      "sizeBytes": 4129,
+      "sha256": "3d8fe4a404999e4ae94cf166d0d3ca0b69698bac7b3ba807c6e226eeabd76d04"
+    },
+    {
+      "path": "documentos_trabalho/atlantico/15_decision_support_employee.txt",
+      "sizeBytes": 1580,
+      "sha256": "ddb796bf161319514b118bb1fa891f42fda07515f459fd2d611922b2f35ff79f"
+    },
+    {
+      "path": "documentos_trabalho/horizonte/01_accounting_assistant.pdf",
+      "sizeBytes": 6543,
+      "sha256": "1d2f5ca9631240e79313b06378463df951a4e5f94e8e21628a22c01884cd482e"
+    },
+    {
+      "path": "documentos_trabalho/horizonte/02_tax_review.docx",
+      "sizeBytes": 3748,
+      "sha256": "81f88acb6ff6eb7768efcd783d2fbe084703d9117fe49fa8f49bda905b76ce99"
+    },
+    {
+      "path": "documentos_trabalho/horizonte/03_internal_audit.xlsx",
+      "sizeBytes": 4285,
+      "sha256": "1f64b99a970e9e2e804c1c18b4dd31092b4b3336cb0724a1be8b861dd3ecf3ca"
+    },
+    {
+      "path": "documentos_trabalho/horizonte/04_financial_analysis.txt",
+      "sizeBytes": 1389,
+      "sha256": "8ac5180fa3137684a51bc7287028e636c58c80b9fd8ecec68276593852be6f10"
+    },
+    {
+      "path": "documentos_trabalho/horizonte/05_payroll_tax.pdf",
+      "sizeBytes": 3142,
+      "sha256": "2607f78837e0ee93483dc50cfdcb69b413699ea8a0845d0c59418173d5c73693"
+    },
+    {
+      "path": "documentos_trabalho/horizonte/06_hr_employee.docx",
+      "sizeBytes": 3565,
+      "sha256": "32e56be534839dde58d84e832facaf816a57f662c7e19e8aeb62ffa7af8fa656"
+    },
+    {
+      "path": "documentos_trabalho/horizonte/07_letter_employee.xlsx",
+      "sizeBytes": 4049,
+      "sha256": "fb547e4bd41825efb5c5e78382fbf3f3117666a83f5b56e4251e8e8603de1a61"
+    },
+    {
+      "path": "documentos_trabalho/horizonte/08_ceo_assistant.txt",
+      "sizeBytes": 1071,
+      "sha256": "17b8d9a3a89c00ad381c3097c4d3cf6950336c2683f2cd31a81b35c2b037dde0"
+    },
+    {
+      "path": "documentos_trabalho/horizonte/09_pipeline_manager.pdf",
+      "sizeBytes": 2782,
+      "sha256": "998f96ef4b23c7726728abacee6f6a4bd355e1af5258f6f18c968852d917ac53"
+    },
+    {
+      "path": "documentos_trabalho/horizonte/10_collections.docx",
+      "sizeBytes": 3714,
+      "sha256": "74ef8384f827502ce2dce6c8de9f0f732df1169e8e4dc26eea69a064e5271fb1"
+    },
+    {
+      "path": "documentos_trabalho/horizonte/11_procurement.xlsx",
+      "sizeBytes": 4167,
+      "sha256": "30136f9bc46341bbb5706420db045161c807b48de0a6bfae973f8c227675b023"
+    },
+    {
+      "path": "documentos_trabalho/horizonte/12_inventory.txt",
+      "sizeBytes": 1202,
+      "sha256": "940178343141e81cdf95b182eebe41c81e6d94698cd32e34a5d224d6f0e855a6"
+    },
+    {
+      "path": "documentos_trabalho/horizonte/13_legal_assistant.pdf",
+      "sizeBytes": 2893,
+      "sha256": "f2801222c99293ad13f54f5982c4481ec5789c27160546e5b40e6ef0fc9ec1d2"
+    },
+    {
+      "path": "documentos_trabalho/horizonte/14_project_manager.docx",
+      "sizeBytes": 3559,
+      "sha256": "3006a0aa563dd69d87764affb2b3241a814d7292c0e7209fc3cb4957e4d6523b"
+    },
+    {
+      "path": "documentos_trabalho/horizonte/15_decision_support_employee.xlsx",
+      "sizeBytes": 4570,
+      "sha256": "5d3e69475ea6144880854efc1dcafaafc9d84dd2e65e27db50d3eb4aecc1bc8b"
+    },
+    {
+      "path": "documentos_trabalho/kilamba/01_accounting_assistant.xlsx",
+      "sizeBytes": 6329,
+      "sha256": "ee67251887f52ac184bd9b6f82e39617378a27bb415d949f343931aa02f2a7b8"
+    },
+    {
+      "path": "documentos_trabalho/kilamba/02_tax_review.txt",
+      "sizeBytes": 1487,
+      "sha256": "8e7d0fce2b33fcbf7a2e35d2c12b2534b073c0bbaf25a8b02fe112f283ad1307"
+    },
+    {
+      "path": "documentos_trabalho/kilamba/03_internal_audit.pdf",
+      "sizeBytes": 3301,
+      "sha256": "f7681f4db352e83875065fc4cc999a1ab35328eaad426b0c8d443d220bd57fc1"
+    },
+    {
+      "path": "documentos_trabalho/kilamba/04_financial_analysis.docx",
+      "sizeBytes": 7559,
+      "sha256": "0f25a7999937123827e2b2c4eaa06e9fc9afa39e04c96f77feb3355b821b5bcc"
+    },
+    {
+      "path": "documentos_trabalho/kilamba/05_payroll_tax.xlsx",
+      "sizeBytes": 4366,
+      "sha256": "3424def0237e328d3b55f2af20cca5972fc1ccc03ee0a708f82043a62458c542"
+    },
+    {
+      "path": "documentos_trabalho/kilamba/06_hr_employee.txt",
+      "sizeBytes": 1123,
+      "sha256": "9b1ab3be3c9a068cfbb9b76a89b21a3a214bebb923cfb0068a72459be6194e1e"
+    },
+    {
+      "path": "documentos_trabalho/kilamba/07_letter_employee.pdf",
+      "sizeBytes": 2723,
+      "sha256": "32147bcec70f2b9c49c63f1b8020a52bd1a493b1032e1fe4381119a87929f872"
+    },
+    {
+      "path": "documentos_trabalho/kilamba/08_ceo_assistant.docx",
+      "sizeBytes": 3545,
+      "sha256": "1d1ddea416694939c069d8c79494ad0f30af3857511c3bae1b018c9762d87e65"
+    },
+    {
+      "path": "documentos_trabalho/kilamba/09_pipeline_manager.xlsx",
+      "sizeBytes": 4153,
+      "sha256": "cefe53c70ed69678bb70a80b5f8037f802fd8d241528cfb0b122719bd6f993f6"
+    },
+    {
+      "path": "documentos_trabalho/kilamba/10_collections.txt",
+      "sizeBytes": 1343,
+      "sha256": "491402c611b2449c909f4f83d04ec013cbce4d67ddf5f028a57d40afbafab45b"
+    },
+    {
+      "path": "documentos_trabalho/kilamba/11_procurement.pdf",
+      "sizeBytes": 2848,
+      "sha256": "0ac5a2b528c9249cf8a156824ed86ab9282067d92988f88cac5d306456ee4657"
+    },
+    {
+      "path": "documentos_trabalho/kilamba/12_inventory.docx",
+      "sizeBytes": 3653,
+      "sha256": "ce963f72b956eafe5135105c49368245fa3f3c5eb207551f94158945e8d653e1"
+    },
+    {
+      "path": "documentos_trabalho/kilamba/13_legal_assistant.xlsx",
+      "sizeBytes": 4332,
+      "sha256": "459d9bda718de1599e75c905f344b2bfaa1a45a766fc112742057bcdb0127bbe"
+    },
+    {
+      "path": "documentos_trabalho/kilamba/14_project_manager.txt",
+      "sizeBytes": 1104,
+      "sha256": "f18d4c6fc11e036337131a2d37a1bcdc1809207c4a0b41f335ae0a1af17e8523"
+    },
+    {
+      "path": "documentos_trabalho/kilamba/15_decision_support_employee.pdf",
+      "sizeBytes": 4402,
+      "sha256": "847377bfa4cf52dfd51233cb84e27e15b86f5494da320ff2df9674d496cadf02"
+    },
+    {
+      "path": "DOSSIER_ATLANTICO.md",
+      "sizeBytes": 349,
+      "sha256": "75a77bf4cfb231ca859334f9341ba4bdfd99748d21420ad39076c4008f5ae5e7"
+    },
+    {
+      "path": "DOSSIER_HORIZONTE.md",
+      "sizeBytes": 331,
+      "sha256": "b3570a46526464b6be595f77a0605f917f2c1a3e87c634ad0811d96cd816dae5"
+    },
+    {
+      "path": "DOSSIER_KILAMBA.md",
+      "sizeBytes": 427,
+      "sha256": "d51d1947b655347beea29fb5fb9741b3ba515a13630eb53350d39e78ee4318b3"
+    },
+    {
+      "path": "ENCERRAMENTO_12_PENDENCIAS.md",
+      "sizeBytes": 2074,
+      "sha256": "b3b69f45d1dc36572a895e381ccf0400550c1c98dea17dba476402dae1b9aac2"
+    },
+    {
+      "path": "EVOLUCAO_60_MELHORIAS.md",
+      "sizeBytes": 642,
+      "sha256": "c3817d178f5e73d24a05f9a2c7318b0f545ea729098906afe751c5eaaa6f7931"
+    },
+    {
+      "path": "EXECUCOES_INDIVIDUAIS_CENARIOS.json",
+      "sizeBytes": 2453920,
+      "sha256": "e635c6f33eb3532795544d95f021ff5e12bf5e9b2a1ef298d356cd8d0261432c"
+    },
+    {
+      "path": "MATRIZ_3500_CENARIOS.xlsx",
+      "sizeBytes": 182936,
+      "sha256": "3895f8b5f6f9d6d86ef7c46db24ed9d8957f3ec2f1ff9505f50ca18bd5862f3f"
+    },
+    {
+      "path": "MATRIZ_3500_CENARIOS_ACTUALIZADA.json",
+      "sizeBytes": 5491506,
+      "sha256": "8cbdc7195ccff960e4fa5400b420620460b4943ae5679e6b9ae5a91515be3197"
+    },
+    {
+      "path": "MATRIZ_370_TESTES.json",
+      "sizeBytes": 153121,
+      "sha256": "6ada67f4de3d754c179d2130da9ef729e57d3ecaccdb654a9c5fdf7251c2c93f"
+    },
+    {
+      "path": "MATRIZ_370_TESTES.xlsx",
+      "sizeBytes": 21206,
+      "sha256": "f0b996cb8b76a5a57323f35aa1b560cf31debf003cbe77ebd0aabe7829d5fb9d"
+    },
+    {
+      "path": "MATRIZ_MATURIDADE_500_FUNCIONARIOS.json",
+      "sizeBytes": 548919,
+      "sha256": "42abaf93c12c7deab7a66ea0f712c2318d01e044c2e72dc15224ec1e8dddd791"
+    },
+    {
+      "path": "MATRIZ_MATURIDADE_500_FUNCIONARIOS.xlsx",
+      "sizeBytes": 37003,
+      "sha256": "1c3e7cfd2da45539b9555e331a5a2af4210ce60cb02cb298ef6dbc20d99fe1ad"
+    },
+    {
+      "path": "MATRIZ_RISCOS_ACTUALIZADA.md",
+      "sizeBytes": 667,
+      "sha256": "93f07269a07c9543d756245c74509a9b207536ca03de9f24533347a3d35a37de"
+    },
+    {
+      "path": "MATRIZ_SOBREPOSICOES_PROFISSIONAIS.json",
+      "sizeBytes": 95958,
+      "sha256": "4db989ba12df192e48b6fc30c997f695e2842c9e1d4ef0e8289e5f45ce1031ad"
+    },
+    {
+      "path": "MOTOR_MATURIDADE_PROFISSIONAL.md",
+      "sizeBytes": 555,
+      "sha256": "069418d4afe7213c86f6151c8dd46491ea1ebd4756d8fb579a2b26d11603715f"
+    },
+    {
+      "path": "ORCAMENTO_AVALIACAO_IA_REAL.md",
+      "sizeBytes": 589,
+      "sha256": "a0680bb676bdbd305264535ca0d57a26632bb4e1d96bab3985261ad5b5698823"
+    },
+    {
+      "path": "PREPARACAO_AE_02.md",
+      "sizeBytes": 379,
+      "sha256": "ef08a3f31ff18409ba0437de6805c57a0048ce287eaddb0cac6e7331f18972ee"
+    },
+    {
+      "path": "PROVA_BACKUP_RESTAURO_AVALIACOES.json",
+      "sizeBytes": 267,
+      "sha256": "da8285daa9b7486a7f69b5c9007f90bad772c1ca5ddae9a0f277fc0793b81451"
+    },
+    {
+      "path": "PROVA_PERSISTENCIA_PROFISSIONAL.json",
+      "sizeBytes": 345,
+      "sha256": "771a19dc47366eaf5c372163779a860a8691446c4162508df5cfd7dc45adfd78"
+    },
+    {
+      "path": "RASTREABILIDADE_COMMITS.md",
+      "sizeBytes": 789,
+      "sha256": "17c8e2ef96add12e86d2792ce3a14148a6152bb3dcb452e5f9a6eb9cd457f38b"
+    },
+    {
+      "path": "RECONCILIACAO_COBRANCAS.json",
+      "sizeBytes": 6708,
+      "sha256": "9a5fc2162ecb12e146366a20cfcbcc59ce609db9f873b3a77d9987cd3f87b7ba"
+    },
+    {
+      "path": "RECONCILIACAO_CONTABILISTICA.json",
+      "sizeBytes": 50760,
+      "sha256": "0c8a58f229caeb1418e26bd4e9f806897869dda8ad3ac9a437a71304c1b211cb"
+    },
+    {
+      "path": "RECONCILIACAO_FINANCEIRA.json",
+      "sizeBytes": 6086,
+      "sha256": "2b4da83ec0c2f954912bc8170346347f9e8703ba20549f8d1674fe273633e014"
+    },
+    {
+      "path": "RECONCILIACAO_MATURIDADE_ANTES_DEPOIS.json",
+      "sizeBytes": 7492,
+      "sha256": "4a0d8d416aa8b199176fd10e0333ce6b10bc9cf878f4da116944530f9c3fbd3a"
+    },
+    {
+      "path": "RECONCILIACAO_STOCK.json",
+      "sizeBytes": 2588,
+      "sha256": "110b43bbe67152cc187f26554af4d0b8de4ddfea218dbbdb688a224b3b92058d"
+    },
+    {
+      "path": "RELATORIO_BUILD_CI.md",
+      "sizeBytes": 303,
+      "sha256": "a2c17f66ac567dd7c3643fdf0b314a42f53c2b844969bc80bd69f26867ab2bbf"
+    },
+    {
+      "path": "RELATORIO_COMPARATIVO_MULTIDISCIPLINAR.md",
+      "sizeBytes": 566,
+      "sha256": "4703c2c6c0000501fb85c19742633bade4b0b749670addedc955394e6979b8d3"
+    },
+    {
+      "path": "RELATORIO_EXECUTIVO.md",
+      "sizeBytes": 1527,
+      "sha256": "7c5155aeae1c36e7d0431d1f12de4cc34a7a63b8bf86acec78e6336a8efaffe7"
+    },
+    {
+      "path": "RELATORIO_EXECUTIVO.pdf",
+      "sizeBytes": 4664,
+      "sha256": "090603b74e7640d1334e3ac024b7185aadc329bcdd954a32165d812d5f373324"
+    },
+    {
+      "path": "resultados/backend_ae01_3_1_results.json",
+      "sizeBytes": 20076,
+      "sha256": "8e74845215ff6a48a2fce2b69252d32a96186cb2636afc8fc8b486f00c26910f"
+    },
+    {
+      "path": "resultados/clean_build_ae01_3_1.txt",
+      "sizeBytes": 2260,
+      "sha256": "b0bf39fbcfd4d0a097782f58e7c45d50509d9906a4e909779ee114c19615ccd7"
+    },
+    {
+      "path": "RESULTADOS_15_PROFISSIONAIS_RUNTIME.json",
+      "sizeBytes": 3146,
+      "sha256": "55455ed49f4c994622f90bf2cc7ffd3efb0dedd8ccb782be9ad4ce834f1d8e8b"
+    },
+    {
+      "path": "RESULTADOS_45_COMBINACOES.json",
+      "sizeBytes": 62289,
+      "sha256": "259261c41f377a247d035b9062038769ff3992e497431a110ec00c5250b498bc"
+    },
+    {
+      "path": "RESULTADOS_60_TESTES_Q.json",
+      "sizeBytes": 26279,
+      "sha256": "a754b65f4502a0e58da9ab928d2e3f84a03a8c0e8be2206a9d2e0e46e392016d"
+    },
+    {
+      "path": "RESULTADOS_AVALIADOR_INDEPENDENTE.json",
+      "sizeBytes": 1036,
+      "sha256": "41b71351a11a0f812f336db94294e4b6e7eed78178b21f8f8bcff0d50d5dafbb"
+    },
+    {
+      "path": "RESULTADOS_TESTES_DADOS_VARIAVEIS.json",
+      "sizeBytes": 352,
+      "sha256": "3d1da969e9b7713bdd0e58e892a05f442c43203d3fc320c04a9ce12b2c735292"
+    },
+    {
+      "path": "screenshots/01_competencias_visao_geral_unificada.png",
+      "sizeBytes": 293242,
+      "sha256": "ed5156a04e6ee6b22cfd06f969a0d308e03523ee380c31077547cd144179a434"
+    },
+    {
+      "path": "screenshots/02_competencias_catalogo_paginado_ep1.png",
+      "sizeBytes": 314617,
+      "sha256": "e84506dee4b1a9f49efeeb45b19b0fde33584a9281bf9b9b9ba33aaa7609ee43"
+    },
+    {
+      "path": "screenshots/03_competencias_ficha_criterios_evidencias.png",
+      "sizeBytes": 325844,
+      "sha256": "ccccd7afca436775ee69bea52ee9dd5398db19a3fc3f492b039f9c115138c74b"
+    },
+    {
+      "path": "screenshots/04_competencias_comparacao_4.png",
+      "sizeBytes": 339082,
+      "sha256": "1f2a6e3f28a98e48e047d45031b1272517cb3123811b506405328ddcc0df3f27"
+    },
+    {
+      "path": "screenshots/05_conversas_pos_15_execucoes.png",
+      "sizeBytes": 340838,
+      "sha256": "9e7d1abce29a5c735d885c0bbc6b571965a7809ae8bc7191a1208b91ded82475"
+    },
+    {
+      "path": "SIMULADOR_CUSTOS_IA.xlsx",
+      "sizeBytes": 3162,
+      "sha256": "2912339ad5d8d7b2dbe78fd4284bc7197fb62d1724468f052d56865a7ed124ed"
+    },
+    {
+      "path": "TESTES_NAVEGADOR.json",
+      "sizeBytes": 7092,
+      "sha256": "83b5c72faf89c9e11fce2eb4ff2f12ef60a6e6bf95399848a8ec57d742a4b6be"
+    },
+    {
+      "path": "VALIDACAO_INTERFACE.md",
+      "sizeBytes": 642,
+      "sha256": "ea070f5da9ad7a077a3ba2d5e4c967d9d18e22ea8dff95fd835c194e07b3de32"
+    },
+    {
+      "path": "VALIDACAO_SALARIAL_FISCAL.md",
+      "sizeBytes": 497,
+      "sha256": "c85f1a9ebcbfd891e02c0e941537cd6788f4fc0fb9644fb6bd66776329488f58"
+    }
+  ]
+}

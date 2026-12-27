@@ -1,0 +1,23 @@
+====================================================================
+EMPRESA TESTE ATLÂNTICO, LDA.
+NIF: 5000777666  |  Lobito, Angola
+====================================================================
+Tarefa:       Assistente Administrativo_atlantico
+Funcionário:  Assistente Administrativo
+Departamento: Gestão Documental
+Data:         27/12/2026
+Referência:   atlantico_letter_employee
+SHA-256:      sha256:d8dae44088c46d4297fb1658e9aef6800d0efb4ef1a3b27289a1348fb9929fcf
+--------------------------------------------------------------------
+
+# Letter Employee — EMPRESA TESTE ATLÂNTICO, LDA.
+*(Execução determinística integrada em ambiente de testes — não utiliza IA externa paga nem certificação humana L5.)*
+
+- **Período:** 2026-12 · **Correlação:** `7746c1c2-efdd-4a7a-8e68-bc802e66db9d` · **Contexto anterior:** 0 msg(s)
+
+- **Documentos revistos:** 2
+- **Inconsistências detectadas:** 2
+- **Pendências administrativas:** 2
+
+--------------------------------------------------------------------
+Documento emitido digitalmente pela Plataforma de Funcionários de IA

@@ -22,6 +22,10 @@
       "commit_implementacao": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
       "data": "2026-12-26T21:32:46.762Z",
       "requisitos_actualizados": 14
+    },
+    "ultima_actualizacao_ae01_3_1": {
+      "commit_implementacao": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "data": "2026-12-27T16:40:13.692Z"
     }
   },
   "resumo_estados": {
@@ -91,7 +95,9 @@
         }
       ],
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
-      "ae01_3_estado_detalhado": "INFRAESTRUTURA_PREPARADA_AE02_PENDENTE"
+      "ae01_3_estado_detalhado": "INFRAESTRUTURA_PREPARADA_AE02_PENDENTE",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "INFRAESTRUTURA_PREPARATORIA_NAO_CONCLUIDO_AE02_PENDENTE"
     },
     {
       "identificador": "M02",
@@ -133,7 +139,9 @@
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
-      "ae01_3_estado_detalhado": "INFRAESTRUTURA_PREPARADA_AE02_PENDENTE"
+      "ae01_3_estado_detalhado": "INFRAESTRUTURA_PREPARADA_AE02_PENDENTE",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "INFRAESTRUTURA_PREPARATORIA_NAO_CONCLUIDO_AE02_PENDENTE"
     },
     {
       "identificador": "M03",
@@ -177,7 +185,9 @@
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
-      "ae01_3_estado_detalhado": "INFRAESTRUTURA_PREPARADA_AE02_PENDENTE"
+      "ae01_3_estado_detalhado": "INFRAESTRUTURA_PREPARADA_AE02_PENDENTE",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "INFRAESTRUTURA_PREPARATORIA_NAO_CONCLUIDO_AE02_PENDENTE"
     },
     {
       "identificador": "M04",
@@ -220,7 +230,9 @@
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
-      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M05",
@@ -264,7 +276,9 @@
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
-      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M06",
@@ -303,7 +317,9 @@
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
-      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M07",
@@ -344,7 +360,9 @@
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
-      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M08",
@@ -385,7 +403,9 @@
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
-      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M09",
@@ -619,7 +639,9 @@
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
-      "ae01_3_estado_detalhado": "INFRAESTRUTURA_PREPARADA_AE02_PENDENTE"
+      "ae01_3_estado_detalhado": "INFRAESTRUTURA_PREPARADA_AE02_PENDENTE",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M15",
@@ -1356,7 +1378,9 @@
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
-      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M34",
@@ -1434,7 +1458,9 @@
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
-      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M36",
@@ -1589,7 +1615,9 @@
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
-      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M40",
@@ -1629,7 +1657,9 @@
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
-      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M41",
@@ -2441,7 +2471,9 @@
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
-      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M57",

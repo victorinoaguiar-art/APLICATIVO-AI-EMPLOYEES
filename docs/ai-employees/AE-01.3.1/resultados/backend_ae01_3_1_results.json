@@ -1,0 +1,699 @@
+{
+  "implementationCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+  "executedAt": "2026-12-27T16:34:14.690Z",
+  "epBefore": {
+    "EP0": 0,
+    "EP1": 0,
+    "EP2": 485,
+    "EP3": 15,
+    "EP4": 0,
+    "EP5": 0
+  },
+  "epAfter": {
+    "EP0": 0,
+    "EP1": 481,
+    "EP2": 4,
+    "EP3": 15,
+    "EP4": 0,
+    "EP5": 0
+  },
+  "pgApiExactMatch": true,
+  "all45Passed": 45,
+  "pStrengthened": [
+    {
+      "id": "P43",
+      "name": "Resultados esperados específicos (referência, docs, critérios, regras)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "P45",
+      "name": "Eliminação de cenários genéricos 290k (500 -> 0)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "P49",
+      "name": "Execução determinística real persistida (1 665/1 665)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "P73",
+      "name": "Fluxo financeiro completo (reserva -> aprovação -> execução -> reinício)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    }
+  ],
+  "qTests": [
+    {
+      "id": "Q01",
+      "group": "A",
+      "name": "Perfil incompleto classificado como EP0",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q02",
+      "group": "A",
+      "name": "Perfis genéricos (481) sem promoção automática a EP2",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q03",
+      "group": "A",
+      "name": "EP2 condicionado a diferenciação material",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q04",
+      "group": "A",
+      "name": "EP3 condicionado a provas funcionais (>=3 tarefas, >=2 dossiers)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q05",
+      "group": "A",
+      "name": "EP4 impedido sem IA real + revisão humana",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q06",
+      "group": "A",
+      "name": "EP5 impedido sem homologação operacional",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q07",
+      "group": "A",
+      "name": "Reavaliação após alteração de perfil",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q08",
+      "group": "A",
+      "name": "Preservação do histórico de maturidade em PG",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q09",
+      "group": "A",
+      "name": "Independência entre autonomia e maturidade",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q10",
+      "group": "A",
+      "name": "Correspondência exacta PG === API === Relatório",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q11",
+      "group": "B",
+      "name": "Eliminação de contagens artificiais (p.deterministicEngineKey ? 2 : 0)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q12",
+      "group": "B",
+      "name": "Registo individual de execução persistido em PG",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q13",
+      "group": "B",
+      "name": "Cenários não executados identificados honestamente",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q14",
+      "group": "B",
+      "name": "Tratamento de cenário interrompido suportado no avaliador/batch",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q15",
+      "group": "B",
+      "name": "Tratamento de cenário bloqueado suportado",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q16",
+      "group": "B",
+      "name": "Avaliador reprova saída deliberadamente errada",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q17",
+      "group": "B",
+      "name": "Reexecução sem dupla contagem de cenários únicos",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q18",
+      "group": "B",
+      "name": "Avaliador independente 7/7 autotestes aprovados",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q19",
+      "group": "B",
+      "name": "Eliminação dos 500 cenários genéricos 290k",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q20",
+      "group": "B",
+      "name": "Reconciliação exacta dos 3 500 cenários",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q21",
+      "group": "C",
+      "name": "Alteração de vendas actualiza EBIT",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q22",
+      "group": "C",
+      "name": "Aumento de custos fixos aumenta ponto de equilíbrio",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q23",
+      "group": "C",
+      "name": "Margens distintas Horizonte (40%) / Atlântico (30%) / Kilamba (30%)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q24",
+      "group": "C",
+      "name": "Prejuízo operacional negativo Kilamba (-800 000,00 Kz, PE 10 666 666,67)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q25",
+      "group": "C",
+      "name": "Recebimento reduz saldo devedor e estratégias diferem (4M Atlântico ≠ Kilamba)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q26",
+      "group": "C",
+      "name": "Devolução a fornecedor reduz stock",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q27",
+      "group": "C",
+      "name": "Duplicação documental não aumenta elegíveis",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q28",
+      "group": "C",
+      "name": "Documento obrigatório em falta sinalizado",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q29",
+      "group": "C",
+      "name": "Informação contraditória bloqueada por domínio",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q30",
+      "group": "C",
+      "name": "Recálculo dinâmico sem alteração de código",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q31",
+      "group": "D",
+      "name": "Execução integrada Contabilista (3 empresas + info insuficiente)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "roleKey": "accounting_assistant",
+        "labelPt": "Contabilista",
+        "combosPassed": 3,
+        "totalCombos": 3,
+        "insufficientInfoHandled": true,
+        "allPassed": true
+      }
+    },
+    {
+      "id": "Q32",
+      "group": "D",
+      "name": "Execução integrada Consultor Fiscal (3 empresas + info insuficiente)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "roleKey": "tax_review",
+        "labelPt": "Consultor Fiscal",
+        "combosPassed": 3,
+        "totalCombos": 3,
+        "insufficientInfoHandled": true,
+        "allPassed": true
+      }
+    },
+    {
+      "id": "Q33",
+      "group": "D",
+      "name": "Execução integrada Auditor (3 empresas + info insuficiente)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "roleKey": "internal_audit",
+        "labelPt": "Auditor",
+        "combosPassed": 3,
+        "totalCombos": 3,
+        "insufficientInfoHandled": true,
+        "allPassed": true
+      }
+    },
+    {
+      "id": "Q34",
+      "group": "D",
+      "name": "Execução integrada Analista Financeiro (3 empresas + info insuficiente)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "roleKey": "financial_analysis",
+        "labelPt": "Analista Financeiro",
+        "combosPassed": 3,
+        "totalCombos": 3,
+        "insufficientInfoHandled": true,
+        "allPassed": true
+      }
+    },
+    {
+      "id": "Q35",
+      "group": "D",
+      "name": "Execução integrada Técnico de Processamento Salarial (3 empresas + info insuficiente)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "roleKey": "payroll_tax",
+        "labelPt": "Técnico de Processamento Salarial",
+        "combosPassed": 3,
+        "totalCombos": 3,
+        "insufficientInfoHandled": true,
+        "allPassed": true
+      }
+    },
+    {
+      "id": "Q36",
+      "group": "D",
+      "name": "Execução integrada Gestor de Recursos Humanos (3 empresas + info insuficiente)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "roleKey": "hr_employee",
+        "labelPt": "Gestor de Recursos Humanos",
+        "combosPassed": 3,
+        "totalCombos": 3,
+        "insufficientInfoHandled": true,
+        "allPassed": true
+      }
+    },
+    {
+      "id": "Q37",
+      "group": "D",
+      "name": "Execução integrada Assistente Administrativo (3 empresas + info insuficiente)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "roleKey": "letter_employee",
+        "labelPt": "Assistente Administrativo",
+        "combosPassed": 3,
+        "totalCombos": 3,
+        "insufficientInfoHandled": true,
+        "allPassed": true
+      }
+    },
+    {
+      "id": "Q38",
+      "group": "D",
+      "name": "Execução integrada Secretário Executivo (3 empresas + info insuficiente)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "roleKey": "ceo_assistant",
+        "labelPt": "Secretário Executivo",
+        "combosPassed": 3,
+        "totalCombos": 3,
+        "insufficientInfoHandled": true,
+        "allPassed": true
+      }
+    },
+    {
+      "id": "Q39",
+      "group": "D",
+      "name": "Execução integrada Gestor Comercial (3 empresas + info insuficiente)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "roleKey": "pipeline_manager",
+        "labelPt": "Gestor Comercial",
+        "combosPassed": 3,
+        "totalCombos": 3,
+        "insufficientInfoHandled": true,
+        "allPassed": true
+      }
+    },
+    {
+      "id": "Q40",
+      "group": "D",
+      "name": "Execução integrada Gestor de Cobranças (3 empresas + info insuficiente)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "roleKey": "collections",
+        "labelPt": "Gestor de Cobranças",
+        "combosPassed": 3,
+        "totalCombos": 3,
+        "insufficientInfoHandled": true,
+        "allPassed": true
+      }
+    },
+    {
+      "id": "Q41",
+      "group": "D",
+      "name": "Execução integrada Especialista em Compras (3 empresas + info insuficiente)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "roleKey": "procurement",
+        "labelPt": "Especialista em Compras",
+        "combosPassed": 3,
+        "totalCombos": 3,
+        "insufficientInfoHandled": true,
+        "allPassed": true
+      }
+    },
+    {
+      "id": "Q42",
+      "group": "D",
+      "name": "Execução integrada Gestor de Stock (3 empresas + info insuficiente)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "roleKey": "inventory",
+        "labelPt": "Gestor de Stock",
+        "combosPassed": 3,
+        "totalCombos": 3,
+        "insufficientInfoHandled": true,
+        "allPassed": true
+      }
+    },
+    {
+      "id": "Q43",
+      "group": "D",
+      "name": "Execução integrada Consultor Jurídico (3 empresas + info insuficiente)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "roleKey": "legal_assistant",
+        "labelPt": "Consultor Jurídico",
+        "combosPassed": 3,
+        "totalCombos": 3,
+        "insufficientInfoHandled": true,
+        "allPassed": true
+      }
+    },
+    {
+      "id": "Q44",
+      "group": "D",
+      "name": "Execução integrada Gestor de Projectos (3 empresas + info insuficiente)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "roleKey": "project_manager",
+        "labelPt": "Gestor de Projectos",
+        "combosPassed": 3,
+        "totalCombos": 3,
+        "insufficientInfoHandled": true,
+        "allPassed": true
+      }
+    },
+    {
+      "id": "Q45",
+      "group": "D",
+      "name": "Execução integrada Director-Geral (3 empresas + info insuficiente)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "roleKey": "decision_support_employee",
+        "labelPt": "Director-Geral",
+        "combosPassed": 3,
+        "totalCombos": 3,
+        "insufficientInfoHandled": true,
+        "allPassed": true
+      }
+    },
+    {
+      "id": "Q51",
+      "group": "E",
+      "name": "Recuperação após reinício da API (PID distinto)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q52",
+      "group": "E",
+      "name": "Backup encriptado inclui entidades profissionais 006/007",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q53",
+      "group": "E",
+      "name": "Restauro isolado recupera avaliações, runs e histórico",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q54",
+      "group": "E",
+      "name": "Isolamento empresarial RLS (Horizonte ≠ Atlântico)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q55",
+      "group": "E",
+      "name": "45 documentos de trabalho exportados e com SHA-256",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q56",
+      "group": "F",
+      "name": "Correcção P43 e P45 confirmada",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q57",
+      "group": "F",
+      "name": "Correcção P49 e P73 confirmada",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q59",
+      "group": "F",
+      "name": "Correspondência original V46–V50 restaurada",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    }
+  ],
+  "passedQ": 53,
+  "failedQ": 0
+}

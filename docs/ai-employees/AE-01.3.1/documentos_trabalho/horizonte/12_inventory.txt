@@ -1,0 +1,24 @@
+====================================================================
+EMPRESA TESTE HORIZONTE, LDA.
+NIF: 5000999888  |  Luanda, Angola
+====================================================================
+Tarefa:       Gestor de Stock_horizonte
+Funcionário:  Gestor de Stock e Armazém
+Departamento: Gestão de Stock
+Data:         27/12/2026
+Referência:   horizonte_inventory
+SHA-256:      sha256:f2dbcf3589b7683ac977031a01bd4ee84b35f8491853a29c6e1044fa84e2847f
+--------------------------------------------------------------------
+
+# Inventory — EMPRESA TESTE HORIZONTE, LDA.
+*(Execução determinística integrada em ambiente de testes — não utiliza IA externa paga nem certificação humana L5.)*
+
+- **Período:** 2026-12 · **Correlação:** `21322577-3731-4a2d-a02c-2b8ee3138596` · **Contexto anterior:** 2 msg(s)
+
+- **Modelo:** `COMERCIO_SERVICOS`
+- **Existência final:** 160 un. (valorização: 2 000 000,00 Kz)
+- **Divergência física:** -2
+- **Alertas:** REPOSICAO_NECESSARIA_20_UNIDADES · DIVERGENCIA_FISICA_-2_UNIDADES · ITENS_SEM_MOVIMENTO_1
+
+--------------------------------------------------------------------
+Documento emitido digitalmente pela Plataforma de Funcionários de IA

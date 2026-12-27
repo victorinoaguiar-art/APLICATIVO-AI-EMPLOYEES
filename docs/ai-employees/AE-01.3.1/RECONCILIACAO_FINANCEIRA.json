@@ -1,0 +1,168 @@
+{
+  "horizonte": {
+    "produced": {
+      "revenueKz": "12 000 000,00 Kz",
+      "variableCostsKz": "7 200 000,00 Kz",
+      "fixedCostsKz": "3 000 000,00 Kz",
+      "contributionMarginCentimos": "480000000",
+      "contributionMarginKz": "4 800 000,00 Kz",
+      "contributionMarginPct": 40,
+      "operatingResultCentimos": "180000000",
+      "operatingResultKz": "1 800 000,00 Kz",
+      "operatingLoss": false,
+      "investmentRecommendation": "VIABILIDADE_CONDICIONADA: margem saudável; validar tesouraria e risco cambial antes de investir.",
+      "breakevenCentimos": "750000000",
+      "breakevenKz": "7 500 000,00 Kz",
+      "ratios": {
+        "currentRatio": 1.9,
+        "quickRatio": 1.5,
+        "workingCapitalKz": "4 500 000,00 Kz",
+        "financialAutonomyPct": 61.11,
+        "solvencyRatio": 1.57
+      },
+      "scenarios": [
+        {
+          "scenario": "Conservador (-15% receita, +10% custos fixos)",
+          "isEstimate": true,
+          "revenueKz": "10 200 000,00 Kz",
+          "operatingResultKz": "780 000,00 Kz"
+        },
+        {
+          "scenario": "Base (pressupostos fornecidos)",
+          "isEstimate": true,
+          "revenueKz": "12 000 000,00 Kz",
+          "operatingResultKz": "1 800 000,00 Kz"
+        },
+        {
+          "scenario": "Favorável (+15% receita, custos fixos constantes)",
+          "isEstimate": true,
+          "revenueKz": "13 800 000,00 Kz",
+          "operatingResultKz": "2 520 000,00 Kz"
+        }
+      ],
+      "assumptions": [
+        "Custos variáveis variam proporcionalmente ao volume de negócios.",
+        "Custos fixos permanecem constantes no intervalo relevante.",
+        "Valores de cenários são estimativas — não representam receitas garantidas."
+      ]
+    },
+    "oracle": {
+      "contributionMarginCentimos": "480000000",
+      "contributionMarginPct": 40,
+      "operatingResultCentimos": "180000000",
+      "operatingLoss": false,
+      "breakevenCentimos": "750000000"
+    }
+  },
+  "atlantico": {
+    "produced": {
+      "revenueKz": "25 000 000,00 Kz",
+      "variableCostsKz": "17 500 000,00 Kz",
+      "fixedCostsKz": "4 500 000,00 Kz",
+      "contributionMarginCentimos": "750000000",
+      "contributionMarginKz": "7 500 000,00 Kz",
+      "contributionMarginPct": 30,
+      "operatingResultCentimos": "300000000",
+      "operatingResultKz": "3 000 000,00 Kz",
+      "operatingLoss": false,
+      "investmentRecommendation": "MONITORIZAR_MARGEM: margem apertada; priorizar eficiência de custos e gestão de crédito.",
+      "breakevenCentimos": "1500000000",
+      "breakevenKz": "15 000 000,00 Kz",
+      "ratios": {
+        "currentRatio": 1.85,
+        "quickRatio": 1.38,
+        "workingCapitalKz": "8 500 000,00 Kz",
+        "financialAutonomyPct": 53.33,
+        "solvencyRatio": 1.14
+      },
+      "scenarios": [
+        {
+          "scenario": "Conservador (-15% receita, +10% custos fixos)",
+          "isEstimate": true,
+          "revenueKz": "21 250 000,00 Kz",
+          "operatingResultKz": "1 425 000,00 Kz"
+        },
+        {
+          "scenario": "Base (pressupostos fornecidos)",
+          "isEstimate": true,
+          "revenueKz": "25 000 000,00 Kz",
+          "operatingResultKz": "3 000 000,00 Kz"
+        },
+        {
+          "scenario": "Favorável (+15% receita, custos fixos constantes)",
+          "isEstimate": true,
+          "revenueKz": "28 750 000,00 Kz",
+          "operatingResultKz": "4 125 000,00 Kz"
+        }
+      ],
+      "assumptions": [
+        "Custos variáveis variam proporcionalmente ao volume de negócios.",
+        "Custos fixos permanecem constantes no intervalo relevante.",
+        "Valores de cenários são estimativas — não representam receitas garantidas."
+      ]
+    },
+    "oracle": {
+      "contributionMarginCentimos": "750000000",
+      "contributionMarginPct": 30,
+      "operatingResultCentimos": "300000000",
+      "operatingLoss": false,
+      "breakevenCentimos": "1500000000"
+    }
+  },
+  "kilamba": {
+    "produced": {
+      "revenueKz": "8 000 000,00 Kz",
+      "variableCostsKz": "5 600 000,00 Kz",
+      "fixedCostsKz": "3 200 000,00 Kz",
+      "contributionMarginCentimos": "240000000",
+      "contributionMarginKz": "2 400 000,00 Kz",
+      "contributionMarginPct": 30,
+      "operatingResultCentimos": "-80000000",
+      "operatingResultKz": "-800 000,00 Kz",
+      "operatingLoss": true,
+      "investmentRecommendation": "CAUTELA_REESTRUTURACAO_OPERACIONAL: prejuízo operacional identificado; suspender expansão até redução de custos fixos ou aumento de volume acima do ponto de equilíbrio.",
+      "breakevenCentimos": "1066666667",
+      "breakevenKz": "10 666 666,67 Kz",
+      "ratios": {
+        "currentRatio": 0.76,
+        "quickRatio": 0.68,
+        "workingCapitalKz": "-1 600 000,00 Kz",
+        "financialAutonomyPct": 33.33,
+        "solvencyRatio": 0.5
+      },
+      "scenarios": [
+        {
+          "scenario": "Conservador (-15% receita, +10% custos fixos)",
+          "isEstimate": true,
+          "revenueKz": "6 800 000,00 Kz",
+          "operatingResultKz": "-1 480 000,00 Kz"
+        },
+        {
+          "scenario": "Base (pressupostos fornecidos)",
+          "isEstimate": true,
+          "revenueKz": "8 000 000,00 Kz",
+          "operatingResultKz": "-800 000,00 Kz"
+        },
+        {
+          "scenario": "Favorável (+15% receita, custos fixos constantes)",
+          "isEstimate": true,
+          "revenueKz": "9 200 000,00 Kz",
+          "operatingResultKz": "-440 000,00 Kz"
+        }
+      ],
+      "assumptions": [
+        "Custos variáveis variam proporcionalmente ao volume de negócios.",
+        "Custos fixos permanecem constantes no intervalo relevante.",
+        "Valores de cenários são estimativas — não representam receitas garantidas."
+      ]
+    },
+    "oracle": {
+      "contributionMarginCentimos": "240000000",
+      "contributionMarginPct": 30,
+      "operatingResultCentimos": "-80000000",
+      "operatingLoss": true,
+      "breakevenCentimos": "1066666667",
+      "breakevenKz": "10 666 666,67 Kz"
+    }
+  }
+}

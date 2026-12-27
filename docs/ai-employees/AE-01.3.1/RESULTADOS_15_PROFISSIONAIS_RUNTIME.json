@@ -1,0 +1,126 @@
+{
+  "implementationCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+  "executedAt": "2026-12-27T16:33:56.755Z",
+  "professionals": [
+    {
+      "roleKey": "accounting_assistant",
+      "labelPt": "Contabilista",
+      "combosPassed": 3,
+      "totalCombos": 3,
+      "insufficientInfoHandled": true,
+      "allPassed": true
+    },
+    {
+      "roleKey": "tax_review",
+      "labelPt": "Consultor Fiscal",
+      "combosPassed": 3,
+      "totalCombos": 3,
+      "insufficientInfoHandled": true,
+      "allPassed": true
+    },
+    {
+      "roleKey": "internal_audit",
+      "labelPt": "Auditor",
+      "combosPassed": 3,
+      "totalCombos": 3,
+      "insufficientInfoHandled": true,
+      "allPassed": true
+    },
+    {
+      "roleKey": "financial_analysis",
+      "labelPt": "Analista Financeiro",
+      "combosPassed": 3,
+      "totalCombos": 3,
+      "insufficientInfoHandled": true,
+      "allPassed": true
+    },
+    {
+      "roleKey": "payroll_tax",
+      "labelPt": "Técnico de Processamento Salarial",
+      "combosPassed": 3,
+      "totalCombos": 3,
+      "insufficientInfoHandled": true,
+      "allPassed": true
+    },
+    {
+      "roleKey": "hr_employee",
+      "labelPt": "Gestor de Recursos Humanos",
+      "combosPassed": 3,
+      "totalCombos": 3,
+      "insufficientInfoHandled": true,
+      "allPassed": true
+    },
+    {
+      "roleKey": "letter_employee",
+      "labelPt": "Assistente Administrativo",
+      "combosPassed": 3,
+      "totalCombos": 3,
+      "insufficientInfoHandled": true,
+      "allPassed": true
+    },
+    {
+      "roleKey": "ceo_assistant",
+      "labelPt": "Secretário Executivo",
+      "combosPassed": 3,
+      "totalCombos": 3,
+      "insufficientInfoHandled": true,
+      "allPassed": true
+    },
+    {
+      "roleKey": "pipeline_manager",
+      "labelPt": "Gestor Comercial",
+      "combosPassed": 3,
+      "totalCombos": 3,
+      "insufficientInfoHandled": true,
+      "allPassed": true
+    },
+    {
+      "roleKey": "collections",
+      "labelPt": "Gestor de Cobranças",
+      "combosPassed": 3,
+      "totalCombos": 3,
+      "insufficientInfoHandled": true,
+      "allPassed": true
+    },
+    {
+      "roleKey": "procurement",
+      "labelPt": "Especialista em Compras",
+      "combosPassed": 3,
+      "totalCombos": 3,
+      "insufficientInfoHandled": true,
+      "allPassed": true
+    },
+    {
+      "roleKey": "inventory",
+      "labelPt": "Gestor de Stock",
+      "combosPassed": 3,
+      "totalCombos": 3,
+      "insufficientInfoHandled": true,
+      "allPassed": true
+    },
+    {
+      "roleKey": "legal_assistant",
+      "labelPt": "Consultor Jurídico",
+      "combosPassed": 3,
+      "totalCombos": 3,
+      "insufficientInfoHandled": true,
+      "allPassed": true
+    },
+    {
+      "roleKey": "project_manager",
+      "labelPt": "Gestor de Projectos",
+      "combosPassed": 3,
+      "totalCombos": 3,
+      "insufficientInfoHandled": true,
+      "allPassed": true
+    },
+    {
+      "roleKey": "decision_support_employee",
+      "labelPt": "Director-Geral",
+      "combosPassed": 3,
+      "totalCombos": 3,
+      "insufficientInfoHandled": true,
+      "allPassed": true
+    }
+  ]
+}

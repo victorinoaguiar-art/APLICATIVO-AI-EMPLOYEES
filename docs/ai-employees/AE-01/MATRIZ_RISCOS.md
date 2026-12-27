@@ -20,3 +20,5 @@
 > Actualização AE-01.2.1 (commit `b21a7a359f64bb50897bed5e7193f08a6a20e1f9`): RSK-03 mitigado em ambiente local isolado (`ae_app_runtime`, `ae_worker_runtime`, `ae_auditor_ro`, `ae_backup_role`, revogações JWT em PostgreSQL, 150 docs, B01–B10, restauro A→B→C e PITR local PG16). Pendente de activação de bucket S3/B2 remoto em produção.
 
 > Actualização AE-01.3 (commit `11ca24d4d9177ebd208f2f347bfc2bf56be70c81`): 6 pendências AE-01.2.1 fechadas; 500/500 perfis estruturados (1 605 procedimentos, 15 prioritários corrigidos); 3 500 cenários revistos; Centro de Competências A–I operacional. Pendentes L4 (IA real) e L5 (revisão humana Angola).
+
+> Actualização AE-01.3.1 (commit `b23ce9ca51baee52638f58dd4191dd06b41a652e`): Motor real de maturidade (EP1=481, EP2=4, EP3=15, EP4=0, EP5=0), 1665 execuções determinísticas persistidas, 45/45 combinações runtime, backup/restauro 006+007 confirmado.

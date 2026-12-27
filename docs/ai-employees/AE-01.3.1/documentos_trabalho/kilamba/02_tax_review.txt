@@ -1,0 +1,30 @@
+====================================================================
+EMPRESA TESTE KILAMBA, LDA.
+NIF: 5000555444  |  Luanda (Kilamba), Angola
+====================================================================
+Tarefa:       Consultor Fiscal_kilamba
+Funcionário:  Consultor Fiscal (Angola / AGT)
+Departamento: Fiscalidade e Conformidade
+Data:         27/12/2026
+Referência:   kilamba_tax_review
+SHA-256:      sha256:4655e5ff647fde4714b19cf3c4e4497ee1bda61d1637b8d6e96d173230d61a92
+--------------------------------------------------------------------
+
+# Tax Review — EMPRESA TESTE KILAMBA, LDA.
+*(Execução determinística integrada em ambiente de testes — não utiliza IA externa paga nem certificação humana L5.)*
+
+- **Período:** 2026-12 · **Correlação:** `dc762b2d-307d-4a3d-997c-7ca41f880d1f` · **Contexto anterior:** 0 msg(s)
+
+- **Regime fiscal:** POR_CONFIRMAR
+- **SAF-T (AO):** EM_FALTA
+- **Confirmações pendentes:** 4
+- **Riscos identificados:** 2
+  - Pendente: Regime fiscal aplicável (Geral / Simplificado / Exclusão)
+  - Pendente: Ficheiro SAF-T (AO) do período 2026-12
+  - Pendente: Tabela progressiva oficial do IRT vigente (OGE)
+  - Pendente: Análise jurídica/tributária da notificação oficial AGT
+  - Risco: 1 fornecedor(es) sem certidão fiscal válida
+  - Risco: 3 pagamento(s) sem suporte documental fiscal
+
+--------------------------------------------------------------------
+Documento emitido digitalmente pela Plataforma de Funcionários de IA

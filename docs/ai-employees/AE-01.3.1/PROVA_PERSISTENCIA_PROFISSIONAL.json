@@ -1,0 +1,14 @@
+{
+  "implementationCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+  "oldPid": 24304,
+  "newPid": 20868,
+  "persistenceOk": true,
+  "horizonteEvaluations": 1,
+  "atlanticoEvaluations": 0,
+  "rlsIsolated": true,
+  "p73Flow": {
+    "approvalId": "appr_9d5fbe43-edf6-4fc2-b418-13fb3964520e",
+    "decisionOk": true,
+    "executeOk": true
+  }
+}

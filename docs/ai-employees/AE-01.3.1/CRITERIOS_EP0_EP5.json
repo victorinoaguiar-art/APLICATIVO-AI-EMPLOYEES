@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "principlePt": "A maturidade profissional resulta exclusivamente de evidências objectivas e verificáveis. Nunca é atribuída por prioridade comercial, número de palavras, nome da profissão, existência de motor ou ficheiro demonstrativo.",
+  "autonomyIndependencePt": "A maturidade profissional (EP0–EP5) NÃO concede autonomia operacional superior (L0–L5) nem substitui políticas de aprovação humana.",
+  "levels": {
+    "EP0": {
+      "labelPt": "Perfil Incompleto",
+      "descriptionPt": "Faltam componentes estruturais essenciais (identidade, missão, competências, responsabilidades, procedimentos, limitações ou resultados esperados)."
+    },
+    "EP1": {
+      "labelPt": "Perfil Genérico",
+      "descriptionPt": "Estrutura básica preenchida, mas instruções, procedimentos ou entradas são predominantemente genéricos/boilerplate departamental ou apresentam sobreposição excessiva/duplicação provável sem especialização individual comprovada."
+    },
+    "EP2": {
+      "labelPt": "Perfil Especializado",
+      "descriptionPt": "Cumpre cumulativamente identidade coerente, objectivo individualizado, competências materialmente específicas (não genéricas/não duplicadas), >= 3 procedimentos (>= 10 para prioritários), entradas obrigatórias, resultados concretos, critérios técnicos, limitações, política de aprovação, cenários associados e zero inconsistências estruturais críticas."
+    },
+    "EP3": {
+      "labelPt": "Profissional Funcional",
+      "descriptionPt": "Cumpre EP2 MAIS execução efectiva pelo runtime operacional (API/orquestrador) com perfil correcto, >= 3 tarefas distintas, >= 2 conjuntos de dados diferentes, tratamento de informação insuficiente, avaliação independente aprovada, ferramentas necessárias utilizadas nos trabalhos avaliados, persistência comprovada e 0 falhas críticas."
+    },
+    "EP4": {
+      "labelPt": "Profissional Validado",
+      "descriptionPt": "Cumpre EP3 MAIS avaliação profissional suficiente (>= 80/100), IA real validada quando a profissão depende de interpretação generativa, revisão humana especializada quando aplicável e zero falhas críticas."
+    },
+    "EP5": {
+      "labelPt": "Profissional Operacional",
+      "descriptionPt": "Cumpre EP4 MAIS ferramentas/integrações externas validadas, segurança/autorização comprovadas, homologação operacional, monitorização, recuperação e autorização formal de entrada em operação."
+    }
+  }
+}

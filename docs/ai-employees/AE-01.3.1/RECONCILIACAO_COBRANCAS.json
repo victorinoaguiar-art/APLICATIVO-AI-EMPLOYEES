@@ -1,0 +1,225 @@
+{
+  "horizonte": {
+    "produced": {
+      "invoicesIssuedKz": "5 000 000,00 Kz",
+      "receiptsKz": "3 250 000,00 Kz",
+      "creditNotesKz": "250 000,00 Kz",
+      "expectedBalanceCentimos": "150000000",
+      "expectedBalanceKz": "1 500 000,00 Kz",
+      "hasIndividualAging": true,
+      "nonOverdueTotalKz": "0,00 Kz",
+      "agingBucketsKz": {
+        "notDue": "0,00 Kz",
+        "d0_30": "300 000,00 Kz",
+        "d31_60": "0,00 Kz",
+        "d61_90": "800 000,00 Kz",
+        "dOver90": "400 000,00 Kz"
+      },
+      "overdueTotalKz": "1 500 000,00 Kz",
+      "over60DaysKz": "1 200 000,00 Kz",
+      "pctOver60Days": 80,
+      "collectionStrategy": "RECUPERACAO_INTENSIVA_PRIORITARIA",
+      "priorityCustomers": [
+        {
+          "id": "HOR-FT-3",
+          "customer": "Cliente Horizonte C",
+          "daysOverdue": 120,
+          "amountKz": "400 000,00 Kz",
+          "bucket": ">90"
+        },
+        {
+          "id": "HOR-FT-2",
+          "customer": "Cliente Horizonte B",
+          "daysOverdue": 68,
+          "amountKz": "800 000,00 Kz",
+          "bucket": "61-90"
+        },
+        {
+          "id": "HOR-FT-1",
+          "customer": "Cliente Horizonte A",
+          "daysOverdue": 25,
+          "amountKz": "300 000,00 Kz",
+          "bucket": "0-30"
+        }
+      ],
+      "recommendedActions": [
+        "Escalar contas > 90 dias para negociação formal de acordo de pagamento com revisão jurídica.",
+        "Suspender novos créditos comerciais para clientes com atrasos superiores a 60 dias."
+      ],
+      "details": [
+        {
+          "id": "HOR-FT-1",
+          "customer": "Cliente Horizonte A",
+          "dueDate": "2026-12-01",
+          "daysOverdue": 25,
+          "bucket": "0-30",
+          "amountKz": "300 000,00 Kz"
+        },
+        {
+          "id": "HOR-FT-2",
+          "customer": "Cliente Horizonte B",
+          "dueDate": "2026-10-19",
+          "daysOverdue": 68,
+          "bucket": "61-90",
+          "amountKz": "800 000,00 Kz"
+        },
+        {
+          "id": "HOR-FT-3",
+          "customer": "Cliente Horizonte C",
+          "dueDate": "2026-08-28",
+          "daysOverdue": 120,
+          "bucket": ">90",
+          "amountKz": "400 000,00 Kz"
+        }
+      ]
+    },
+    "oracle": {
+      "expectedBalanceCentimos": "150000000",
+      "expectedBalanceKz": "1 500 000,00 Kz"
+    }
+  },
+  "atlantico": {
+    "produced": {
+      "invoicesIssuedKz": "12 000 000,00 Kz",
+      "receiptsKz": "7 450 000,00 Kz",
+      "creditNotesKz": "550 000,00 Kz",
+      "expectedBalanceCentimos": "400000000",
+      "expectedBalanceKz": "4 000 000,00 Kz",
+      "hasIndividualAging": true,
+      "nonOverdueTotalKz": "2 500 000,00 Kz",
+      "agingBucketsKz": {
+        "notDue": "2 500 000,00 Kz",
+        "d0_30": "1 500 000,00 Kz",
+        "d31_60": "0,00 Kz",
+        "d61_90": "0,00 Kz",
+        "dOver90": "0,00 Kz"
+      },
+      "overdueTotalKz": "1 500 000,00 Kz",
+      "over60DaysKz": "0,00 Kz",
+      "pctOver60Days": 0,
+      "collectionStrategy": "ACOMPANHAMENTO_CORDIAL_CURTO_PRAZO",
+      "priorityCustomers": [
+        {
+          "id": "ATL-FT-2",
+          "customer": "Distribuidora Sul",
+          "daysOverdue": 14,
+          "amountKz": "1 500 000,00 Kz",
+          "bucket": "0-30"
+        },
+        {
+          "id": "ATL-FT-1",
+          "customer": "Supermercado Benguela",
+          "daysOverdue": 0,
+          "amountKz": "2 500 000,00 Kz",
+          "bucket": "A_VENCER"
+        }
+      ],
+      "recommendedActions": [
+        "Enviar aviso de vencimento cordial e confirmar promessas de pagamento dentro de 7 dias."
+      ],
+      "details": [
+        {
+          "id": "ATL-FT-1",
+          "customer": "Supermercado Benguela",
+          "dueDate": "2027-01-10",
+          "daysOverdue": 0,
+          "bucket": "A_VENCER",
+          "amountKz": "2 500 000,00 Kz"
+        },
+        {
+          "id": "ATL-FT-2",
+          "customer": "Distribuidora Sul",
+          "dueDate": "2026-12-12",
+          "daysOverdue": 14,
+          "bucket": "0-30",
+          "amountKz": "1 500 000,00 Kz"
+        }
+      ]
+    },
+    "oracle": {
+      "expectedBalanceCentimos": "400000000",
+      "expectedBalanceKz": "4 000 000,00 Kz",
+      "collectionStrategy": "ACOMPANHAMENTO_CORDIAL_CURTO_PRAZO"
+    }
+  },
+  "kilamba": {
+    "produced": {
+      "invoicesIssuedKz": "6 000 000,00 Kz",
+      "receiptsKz": "1 850 000,00 Kz",
+      "creditNotesKz": "150 000,00 Kz",
+      "expectedBalanceCentimos": "400000000",
+      "expectedBalanceKz": "4 000 000,00 Kz",
+      "hasIndividualAging": true,
+      "nonOverdueTotalKz": "0,00 Kz",
+      "agingBucketsKz": {
+        "notDue": "0,00 Kz",
+        "d0_30": "0,00 Kz",
+        "d31_60": "0,00 Kz",
+        "d61_90": "600 000,00 Kz",
+        "dOver90": "3 400 000,00 Kz"
+      },
+      "overdueTotalKz": "4 000 000,00 Kz",
+      "over60DaysKz": "4 000 000,00 Kz",
+      "pctOver60Days": 100,
+      "collectionStrategy": "RECUPERACAO_INTENSIVA_PRIORITARIA",
+      "priorityCustomers": [
+        {
+          "id": "KIL-FT-1",
+          "customer": "Empreiteiro Central",
+          "daysOverdue": 138,
+          "amountKz": "2 200 000,00 Kz",
+          "bucket": ">90"
+        },
+        {
+          "id": "KIL-FT-2",
+          "customer": "Obra Norte Lda",
+          "daysOverdue": 97,
+          "amountKz": "1 200 000,00 Kz",
+          "bucket": ">90"
+        },
+        {
+          "id": "KIL-FT-3",
+          "customer": "Consórcio Sul",
+          "daysOverdue": 72,
+          "amountKz": "600 000,00 Kz",
+          "bucket": "61-90"
+        }
+      ],
+      "recommendedActions": [
+        "Escalar contas > 90 dias para negociação formal de acordo de pagamento com revisão jurídica.",
+        "Suspender novos créditos comerciais para clientes com atrasos superiores a 60 dias."
+      ],
+      "details": [
+        {
+          "id": "KIL-FT-1",
+          "customer": "Empreiteiro Central",
+          "dueDate": "2026-08-10",
+          "daysOverdue": 138,
+          "bucket": ">90",
+          "amountKz": "2 200 000,00 Kz"
+        },
+        {
+          "id": "KIL-FT-2",
+          "customer": "Obra Norte Lda",
+          "dueDate": "2026-09-20",
+          "daysOverdue": 97,
+          "bucket": ">90",
+          "amountKz": "1 200 000,00 Kz"
+        },
+        {
+          "id": "KIL-FT-3",
+          "customer": "Consórcio Sul",
+          "dueDate": "2026-10-15",
+          "daysOverdue": 72,
+          "bucket": "61-90",
+          "amountKz": "600 000,00 Kz"
+        }
+      ]
+    },
+    "oracle": {
+      "expectedBalanceCentimos": "400000000",
+      "expectedBalanceKz": "4 000 000,00 Kz",
+      "collectionStrategy": "RECUPERACAO_INTENSIVA_PRIORITARIA"
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "implementationCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+  "before": {
+    "EP0": 0,
+    "EP1": 0,
+    "EP2": 485,
+    "EP3": 15,
+    "EP4": 0,
+    "EP5": 0
+  },
+  "after": {
+    "EP0": 0,
+    "EP1": 481,
+    "EP2": 4,
+    "EP3": 15,
+    "EP4": 0,
+    "EP5": 0
+  },
+  "delta": {
+    "EP0": 0,
+    "EP1": 481,
+    "EP2": -481,
+    "EP3": 0,
+    "EP4": 0,
+    "EP5": 0
+  },
+  "changedCount": 481,
+  "changedSample": [
+    {
+      "roleKey": "strategy_analyst",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "business_planning_employee",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "kpi_manager",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "board_reporting_employee",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "risk_strategy_employee",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "expansion_analyst",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "competitive_intelligence_employee",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "opportunity_scanner",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "lead_generation",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "lead_qualification",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "sales_representative",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "sales_follow_up",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "quotation",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "account_executive_assistant",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "renewal",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "cross_sell",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "upsell",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "win_back",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "sales_forecast",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "key_account",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "marketing_planner",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "content",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "social_media",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "email_marketing",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "campaign_manager",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "seo",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "advertising",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "market_research",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "brand_monitoring",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    },
+    {
+      "roleKey": "customer_insights",
+      "before": "EP2",
+      "after": "EP1",
+      "reason": "Alterado de EP2 para EP1 com base em critérios objectivos (DUPLICACAO_PROVAVEL; tarefas=0; dossiers=0; falhasCriticas=0)."
+    }
+  ]
+}

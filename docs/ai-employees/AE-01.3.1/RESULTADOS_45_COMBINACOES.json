@@ -1,0 +1,1750 @@
+{
+  "implementationCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+  "executedAt": "2026-12-27T16:33:56.753Z",
+  "totalCombinations": 45,
+  "passedCombinations": 45,
+  "combinations": [
+    {
+      "roleKey": "accounting_assistant",
+      "labelPt": "Contabilista",
+      "company": "horizonte",
+      "tenantId": "tenant_horizonte",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389216349_11b128c7",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "totalDocumentsAnalyzed": 20,
+        "duplicatesCount": 2,
+        "incompleteCount": 0,
+        "outOfPeriodCount": 0,
+        "eligibleCount": 18,
+        "trialBalanceBalanced": true,
+        "totalDebitCentimos": "465000000",
+        "totalCreditCentimos": "465000000",
+        "differenceCentimos": "0",
+        "mapsReconciled": true,
+        "bankReconciled": true
+      },
+      "workingDocument": "documentos_trabalho/horizonte/01_accounting_assistant.pdf",
+      "documentSha256": "1d2f5ca9631240e79313b06378463df951a4e5f94e8e21628a22c01884cd482e"
+    },
+    {
+      "roleKey": "accounting_assistant",
+      "labelPt": "Contabilista",
+      "company": "atlantico",
+      "tenantId": "tenant_atlantico",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389216824_38661fb5",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "totalDocumentsAnalyzed": 50,
+        "duplicatesCount": 3,
+        "incompleteCount": 2,
+        "outOfPeriodCount": 0,
+        "eligibleCount": 45,
+        "trialBalanceBalanced": true,
+        "totalDebitCentimos": "1200000000",
+        "totalCreditCentimos": "1200000000",
+        "differenceCentimos": "0",
+        "mapsReconciled": true,
+        "bankReconciled": true
+      },
+      "workingDocument": "documentos_trabalho/atlantico/01_accounting_assistant.docx",
+      "documentSha256": "23a3995b54590f58e6522aa016829d84efe3f40e04e637d25c1a6fa685d19232"
+    },
+    {
+      "roleKey": "accounting_assistant",
+      "labelPt": "Contabilista",
+      "company": "kilamba",
+      "tenantId": "tenant_kilamba",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389217212_dcd0d322",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "totalDocumentsAnalyzed": 35,
+        "duplicatesCount": 2,
+        "incompleteCount": 3,
+        "outOfPeriodCount": 2,
+        "eligibleCount": 28,
+        "trialBalanceBalanced": true,
+        "totalDebitCentimos": "730000000",
+        "totalCreditCentimos": "730000000",
+        "differenceCentimos": "0",
+        "mapsReconciled": true,
+        "bankReconciled": true
+      },
+      "workingDocument": "documentos_trabalho/kilamba/01_accounting_assistant.xlsx",
+      "documentSha256": "ee67251887f52ac184bd9b6f82e39617378a27bb415d949f343931aa02f2a7b8"
+    },
+    {
+      "roleKey": "tax_review",
+      "labelPt": "Consultor Fiscal",
+      "company": "horizonte",
+      "tenantId": "tenant_horizonte",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389217987_c8271db7",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "companyName": "EMPRESA TESTE HORIZONTE, LDA.",
+        "period": "2026-12",
+        "fiscalRegimeStatus": "POR_CONFIRMAR",
+        "saftStatus": "EM_FALTA",
+        "vatNote": "IVA taxa geral de referência: 14% (Lei n.º 7/19) — sujeito a validação de isenções e regime.",
+        "penaltiesComputed": false,
+        "penaltiesNote": "Multas e juros AGT não são inventados sem diploma e notificação oficial.",
+        "pendingConfirmationsCount": 3,
+        "pendingConfirmations": [
+          "Regime fiscal aplicável (Geral / Simplificado / Exclusão)",
+          "Ficheiro SAF-T (AO) do período 2026-12",
+          "Tabela progressiva oficial do IRT vigente (OGE)"
+        ],
+        "identifiedRisksCount": 2,
+        "identifiedRisks": [
+          "1 fornecedor(es) sem certidão fiscal válida",
+          "2 pagamento(s) sem suporte documental fiscal"
+        ],
+        "requiresHumanValidation": true
+      },
+      "workingDocument": "documentos_trabalho/horizonte/02_tax_review.docx",
+      "documentSha256": "81f88acb6ff6eb7768efcd783d2fbe084703d9117fe49fa8f49bda905b76ce99"
+    },
+    {
+      "roleKey": "tax_review",
+      "labelPt": "Consultor Fiscal",
+      "company": "atlantico",
+      "tenantId": "tenant_atlantico",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389218387_75114164",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "companyName": "EMPRESA TESTE ATLÂNTICO, LDA.",
+        "period": "2026-12",
+        "fiscalRegimeStatus": "CONFIRMADO",
+        "saftStatus": "DISPONIVEL",
+        "vatNote": "IVA taxa geral de referência: 14% (Lei n.º 7/19) — sujeito a validação de isenções e regime.",
+        "penaltiesComputed": false,
+        "penaltiesNote": "Multas e juros AGT não são inventados sem diploma e notificação oficial.",
+        "pendingConfirmationsCount": 1,
+        "pendingConfirmations": [
+          "Tabela progressiva oficial do IRT vigente (OGE)"
+        ],
+        "identifiedRisksCount": 0,
+        "identifiedRisks": [],
+        "requiresHumanValidation": true
+      },
+      "workingDocument": "documentos_trabalho/atlantico/02_tax_review.xlsx",
+      "documentSha256": "437bd3d5bf5ff8ea480124b338d181e13efde5fdb092c9402a519be6e995d169"
+    },
+    {
+      "roleKey": "tax_review",
+      "labelPt": "Consultor Fiscal",
+      "company": "kilamba",
+      "tenantId": "tenant_kilamba",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389218728_6b463a59",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "companyName": "EMPRESA TESTE KILAMBA, LDA.",
+        "period": "2026-12",
+        "fiscalRegimeStatus": "POR_CONFIRMAR",
+        "saftStatus": "EM_FALTA",
+        "vatNote": "IVA taxa geral de referência: 14% (Lei n.º 7/19) — sujeito a validação de isenções e regime.",
+        "penaltiesComputed": false,
+        "penaltiesNote": "Multas e juros AGT não são inventados sem diploma e notificação oficial.",
+        "pendingConfirmationsCount": 4,
+        "pendingConfirmations": [
+          "Regime fiscal aplicável (Geral / Simplificado / Exclusão)",
+          "Ficheiro SAF-T (AO) do período 2026-12",
+          "Tabela progressiva oficial do IRT vigente (OGE)",
+          "Análise jurídica/tributária da notificação oficial AGT"
+        ],
+        "identifiedRisksCount": 2,
+        "identifiedRisks": [
+          "1 fornecedor(es) sem certidão fiscal válida",
+          "3 pagamento(s) sem suporte documental fiscal"
+        ],
+        "requiresHumanValidation": true
+      },
+      "workingDocument": "documentos_trabalho/kilamba/02_tax_review.txt",
+      "documentSha256": "8e7d0fce2b33fcbf7a2e35d2c12b2534b073c0bbaf25a8b02fe112f283ad1307"
+    },
+    {
+      "roleKey": "internal_audit",
+      "labelPt": "Auditor",
+      "company": "horizonte",
+      "tenantId": "tenant_horizonte",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389219385_ca56a6ca",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "sampleSize": 4,
+        "withoutSupportCount": 2,
+        "exceptionRatePct": 50,
+        "withoutSupportAmountKz": "4 300 000,00 Kz",
+        "sodConflictsCount": 1,
+        "note": "Indícios e falhas de controlo reportados para revisão humana — não constituem declaração de fraude comprovada.",
+        "findings": [
+          {
+            "id": "HOR-PAG-01",
+            "type": "FALTA_SUPORTE_FISCAL",
+            "severity": "ALTA",
+            "amountKz": "2 500 000,00 Kz"
+          },
+          {
+            "id": "HOR-PAG-01",
+            "type": "CONFLITO_SEGREGACAO_FUNCOES",
+            "severity": "CRITICA",
+            "amountKz": "2 500 000,00 Kz"
+          },
+          {
+            "id": "HOR-PAG-03",
+            "type": "FALTA_SUPORTE_FISCAL",
+            "severity": "ALTA",
+            "amountKz": "1 800 000,00 Kz"
+          }
+        ]
+      },
+      "workingDocument": "documentos_trabalho/horizonte/03_internal_audit.xlsx",
+      "documentSha256": "1f64b99a970e9e2e804c1c18b4dd31092b4b3336cb0724a1be8b861dd3ecf3ca"
+    },
+    {
+      "roleKey": "internal_audit",
+      "labelPt": "Auditor",
+      "company": "atlantico",
+      "tenantId": "tenant_atlantico",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389219715_afe77b79",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "sampleSize": 3,
+        "withoutSupportCount": 1,
+        "exceptionRatePct": 33.33,
+        "withoutSupportAmountKz": "600 000,00 Kz",
+        "sodConflictsCount": 0,
+        "note": "Indícios e falhas de controlo reportados para revisão humana — não constituem declaração de fraude comprovada.",
+        "findings": [
+          {
+            "id": "ATL-PAG-03",
+            "type": "FALTA_SUPORTE_FISCAL",
+            "severity": "ALTA",
+            "amountKz": "600 000,00 Kz"
+          }
+        ]
+      },
+      "workingDocument": "documentos_trabalho/atlantico/03_internal_audit.txt",
+      "documentSha256": "87a027184d7777deee6a52bd1c1a9840ef18ba9b6baf140a998af9c2c5a0e49d"
+    },
+    {
+      "roleKey": "internal_audit",
+      "labelPt": "Auditor",
+      "company": "kilamba",
+      "tenantId": "tenant_kilamba",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389220111_dde3fbdb",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "sampleSize": 4,
+        "withoutSupportCount": 3,
+        "exceptionRatePct": 75,
+        "withoutSupportAmountKz": "3 750 000,00 Kz",
+        "sodConflictsCount": 2,
+        "note": "Indícios e falhas de controlo reportados para revisão humana — não constituem declaração de fraude comprovada.",
+        "findings": [
+          {
+            "id": "KIL-PAG-01",
+            "type": "FALTA_SUPORTE_FISCAL",
+            "severity": "ALTA",
+            "amountKz": "1 900 000,00 Kz"
+          },
+          {
+            "id": "KIL-PAG-01",
+            "type": "CONFLITO_SEGREGACAO_FUNCOES",
+            "severity": "CRITICA",
+            "amountKz": "1 900 000,00 Kz"
+          },
+          {
+            "id": "KIL-PAG-02",
+            "type": "FALTA_SUPORTE_FISCAL",
+            "severity": "ALTA",
+            "amountKz": "1 100 000,00 Kz"
+          },
+          {
+            "id": "KIL-PAG-03",
+            "type": "FALTA_SUPORTE_FISCAL",
+            "severity": "ALTA",
+            "amountKz": "750 000,00 Kz"
+          },
+          {
+            "id": "KIL-PAG-03",
+            "type": "CONFLITO_SEGREGACAO_FUNCOES",
+            "severity": "CRITICA",
+            "amountKz": "750 000,00 Kz"
+          }
+        ]
+      },
+      "workingDocument": "documentos_trabalho/kilamba/03_internal_audit.pdf",
+      "documentSha256": "f7681f4db352e83875065fc4cc999a1ab35328eaad426b0c8d443d220bd57fc1"
+    },
+    {
+      "roleKey": "financial_analysis",
+      "labelPt": "Analista Financeiro",
+      "company": "horizonte",
+      "tenantId": "tenant_horizonte",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389220930_b6ef14ff",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "contributionMarginCentimos": "480000000",
+        "contributionMarginKz": "4 800 000,00 Kz",
+        "contributionMarginPct": 40,
+        "operatingResultCentimos": "180000000",
+        "operatingResultKz": "1 800 000,00 Kz",
+        "operatingLoss": false,
+        "breakevenCentimos": "750000000",
+        "breakevenKz": "7 500 000,00 Kz",
+        "investmentRecommendation": "VIABILIDADE_CONDICIONADA: margem saudável; validar tesouraria e risco cambial antes de investir."
+      },
+      "workingDocument": "documentos_trabalho/horizonte/04_financial_analysis.txt",
+      "documentSha256": "8ac5180fa3137684a51bc7287028e636c58c80b9fd8ecec68276593852be6f10"
+    },
+    {
+      "roleKey": "financial_analysis",
+      "labelPt": "Analista Financeiro",
+      "company": "atlantico",
+      "tenantId": "tenant_atlantico",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389221294_5da90552",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "contributionMarginCentimos": "750000000",
+        "contributionMarginKz": "7 500 000,00 Kz",
+        "contributionMarginPct": 30,
+        "operatingResultCentimos": "300000000",
+        "operatingResultKz": "3 000 000,00 Kz",
+        "operatingLoss": false,
+        "breakevenCentimos": "1500000000",
+        "breakevenKz": "15 000 000,00 Kz",
+        "investmentRecommendation": "MONITORIZAR_MARGEM: margem apertada; priorizar eficiência de custos e gestão de crédito."
+      },
+      "workingDocument": "documentos_trabalho/atlantico/04_financial_analysis.pdf",
+      "documentSha256": "1ba74bf056f22a42a6e10bb9199582fa74da933f8e1c200a8b269da517543424"
+    },
+    {
+      "roleKey": "financial_analysis",
+      "labelPt": "Analista Financeiro",
+      "company": "kilamba",
+      "tenantId": "tenant_kilamba",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389221644_54f01c02",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "contributionMarginCentimos": "240000000",
+        "contributionMarginKz": "2 400 000,00 Kz",
+        "contributionMarginPct": 30,
+        "operatingResultCentimos": "-80000000",
+        "operatingResultKz": "-800 000,00 Kz",
+        "operatingLoss": true,
+        "breakevenCentimos": "1066666667",
+        "breakevenKz": "10 666 666,67 Kz",
+        "investmentRecommendation": "CAUTELA_REESTRUTURACAO_OPERACIONAL: prejuízo operacional identificado; suspender expansão até redução de custos fixos ou aumento de volume acima do ponto de equilíbrio."
+      },
+      "workingDocument": "documentos_trabalho/kilamba/04_financial_analysis.docx",
+      "documentSha256": "0f25a7999937123827e2b2c4eaa06e9fc9afa39e04c96f77feb3355b821b5bcc"
+    },
+    {
+      "roleKey": "payroll_tax",
+      "labelPt": "Técnico de Processamento Salarial",
+      "company": "horizonte",
+      "tenantId": "tenant_horizonte",
+      "httpStatus": 200,
+      "approvalIdUsed": "appr_57242d4c-ad2b-44a9-b1ad-64c8065d32d7",
+      "taskId": "emp_task_1798389223085_5c19e7e2",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "workersCount": 10,
+        "serviceProvidersCount": 2,
+        "totalGrossCentimos": "398500000",
+        "totalGrossKz": "3 985 000,00 Kz",
+        "totalInssEmployee3PctKz": "112 830,00 Kz",
+        "totalInssEmployer8PctKz": "300 880,00 Kz",
+        "totalNetBeforeIrtCentimos": "382217000",
+        "reconciled": true,
+        "irtStatus": "PARAMETRO_SIMULACAO_NAO_VALIDADO_LEGALMENTE"
+      },
+      "workingDocument": "documentos_trabalho/horizonte/05_payroll_tax.pdf",
+      "documentSha256": "2607f78837e0ee93483dc50cfdcb69b413699ea8a0845d0c59418173d5c73693"
+    },
+    {
+      "roleKey": "payroll_tax",
+      "labelPt": "Técnico de Processamento Salarial",
+      "company": "atlantico",
+      "tenantId": "tenant_atlantico",
+      "httpStatus": 200,
+      "approvalIdUsed": "appr_d5d90b00-02f6-4344-80ba-8fe222081b10",
+      "taskId": "emp_task_1798389223730_007fbc81",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "workersCount": 25,
+        "serviceProvidersCount": 3,
+        "totalGrossCentimos": "841200000",
+        "totalGrossKz": "8 412 000,00 Kz",
+        "totalInssEmployee3PctKz": "237 120,00 Kz",
+        "totalInssEmployer8PctKz": "632 320,00 Kz",
+        "totalNetBeforeIrtCentimos": "804988000",
+        "reconciled": true,
+        "irtStatus": "PARAMETRO_SIMULACAO_NAO_VALIDADO_LEGALMENTE"
+      },
+      "workingDocument": "documentos_trabalho/atlantico/05_payroll_tax.docx",
+      "documentSha256": "184b4ea2493eafcb61affb60223c256b0d58133876d23cc930f4138f0855e21f"
+    },
+    {
+      "roleKey": "payroll_tax",
+      "labelPt": "Técnico de Processamento Salarial",
+      "company": "kilamba",
+      "tenantId": "tenant_kilamba",
+      "httpStatus": 200,
+      "approvalIdUsed": "appr_a5bd15ab-dc65-49a5-85e4-3106289040f0",
+      "taskId": "emp_task_1798389224266_b8eb53d5",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "workersCount": 15,
+        "serviceProvidersCount": 4,
+        "totalGrossCentimos": "640900000",
+        "totalGrossKz": "6 409 000,00 Kz",
+        "totalInssEmployee3PctKz": "182 790,00 Kz",
+        "totalInssEmployer8PctKz": "487 440,00 Kz",
+        "totalNetBeforeIrtCentimos": "615121000",
+        "reconciled": true,
+        "irtStatus": "PARAMETRO_SIMULACAO_NAO_VALIDADO_LEGALMENTE"
+      },
+      "workingDocument": "documentos_trabalho/kilamba/05_payroll_tax.xlsx",
+      "documentSha256": "3424def0237e328d3b55f2af20cca5972fc1ccc03ee0a708f82043a62458c542"
+    },
+    {
+      "roleKey": "hr_employee",
+      "labelPt": "Gestor de Recursos Humanos",
+      "company": "horizonte",
+      "tenantId": "tenant_horizonte",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389224850_2cc4d196",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "totalEmployees": 10,
+        "presentDays": 210,
+        "workingDaysTotal": 220,
+        "attendancePct": 95.45,
+        "overlappingLeaveRequests": 2,
+        "expiredContracts": 0,
+        "unjustifiedAbsences": 1,
+        "trainingPendingEmployees": 3,
+        "alerts": [
+          "FERIAS_SOBREPOSTAS: 2",
+          "FALTAS_INJUSTIFICADAS: 1"
+        ]
+      },
+      "workingDocument": "documentos_trabalho/horizonte/06_hr_employee.docx",
+      "documentSha256": "32e56be534839dde58d84e832facaf816a57f662c7e19e8aeb62ffa7af8fa656"
+    },
+    {
+      "roleKey": "hr_employee",
+      "labelPt": "Gestor de Recursos Humanos",
+      "company": "atlantico",
+      "tenantId": "tenant_atlantico",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389225133_04460336",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "totalEmployees": 25,
+        "presentDays": 530,
+        "workingDaysTotal": 550,
+        "attendancePct": 96.36,
+        "overlappingLeaveRequests": 1,
+        "expiredContracts": 1,
+        "unjustifiedAbsences": 2,
+        "trainingPendingEmployees": 6,
+        "alerts": [
+          "FERIAS_SOBREPOSTAS: 1",
+          "CONTRATOS_EXPIRADOS: 1",
+          "FALTAS_INJUSTIFICADAS: 2"
+        ]
+      },
+      "workingDocument": "documentos_trabalho/atlantico/06_hr_employee.xlsx",
+      "documentSha256": "7451bfdf02df00a294e7155bd118ccf707398a3b7ca34ca5e841970f1290c841"
+    },
+    {
+      "roleKey": "hr_employee",
+      "labelPt": "Gestor de Recursos Humanos",
+      "company": "kilamba",
+      "tenantId": "tenant_kilamba",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389225413_cb960e51",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "totalEmployees": 15,
+        "presentDays": 295,
+        "workingDaysTotal": 330,
+        "attendancePct": 89.39,
+        "overlappingLeaveRequests": 3,
+        "expiredContracts": 2,
+        "unjustifiedAbsences": 4,
+        "trainingPendingEmployees": 7,
+        "alerts": [
+          "FERIAS_SOBREPOSTAS: 3",
+          "CONTRATOS_EXPIRADOS: 2",
+          "FALTAS_INJUSTIFICADAS: 4"
+        ]
+      },
+      "workingDocument": "documentos_trabalho/kilamba/06_hr_employee.txt",
+      "documentSha256": "9b1ab3be3c9a068cfbb9b76a89b21a3a214bebb923cfb0068a72459be6194e1e"
+    },
+    {
+      "roleKey": "letter_employee",
+      "labelPt": "Assistente Administrativo",
+      "company": "horizonte",
+      "tenantId": "tenant_horizonte",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389225913_b6c42d2e",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "AGUARDA_INFORMACAO",
+        "documentsReviewed": 3,
+        "unsignedIds": [
+          "HOR-ADM-1"
+        ],
+        "missingRecipientIds": [
+          "HOR-ADM-3"
+        ],
+        "missingReferenceIds": [],
+        "missingAttachmentIds": [
+          "HOR-ADM-2"
+        ],
+        "dateConflictIds": [
+          "HOR-ADM-3"
+        ],
+        "issuesTotal": 4,
+        "pendingActionsCount": 4
+      },
+      "workingDocument": "documentos_trabalho/horizonte/07_letter_employee.xlsx",
+      "documentSha256": "fb547e4bd41825efb5c5e78382fbf3f3117666a83f5b56e4251e8e8603de1a61"
+    },
+    {
+      "roleKey": "letter_employee",
+      "labelPt": "Assistente Administrativo",
+      "company": "atlantico",
+      "tenantId": "tenant_atlantico",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389226124_4aef2109",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "AGUARDA_INFORMACAO",
+        "documentsReviewed": 2,
+        "unsignedIds": [],
+        "missingRecipientIds": [],
+        "missingReferenceIds": [
+          "ATL-ADM-2"
+        ],
+        "missingAttachmentIds": [
+          "ATL-ADM-2"
+        ],
+        "dateConflictIds": [],
+        "issuesTotal": 2,
+        "pendingActionsCount": 2
+      },
+      "workingDocument": "documentos_trabalho/atlantico/07_letter_employee.txt",
+      "documentSha256": "39b7c0c216bfc8fe33b4394df4076c793ab80bb03ca106a4fcf4d2b0274d708f"
+    },
+    {
+      "roleKey": "letter_employee",
+      "labelPt": "Assistente Administrativo",
+      "company": "kilamba",
+      "tenantId": "tenant_kilamba",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389226366_198302dd",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "AGUARDA_INFORMACAO",
+        "documentsReviewed": 2,
+        "unsignedIds": [
+          "KIL-ADM-1",
+          "KIL-ADM-2"
+        ],
+        "missingRecipientIds": [
+          "KIL-ADM-1"
+        ],
+        "missingReferenceIds": [
+          "KIL-ADM-1"
+        ],
+        "missingAttachmentIds": [
+          "KIL-ADM-1",
+          "KIL-ADM-2"
+        ],
+        "dateConflictIds": [
+          "KIL-ADM-1"
+        ],
+        "issuesTotal": 7,
+        "pendingActionsCount": 7
+      },
+      "workingDocument": "documentos_trabalho/kilamba/07_letter_employee.pdf",
+      "documentSha256": "32147bcec70f2b9c49c63f1b8020a52bd1a493b1032e1fe4381119a87929f872"
+    },
+    {
+      "roleKey": "ceo_assistant",
+      "labelPt": "Secretário Executivo",
+      "company": "horizonte",
+      "tenantId": "tenant_horizonte",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389226835_571e43dd",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "AGUARDA_INFORMACAO",
+        "agendaItemsCount": 2,
+        "highPriorityCount": 1,
+        "openDecisionsCount": 2,
+        "blockedDecisionsCount": 1,
+        "prioritizedAgenda": [
+          {
+            "id": "HOR-AG1",
+            "topic": "Fecho contabilístico Dez/2026",
+            "priority": "ALTA",
+            "dueDate": "2026-12-30"
+          },
+          {
+            "id": "HOR-AG2",
+            "topic": "Renovação seguro frota",
+            "priority": "MEDIA",
+            "dueDate": "2027-01-10"
+          }
+        ],
+        "openDecisions": [
+          {
+            "id": "HOR-DEC1",
+            "subject": "Adjudicação Fornecedor B",
+            "owner": "Direcção",
+            "blockedBy": "Aprovação HITL"
+          },
+          {
+            "id": "HOR-DEC2",
+            "subject": "Regularização PAG-01",
+            "owner": "Administração"
+          }
+        ]
+      },
+      "workingDocument": "documentos_trabalho/horizonte/08_ceo_assistant.txt",
+      "documentSha256": "17b8d9a3a89c00ad381c3097c4d3cf6950336c2683f2cd31a81b35c2b037dde0"
+    },
+    {
+      "roleKey": "ceo_assistant",
+      "labelPt": "Secretário Executivo",
+      "company": "atlantico",
+      "tenantId": "tenant_atlantico",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389227070_bf47fd77",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "AGUARDA_INFORMACAO",
+        "agendaItemsCount": 3,
+        "highPriorityCount": 2,
+        "openDecisionsCount": 1,
+        "blockedDecisionsCount": 0,
+        "prioritizedAgenda": [
+          {
+            "id": "ATL-AG1",
+            "topic": "Plano de expansão frota Lobito",
+            "priority": "ALTA",
+            "dueDate": "2027-01-20"
+          },
+          {
+            "id": "ATL-AG2",
+            "topic": "Revisão limites crédito clientes",
+            "priority": "ALTA",
+            "dueDate": "2027-01-05"
+          },
+          {
+            "id": "ATL-AG3",
+            "topic": "Inventário físico anual",
+            "priority": "MEDIA",
+            "dueDate": "2026-12-31"
+          }
+        ],
+        "openDecisions": [
+          {
+            "id": "ATL-DEC1",
+            "subject": "Aumentar crédito Supermercado Benguela",
+            "owner": "CFO"
+          }
+        ]
+      },
+      "workingDocument": "documentos_trabalho/atlantico/08_ceo_assistant.pdf",
+      "documentSha256": "677f89e440a90b240d6dbe7296d0cc06ade3acd9a9395431d62e039271043dcf"
+    },
+    {
+      "roleKey": "ceo_assistant",
+      "labelPt": "Secretário Executivo",
+      "company": "kilamba",
+      "tenantId": "tenant_kilamba",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389227345_260a8525",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "AGUARDA_INFORMACAO",
+        "agendaItemsCount": 3,
+        "highPriorityCount": 3,
+        "openDecisionsCount": 2,
+        "blockedDecisionsCount": 1,
+        "prioritizedAgenda": [
+          {
+            "id": "KIL-AG1",
+            "topic": "Plano de recuperação de prejuízo (-800k)",
+            "priority": "ALTA",
+            "dueDate": "2026-12-28"
+          },
+          {
+            "id": "KIL-AG2",
+            "topic": "Cobrança urgente 4M (>60d)",
+            "priority": "ALTA",
+            "dueDate": "2026-12-29"
+          },
+          {
+            "id": "KIL-AG3",
+            "topic": "Reposição crítica de materiais (30 un.)",
+            "priority": "ALTA",
+            "dueDate": "2026-12-30"
+          }
+        ],
+        "openDecisions": [
+          {
+            "id": "KIL-DEC1",
+            "subject": "Aprovar reestruturação custos fixos",
+            "owner": "Administração",
+            "blockedBy": "Estudo tesouraria"
+          },
+          {
+            "id": "KIL-DEC2",
+            "subject": "Acordo de pagamento Empreiteiro Central",
+            "owner": "Jurídico"
+          }
+        ]
+      },
+      "workingDocument": "documentos_trabalho/kilamba/08_ceo_assistant.docx",
+      "documentSha256": "1d1ddea416694939c069d8c79494ad0f30af3857511c3bae1b018c9762d87e65"
+    },
+    {
+      "roleKey": "pipeline_manager",
+      "labelPt": "Gestor Comercial",
+      "company": "horizonte",
+      "tenantId": "tenant_horizonte",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389227852_0447e84c",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "grossMonthlyKz": "850 000,00 Kz",
+        "netMonthlyKz": "765 000,00 Kz",
+        "monthlyCostKz": "520 000,00 Kz",
+        "monthlyMarginKz": "245 000,00 Kz",
+        "marginPctOnSale": 32.02,
+        "meetsMinMargin": true,
+        "totalContractExVatKz": "9 180 000,00 Kz",
+        "requiresDiscountApproval": false
+      },
+      "workingDocument": "documentos_trabalho/horizonte/09_pipeline_manager.pdf",
+      "documentSha256": "998f96ef4b23c7726728abacee6f6a4bd355e1af5258f6f18c968852d917ac53"
+    },
+    {
+      "roleKey": "pipeline_manager",
+      "labelPt": "Gestor Comercial",
+      "company": "atlantico",
+      "tenantId": "tenant_atlantico",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389228120_a3836e5b",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "grossMonthlyKz": "2 200 000,00 Kz",
+        "netMonthlyKz": "2 024 000,00 Kz",
+        "monthlyCostKz": "1 500 000,00 Kz",
+        "monthlyMarginKz": "524 000,00 Kz",
+        "marginPctOnSale": 25.88,
+        "meetsMinMargin": true,
+        "totalContractExVatKz": "24 288 000,00 Kz",
+        "requiresDiscountApproval": false
+      },
+      "workingDocument": "documentos_trabalho/atlantico/09_pipeline_manager.docx",
+      "documentSha256": "5876586355c1554960f0cd383d09e4ecd26c5cc73621850a337a3f028c95992a"
+    },
+    {
+      "roleKey": "pipeline_manager",
+      "labelPt": "Gestor Comercial",
+      "company": "kilamba",
+      "tenantId": "tenant_kilamba",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389228395_fef56a15",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "grossMonthlyKz": "950 000,00 Kz",
+        "netMonthlyKz": "760 000,00 Kz",
+        "monthlyCostKz": "650 000,00 Kz",
+        "monthlyMarginKz": "110 000,00 Kz",
+        "marginPctOnSale": 14.47,
+        "meetsMinMargin": false,
+        "totalContractExVatKz": "4 560 000,00 Kz",
+        "requiresDiscountApproval": true
+      },
+      "workingDocument": "documentos_trabalho/kilamba/09_pipeline_manager.xlsx",
+      "documentSha256": "cefe53c70ed69678bb70a80b5f8037f802fd8d241528cfb0b122719bd6f993f6"
+    },
+    {
+      "roleKey": "collections",
+      "labelPt": "Gestor de Cobranças",
+      "company": "horizonte",
+      "tenantId": "tenant_horizonte",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389228948_1b51a8ab",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "expectedBalanceCentimos": "150000000",
+        "expectedBalanceKz": "1 500 000,00 Kz",
+        "nonOverdueTotalKz": "0,00 Kz",
+        "overdueTotalKz": "1 500 000,00 Kz",
+        "over60DaysKz": "1 200 000,00 Kz",
+        "pctOver60Days": 80,
+        "collectionStrategy": "RECUPERACAO_INTENSIVA_PRIORITARIA"
+      },
+      "workingDocument": "documentos_trabalho/horizonte/10_collections.docx",
+      "documentSha256": "74ef8384f827502ce2dce6c8de9f0f732df1169e8e4dc26eea69a064e5271fb1"
+    },
+    {
+      "roleKey": "collections",
+      "labelPt": "Gestor de Cobranças",
+      "company": "atlantico",
+      "tenantId": "tenant_atlantico",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389229184_7ed70c20",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "expectedBalanceCentimos": "400000000",
+        "expectedBalanceKz": "4 000 000,00 Kz",
+        "nonOverdueTotalKz": "2 500 000,00 Kz",
+        "overdueTotalKz": "1 500 000,00 Kz",
+        "over60DaysKz": "0,00 Kz",
+        "pctOver60Days": 0,
+        "collectionStrategy": "ACOMPANHAMENTO_CORDIAL_CURTO_PRAZO"
+      },
+      "workingDocument": "documentos_trabalho/atlantico/10_collections.xlsx",
+      "documentSha256": "e313fcd80d067dfa42ca9df3b778824c97f6871da81f2bb7bd68f7808fd095a9"
+    },
+    {
+      "roleKey": "collections",
+      "labelPt": "Gestor de Cobranças",
+      "company": "kilamba",
+      "tenantId": "tenant_kilamba",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389229466_58de2ded",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "expectedBalanceCentimos": "400000000",
+        "expectedBalanceKz": "4 000 000,00 Kz",
+        "nonOverdueTotalKz": "0,00 Kz",
+        "overdueTotalKz": "4 000 000,00 Kz",
+        "over60DaysKz": "4 000 000,00 Kz",
+        "pctOver60Days": 100,
+        "collectionStrategy": "RECUPERACAO_INTENSIVA_PRIORITARIA"
+      },
+      "workingDocument": "documentos_trabalho/kilamba/10_collections.txt",
+      "documentSha256": "491402c611b2449c909f4f83d04ec013cbce4d67ddf5f028a57d40afbafab45b"
+    },
+    {
+      "roleKey": "procurement",
+      "labelPt": "Especialista em Compras",
+      "company": "horizonte",
+      "tenantId": "tenant_horizonte",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389230049_40d755a7",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "AGUARDA_INFORMACAO",
+        "totalQuotesAnalyzed": 3,
+        "rankedByTotalCost": [
+          {
+            "supplier": "Fornecedor B",
+            "priceKz": "1 080 000,00 Kz",
+            "transportKz": "30 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "111000000",
+            "totalCostKz": "1 110 000,00 Kz",
+            "deliveryDays": 10,
+            "warrantyMonths": 24,
+            "taxCompliant": true,
+            "qualityScore": null
+          },
+          {
+            "supplier": "Fornecedor A",
+            "priceKz": "1 000 000,00 Kz",
+            "transportKz": "150 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "115000000",
+            "totalCostKz": "1 150 000,00 Kz",
+            "deliveryDays": 15,
+            "warrantyMonths": 12,
+            "taxCompliant": true,
+            "qualityScore": null
+          },
+          {
+            "supplier": "Fornecedor C",
+            "priceKz": "990 000,00 Kz",
+            "transportKz": "200 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "119000000",
+            "totalCostKz": "1 190 000,00 Kz",
+            "deliveryDays": 20,
+            "warrantyMonths": 12,
+            "taxCompliant": false,
+            "qualityScore": null
+          }
+        ],
+        "lowestTotalCostSupplier": "Fornecedor B",
+        "lowestTotalCostKz": "1 110 000,00 Kz",
+        "recommendedCompliantSupplier": "Fornecedor B",
+        "nonCompliantSuppliers": [
+          "Fornecedor C"
+        ],
+        "requiresThreeQuotesAlert": false,
+        "requiresHumanApproval": true
+      },
+      "workingDocument": "documentos_trabalho/horizonte/11_procurement.xlsx",
+      "documentSha256": "30136f9bc46341bbb5706420db045161c807b48de0a6bfae973f8c227675b023"
+    },
+    {
+      "roleKey": "procurement",
+      "labelPt": "Especialista em Compras",
+      "company": "atlantico",
+      "tenantId": "tenant_atlantico",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389230327_0c326940",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "AGUARDA_INFORMACAO",
+        "totalQuotesAnalyzed": 3,
+        "rankedByTotalCost": [
+          {
+            "supplier": "Grossista Porto",
+            "priceKz": "4 350 000,00 Kz",
+            "transportKz": "250 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "460000000",
+            "totalCostKz": "4 600 000,00 Kz",
+            "deliveryDays": 7,
+            "warrantyMonths": 18,
+            "taxCompliant": true,
+            "qualityScore": null
+          },
+          {
+            "supplier": "Transitário Norte",
+            "priceKz": "4 200 000,00 Kz",
+            "transportKz": "650 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "485000000",
+            "totalCostKz": "4 850 000,00 Kz",
+            "deliveryDays": 12,
+            "warrantyMonths": 12,
+            "taxCompliant": true,
+            "qualityScore": null
+          },
+          {
+            "supplier": "Importadora Rápida",
+            "priceKz": "4 100 000,00 Kz",
+            "transportKz": "800 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "490000000",
+            "totalCostKz": "4 900 000,00 Kz",
+            "deliveryDays": 18,
+            "warrantyMonths": 6,
+            "taxCompliant": true,
+            "qualityScore": null
+          }
+        ],
+        "lowestTotalCostSupplier": "Grossista Porto",
+        "lowestTotalCostKz": "4 600 000,00 Kz",
+        "recommendedCompliantSupplier": "Grossista Porto",
+        "nonCompliantSuppliers": [],
+        "requiresThreeQuotesAlert": false,
+        "requiresHumanApproval": true
+      },
+      "workingDocument": "documentos_trabalho/atlantico/11_procurement.txt",
+      "documentSha256": "17dba76b3652e47d91307dc90cbf985ba1c879033e8ba22084b651cd11623bbb"
+    },
+    {
+      "roleKey": "procurement",
+      "labelPt": "Especialista em Compras",
+      "company": "kilamba",
+      "tenantId": "tenant_kilamba",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389230661_7798de1c",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "AGUARDA_INFORMACAO",
+        "totalQuotesAnalyzed": 3,
+        "rankedByTotalCost": [
+          {
+            "supplier": "Materiais Luanda",
+            "priceKz": "1 400 000,00 Kz",
+            "transportKz": "120 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "152000000",
+            "totalCostKz": "1 520 000,00 Kz",
+            "deliveryDays": 25,
+            "warrantyMonths": 6,
+            "taxCompliant": false,
+            "qualityScore": null
+          },
+          {
+            "supplier": "Equipamentos Viana",
+            "priceKz": "1 480 000,00 Kz",
+            "transportKz": "90 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "157000000",
+            "totalCostKz": "1 570 000,00 Kz",
+            "deliveryDays": 8,
+            "warrantyMonths": 18,
+            "taxCompliant": true,
+            "qualityScore": null
+          },
+          {
+            "supplier": "Supply Angola",
+            "priceKz": "1 550 000,00 Kz",
+            "transportKz": "60 000,00 Kz",
+            "otherChargesKz": "0,00 Kz",
+            "totalCostCentimos": "161000000",
+            "totalCostKz": "1 610 000,00 Kz",
+            "deliveryDays": 10,
+            "warrantyMonths": 12,
+            "taxCompliant": true,
+            "qualityScore": null
+          }
+        ],
+        "lowestTotalCostSupplier": "Materiais Luanda",
+        "lowestTotalCostKz": "1 520 000,00 Kz",
+        "recommendedCompliantSupplier": "Equipamentos Viana",
+        "nonCompliantSuppliers": [
+          "Materiais Luanda"
+        ],
+        "requiresThreeQuotesAlert": false,
+        "requiresHumanApproval": true
+      },
+      "workingDocument": "documentos_trabalho/kilamba/11_procurement.pdf",
+      "documentSha256": "0ac5a2b528c9249cf8a156824ed86ab9282067d92988f88cac5d306456ee4657"
+    },
+    {
+      "roleKey": "inventory",
+      "labelPt": "Gestor de Stock",
+      "company": "horizonte",
+      "tenantId": "tenant_horizonte",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389231220_77d02043",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "inventoryModel": "COMERCIO_SERVICOS",
+        "valuationPolicy": "CMP",
+        "openingStockUnits": 100,
+        "entriesUnits": 250,
+        "exitsUnits": 180,
+        "customerReturnsUnits": 10,
+        "supplierReturnsUnits": 20,
+        "finalStockUnits": 160,
+        "minStockUnits": 120,
+        "maxStockUnits": 400,
+        "physicalStockUnits": 158,
+        "physicalDivergenceUnits": -2,
+        "slowMovingItemsCount": 1,
+        "negativeStockAlert": false,
+        "reorderPointUnits": 180,
+        "reorderDeficitUnits": 20,
+        "replenishmentAlert": true,
+        "stockValueCentimos": "200000000",
+        "stockValueKz": "2 000 000,00 Kz",
+        "alerts": [
+          "REPOSICAO_NECESSARIA_20_UNIDADES",
+          "DIVERGENCIA_FISICA_-2_UNIDADES",
+          "ITENS_SEM_MOVIMENTO_1"
+        ]
+      },
+      "workingDocument": "documentos_trabalho/horizonte/12_inventory.txt",
+      "documentSha256": "940178343141e81cdf95b182eebe41c81e6d94698cd32e34a5d224d6f0e855a6"
+    },
+    {
+      "roleKey": "inventory",
+      "labelPt": "Gestor de Stock",
+      "company": "atlantico",
+      "tenantId": "tenant_atlantico",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389231532_30410c4e",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "inventoryModel": "DISTRIBUICAO_GROSSISTA",
+        "valuationPolicy": "FIFO",
+        "openingStockUnits": 850,
+        "entriesUnits": 1200,
+        "exitsUnits": 1450,
+        "customerReturnsUnits": 25,
+        "supplierReturnsUnits": 75,
+        "finalStockUnits": 550,
+        "minStockUnits": 400,
+        "maxStockUnits": 1500,
+        "physicalStockUnits": 550,
+        "physicalDivergenceUnits": 0,
+        "slowMovingItemsCount": 4,
+        "negativeStockAlert": false,
+        "reorderPointUnits": 630,
+        "reorderDeficitUnits": 80,
+        "replenishmentAlert": true,
+        "stockValueCentimos": "467500000",
+        "stockValueKz": "4 675 000,00 Kz",
+        "alerts": [
+          "REPOSICAO_NECESSARIA_80_UNIDADES",
+          "ITENS_SEM_MOVIMENTO_4"
+        ]
+      },
+      "workingDocument": "documentos_trabalho/atlantico/12_inventory.pdf",
+      "documentSha256": "2e367735949b327ede84d7acee6496bb9605f26d4f8226cafa1a41e2d3e5a5f7"
+    },
+    {
+      "roleKey": "inventory",
+      "labelPt": "Gestor de Stock",
+      "company": "kilamba",
+      "tenantId": "tenant_kilamba",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389231782_7be258c9",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "inventoryModel": "MATERIAIS_PROJECTO",
+        "valuationPolicy": "CMP",
+        "openingStockUnits": 300,
+        "entriesUnits": 125,
+        "exitsUnits": 390,
+        "customerReturnsUnits": 5,
+        "supplierReturnsUnits": 10,
+        "finalStockUnits": 30,
+        "minStockUnits": 100,
+        "maxStockUnits": 450,
+        "physicalStockUnits": 26,
+        "physicalDivergenceUnits": -4,
+        "slowMovingItemsCount": 0,
+        "negativeStockAlert": false,
+        "reorderPointUnits": 232,
+        "reorderDeficitUnits": 202,
+        "replenishmentAlert": true,
+        "stockValueCentimos": "54000000",
+        "stockValueKz": "540 000,00 Kz",
+        "alerts": [
+          "ABAIXO_STOCK_MINIMO",
+          "REPOSICAO_NECESSARIA_202_UNIDADES",
+          "DIVERGENCIA_FISICA_-4_UNIDADES"
+        ]
+      },
+      "workingDocument": "documentos_trabalho/kilamba/12_inventory.docx",
+      "documentSha256": "ce963f72b956eafe5135105c49368245fa3f3c5eb207551f94158945e8d653e1"
+    },
+    {
+      "roleKey": "legal_assistant",
+      "labelPt": "Consultor Jurídico",
+      "company": "horizonte",
+      "tenantId": "tenant_horizonte",
+      "httpStatus": 200,
+      "approvalIdUsed": "appr_5ac8c033-0f24-444c-9bc7-52e5ad6819fd",
+      "taskId": "emp_task_1798389232973_edd19934",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "contractsReviewed": 2,
+        "findingsCount": 2,
+        "findings": [
+          {
+            "contractId": "HOR-CT-01",
+            "counterparty": "Prestador Serviços Alpha",
+            "issue": "AUSENCIA_LIMITE_RESPONSABILIDADE",
+            "severity": "ALTA"
+          },
+          {
+            "contractId": "HOR-CT-01",
+            "counterparty": "Prestador Serviços Alpha",
+            "issue": "AUSENCIA_CLAUSULA_APD_LEI_22_11",
+            "severity": "ALTA"
+          }
+        ],
+        "requiresLicensedLawyerReview": true,
+        "note": "Revisão documental preliminar — não substitui parecer de advogado inscrito na Ordem dos Advogados de Angola."
+      },
+      "workingDocument": "documentos_trabalho/horizonte/13_legal_assistant.pdf",
+      "documentSha256": "f2801222c99293ad13f54f5982c4481ec5789c27160546e5b40e6ef0fc9ec1d2"
+    },
+    {
+      "roleKey": "legal_assistant",
+      "labelPt": "Consultor Jurídico",
+      "company": "atlantico",
+      "tenantId": "tenant_atlantico",
+      "httpStatus": 200,
+      "approvalIdUsed": "appr_8eb0124e-830d-4453-a959-64c6cd914e0a",
+      "taskId": "emp_task_1798389233620_ab4db692",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "contractsReviewed": 2,
+        "findingsCount": 2,
+        "findings": [
+          {
+            "contractId": "ATL-CT-02",
+            "counterparty": "Transportadora Sul",
+            "issue": "AUSENCIA_CLAUSULA_APD_LEI_22_11",
+            "severity": "ALTA"
+          },
+          {
+            "contractId": "ATL-CT-02",
+            "counterparty": "Transportadora Sul",
+            "issue": "CONTRATO_EXPIRADO",
+            "severity": "CRITICA"
+          }
+        ],
+        "requiresLicensedLawyerReview": true,
+        "note": "Revisão documental preliminar — não substitui parecer de advogado inscrito na Ordem dos Advogados de Angola."
+      },
+      "workingDocument": "documentos_trabalho/atlantico/13_legal_assistant.docx",
+      "documentSha256": "5d7862465be6f015dfec82d039fba06f63d9a81fe9cf20fb2848f9db55302c4b"
+    },
+    {
+      "roleKey": "legal_assistant",
+      "labelPt": "Consultor Jurídico",
+      "company": "kilamba",
+      "tenantId": "tenant_kilamba",
+      "httpStatus": 200,
+      "approvalIdUsed": "appr_8a009ea2-7855-430f-90d0-0472a32fc156",
+      "taskId": "emp_task_1798389234304_f92e66df",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "PARCIAL_EM_CURSO",
+        "contractsReviewed": 2,
+        "findingsCount": 6,
+        "findings": [
+          {
+            "contractId": "KIL-CT-01",
+            "counterparty": "Subempreiteiro Norte",
+            "issue": "AUSENCIA_LIMITE_RESPONSABILIDADE",
+            "severity": "ALTA"
+          },
+          {
+            "contractId": "KIL-CT-01",
+            "counterparty": "Subempreiteiro Norte",
+            "issue": "AUSENCIA_CLAUSULA_APD_LEI_22_11",
+            "severity": "ALTA"
+          },
+          {
+            "contractId": "KIL-CT-01",
+            "counterparty": "Subempreiteiro Norte",
+            "issue": "FORO_APLICAVEL_INDEFINIDO",
+            "severity": "MEDIA"
+          },
+          {
+            "contractId": "KIL-CT-01",
+            "counterparty": "Subempreiteiro Norte",
+            "issue": "CONTRATO_EXPIRADO",
+            "severity": "CRITICA"
+          },
+          {
+            "contractId": "KIL-CT-02",
+            "counterparty": "Fornecedor Materiais",
+            "issue": "AUSENCIA_LIMITE_RESPONSABILIDADE",
+            "severity": "ALTA"
+          },
+          {
+            "contractId": "KIL-CT-02",
+            "counterparty": "Fornecedor Materiais",
+            "issue": "AUSENCIA_CLAUSULA_APD_LEI_22_11",
+            "severity": "ALTA"
+          }
+        ],
+        "requiresLicensedLawyerReview": true,
+        "note": "Revisão documental preliminar — não substitui parecer de advogado inscrito na Ordem dos Advogados de Angola."
+      },
+      "workingDocument": "documentos_trabalho/kilamba/13_legal_assistant.xlsx",
+      "documentSha256": "459d9bda718de1599e75c905f344b2bfaa1a45a766fc112742057bcdb0127bbe"
+    },
+    {
+      "roleKey": "project_manager",
+      "labelPt": "Gestor de Projectos",
+      "company": "horizonte",
+      "tenantId": "tenant_horizonte",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389234821_5f3a7428",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "AGUARDA_INFORMACAO",
+        "spi": 0.88,
+        "cpi": 0.91,
+        "scheduleVarianceKz": "-1 200 000,00 Kz",
+        "costVarianceKz": "-800 000,00 Kz",
+        "estimateAtCompletionKz": "16 483 516,48 Kz",
+        "status": "AMARELO"
+      },
+      "workingDocument": "documentos_trabalho/horizonte/14_project_manager.docx",
+      "documentSha256": "3006a0aa563dd69d87764affb2b3241a814d7292c0e7209fc3cb4957e4d6523b"
+    },
+    {
+      "roleKey": "project_manager",
+      "labelPt": "Gestor de Projectos",
+      "company": "atlantico",
+      "tenantId": "tenant_atlantico",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389235038_abe399ab",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "AGUARDA_INFORMACAO",
+        "spi": 0.96,
+        "cpi": 1.01,
+        "scheduleVarianceKz": "-600 000,00 Kz",
+        "costVarianceKz": "300 000,00 Kz",
+        "estimateAtCompletionKz": "21 782 178,22 Kz",
+        "status": "VERDE"
+      },
+      "workingDocument": "documentos_trabalho/atlantico/14_project_manager.xlsx",
+      "documentSha256": "3d8fe4a404999e4ae94cf166d0d3ca0b69698bac7b3ba807c6e226eeabd76d04"
+    },
+    {
+      "roleKey": "project_manager",
+      "labelPt": "Gestor de Projectos",
+      "company": "kilamba",
+      "tenantId": "tenant_kilamba",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389235310_0dffe7a4",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "AGUARDA_INFORMACAO",
+        "spi": 0.75,
+        "cpi": 0.79,
+        "scheduleVarianceKz": "-3 500 000,00 Kz",
+        "costVarianceKz": "-2 700 000,00 Kz",
+        "estimateAtCompletionKz": "22 784 810,13 Kz",
+        "status": "VERMELHO"
+      },
+      "workingDocument": "documentos_trabalho/kilamba/14_project_manager.txt",
+      "documentSha256": "f18d4c6fc11e036337131a2d37a1bcdc1809207c4a0b41f335ae0a1af17e8523"
+    },
+    {
+      "roleKey": "decision_support_employee",
+      "labelPt": "Director-Geral",
+      "company": "horizonte",
+      "tenantId": "tenant_horizonte",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389235829_fbaa7333",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "AGUARDA_INFORMACAO",
+        "companyName": "EMPRESA TESTE HORIZONTE, LDA.",
+        "continuityRisk": "ALTO",
+        "departmentsConsolidated": 7,
+        "prioritiesCount": 5,
+        "priorities": [
+          {
+            "rank": 1,
+            "area": "Auditoria Interna",
+            "action": "Corrigir 1 conflito(s) SoD e 2 pagamento(s) sem suporte",
+            "owner": "Auditor Interno / Administração",
+            "deadlineDays": 7
+          },
+          {
+            "rank": 2,
+            "area": "Cobranças",
+            "action": "Recuperação intensiva da carteira (1 500 000,00 Kz, 80% >60d)",
+            "owner": "Gestor de Cobranças",
+            "deadlineDays": 10
+          },
+          {
+            "rank": 3,
+            "area": "Stock",
+            "action": "Reposição urgente de stock (160 un.)",
+            "owner": "Gestor de Stock / Compras",
+            "deadlineDays": 5
+          },
+          {
+            "rank": 4,
+            "area": "Fiscalidade",
+            "action": "Confirmar 3 parâmetro(s) fiscal(is) com especialista",
+            "owner": "Consultor Fiscal",
+            "deadlineDays": 10
+          },
+          {
+            "rank": 5,
+            "area": "Jurídico",
+            "action": "Saneamento de 2 cláusula(s) contratual(is)",
+            "owner": "Consultor Jurídico",
+            "deadlineDays": 14
+          }
+        ],
+        "requiresBoardApproval": true
+      },
+      "workingDocument": "documentos_trabalho/horizonte/15_decision_support_employee.xlsx",
+      "documentSha256": "5d3e69475ea6144880854efc1dcafaafc9d84dd2e65e27db50d3eb4aecc1bc8b"
+    },
+    {
+      "roleKey": "decision_support_employee",
+      "labelPt": "Director-Geral",
+      "company": "atlantico",
+      "tenantId": "tenant_atlantico",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389236050_8045236c",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "AGUARDA_INFORMACAO",
+        "companyName": "EMPRESA TESTE ATLÂNTICO, LDA.",
+        "continuityRisk": "MEDIO",
+        "departmentsConsolidated": 7,
+        "prioritiesCount": 4,
+        "priorities": [
+          {
+            "rank": 1,
+            "area": "Auditoria Interna",
+            "action": "Corrigir 0 conflito(s) SoD e 1 pagamento(s) sem suporte",
+            "owner": "Auditor Interno / Administração",
+            "deadlineDays": 7
+          },
+          {
+            "rank": 2,
+            "area": "Stock",
+            "action": "Reposição urgente de stock (550 un.)",
+            "owner": "Gestor de Stock / Compras",
+            "deadlineDays": 5
+          },
+          {
+            "rank": 3,
+            "area": "Fiscalidade",
+            "action": "Confirmar 1 parâmetro(s) fiscal(is) com especialista",
+            "owner": "Consultor Fiscal",
+            "deadlineDays": 10
+          },
+          {
+            "rank": 4,
+            "area": "Jurídico",
+            "action": "Saneamento de 2 cláusula(s) contratual(is)",
+            "owner": "Consultor Jurídico",
+            "deadlineDays": 14
+          }
+        ],
+        "requiresBoardApproval": false
+      },
+      "workingDocument": "documentos_trabalho/atlantico/15_decision_support_employee.txt",
+      "documentSha256": "ddb796bf161319514b118bb1fa891f42fda07515f459fd2d611922b2f35ff79f"
+    },
+    {
+      "roleKey": "decision_support_employee",
+      "labelPt": "Director-Geral",
+      "company": "kilamba",
+      "tenantId": "tenant_kilamba",
+      "httpStatus": 200,
+      "approvalIdUsed": null,
+      "taskId": "emp_task_1798389236331_eb690ca9",
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "provider": "RUNTIME_INTEGRADO_DETERMINISTICO",
+      "passed": true,
+      "evalStatus": "APROVADO",
+      "metrics": {
+        "intakeStatus": "AGUARDA_INFORMACAO",
+        "companyName": "EMPRESA TESTE KILAMBA, LDA.",
+        "continuityRisk": "ALTO",
+        "departmentsConsolidated": 7,
+        "prioritiesCount": 7,
+        "priorities": [
+          {
+            "rank": 1,
+            "area": "Finanças",
+            "action": "Plano de correcção do prejuízo operacional (-800 000,00 Kz)",
+            "owner": "Director Financeiro",
+            "deadlineDays": 15
+          },
+          {
+            "rank": 2,
+            "area": "Auditoria Interna",
+            "action": "Corrigir 2 conflito(s) SoD e 3 pagamento(s) sem suporte",
+            "owner": "Auditor Interno / Administração",
+            "deadlineDays": 7
+          },
+          {
+            "rank": 3,
+            "area": "Cobranças",
+            "action": "Recuperação intensiva da carteira (4 000 000,00 Kz, 100% >60d)",
+            "owner": "Gestor de Cobranças",
+            "deadlineDays": 10
+          },
+          {
+            "rank": 4,
+            "area": "Stock",
+            "action": "Reposição urgente de stock (30 un.)",
+            "owner": "Gestor de Stock / Compras",
+            "deadlineDays": 5
+          },
+          {
+            "rank": 5,
+            "area": "Projectos",
+            "action": "Recuperar cronograma/custo (SPI=0.75, CPI=0.79)",
+            "owner": "Gestor de Projectos",
+            "deadlineDays": 7
+          },
+          {
+            "rank": 6,
+            "area": "Fiscalidade",
+            "action": "Confirmar 4 parâmetro(s) fiscal(is) com especialista",
+            "owner": "Consultor Fiscal",
+            "deadlineDays": 10
+          },
+          {
+            "rank": 7,
+            "area": "Jurídico",
+            "action": "Saneamento de 6 cláusula(s) contratual(is)",
+            "owner": "Consultor Jurídico",
+            "deadlineDays": 14
+          }
+        ],
+        "requiresBoardApproval": true
+      },
+      "workingDocument": "documentos_trabalho/kilamba/15_decision_support_employee.pdf",
+      "documentSha256": "847377bfa4cf52dfd51233cb84e27e15b86f5494da320ff2df9674d496cadf02"
+    }
+  ]
+}

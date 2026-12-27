@@ -1,0 +1,3881 @@
+{
+  "implementationCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+  "totalProfiles": 500,
+  "countsByClass": {
+    "DIFERENCIACAO_COMPROVADA": 19,
+    "DIFERENCIACAO_PARCIAL": 0,
+    "SOBREPOSICAO_LEGITIMA": 0,
+    "SOBREPOSICAO_EXCESSIVA": 0,
+    "PERFIL_GENERICO": 0,
+    "DUPLICACAO_PROVAVEL": 481,
+    "REVISAO_HUMANA_NECESSARIA": 0
+  },
+  "avgBoilerplateRatio": 0.266,
+  "overlapPairsCount": 2636,
+  "topOverlapPairs": [
+    {
+      "roleKeyA": "strategy_analyst",
+      "roleKeyB": "expansion_analyst",
+      "department": "Strategy",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "consolidar",
+        "informacao",
+        "departamental",
+        "definir",
+        "prioridades",
+        "avaliar",
+        "investimentos",
+        "decisoes"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "advertising",
+      "roleKeyB": "influencer_relations",
+      "department": "Marketing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "campanhas",
+        "calendarios",
+        "editoriais",
+        "posicionamento",
+        "marca",
+        "metricas",
+        "claras"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "advertising",
+      "roleKeyB": "local_marketing",
+      "department": "Marketing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "campanhas",
+        "calendarios",
+        "editoriais",
+        "posicionamento",
+        "marca",
+        "metricas",
+        "claras"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "advertising",
+      "roleKeyB": "localization",
+      "department": "Marketing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "campanhas",
+        "calendarios",
+        "editoriais",
+        "posicionamento",
+        "marca",
+        "metricas",
+        "claras"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "influencer_relations",
+      "roleKeyB": "local_marketing",
+      "department": "Marketing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "campanhas",
+        "calendarios",
+        "editoriais",
+        "posicionamento",
+        "marca",
+        "metricas",
+        "claras"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "influencer_relations",
+      "roleKeyB": "localization",
+      "department": "Marketing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "campanhas",
+        "calendarios",
+        "editoriais",
+        "posicionamento",
+        "marca",
+        "metricas",
+        "claras"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "local_marketing",
+      "roleKeyB": "localization",
+      "department": "Marketing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "campanhas",
+        "calendarios",
+        "editoriais",
+        "posicionamento",
+        "marca",
+        "metricas",
+        "claras"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "customer_service",
+      "roleKeyB": "support_triage",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "customer_service",
+      "roleKeyB": "faq",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "customer_service",
+      "roleKeyB": "customer_retention",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "customer_service",
+      "roleKeyB": "service_recovery",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "support_triage",
+      "roleKeyB": "faq",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "support_triage",
+      "roleKeyB": "customer_retention",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "support_triage",
+      "roleKeyB": "service_recovery",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "complaint_resolution",
+      "roleKeyB": "customer_success",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "complaint_resolution",
+      "roleKeyB": "satisfaction",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "complaint_resolution",
+      "roleKeyB": "escalation",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "faq",
+      "roleKeyB": "customer_retention",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "faq",
+      "roleKeyB": "service_recovery",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "customer_success",
+      "roleKeyB": "satisfaction",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "customer_success",
+      "roleKeyB": "escalation",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "customer_retention",
+      "roleKeyB": "service_recovery",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "satisfaction",
+      "roleKeyB": "escalation",
+      "department": "Customer Service",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "accounts_payable",
+      "roleKeyB": "treasury",
+      "department": "Finance",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "proteger",
+        "liquidez",
+        "controlar",
+        "tesouraria",
+        "contas",
+        "receber",
+        "pagar",
+        "orcamentos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "cash_flow",
+      "roleKeyB": "budget",
+      "department": "Finance",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "proteger",
+        "liquidez",
+        "controlar",
+        "tesouraria",
+        "contas",
+        "receber",
+        "pagar",
+        "orcamentos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "cash_flow",
+      "roleKeyB": "profitability",
+      "department": "Finance",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "proteger",
+        "liquidez",
+        "controlar",
+        "tesouraria",
+        "contas",
+        "receber",
+        "pagar",
+        "orcamentos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "budget",
+      "roleKeyB": "profitability",
+      "department": "Finance",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "proteger",
+        "liquidez",
+        "controlar",
+        "tesouraria",
+        "contas",
+        "receber",
+        "pagar",
+        "orcamentos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "recruitment",
+      "roleKeyB": "training",
+      "department": "HR",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "ciclo",
+        "vida",
+        "colaborador",
+        "contratos",
+        "ferias",
+        "avaliacao",
+        "formacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "recruitment",
+      "roleKeyB": "skills_mapping",
+      "department": "HR",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "ciclo",
+        "vida",
+        "colaborador",
+        "contratos",
+        "ferias",
+        "avaliacao",
+        "formacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "training",
+      "roleKeyB": "skills_mapping",
+      "department": "HR",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "ciclo",
+        "vida",
+        "colaborador",
+        "contratos",
+        "ferias",
+        "avaliacao",
+        "formacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "supplier_search",
+      "roleKeyB": "procurement_savings",
+      "department": "Procurement",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "conduzir",
+        "requisicoes",
+        "rfqs",
+        "comparacao",
+        "cotacoes",
+        "custo",
+        "total",
+        "avaliacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "quote_comparison",
+      "roleKeyB": "supplier_evaluation",
+      "department": "Procurement",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "conduzir",
+        "requisicoes",
+        "rfqs",
+        "comparacao",
+        "cotacoes",
+        "custo",
+        "total",
+        "avaliacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "logistics",
+      "roleKeyB": "dispatch",
+      "department": "Logistics",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "expedicao",
+        "planeamento",
+        "rotas",
+        "custos",
+        "transporte",
+        "frotas",
+        "entregas"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "logistics",
+      "roleKeyB": "fleet",
+      "department": "Logistics",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "expedicao",
+        "planeamento",
+        "rotas",
+        "custos",
+        "transporte",
+        "frotas",
+        "entregas"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "logistics",
+      "roleKeyB": "fuel_control",
+      "department": "Logistics",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "expedicao",
+        "planeamento",
+        "rotas",
+        "custos",
+        "transporte",
+        "frotas",
+        "entregas"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "logistics",
+      "roleKeyB": "logistics_cost",
+      "department": "Logistics",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "expedicao",
+        "planeamento",
+        "rotas",
+        "custos",
+        "transporte",
+        "frotas",
+        "entregas"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "dispatch",
+      "roleKeyB": "fleet",
+      "department": "Logistics",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "expedicao",
+        "planeamento",
+        "rotas",
+        "custos",
+        "transporte",
+        "frotas",
+        "entregas"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "dispatch",
+      "roleKeyB": "fuel_control",
+      "department": "Logistics",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "expedicao",
+        "planeamento",
+        "rotas",
+        "custos",
+        "transporte",
+        "frotas",
+        "entregas"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "dispatch",
+      "roleKeyB": "logistics_cost",
+      "department": "Logistics",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "expedicao",
+        "planeamento",
+        "rotas",
+        "custos",
+        "transporte",
+        "frotas",
+        "entregas"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "fleet",
+      "roleKeyB": "fuel_control",
+      "department": "Logistics",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "expedicao",
+        "planeamento",
+        "rotas",
+        "custos",
+        "transporte",
+        "frotas",
+        "entregas"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "fleet",
+      "roleKeyB": "logistics_cost",
+      "department": "Logistics",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "expedicao",
+        "planeamento",
+        "rotas",
+        "custos",
+        "transporte",
+        "frotas",
+        "entregas"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "fuel_control",
+      "roleKeyB": "logistics_cost",
+      "department": "Logistics",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "expedicao",
+        "planeamento",
+        "rotas",
+        "custos",
+        "transporte",
+        "frotas",
+        "entregas"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "operations",
+      "roleKeyB": "workflow",
+      "department": "Operations",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "monitorizar",
+        "slas",
+        "fluxos",
+        "trabalho",
+        "capacidade",
+        "resolucao",
+        "excepcoes",
+        "operacionais"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "operations",
+      "roleKeyB": "exception_management",
+      "department": "Operations",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "monitorizar",
+        "slas",
+        "fluxos",
+        "trabalho",
+        "capacidade",
+        "resolucao",
+        "excepcoes",
+        "operacionais"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "operations",
+      "roleKeyB": "process_improvement",
+      "department": "Operations",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "monitorizar",
+        "slas",
+        "fluxos",
+        "trabalho",
+        "capacidade",
+        "resolucao",
+        "excepcoes",
+        "operacionais"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "workflow",
+      "roleKeyB": "exception_management",
+      "department": "Operations",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "monitorizar",
+        "slas",
+        "fluxos",
+        "trabalho",
+        "capacidade",
+        "resolucao",
+        "excepcoes",
+        "operacionais"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "workflow",
+      "roleKeyB": "process_improvement",
+      "department": "Operations",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "monitorizar",
+        "slas",
+        "fluxos",
+        "trabalho",
+        "capacidade",
+        "resolucao",
+        "excepcoes",
+        "operacionais"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "exception_management",
+      "roleKeyB": "process_improvement",
+      "department": "Operations",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "monitorizar",
+        "slas",
+        "fluxos",
+        "trabalho",
+        "capacidade",
+        "resolucao",
+        "excepcoes",
+        "operacionais"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "control_testing",
+      "roleKeyB": "segregation_of_duties",
+      "department": "Audit",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "avaliar",
+        "evidencias",
+        "independentes",
+        "riscos",
+        "controlos",
+        "internos",
+        "segregacao",
+        "funcoes"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "audit_evidence",
+      "roleKeyB": "compliance_audit",
+      "department": "Audit",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "avaliar",
+        "evidencias",
+        "independentes",
+        "riscos",
+        "controlos",
+        "internos",
+        "segregacao",
+        "funcoes"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "it_ticket",
+      "roleKeyB": "software_asset",
+      "department": "IT",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "assegurar",
+        "disponibilidade",
+        "triagem",
+        "incidentes",
+        "qualidade",
+        "tecnica",
+        "revisoes",
+        "acesso"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "it_ticket",
+      "roleKeyB": "bug_triage",
+      "department": "IT",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "assegurar",
+        "disponibilidade",
+        "triagem",
+        "incidentes",
+        "qualidade",
+        "tecnica",
+        "revisoes",
+        "acesso"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "systems_monitoring",
+      "roleKeyB": "backup_monitoring",
+      "department": "IT",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "assegurar",
+        "disponibilidade",
+        "triagem",
+        "incidentes",
+        "qualidade",
+        "tecnica",
+        "revisoes",
+        "acesso"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "incident_response",
+      "roleKeyB": "devops",
+      "department": "IT",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "assegurar",
+        "disponibilidade",
+        "triagem",
+        "incidentes",
+        "qualidade",
+        "tecnica",
+        "revisoes",
+        "acesso"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "incident_response",
+      "roleKeyB": "cybersecurity",
+      "department": "IT",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "assegurar",
+        "disponibilidade",
+        "triagem",
+        "incidentes",
+        "qualidade",
+        "tecnica",
+        "revisoes",
+        "acesso"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "software_asset",
+      "roleKeyB": "bug_triage",
+      "department": "IT",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "assegurar",
+        "disponibilidade",
+        "triagem",
+        "incidentes",
+        "qualidade",
+        "tecnica",
+        "revisoes",
+        "acesso"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "devops",
+      "roleKeyB": "cybersecurity",
+      "department": "IT",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "assegurar",
+        "disponibilidade",
+        "triagem",
+        "incidentes",
+        "qualidade",
+        "tecnica",
+        "revisoes",
+        "acesso"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "feature_prioritization",
+      "roleKeyB": "product_analytics",
+      "department": "Product",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "transformar",
+        "problemas",
+        "clientes",
+        "especificacoes",
+        "testaveis",
+        "roadmaps",
+        "priorizados",
+        "lancamentos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "import",
+      "roleKeyB": "export",
+      "department": "International Trade",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "coerencia",
+        "documental",
+        "importacao",
+        "exportacao",
+        "incoterms",
+        "preparacao",
+        "aduaneira",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "construction_progress",
+      "roleKeyB": "materials_control",
+      "department": "Construction",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "controlar",
+        "medicoes",
+        "composicoes",
+        "cronogramas",
+        "obra",
+        "seguranca",
+        "estaleiro",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "construction_progress",
+      "roleKeyB": "construction_cost",
+      "department": "Construction",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "controlar",
+        "medicoes",
+        "composicoes",
+        "cronogramas",
+        "obra",
+        "seguranca",
+        "estaleiro",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "construction_progress",
+      "roleKeyB": "defects",
+      "department": "Construction",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "controlar",
+        "medicoes",
+        "composicoes",
+        "cronogramas",
+        "obra",
+        "seguranca",
+        "estaleiro",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "materials_control",
+      "roleKeyB": "construction_cost",
+      "department": "Construction",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "controlar",
+        "medicoes",
+        "composicoes",
+        "cronogramas",
+        "obra",
+        "seguranca",
+        "estaleiro",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "materials_control",
+      "roleKeyB": "defects",
+      "department": "Construction",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "controlar",
+        "medicoes",
+        "composicoes",
+        "cronogramas",
+        "obra",
+        "seguranca",
+        "estaleiro",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "construction_cost",
+      "roleKeyB": "defects",
+      "department": "Construction",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "controlar",
+        "medicoes",
+        "composicoes",
+        "cronogramas",
+        "obra",
+        "seguranca",
+        "estaleiro",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "appointment",
+      "roleKeyB": "billing",
+      "department": "Healthcare Admin",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "administrativos",
+        "facturacao",
+        "guias",
+        "privacidade",
+        "clinica",
+        "diagnostico",
+        "medico"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "appointment",
+      "roleKeyB": "healthcare_compliance",
+      "department": "Healthcare Admin",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "administrativos",
+        "facturacao",
+        "guias",
+        "privacidade",
+        "clinica",
+        "diagnostico",
+        "medico"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "billing",
+      "roleKeyB": "healthcare_compliance",
+      "department": "Healthcare Admin",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "administrativos",
+        "facturacao",
+        "guias",
+        "privacidade",
+        "clinica",
+        "diagnostico",
+        "medico"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "tutor",
+      "roleKeyB": "course_administration",
+      "department": "Education",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "estruturar",
+        "planos",
+        "curriculares",
+        "rubricas",
+        "avaliacao",
+        "acompanhamento",
+        "alunos",
+        "pedagogica"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "tutor",
+      "roleKeyB": "enrollment",
+      "department": "Education",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "estruturar",
+        "planos",
+        "curriculares",
+        "rubricas",
+        "avaliacao",
+        "acompanhamento",
+        "alunos",
+        "pedagogica"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "tutor",
+      "roleKeyB": "certification",
+      "department": "Education",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "estruturar",
+        "planos",
+        "curriculares",
+        "rubricas",
+        "avaliacao",
+        "acompanhamento",
+        "alunos",
+        "pedagogica"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "tutor",
+      "roleKeyB": "learning_analytics",
+      "department": "Education",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "estruturar",
+        "planos",
+        "curriculares",
+        "rubricas",
+        "avaliacao",
+        "acompanhamento",
+        "alunos",
+        "pedagogica"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "course_administration",
+      "roleKeyB": "enrollment",
+      "department": "Education",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "estruturar",
+        "planos",
+        "curriculares",
+        "rubricas",
+        "avaliacao",
+        "acompanhamento",
+        "alunos",
+        "pedagogica"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "course_administration",
+      "roleKeyB": "certification",
+      "department": "Education",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "estruturar",
+        "planos",
+        "curriculares",
+        "rubricas",
+        "avaliacao",
+        "acompanhamento",
+        "alunos",
+        "pedagogica"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "course_administration",
+      "roleKeyB": "learning_analytics",
+      "department": "Education",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "estruturar",
+        "planos",
+        "curriculares",
+        "rubricas",
+        "avaliacao",
+        "acompanhamento",
+        "alunos",
+        "pedagogica"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "enrollment",
+      "roleKeyB": "certification",
+      "department": "Education",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "estruturar",
+        "planos",
+        "curriculares",
+        "rubricas",
+        "avaliacao",
+        "acompanhamento",
+        "alunos",
+        "pedagogica"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "enrollment",
+      "roleKeyB": "learning_analytics",
+      "department": "Education",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "estruturar",
+        "planos",
+        "curriculares",
+        "rubricas",
+        "avaliacao",
+        "acompanhamento",
+        "alunos",
+        "pedagogica"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "certification",
+      "roleKeyB": "learning_analytics",
+      "department": "Education",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "estruturar",
+        "planos",
+        "curriculares",
+        "rubricas",
+        "avaliacao",
+        "acompanhamento",
+        "alunos",
+        "pedagogica"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "property_listing",
+      "roleKeyB": "rent_collections",
+      "department": "Real Estate",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "portfolios",
+        "imobiliarios",
+        "contratos",
+        "arrendamento",
+        "ocupacao",
+        "cobrancas",
+        "estudos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "property_listing",
+      "roleKeyB": "property_portfolio",
+      "department": "Real Estate",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "portfolios",
+        "imobiliarios",
+        "contratos",
+        "arrendamento",
+        "ocupacao",
+        "cobrancas",
+        "estudos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "rent_collections",
+      "roleKeyB": "property_portfolio",
+      "department": "Real Estate",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "portfolios",
+        "imobiliarios",
+        "contratos",
+        "arrendamento",
+        "ocupacao",
+        "cobrancas",
+        "estudos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "reservation",
+      "roleKeyB": "revenue_management",
+      "department": "Hospitality",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "ocupacao",
+        "revpar",
+        "qualidade",
+        "servico",
+        "resposta",
+        "profissional",
+        "avaliacoes"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "reservation",
+      "roleKeyB": "event_booking",
+      "department": "Hospitality",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "ocupacao",
+        "revpar",
+        "qualidade",
+        "servico",
+        "resposta",
+        "profissional",
+        "avaliacoes"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "guest_support",
+      "roleKeyB": "guest_feedback",
+      "department": "Hospitality",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "ocupacao",
+        "revpar",
+        "qualidade",
+        "servico",
+        "resposta",
+        "profissional",
+        "avaliacoes"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "revenue_management",
+      "roleKeyB": "event_booking",
+      "department": "Hospitality",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "ocupacao",
+        "revpar",
+        "qualidade",
+        "servico",
+        "resposta",
+        "profissional",
+        "avaliacoes"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "merchandising",
+      "roleKeyB": "promotion",
+      "department": "Retail",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "vendas",
+        "loja",
+        "margens",
+        "promocionais",
+        "precos",
+        "prevencao",
+        "rupturas"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "ai_workforce_manager",
+      "roleKeyB": "ai_quality_manager",
+      "department": "Workforce Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "alocacao",
+        "equipas",
+        "cobertura",
+        "escalas",
+        "governacao",
+        "digital",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "ai_workforce_manager",
+      "roleKeyB": "ai_policy_manager",
+      "department": "Workforce Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "alocacao",
+        "equipas",
+        "cobertura",
+        "escalas",
+        "governacao",
+        "digital",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "ai_workforce_manager",
+      "roleKeyB": "ai_performance_manager",
+      "department": "Workforce Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "alocacao",
+        "equipas",
+        "cobertura",
+        "escalas",
+        "governacao",
+        "digital",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "ai_task_router",
+      "roleKeyB": "ai_workforce_auditor",
+      "department": "Workforce Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "alocacao",
+        "equipas",
+        "cobertura",
+        "escalas",
+        "governacao",
+        "digital",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "ai_task_router",
+      "roleKeyB": "ai_workforce_trainer",
+      "department": "Workforce Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "alocacao",
+        "equipas",
+        "cobertura",
+        "escalas",
+        "governacao",
+        "digital",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "ai_quality_manager",
+      "roleKeyB": "ai_policy_manager",
+      "department": "Workforce Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "alocacao",
+        "equipas",
+        "cobertura",
+        "escalas",
+        "governacao",
+        "digital",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "ai_quality_manager",
+      "roleKeyB": "ai_performance_manager",
+      "department": "Workforce Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "alocacao",
+        "equipas",
+        "cobertura",
+        "escalas",
+        "governacao",
+        "digital",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "ai_policy_manager",
+      "roleKeyB": "ai_performance_manager",
+      "department": "Workforce Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "alocacao",
+        "equipas",
+        "cobertura",
+        "escalas",
+        "governacao",
+        "digital",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "ai_workforce_auditor",
+      "roleKeyB": "ai_workforce_trainer",
+      "department": "Workforce Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "optimizar",
+        "alocacao",
+        "equipas",
+        "cobertura",
+        "escalas",
+        "governacao",
+        "digital",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "document_creator",
+      "roleKeyB": "policy_writer",
+      "department": "Documents",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "estruturar",
+        "rever",
+        "formatar",
+        "versionar",
+        "correspondencia",
+        "empresariais",
+        "formais",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "document_creator",
+      "roleKeyB": "document_formatter",
+      "department": "Documents",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "estruturar",
+        "rever",
+        "formatar",
+        "versionar",
+        "correspondencia",
+        "empresariais",
+        "formais",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "policy_writer",
+      "roleKeyB": "document_formatter",
+      "department": "Documents",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "estruturar",
+        "rever",
+        "formatar",
+        "versionar",
+        "correspondencia",
+        "empresariais",
+        "formais",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "loan_origination_employee",
+      "roleKeyB": "credit_portfolio_employee",
+      "department": "Banking & Financial Services",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "analise",
+        "credito",
+        "triagem",
+        "tesouraria",
+        "bancaria",
+        "reporte",
+        "regulatorio"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "branch_operations_employee",
+      "roleKeyB": "card_operations_employee",
+      "department": "Banking & Financial Services",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "analise",
+        "credito",
+        "triagem",
+        "tesouraria",
+        "bancaria",
+        "reporte",
+        "regulatorio"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "claims_intake_employee",
+      "roleKeyB": "policy_administration_employee",
+      "department": "Insurance",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "coberturas",
+        "franquias",
+        "documentacao",
+        "sinistros",
+        "sinais",
+        "inconsistencia",
+        "normas",
+        "arseg"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "claims_review_employee",
+      "roleKeyB": "insurance_compliance_employee",
+      "department": "Insurance",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "coberturas",
+        "franquias",
+        "documentacao",
+        "sinistros",
+        "sinais",
+        "inconsistencia",
+        "normas",
+        "arseg"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "farm_planning_employee",
+      "roleKeyB": "agricultural_input_planning_employee",
+      "department": "Agriculture & Agribusiness",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "safras",
+        "insumos",
+        "irrigacao",
+        "armazenagem",
+        "escoamento",
+        "agricola",
+        "economico"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "farm_planning_employee",
+      "roleKeyB": "feed_planning_employee",
+      "department": "Agriculture & Agribusiness",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "safras",
+        "insumos",
+        "irrigacao",
+        "armazenagem",
+        "escoamento",
+        "agricola",
+        "economico"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "farm_planning_employee",
+      "roleKeyB": "harvest_planning_employee",
+      "department": "Agriculture & Agribusiness",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "safras",
+        "insumos",
+        "irrigacao",
+        "armazenagem",
+        "escoamento",
+        "agricola",
+        "economico"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "crop_monitoring_employee",
+      "roleKeyB": "irrigation_monitoring_employee",
+      "department": "Agriculture & Agribusiness",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "safras",
+        "insumos",
+        "irrigacao",
+        "armazenagem",
+        "escoamento",
+        "agricola",
+        "economico"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "agricultural_input_planning_employee",
+      "roleKeyB": "feed_planning_employee",
+      "department": "Agriculture & Agribusiness",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "safras",
+        "insumos",
+        "irrigacao",
+        "armazenagem",
+        "escoamento",
+        "agricola",
+        "economico"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "agricultural_input_planning_employee",
+      "roleKeyB": "harvest_planning_employee",
+      "department": "Agriculture & Agribusiness",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "safras",
+        "insumos",
+        "irrigacao",
+        "armazenagem",
+        "escoamento",
+        "agricola",
+        "economico"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "feed_planning_employee",
+      "roleKeyB": "harvest_planning_employee",
+      "department": "Agriculture & Agribusiness",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "safras",
+        "insumos",
+        "irrigacao",
+        "armazenagem",
+        "escoamento",
+        "agricola",
+        "economico"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "production_planning_employee",
+      "roleKeyB": "production_scheduling_employee",
+      "department": "Manufacturing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "elevar",
+        "eficiencia",
+        "planeamento",
+        "manutencao",
+        "preventiva",
+        "custeio",
+        "refugo",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "production_planning_employee",
+      "roleKeyB": "preventive_maintenance_planning_employee",
+      "department": "Manufacturing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "elevar",
+        "eficiencia",
+        "planeamento",
+        "manutencao",
+        "preventiva",
+        "custeio",
+        "refugo",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "production_planning_employee",
+      "roleKeyB": "materials_requirement_planning_employee",
+      "department": "Manufacturing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "elevar",
+        "eficiencia",
+        "planeamento",
+        "manutencao",
+        "preventiva",
+        "custeio",
+        "refugo",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "production_scheduling_employee",
+      "roleKeyB": "preventive_maintenance_planning_employee",
+      "department": "Manufacturing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "elevar",
+        "eficiencia",
+        "planeamento",
+        "manutencao",
+        "preventiva",
+        "custeio",
+        "refugo",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "production_scheduling_employee",
+      "roleKeyB": "materials_requirement_planning_employee",
+      "department": "Manufacturing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "elevar",
+        "eficiencia",
+        "planeamento",
+        "manutencao",
+        "preventiva",
+        "custeio",
+        "refugo",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "oee_monitoring_employee",
+      "roleKeyB": "scrap_and_waste_monitoring_employee",
+      "department": "Manufacturing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "elevar",
+        "eficiencia",
+        "planeamento",
+        "manutencao",
+        "preventiva",
+        "custeio",
+        "refugo",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "downtime_analysis_employee",
+      "roleKeyB": "production_costing_employee",
+      "department": "Manufacturing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "elevar",
+        "eficiencia",
+        "planeamento",
+        "manutencao",
+        "preventiva",
+        "custeio",
+        "refugo",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "preventive_maintenance_planning_employee",
+      "roleKeyB": "materials_requirement_planning_employee",
+      "department": "Manufacturing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "elevar",
+        "eficiencia",
+        "planeamento",
+        "manutencao",
+        "preventiva",
+        "custeio",
+        "refugo",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "bill_of_materials_employee",
+      "roleKeyB": "manufacturing_traceability_employee",
+      "department": "Manufacturing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "elevar",
+        "eficiencia",
+        "planeamento",
+        "manutencao",
+        "preventiva",
+        "custeio",
+        "refugo",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "bill_of_materials_employee",
+      "roleKeyB": "production_changeover_employee",
+      "department": "Manufacturing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "elevar",
+        "eficiencia",
+        "planeamento",
+        "manutencao",
+        "preventiva",
+        "custeio",
+        "refugo",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "manufacturing_traceability_employee",
+      "roleKeyB": "production_changeover_employee",
+      "department": "Manufacturing",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "elevar",
+        "eficiencia",
+        "planeamento",
+        "manutencao",
+        "preventiva",
+        "custeio",
+        "refugo",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "utility_metering_employee",
+      "roleKeyB": "energy_consumption_analysis_employee",
+      "department": "Energy & Utilities",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "continuidade",
+        "fornecimento",
+        "perdas",
+        "tecnicas",
+        "comerciais",
+        "manutencao",
+        "redes"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "utility_metering_employee",
+      "roleKeyB": "water_loss_analysis_employee",
+      "department": "Energy & Utilities",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "continuidade",
+        "fornecimento",
+        "perdas",
+        "tecnicas",
+        "comerciais",
+        "manutencao",
+        "redes"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "energy_consumption_analysis_employee",
+      "roleKeyB": "water_loss_analysis_employee",
+      "department": "Energy & Utilities",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "continuidade",
+        "fornecimento",
+        "perdas",
+        "tecnicas",
+        "comerciais",
+        "manutencao",
+        "redes"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "energy_loss_monitoring_employee",
+      "roleKeyB": "water_network_monitoring_employee",
+      "department": "Energy & Utilities",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "continuidade",
+        "fornecimento",
+        "perdas",
+        "tecnicas",
+        "comerciais",
+        "manutencao",
+        "redes"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "mining_production_monitoring_employee",
+      "roleKeyB": "ore_grade_tracking_employee",
+      "department": "Mining",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "producao",
+        "disponibilidade",
+        "frota",
+        "pesada",
+        "custos",
+        "tonelada",
+        "conformidade"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "mining_production_monitoring_employee",
+      "roleKeyB": "mining_environmental_monitoring_employee",
+      "department": "Mining",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "producao",
+        "disponibilidade",
+        "frota",
+        "pesada",
+        "custos",
+        "tonelada",
+        "conformidade"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "ore_grade_tracking_employee",
+      "roleKeyB": "mining_environmental_monitoring_employee",
+      "department": "Mining",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "producao",
+        "disponibilidade",
+        "frota",
+        "pesada",
+        "custos",
+        "tonelada",
+        "conformidade"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "field_operations_employee",
+      "roleKeyB": "fuel_terminal_operations_employee",
+      "department": "Oil & Gas",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "suportar",
+        "operacoes",
+        "petroliferas",
+        "logistica",
+        "integridade",
+        "activos",
+        "conformidade",
+        "rigorosa"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "hydrocarbon_loss_monitoring_employee",
+      "roleKeyB": "oil_and_gas_contractor_monitoring_employee",
+      "department": "Oil & Gas",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "suportar",
+        "operacoes",
+        "petroliferas",
+        "logistica",
+        "integridade",
+        "activos",
+        "conformidade",
+        "rigorosa"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "citizen_request_employee",
+      "roleKeyB": "urban_service_complaint_employee",
+      "department": "Public Administration",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "instrucao",
+        "administrativos",
+        "licenciamento",
+        "procedimentos",
+        "contratacao",
+        "sncp",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "public_works_monitoring_employee",
+      "roleKeyB": "public_program_monitoring_employee",
+      "department": "Public Administration",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "instrucao",
+        "administrativos",
+        "licenciamento",
+        "procedimentos",
+        "contratacao",
+        "sncp",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "facility_operations_employee",
+      "roleKeyB": "cleaning_operations_employee",
+      "department": "Facilities Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "manutencao",
+        "preventiva",
+        "predial",
+        "eficiencia",
+        "energetica",
+        "seguranca",
+        "contratos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "corrective_maintenance_coordinator_employee",
+      "roleKeyB": "space_management_employee",
+      "department": "Facilities Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "manutencao",
+        "preventiva",
+        "predial",
+        "eficiencia",
+        "energetica",
+        "seguranca",
+        "contratos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "corrective_maintenance_coordinator_employee",
+      "roleKeyB": "facility_vendor_coordinator_employee",
+      "department": "Facilities Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "manutencao",
+        "preventiva",
+        "predial",
+        "eficiencia",
+        "energetica",
+        "seguranca",
+        "contratos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "corrective_maintenance_coordinator_employee",
+      "roleKeyB": "building_access_administration_employee",
+      "department": "Facilities Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "manutencao",
+        "preventiva",
+        "predial",
+        "eficiencia",
+        "energetica",
+        "seguranca",
+        "contratos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "space_management_employee",
+      "roleKeyB": "facility_vendor_coordinator_employee",
+      "department": "Facilities Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "manutencao",
+        "preventiva",
+        "predial",
+        "eficiencia",
+        "energetica",
+        "seguranca",
+        "contratos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "space_management_employee",
+      "roleKeyB": "building_access_administration_employee",
+      "department": "Facilities Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "manutencao",
+        "preventiva",
+        "predial",
+        "eficiencia",
+        "energetica",
+        "seguranca",
+        "contratos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "facility_vendor_coordinator_employee",
+      "roleKeyB": "building_access_administration_employee",
+      "department": "Facilities Management",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "manutencao",
+        "preventiva",
+        "predial",
+        "eficiencia",
+        "energetica",
+        "seguranca",
+        "contratos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "physical_security_incident_employee",
+      "roleKeyB": "cctv_incident_triage_employee",
+      "department": "Security & Safety",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "proteger",
+        "pessoas",
+        "instalacoes",
+        "continuidade",
+        "atraves",
+        "prevencao",
+        "triagem",
+        "preservacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "physical_security_incident_employee",
+      "roleKeyB": "incident_evidence_employee",
+      "department": "Security & Safety",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "proteger",
+        "pessoas",
+        "instalacoes",
+        "continuidade",
+        "atraves",
+        "prevencao",
+        "triagem",
+        "preservacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "visitor_management_employee",
+      "roleKeyB": "security_patrol_coordinator_employee",
+      "department": "Security & Safety",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "proteger",
+        "pessoas",
+        "instalacoes",
+        "continuidade",
+        "atraves",
+        "prevencao",
+        "triagem",
+        "preservacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "cctv_incident_triage_employee",
+      "roleKeyB": "incident_evidence_employee",
+      "department": "Security & Safety",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "proteger",
+        "pessoas",
+        "instalacoes",
+        "continuidade",
+        "atraves",
+        "prevencao",
+        "triagem",
+        "preservacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "esg_reporting_employee",
+      "roleKeyB": "sustainability_disclosure_employee",
+      "department": "ESG & Sustainability",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "consolidar",
+        "indicadores",
+        "ambientais",
+        "sociais",
+        "governacao",
+        "auditaveis",
+        "declaracoes",
+        "fundamentadas"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "sustainability_data_employee",
+      "roleKeyB": "waste_reduction_employee",
+      "department": "ESG & Sustainability",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "consolidar",
+        "indicadores",
+        "ambientais",
+        "sociais",
+        "governacao",
+        "auditaveis",
+        "declaracoes",
+        "fundamentadas"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "data_collection_employee",
+      "roleKeyB": "trend_detection_employee",
+      "department": "Research & Intelligence",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "syntetizar",
+        "fontes",
+        "publicas",
+        "competitivas",
+        "distinguindo",
+        "rigorosamente",
+        "factos",
+        "verificados"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "data_collection_employee",
+      "roleKeyB": "horizon_scanning_employee",
+      "department": "Research & Intelligence",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "syntetizar",
+        "fontes",
+        "publicas",
+        "competitivas",
+        "distinguindo",
+        "rigorosamente",
+        "factos",
+        "verificados"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "data_collection_employee",
+      "roleKeyB": "policy_research_employee",
+      "department": "Research & Intelligence",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "syntetizar",
+        "fontes",
+        "publicas",
+        "competitivas",
+        "distinguindo",
+        "rigorosamente",
+        "factos",
+        "verificados"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "data_collection_employee",
+      "roleKeyB": "knowledge_curator_employee",
+      "department": "Research & Intelligence",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "syntetizar",
+        "fontes",
+        "publicas",
+        "competitivas",
+        "distinguindo",
+        "rigorosamente",
+        "factos",
+        "verificados"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "trend_detection_employee",
+      "roleKeyB": "horizon_scanning_employee",
+      "department": "Research & Intelligence",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "syntetizar",
+        "fontes",
+        "publicas",
+        "competitivas",
+        "distinguindo",
+        "rigorosamente",
+        "factos",
+        "verificados"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "trend_detection_employee",
+      "roleKeyB": "policy_research_employee",
+      "department": "Research & Intelligence",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "syntetizar",
+        "fontes",
+        "publicas",
+        "competitivas",
+        "distinguindo",
+        "rigorosamente",
+        "factos",
+        "verificados"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "trend_detection_employee",
+      "roleKeyB": "knowledge_curator_employee",
+      "department": "Research & Intelligence",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "syntetizar",
+        "fontes",
+        "publicas",
+        "competitivas",
+        "distinguindo",
+        "rigorosamente",
+        "factos",
+        "verificados"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "horizon_scanning_employee",
+      "roleKeyB": "policy_research_employee",
+      "department": "Research & Intelligence",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "syntetizar",
+        "fontes",
+        "publicas",
+        "competitivas",
+        "distinguindo",
+        "rigorosamente",
+        "factos",
+        "verificados"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "horizon_scanning_employee",
+      "roleKeyB": "knowledge_curator_employee",
+      "department": "Research & Intelligence",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "syntetizar",
+        "fontes",
+        "publicas",
+        "competitivas",
+        "distinguindo",
+        "rigorosamente",
+        "factos",
+        "verificados"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "policy_research_employee",
+      "roleKeyB": "knowledge_curator_employee",
+      "department": "Research & Intelligence",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "syntetizar",
+        "fontes",
+        "publicas",
+        "competitivas",
+        "distinguindo",
+        "rigorosamente",
+        "factos",
+        "verificados"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "industry_intelligence_employee",
+      "roleKeyB": "survey_analysis_employee",
+      "department": "Research & Intelligence",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "syntetizar",
+        "fontes",
+        "publicas",
+        "competitivas",
+        "distinguindo",
+        "rigorosamente",
+        "factos",
+        "verificados"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "sponsorship_operations_employee",
+      "roleKeyB": "creator_revenue_operations_employee",
+      "department": "Media & Creator Economy",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "organizar",
+        "linhas",
+        "editoriais",
+        "guioes",
+        "formatos",
+        "video",
+        "audio",
+        "metricas"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "airport_operations_employee",
+      "roleKeyB": "ground_handling_coordinator_employee",
+      "department": "Aviation & Airports",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "operacoes",
+        "aeroportuarias",
+        "turnaround",
+        "bagagem",
+        "escalas",
+        "conformidade",
+        "disciplina"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "baggage_operations_employee",
+      "roleKeyB": "airport_slot_administration_employee",
+      "department": "Aviation & Airports",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "operacoes",
+        "aeroportuarias",
+        "turnaround",
+        "bagagem",
+        "escalas",
+        "conformidade",
+        "disciplina"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "baggage_operations_employee",
+      "roleKeyB": "air_cargo_operations_employee",
+      "department": "Aviation & Airports",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "operacoes",
+        "aeroportuarias",
+        "turnaround",
+        "bagagem",
+        "escalas",
+        "conformidade",
+        "disciplina"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "airport_slot_administration_employee",
+      "roleKeyB": "air_cargo_operations_employee",
+      "department": "Aviation & Airports",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "apoiar",
+        "operacoes",
+        "aeroportuarias",
+        "turnaround",
+        "bagagem",
+        "escalas",
+        "conformidade",
+        "disciplina"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "pharma_regulatory_documentation_employee",
+      "roleKeyB": "quality_documentation_employee",
+      "department": "Pharma & Life Sciences Admin",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "documentacao",
+        "regulatoria",
+        "rastreabilidade",
+        "lotes",
+        "qualidade",
+        "fornecedores",
+        "aconselhamento"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "pharma_regulatory_documentation_employee",
+      "roleKeyB": "pharma_supplier_compliance_employee",
+      "department": "Pharma & Life Sciences Admin",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "documentacao",
+        "regulatoria",
+        "rastreabilidade",
+        "lotes",
+        "qualidade",
+        "fornecedores",
+        "aconselhamento"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "clinical_trial_administration_employee",
+      "roleKeyB": "medical_affairs_administration_employee",
+      "department": "Pharma & Life Sciences Admin",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "documentacao",
+        "regulatoria",
+        "rastreabilidade",
+        "lotes",
+        "qualidade",
+        "fornecedores",
+        "aconselhamento"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "quality_documentation_employee",
+      "roleKeyB": "pharma_supplier_compliance_employee",
+      "department": "Pharma & Life Sciences Admin",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "documentacao",
+        "regulatoria",
+        "rastreabilidade",
+        "lotes",
+        "qualidade",
+        "fornecedores",
+        "aconselhamento"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "franchise_operations_employee",
+      "roleKeyB": "store_opening_coordinator_employee",
+      "department": "Franchise & Multi-site Operations",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "padronizar",
+        "operacoes",
+        "multiplas",
+        "comparar",
+        "desempenho",
+        "apoiar",
+        "conformidade",
+        "marca"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "franchise_operations_employee",
+      "roleKeyB": "franchise_royalty_administration_employee",
+      "department": "Franchise & Multi-site Operations",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "padronizar",
+        "operacoes",
+        "multiplas",
+        "comparar",
+        "desempenho",
+        "apoiar",
+        "conformidade",
+        "marca"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "store_opening_coordinator_employee",
+      "roleKeyB": "franchise_royalty_administration_employee",
+      "department": "Franchise & Multi-site Operations",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "padronizar",
+        "operacoes",
+        "multiplas",
+        "comparar",
+        "desempenho",
+        "apoiar",
+        "conformidade",
+        "marca"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "data_governance_employee",
+      "roleKeyB": "data_catalog_employee",
+      "department": "Data & AI Operations",
+      "strippedJaccard": 1,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "monitorizar",
+        "qualidade",
+        "fiabilidade",
+        "modelos",
+        "privacidade",
+        "eficiencia",
+        "consumo",
+        "actuacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "seo",
+      "roleKeyB": "advertising",
+      "department": "Marketing",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "campanhas",
+        "calendarios",
+        "editoriais",
+        "posicionamento",
+        "marca",
+        "metricas",
+        "claras"
+      ],
+      "distinctTermsA": [
+        "optimizacao"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "seo",
+      "roleKeyB": "influencer_relations",
+      "department": "Marketing",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "campanhas",
+        "calendarios",
+        "editoriais",
+        "posicionamento",
+        "marca",
+        "metricas",
+        "claras"
+      ],
+      "distinctTermsA": [
+        "optimizacao"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "seo",
+      "roleKeyB": "local_marketing",
+      "department": "Marketing",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "campanhas",
+        "calendarios",
+        "editoriais",
+        "posicionamento",
+        "marca",
+        "metricas",
+        "claras"
+      ],
+      "distinctTermsA": [
+        "optimizacao"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "seo",
+      "roleKeyB": "localization",
+      "department": "Marketing",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "campanhas",
+        "calendarios",
+        "editoriais",
+        "posicionamento",
+        "marca",
+        "metricas",
+        "claras"
+      ],
+      "distinctTermsA": [
+        "optimizacao"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "advertising",
+      "roleKeyB": "product_marketing",
+      "department": "Marketing",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "campanhas",
+        "calendarios",
+        "editoriais",
+        "posicionamento",
+        "marca",
+        "metricas",
+        "claras"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": [
+        "produto"
+      ]
+    },
+    {
+      "roleKeyA": "product_marketing",
+      "roleKeyB": "influencer_relations",
+      "department": "Marketing",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "campanhas",
+        "calendarios",
+        "editoriais",
+        "posicionamento",
+        "marca",
+        "metricas",
+        "claras"
+      ],
+      "distinctTermsA": [
+        "produto"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "product_marketing",
+      "roleKeyB": "local_marketing",
+      "department": "Marketing",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "campanhas",
+        "calendarios",
+        "editoriais",
+        "posicionamento",
+        "marca",
+        "metricas",
+        "claras"
+      ],
+      "distinctTermsA": [
+        "produto"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "product_marketing",
+      "roleKeyB": "localization",
+      "department": "Marketing",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "planear",
+        "campanhas",
+        "calendarios",
+        "editoriais",
+        "posicionamento",
+        "marca",
+        "metricas",
+        "claras"
+      ],
+      "distinctTermsA": [
+        "produto"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "customer_service",
+      "roleKeyB": "customer_onboarding",
+      "department": "Customer Service",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": [
+        "integracao"
+      ]
+    },
+    {
+      "roleKeyA": "support_triage",
+      "roleKeyB": "customer_onboarding",
+      "department": "Customer Service",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": [
+        "integracao"
+      ]
+    },
+    {
+      "roleKeyA": "faq",
+      "roleKeyB": "customer_onboarding",
+      "department": "Customer Service",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": [
+        "integracao"
+      ]
+    },
+    {
+      "roleKeyA": "customer_onboarding",
+      "roleKeyB": "customer_retention",
+      "department": "Customer Service",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [
+        "integracao"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "customer_onboarding",
+      "roleKeyB": "service_recovery",
+      "department": "Customer Service",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "garantir",
+        "triagem",
+        "rapida",
+        "resolucao",
+        "reclamacoes",
+        "comunicacao",
+        "empatica",
+        "protegendo"
+      ],
+      "distinctTermsA": [
+        "integracao"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "accounts_payable",
+      "roleKeyB": "payment_preparation",
+      "department": "Finance",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "proteger",
+        "liquidez",
+        "controlar",
+        "tesouraria",
+        "contas",
+        "receber",
+        "pagar",
+        "orcamentos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": [
+        "preparacao"
+      ]
+    },
+    {
+      "roleKeyA": "treasury",
+      "roleKeyB": "payment_preparation",
+      "department": "Finance",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "proteger",
+        "liquidez",
+        "controlar",
+        "tesouraria",
+        "contas",
+        "receber",
+        "pagar",
+        "orcamentos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": [
+        "preparacao"
+      ]
+    },
+    {
+      "roleKeyA": "cash_flow",
+      "roleKeyB": "cost_control",
+      "department": "Finance",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "proteger",
+        "liquidez",
+        "controlar",
+        "tesouraria",
+        "contas",
+        "receber",
+        "pagar",
+        "orcamentos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": [
+        "custos"
+      ]
+    },
+    {
+      "roleKeyA": "budget",
+      "roleKeyB": "cost_control",
+      "department": "Finance",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "proteger",
+        "liquidez",
+        "controlar",
+        "tesouraria",
+        "contas",
+        "receber",
+        "pagar",
+        "orcamentos"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": [
+        "custos"
+      ]
+    },
+    {
+      "roleKeyA": "cost_control",
+      "roleKeyB": "profitability",
+      "department": "Finance",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "proteger",
+        "liquidez",
+        "controlar",
+        "tesouraria",
+        "contas",
+        "receber",
+        "pagar",
+        "orcamentos"
+      ],
+      "distinctTermsA": [
+        "custos"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "document_classification",
+      "roleKeyB": "management_reporting",
+      "department": "Accounting",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "assegurar",
+        "classificacao",
+        "documental",
+        "reconciliacao",
+        "contas",
+        "balancetes",
+        "rigorosos",
+        "segundo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": [
+        "reporte"
+      ]
+    },
+    {
+      "roleKeyA": "reconciliation",
+      "roleKeyB": "closing",
+      "department": "Accounting",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "assegurar",
+        "classificacao",
+        "documental",
+        "reconciliacao",
+        "contas",
+        "balancetes",
+        "rigorosos",
+        "segundo"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": [
+        "encerramento"
+      ]
+    },
+    {
+      "roleKeyA": "recruitment",
+      "roleKeyB": "cv_screening",
+      "department": "HR",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "ciclo",
+        "vida",
+        "colaborador",
+        "contratos",
+        "ferias",
+        "avaliacao",
+        "formacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": [
+        "triagem"
+      ]
+    },
+    {
+      "roleKeyA": "recruitment",
+      "roleKeyB": "interview_scheduling",
+      "department": "HR",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "ciclo",
+        "vida",
+        "colaborador",
+        "contratos",
+        "ferias",
+        "avaliacao",
+        "formacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": [
+        "entrevistas"
+      ]
+    },
+    {
+      "roleKeyA": "recruitment",
+      "roleKeyB": "leave_management",
+      "department": "HR",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "ciclo",
+        "vida",
+        "colaborador",
+        "contratos",
+        "ferias",
+        "avaliacao",
+        "formacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": [
+        "ausencias"
+      ]
+    },
+    {
+      "roleKeyA": "cv_screening",
+      "roleKeyB": "training",
+      "department": "HR",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "ciclo",
+        "vida",
+        "colaborador",
+        "contratos",
+        "ferias",
+        "avaliacao",
+        "formacao"
+      ],
+      "distinctTermsA": [
+        "triagem"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "cv_screening",
+      "roleKeyB": "skills_mapping",
+      "department": "HR",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "ciclo",
+        "vida",
+        "colaborador",
+        "contratos",
+        "ferias",
+        "avaliacao",
+        "formacao"
+      ],
+      "distinctTermsA": [
+        "triagem"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "interview_scheduling",
+      "roleKeyB": "training",
+      "department": "HR",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "ciclo",
+        "vida",
+        "colaborador",
+        "contratos",
+        "ferias",
+        "avaliacao",
+        "formacao"
+      ],
+      "distinctTermsA": [
+        "entrevistas"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "interview_scheduling",
+      "roleKeyB": "skills_mapping",
+      "department": "HR",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "ciclo",
+        "vida",
+        "colaborador",
+        "contratos",
+        "ferias",
+        "avaliacao",
+        "formacao"
+      ],
+      "distinctTermsA": [
+        "entrevistas"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "onboarding",
+      "roleKeyB": "employee_helpdesk",
+      "department": "HR",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "ciclo",
+        "vida",
+        "colaborador",
+        "contratos",
+        "ferias",
+        "avaliacao",
+        "formacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": [
+        "onboarding"
+      ]
+    },
+    {
+      "roleKeyA": "leave_management",
+      "roleKeyB": "training",
+      "department": "HR",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "ciclo",
+        "vida",
+        "colaborador",
+        "contratos",
+        "ferias",
+        "avaliacao",
+        "formacao"
+      ],
+      "distinctTermsA": [
+        "ausencias"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "leave_management",
+      "roleKeyB": "skills_mapping",
+      "department": "HR",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "ciclo",
+        "vida",
+        "colaborador",
+        "contratos",
+        "ferias",
+        "avaliacao",
+        "formacao"
+      ],
+      "distinctTermsA": [
+        "ausencias"
+      ],
+      "distinctTermsB": []
+    },
+    {
+      "roleKeyA": "hr_document",
+      "roleKeyB": "policy_assistant",
+      "department": "HR",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "gerir",
+        "ciclo",
+        "vida",
+        "colaborador",
+        "contratos",
+        "ferias",
+        "avaliacao",
+        "formacao"
+      ],
+      "distinctTermsA": [],
+      "distinctTermsB": [
+        "apoio"
+      ]
+    },
+    {
+      "roleKeyA": "supplier_search",
+      "roleKeyB": "rfq",
+      "department": "Procurement",
+      "strippedJaccard": 0.993,
+      "classification": "DUPLICACAO_PROVAVEL",
+      "sharedContentTermsSample": [
+        "conduzir",
+        "requisicoes",
+        "rfqs",
+        "comparacao",
+        "cotacoes",
+        "custo",
+        "total",
+        "avaliacao"
+      ],
+      "distinctTermsA": [
+        "studio"
+      ],
+      "distinctTermsB": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+====================================================================
+EMPRESA TESTE HORIZONTE, LDA.
+NIF: 5000999888  |  Luanda, Angola
+====================================================================
+Tarefa:       Secretário Executivo_horizonte
+Funcionário:  Secretário Executivo
+Departamento: Estratégia e Direcção
+Data:         27/12/2026
+Referência:   horizonte_ceo_assistant
+SHA-256:      sha256:79ee60bf360fc0a76bfff34669b12b295bb3b7079a47225babda5a096c6f8e66
+--------------------------------------------------------------------
+
+# CEO Assistant — EMPRESA TESTE HORIZONTE, LDA.
+*(Execução determinística integrada em ambiente de testes — não utiliza IA externa paga nem certificação humana L5.)*
+
+- **Período:** 2026-12 · **Correlação:** `2138b46e-6f01-4d8c-b807-b351c5683938` · **Contexto anterior:** 2 msg(s)
+
+- **Pontos de agenda:** 2 (1 alta prioridade)
+- **Decisões em aberto:** 2 (1 bloqueadas)
+
+--------------------------------------------------------------------
+Documento emitido digitalmente pela Plataforma de Funcionários de IA
