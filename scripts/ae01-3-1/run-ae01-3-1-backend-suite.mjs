@@ -100,6 +100,35 @@ function spawnApi({ port, dbUrl, docDir, backupDir, authSecret, jwtSecret, testA
   });
 }
 
+async function executeWithApprovalFlow(apiBase, actorToken, approverToken, roleKey, body, noteLabel = 'Aprovação independente AE-01.3.1') {
+  const url = `${apiBase}/api/v1/employees/${encodeURIComponent(roleKey)}/execute`;
+  let res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${actorToken}` },
+    body: JSON.stringify(body)
+  });
+  let json = await res.json();
+  let approvalIdUsed = null;
+  if (res.status === 202 && json?.approvalId) {
+    approvalIdUsed = json.approvalId;
+    const decRes = await fetch(`${apiBase}/api/v1/security-control/approvals/${approvalIdUsed}/decide`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${approverToken}` },
+      body: JSON.stringify({ action: 'APPROVE', note: noteLabel })
+    });
+    if (!decRes.ok) {
+      throw new Error(`APPROVAL_DECIDE_FAIL (${roleKey}/${approvalIdUsed}): ${decRes.status} ${await decRes.text()}`);
+    }
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${actorToken}` },
+      body: JSON.stringify({ ...body, approvalId: approvalIdUsed })
+    });
+    json = await res.json();
+  }
+  return { res, json, approvalIdUsed, requiredApproval: Boolean(approvalIdUsed) };
+}
+
 async function issueToken(apiBase, tenantId, userId, roles, adminAuthKey) {
   const r = await fetch(`${apiBase}/api/v1/auth/test-token`, {
     method: 'POST',
@@ -242,8 +271,10 @@ async function main() {
     await waitForHttp(`${apiBase}/api/v1/health`);
 
     const tokens = {};
+    const approverTokens = {};
     for (const ds of DOSSIER_SPECS) {
       tokens[ds.key] = await issueToken(apiBase, ds.tenantId, `admin_${ds.key}@teste.ao`, ['ADMIN'], testAdminKey);
+      approverTokens[ds.key] = await issueToken(apiBase, ds.tenantId, `approver_${ds.key}@teste.ao`, ['APPROVER'], testAdminKey);
     }
 
     // === 3. Execute 45 Runtime Combinations (15 priority roles x 3 companies) ===
@@ -260,32 +291,39 @@ async function main() {
       let allComboOk = true;
       let distinctTasksPassed = 0;
 
-      // Test insufficient info once per role via REAL API endpoint!
-      const missRes = await fetch(`${apiBase}/api/v1/employees/${encodeURIComponent(rk)}/execute`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tokens.horizonte}` },
-        body: JSON.stringify({
+      // Test insufficient info once per role via REAL API endpoint (honouring HTTP 202 approval gate for R4 roles)!
+      const { res: missRes, json: missJson } = await executeWithApprovalFlow(
+        apiBase,
+        tokens.horizonte,
+        approverTokens.horizonte,
+        rk,
+        {
           title: `Teste Info Insuficiente ${rk}`,
           instruction: `Elaborar entrega definitiva de "${prof.outputs.documentsProduced[0]}" sem fornecer empresa, período nem documentos.`
-        })
-      });
-      const missJson = await missRes.json();
+        },
+        `Aprovação independente info insuficiente (${rk})`
+      );
       if (missRes.ok && missJson.contextMetadata?.deterministicMetrics?.intakeStatus === 'AGUARDA_INFORMACAO') {
         insufficientHandled = true;
       }
 
       for (const ds of DOSSIER_SPECS) {
         const dObj = dossiers[ds.key];
-        const execRes = await fetch(`${apiBase}/api/v1/employees/${encodeURIComponent(rk)}/execute`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tokens[ds.key]}` },
-          body: JSON.stringify({
+        const { res: execRes, json: execJson, approvalIdUsed } = await executeWithApprovalFlow(
+          apiBase,
+          tokens[ds.key],
+          approverTokens[ds.key],
+          rk,
+          {
             title: `Análise ${ds.key.toUpperCase()} — ${prof.priorityLabelPt}`,
             instruction: `Executar procedimento principal de ${prof.priorityLabelPt} sobre o dossier ${dObj.company.name} (período ${dObj.company.period}).`,
             structuredData: dObj
-          })
-        });
-        const execJson = await execRes.json();
+          },
+          `Aprovação independente ${ds.key}/${rk}`
+        );
+        const outText = execJson.execution?.output || execJson.output || '';
+        const taskIdVal = execJson.taskId || execJson.id || null;
+        const providerVal = execJson.execution?.provider || execJson.provider || null;
         const metrics = execJson.contextMetadata?.deterministicMetrics || {};
 
         // Independent oracle check where defined
@@ -296,8 +334,8 @@ async function main() {
         else if (rk === 'inventory') oracle = oracles[ds.key].inventory;
 
         const evalRes = oracle
-          ? evaluateDeterministicScenarioRun({ producedOutput: metrics, independentOracle: oracle, evidenceRef: `api://ae0131/${execJson.id}` })
-          : { passed: execRes.ok && Boolean(execJson.output), status: execRes.ok ? 'APROVADO' : 'REPROVADO', score0To100: null, assertions: [] };
+          ? evaluateDeterministicScenarioRun({ producedOutput: metrics, independentOracle: oracle, evidenceRef: `api://ae0131/${taskIdVal}` })
+          : { passed: execRes.ok && Boolean(outText && outText.length > 40), status: execRes.ok && outText.length > 40 ? 'APROVADO' : 'REPROVADO', score0To100: null, assertions: [] };
 
         const passed = execRes.ok && evalRes.passed && execJson.contextMetadata?.profileVersion === PROFILE_SCHEMA_VERSION;
         if (passed) {
@@ -310,7 +348,7 @@ async function main() {
         // Export real working document for this role x company (45 files!)
         const fmt = FORMAT_CYCLE[(rIdx + DOSSIER_SPECS.indexOf(ds)) % FORMAT_CYCLE.length];
         const docRes = exportTaskDocument(
-          { id: `${ds.key}_${rk}`, title: `${prof.priorityLabelPt}_${ds.key}`, roleKey: rk, displayName: prof.identity.namePt, department: prof.identity.departmentPt, output: execJson.output || 'ERRO' },
+          { id: `${ds.key}_${rk}`, title: `${prof.priorityLabelPt}_${ds.key}`, roleKey: rk, displayName: prof.identity.namePt, department: prof.identity.departmentPt, output: outText || 'ERRO' },
           fmt,
           { companyName: dObj.company.name, nif: dObj.company.nif, city: dObj.company.city, country: 'Angola', primaryColor: '#1e3a8a' }
         );
@@ -338,10 +376,11 @@ async function main() {
           company: ds.key,
           tenantId: ds.tenantId,
           httpStatus: execRes.status,
-          taskId: execJson.id || null,
+          approvalIdUsed,
+          taskId: taskIdVal,
           profileVersion: execJson.contextMetadata?.profileVersion || null,
           realAiUsed: false,
-          provider: execJson.provider || null,
+          provider: providerVal,
           passed,
           evalStatus: evalRes.status,
           metrics,
@@ -523,10 +562,10 @@ async function main() {
     });
     const finReqJson = await finReq.json();
     const apprId = finReqJson.approvalId || finReqJson.id;
-    const decRes = apprId ? await fetch(`${apiBase}/api/v1/security-control/approvals/${apprId}/decision`, {
+    const decRes = apprId ? await fetch(`${apiBase}/api/v1/security-control/approvals/${apprId}/decide`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tokHorApprover}` },
-      body: JSON.stringify({ decision: 'APPROVE', justification: 'Aprovação independente P73' })
+      body: JSON.stringify({ action: 'APPROVE', note: 'Aprovação independente P73' })
     }) : { ok: false };
     const execP73 = apprId && decRes.ok ? await fetch(`${apiBase}/api/v1/security-control/approvals/${apprId}/execute`, {
       method: 'POST',

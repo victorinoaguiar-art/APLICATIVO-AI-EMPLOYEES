@@ -233,10 +233,12 @@ async function main() {
       );
     }
 
-    // Seed Horizonte tenant + user + membership
+    // Seed Horizonte tenant + admin & independent approver users + memberships
     await adminPool.query(`INSERT INTO tenants (id, legal_name, lifecycle_state) VALUES ('tenant_horizonte','EMPRESA TESTE HORIZONTE, LDA.','ACTIVE') ON CONFLICT (id) DO NOTHING`);
     await adminPool.query(`INSERT INTO users_rel (id, email, full_name, global_status, default_tenant_id) VALUES ('admin_hor@teste.ao','admin_hor@teste.ao','Admin Horizonte','ACTIVE','tenant_horizonte') ON CONFLICT (id) DO NOTHING`);
     await adminPool.query(`INSERT INTO user_tenant_memberships (id, user_id, tenant_id, role, permissions_json, status, granted_by) VALUES ('utm_hor','admin_hor@teste.ao','tenant_horizonte','ADMIN','["READ","WRITE","APPROVE","ADMIN"]'::jsonb,'ACTIVE','seed') ON CONFLICT (user_id, tenant_id) DO NOTHING`);
+    await adminPool.query(`INSERT INTO users_rel (id, email, full_name, global_status, default_tenant_id) VALUES ('approver_hor@teste.ao','approver_hor@teste.ao','Approver Horizonte','ACTIVE','tenant_horizonte') ON CONFLICT (id) DO NOTHING`);
+    await adminPool.query(`INSERT INTO user_tenant_memberships (id, user_id, tenant_id, role, permissions_json, status, granted_by) VALUES ('utm_hor_approver','approver_hor@teste.ao','tenant_horizonte','APPROVER','["READ","WRITE","APPROVE"]'::jsonb,'ACTIVE','seed') ON CONFLICT (user_id, tenant_id) DO NOTHING`);
 
     console.log('=== [3/4] Starting API (ae_app_runtime) and production next start ===');
     const appDbUrl = `postgres://ae_app_runtime:${appPwd}@127.0.0.1:${pgPort}/ae0131_e2e`;
@@ -280,6 +282,12 @@ async function main() {
       body: JSON.stringify({ tenantId: 'tenant_horizonte', userId: 'admin_hor@teste.ao', roles: ['ADMIN'], permissions: ['READ', 'WRITE', 'APPROVE', 'ADMIN'] })
     });
     const { token } = await tokRes.json();
+    const apprTokRes = await fetch(`http://127.0.0.1:${apiPort}/api/v1/auth/test-token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tenantId: 'tenant_horizonte', userId: 'approver_hor@teste.ao', roles: ['APPROVER'], permissions: ['READ', 'WRITE', 'APPROVE'] })
+    });
+    const { token: approverToken } = await apprTokRes.json();
 
     console.log('=== [4/4] Running Chrome CDP Competency Center + 15-role execution checks ===');
     const chromePath = findChromePath();
@@ -361,24 +369,44 @@ async function main() {
     const f5Val = await cdp.eval(`document.querySelector('[data-testid="comp-custom-instructions"]')?.value || ''`);
     recQ('Q50', 'Recuperação após F5 preserva personalização empresarial', f5Val.includes('AE0131_E2E_F5_OK'));
 
-    // §21: Execute ALL 15 priority professionals via authenticated browser session (same origin fetch from active tab + UI render check!)
+    // §21: Execute ALL 15 priority professionals via authenticated browser session (honouring HTTP 202 approval gate for R4 roles!)
     const p15 = getPriority15Profiles();
     const horDossier = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'dossiers', 'horizonte.dossier.json'), 'utf8'));
     for (const p of p15) {
       const rk = p.identity.roleKey;
       const runOut = await cdp.eval(`(async () => {
         const tok = localStorage.getItem('ai_employee_api_token');
-        const r = await fetch(${JSON.stringify(`http://127.0.0.1:${apiPort}/api/v1/employees/${rk}/execute`)}, {
+        const apprTok = ${JSON.stringify(approverToken)};
+        const url = ${JSON.stringify(`http://127.0.0.1:${apiPort}/api/v1/employees/${rk}/execute`)};
+        const payload = {
+          title: ${JSON.stringify(`Browser E2E ${p.priorityLabelPt}`)},
+          instruction: ${JSON.stringify(`Executar análise do dossier Horizonte para ${p.priorityLabelPt}.`)},
+          structuredData: ${JSON.stringify(horDossier)}
+        };
+        let r = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
-          body: JSON.stringify({
-            title: ${JSON.stringify(`Browser E2E ${p.priorityLabelPt}`)},
-            instruction: ${JSON.stringify(`Executar análise do dossier Horizonte para ${p.priorityLabelPt}.`)},
-            structuredData: ${JSON.stringify(horDossier)}
-          })
+          body: JSON.stringify(payload)
         });
-        const j = await r.json();
-        return { ok: r.ok, status: r.status, taskId: j.id || null, hasOutput: Boolean(j.output && j.output.length > 40), profileVersion: j.contextMetadata?.profileVersion || null, realAiUsed: j.contextMetadata?.realAiUsed ?? null };
+        let j = await r.json();
+        let requiredApproval = false;
+        if (r.status === 202 && j.approvalId) {
+          requiredApproval = true;
+          const dr = await fetch(${JSON.stringify(`http://127.0.0.1:${apiPort}/api/v1/security-control/approvals/`)} + j.approvalId + '/decide', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + apprTok },
+            body: JSON.stringify({ action: 'APPROVE', note: 'Aprovação independente Browser E2E' })
+          });
+          if (!dr.ok) return { ok: false, status: dr.status, taskId: null, hasOutput: false, profileVersion: null, realAiUsed: null, requiredApproval: true, error: 'APPROVE_FAILED' };
+          r = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
+            body: JSON.stringify({ ...payload, approvalId: j.approvalId })
+          });
+          j = await r.json();
+        }
+        const outText = (j.execution && j.execution.output) || j.output || '';
+        return { ok: r.ok, status: r.status, taskId: j.taskId || j.id || null, hasOutput: Boolean(outText && outText.length > 40), profileVersion: j.contextMetadata?.profileVersion || null, realAiUsed: j.contextMetadata?.realAiUsed ?? null, requiredApproval };
       })()`);
       browser15Runs.push({ roleKey: rk, labelPt: p.priorityLabelPt, ...runOut });
     }
