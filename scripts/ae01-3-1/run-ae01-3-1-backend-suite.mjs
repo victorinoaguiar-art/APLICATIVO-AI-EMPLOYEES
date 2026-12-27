@@ -30,7 +30,7 @@ import {
 } from '../../apps/api/dist/services/deterministicProfessionEngines.js';
 import { evaluateDeterministicScenarioRun } from '../../apps/api/dist/services/independentEvaluator.js';
 import { exportTaskDocument } from '../../apps/api/dist/services/documentExportService.js';
-import { runBackup, restoreBackupToIsolatedTarget } from '../ae01-2-1/backup-restore-lib.mjs';
+import { runBackup, restoreBackupToIsolatedTarget } from '../../apps/api/dist/services/backupRecoveryService.js';
 
 const { Pool } = pg;
 const ROOT = process.cwd();
