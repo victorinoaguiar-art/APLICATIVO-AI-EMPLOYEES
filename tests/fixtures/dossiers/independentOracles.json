@@ -1,0 +1,77 @@
+{
+  "horizonte": {
+    "accounting": {
+      "totalDocumentsAnalyzed": 20,
+      "duplicatesCount": 2,
+      "incompleteCount": 0,
+      "outOfPeriodCount": 0,
+      "eligibleCount": 18,
+      "differenceCentimos": "0"
+    },
+    "financials": {
+      "contributionMarginCentimos": "480000000",
+      "contributionMarginPct": 40,
+      "operatingResultCentimos": "180000000",
+      "operatingLoss": false,
+      "breakevenCentimos": "750000000"
+    },
+    "collections": {
+      "expectedBalanceCentimos": "150000000",
+      "expectedBalanceKz": "1 500 000,00 Kz"
+    },
+    "inventory": {
+      "finalStockUnits": 160
+    }
+  },
+  "atlantico": {
+    "accounting": {
+      "totalDocumentsAnalyzed": 50,
+      "duplicatesCount": 3,
+      "incompleteCount": 2,
+      "outOfPeriodCount": 0,
+      "eligibleCount": 45,
+      "differenceCentimos": "0"
+    },
+    "financials": {
+      "contributionMarginCentimos": "750000000",
+      "contributionMarginPct": 30,
+      "operatingResultCentimos": "300000000",
+      "operatingLoss": false,
+      "breakevenCentimos": "1500000000"
+    },
+    "collections": {
+      "expectedBalanceCentimos": "400000000",
+      "expectedBalanceKz": "4 000 000,00 Kz",
+      "collectionStrategy": "ACOMPANHAMENTO_CORDIAL_CURTO_PRAZO"
+    },
+    "inventory": {
+      "finalStockUnits": 550
+    }
+  },
+  "kilamba": {
+    "accounting": {
+      "totalDocumentsAnalyzed": 35,
+      "duplicatesCount": 2,
+      "incompleteCount": 3,
+      "outOfPeriodCount": 2,
+      "eligibleCount": 28,
+      "differenceCentimos": "0"
+    },
+    "financials": {
+      "contributionMarginCentimos": "240000000",
+      "contributionMarginPct": 30,
+      "operatingResultCentimos": "-80000000",
+      "operatingLoss": true,
+      "breakevenCentimos": "1066666667",
+      "breakevenKz": "10 666 666,67 Kz"
+    },
+    "collections": {
+      "expectedBalanceCentimos": "400000000",
+      "expectedBalanceKz": "4 000 000,00 Kz",
+      "collectionStrategy": "RECUPERACAO_INTENSIVA_PRIORITARIA"
+    },
+    "inventory": {
+      "finalStockUnits": 30
+    }
+  }
+}

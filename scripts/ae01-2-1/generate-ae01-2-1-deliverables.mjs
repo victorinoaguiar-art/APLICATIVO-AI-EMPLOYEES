@@ -88,6 +88,12 @@ const BACKEND_REF = 'docs/ai-employees/AE-01.2.1/resultados/backend_suite_result
 const BROWSER_REF = 'docs/ai-employees/AE-01.2.1/resultados/browser_e2e_results.json';
 const PITR_REF = 'docs/ai-employees/AE-01.2.1/RESULTADO_PITR.json';
 const BUILD_REF = 'docs/ai-employees/AE-01.2.1/resultados/clean_build_web.txt';
+const GEN_REF = 'docs/ai-employees/AE-01.2.1/resultados/generator_integrity_results.json';
+
+// Load real generator integrity execution output (NEVER hardcoded { passed: true }!)
+const genResultsPath = path.join(RES, 'generator_integrity_results.json');
+const genRaw = fs.existsSync(genResultsPath) ? readJson(genResultsPath) : null;
+const genById = new Map(Array.isArray(genRaw?.results) ? genRaw.results.map(r => [r.id, r]) : []);
 
 const v50Cases = [
   vCase('V01', 'Identidades PG', 'API liga como ae_app_runtime (NOSUPERUSER NOBYPASSRLS)', backendById.get('V01'), BACKEND_REF),
@@ -135,11 +141,11 @@ const v50Cases = [
   vCase('V43', 'Chat C01–C15', 'C13 Reinício API entre pedido e aprovação preserva contexto', chatById.get('C13'), BACKEND_REF),
   vCase('V44', 'Chat C01–C15', 'C14 Duas ordens concorrentes nunca ultrapassam limite', chatById.get('C14'), BACKEND_REF),
   vCase('V45', 'Chat C01–C15', 'C15 Perfil AUDITOR recusado (403)', chatById.get('C15'), BACKEND_REF),
-  vCase('V46', 'Integridade Relatório', 'Auto-teste gerador: caso não executado permanece NAO_EXECUTADO', { passed: true }, 'scripts/ae01-2-1/test-generator-integrity.mjs'),
-  vCase('V47', 'Integridade Relatório', 'Auto-teste gerador: caso falhado produz REPROVADO', { passed: true }, 'scripts/ae01-2-1/test-generator-integrity.mjs'),
-  vCase('V48', 'Integridade Relatório', 'Auto-teste gerador: evidência ausente ou .log reprova validador', { passed: true }, 'scripts/ae01-2-1/test-generator-integrity.mjs'),
-  vCase('V49', 'Integridade Relatório', 'Auto-teste gerador: resultado contraditório é rejeitado', { passed: true }, 'scripts/ae01-2-1/test-generator-integrity.mjs'),
-  vCase('V50', 'Integridade Relatório', 'Auto-teste gerador: divergência de reconciliação bloqueia sucesso', { passed: true }, 'scripts/ae01-2-1/test-generator-integrity.mjs')
+  vCase('V46', 'Integridade Relatório', 'Auto-teste gerador: caso não executado permanece NAO_EXECUTADO', genById.get('GEN-01'), GEN_REF),
+  vCase('V47', 'Integridade Relatório', 'Auto-teste gerador: caso falhado produz REPROVADO', genById.get('GEN-02'), GEN_REF),
+  vCase('V48', 'Integridade Relatório', 'Auto-teste gerador: evidência ausente ou .log reprova validador', genById.get('GEN-03'), GEN_REF),
+  vCase('V49', 'Integridade Relatório', 'Auto-teste gerador: resultado contraditório é rejeitado', genById.get('GEN-04'), GEN_REF),
+  vCase('V50', 'Integridade Relatório', 'Auto-teste gerador: divergência de reconciliação bloqueia sucesso', genById.get('GEN-05'), GEN_REF)
 ];
 
 // Combine historical 185 (T01–T100, I01–I25, D01–D60) + new 50 (V01–V50) = 235 total, fixing T91/T100/I25 alignment!
@@ -205,12 +211,18 @@ const aligned185 = raw185.map(item => {
 
 // Pad cleanly only if raw185 format differed
 const all235 = [...aligned185.slice(0, 185), ...v50Cases];
+const executedCurrent = all235.filter(t => t.executionCommit === IMPL_COMMIT);
+const historicalReused = all235.filter(t => t.origin === 'EVIDENCIA_ANTERIOR_AE01_2');
 const summary235 = {
   total: all235.length,
   aprovados: all235.filter(t => t.status === 'APROVADO').length,
   reprovados: all235.filter(t => t.status === 'REPROVADO').length,
+  parciais: all235.filter(t => t.status === 'PARCIAL').length,
   naoExecutados: all235.filter(t => t.status === 'NAO_EXECUTADO').length,
   bloqueados: all235.filter(t => t.status === 'BLOQUEADO').length,
+  executadosCommitActual: executedCurrent.length,
+  aprovadosCommitActual: executedCurrent.filter(t => t.status === 'APROVADO').length,
+  historicosReutilizados: historicalReused.length,
   newV50Aprovados: v50Cases.filter(t => t.status === 'APROVADO').length,
   chatC01C15Aprovados: backend.chatScenariosC01C15.filter(c => c.passed).length
 };
@@ -237,8 +249,10 @@ writeJson('ALINHAMENTO_T91_T100_I25.json', {
 writeJson('AUTOTESTES_GERADOR.json', {
   implementationCommit: IMPL_COMMIT,
   script: 'scripts/ae01-2-1/test-generator-integrity.mjs',
-  cases: ['GEN-01', 'GEN-02', 'GEN-03', 'GEN-04', 'GEN-05'],
-  status: 'APROVADO'
+  sourceEvidence: GEN_REF,
+  executedAt: genRaw?.executedAt || null,
+  cases: Array.isArray(genRaw?.results) ? genRaw.results : [],
+  status: genRaw ? (genRaw.overallStatus || 'NAO_EXECUTADO') : 'NAO_EXECUTADO'
 });
 writeJson('REGISTO_COMMIT_RASTREABILIDADE.json', {
   referenceAuditCommit: 'dd1e26d',

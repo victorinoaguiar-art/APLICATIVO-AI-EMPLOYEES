@@ -1,0 +1,23 @@
+====================================================================
+EMPRESA TESTE KILAMBA, LDA.
+NIF: 5000555444  |  Luanda (Kilamba), Angola
+====================================================================
+Tarefa:       Gestor de Recursos Humanos_kilamba
+Funcionário:  Gestor de Recursos Humanos
+Departamento: Recursos Humanos
+Data:         27/12/2026
+Referência:   kilamba_hr_employee
+SHA-256:      sha256:1ca7f7bbea61b6a54fb0fdf2fefe7b22e0fd38ae6a40d58b0da6ace56a0a77f1
+--------------------------------------------------------------------
+
+# HR Employee — EMPRESA TESTE KILAMBA, LDA.
+*(Execução determinística integrada em ambiente de testes — não utiliza IA externa paga nem certificação humana L5.)*
+
+- **Período:** 2026-12 · **Correlação:** `9b7de77d-3261-41b3-a7d6-d23f393c22fc` · **Contexto anterior:** 0 msg(s)
+
+- **Efectivo total:** 15
+- **Assiduidade:** 89.39%
+- **Alertas:** FERIAS_SOBREPOSTAS: 3 · CONTRATOS_EXPIRADOS: 2 · FALTAS_INJUSTIFICADAS: 4
+
+--------------------------------------------------------------------
+Documento emitido digitalmente pela Plataforma de Funcionários de IA

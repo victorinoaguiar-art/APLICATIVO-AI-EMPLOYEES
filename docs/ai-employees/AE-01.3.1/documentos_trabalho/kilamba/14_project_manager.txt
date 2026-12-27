@@ -1,0 +1,23 @@
+====================================================================
+EMPRESA TESTE KILAMBA, LDA.
+NIF: 5000555444  |  Luanda (Kilamba), Angola
+====================================================================
+Tarefa:       Gestor de Projectos_kilamba
+Funcionário:  Gestor de Projectos (PMO)
+Departamento: Gestão de Projectos
+Data:         27/12/2026
+Referência:   kilamba_project_manager
+SHA-256:      sha256:d183e2c4d417740ef563463dfd57165fcc446c0067b43bba0abc03f349242c53
+--------------------------------------------------------------------
+
+# Project Manager — EMPRESA TESTE KILAMBA, LDA.
+*(Execução determinística integrada em ambiente de testes — não utiliza IA externa paga nem certificação humana L5.)*
+
+- **Período:** 2026-12 · **Correlação:** `dd4f5984-66cf-415c-8d3a-b468720fdcbb` · **Contexto anterior:** 0 msg(s)
+
+- **SPI / CPI:** 0.75 / 0.79 (VERMELHO)
+- **SV / CV:** -3 500 000,00 Kz / -2 700 000,00 Kz
+- **EAC:** 22 784 810,13 Kz
+
+--------------------------------------------------------------------
+Documento emitido digitalmente pela Plataforma de Funcionários de IA

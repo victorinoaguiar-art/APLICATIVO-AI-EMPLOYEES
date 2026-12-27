@@ -1,0 +1,1422 @@
+{
+  "horizonte": {
+    "produced": {
+      "totalDocumentsAnalyzed": 20,
+      "duplicatesCount": 2,
+      "incompleteCount": 0,
+      "outOfPeriodCount": 0,
+      "unsupportedCount": 0,
+      "eligibleCount": 18,
+      "duplicateIds": [
+        "HOR-DUP-01",
+        "HOR-DUP-02"
+      ],
+      "incompleteIds": [],
+      "outOfPeriodIds": [],
+      "unsupportedIds": [],
+      "exclusionsMutuallyExclusive": true,
+      "exceptions": [
+        {
+          "docId": "HOR-DUP-01",
+          "category": "DUPLICACAO_CONFIRMADA",
+          "reason": "DUPLICACAO_CONFIRMADA: igual a HOR-DOC-01 (Fornecedor HOR-1 / HOR/2026/100 / 100 000,00 Kz)."
+        },
+        {
+          "docId": "HOR-DUP-02",
+          "category": "DUPLICACAO_CONFIRMADA",
+          "reason": "DUPLICACAO_CONFIRMADA: igual a HOR-DOC-02 (Cliente HOR-2 / HOR/2026/101 / 150 000,00 Kz)."
+        }
+      ],
+      "journalEntries": [
+        {
+          "docId": "HOR-DOC-01",
+          "documentNumber": "HOR/2026/100",
+          "date": "2026-12-01",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "10000000",
+          "amountKz": "100 000,00 Kz",
+          "justification": "Aquisição de bens/serviços operacionais"
+        },
+        {
+          "docId": "HOR-DOC-02",
+          "documentNumber": "HOR/2026/101",
+          "date": "2026-12-02",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.1 Vendas/Prestações",
+          "amountCentimos": "15000000",
+          "amountKz": "150 000,00 Kz",
+          "justification": "Reconhecimento de venda/serviço emitido"
+        },
+        {
+          "docId": "HOR-DOC-03",
+          "documentNumber": "HOR/2026/102",
+          "date": "2026-12-03",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.2 Prestações de Serviços",
+          "amountCentimos": "20000000",
+          "amountKz": "200 000,00 Kz",
+          "justification": "Reconhecimento de prestação de serviços"
+        },
+        {
+          "docId": "HOR-DOC-04",
+          "documentNumber": "HOR/2026/103",
+          "date": "2026-12-04",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "25000000",
+          "amountKz": "250 000,00 Kz",
+          "justification": "Liquidação de cliente por entrada bancária"
+        },
+        {
+          "docId": "HOR-DOC-05",
+          "documentNumber": "HOR/2026/104",
+          "date": "2026-12-05",
+          "debitAccount": "32.1 Fornecedores",
+          "creditAccount": "43.1 Bancos",
+          "amountCentimos": "30000000",
+          "amountKz": "300 000,00 Kz",
+          "justification": "Pagamento a fornecedor por saída bancária"
+        },
+        {
+          "docId": "HOR-DOC-06",
+          "documentNumber": "HOR/2026/105",
+          "date": "2026-12-06",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "35000000",
+          "amountKz": "350 000,00 Kz",
+          "justification": "Registo de despesa operacional"
+        },
+        {
+          "docId": "HOR-DOC-07",
+          "documentNumber": "HOR/2026/106",
+          "date": "2026-12-07",
+          "debitAccount": "11.1 Imobilizado Corpóreo",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "40000000",
+          "amountKz": "400 000,00 Kz",
+          "justification": "Aquisição de activo fixo"
+        },
+        {
+          "docId": "HOR-DOC-08",
+          "documentNumber": "HOR/2026/107",
+          "date": "2026-12-08",
+          "debitAccount": "22.1 Mercadorias/Materiais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "45000000",
+          "amountKz": "450 000,00 Kz",
+          "justification": "Entrada de existências/inventário"
+        },
+        {
+          "docId": "HOR-DOC-09",
+          "documentNumber": "HOR/2026/108",
+          "date": "2026-12-09",
+          "debitAccount": "61.9 Devoluções/Notas de Crédito",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "10000000",
+          "amountKz": "100 000,00 Kz",
+          "justification": "Anulação/rectificação de facturação"
+        },
+        {
+          "docId": "HOR-DOC-10",
+          "documentNumber": "HOR/2026/109",
+          "date": "2026-12-10",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "45.1 Regularizações Bancárias",
+          "amountCentimos": "15000000",
+          "amountKz": "150 000,00 Kz",
+          "justification": "Movimento de tesouraria para conciliação"
+        },
+        {
+          "docId": "HOR-DOC-11",
+          "documentNumber": "HOR/2026/110",
+          "date": "2026-12-11",
+          "debitAccount": "75.9 Outros Custos/Regularizações",
+          "creditAccount": "37.9 Outras Contas a Pagar",
+          "amountCentimos": "20000000",
+          "amountKz": "200 000,00 Kz",
+          "justification": "Lançamento de regularização sujeito a validação"
+        },
+        {
+          "docId": "HOR-DOC-12",
+          "documentNumber": "HOR/2026/111",
+          "date": "2026-12-12",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "25000000",
+          "amountKz": "250 000,00 Kz",
+          "justification": "Aquisição de bens/serviços operacionais"
+        },
+        {
+          "docId": "HOR-DOC-13",
+          "documentNumber": "HOR/2026/112",
+          "date": "2026-12-13",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.1 Vendas/Prestações",
+          "amountCentimos": "30000000",
+          "amountKz": "300 000,00 Kz",
+          "justification": "Reconhecimento de venda/serviço emitido"
+        },
+        {
+          "docId": "HOR-DOC-14",
+          "documentNumber": "HOR/2026/113",
+          "date": "2026-12-14",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.2 Prestações de Serviços",
+          "amountCentimos": "35000000",
+          "amountKz": "350 000,00 Kz",
+          "justification": "Reconhecimento de prestação de serviços"
+        },
+        {
+          "docId": "HOR-DOC-15",
+          "documentNumber": "HOR/2026/114",
+          "date": "2026-12-15",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "40000000",
+          "amountKz": "400 000,00 Kz",
+          "justification": "Liquidação de cliente por entrada bancária"
+        },
+        {
+          "docId": "HOR-DOC-16",
+          "documentNumber": "HOR/2026/115",
+          "date": "2026-12-16",
+          "debitAccount": "32.1 Fornecedores",
+          "creditAccount": "43.1 Bancos",
+          "amountCentimos": "45000000",
+          "amountKz": "450 000,00 Kz",
+          "justification": "Pagamento a fornecedor por saída bancária"
+        },
+        {
+          "docId": "HOR-DOC-17",
+          "documentNumber": "HOR/2026/116",
+          "date": "2026-12-17",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "10000000",
+          "amountKz": "100 000,00 Kz",
+          "justification": "Registo de despesa operacional"
+        },
+        {
+          "docId": "HOR-DOC-18",
+          "documentNumber": "HOR/2026/117",
+          "date": "2026-12-18",
+          "debitAccount": "11.1 Imobilizado Corpóreo",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "15000000",
+          "amountKz": "150 000,00 Kz",
+          "justification": "Aquisição de activo fixo"
+        }
+      ],
+      "trialBalance": {
+        "totalDebitCentimos": "465000000",
+        "totalCreditCentimos": "465000000",
+        "differenceCentimos": "0",
+        "totalDebitKz": "4 650 000,00 Kz",
+        "totalCreditKz": "4 650 000,00 Kz",
+        "differenceKz": "0,00 Kz",
+        "balanced": true
+      },
+      "mapsReconciled": true,
+      "financialStatementsReady": false,
+      "missingElements": [
+        "Saldos iniciais de abertura (necessários para Balanço completo)"
+      ],
+      "accountsSummary": [
+        {
+          "account": "75.2 Custos Operacionais",
+          "debitCentimos": "80000000",
+          "creditCentimos": "0",
+          "debitKz": "800 000,00 Kz",
+          "creditKz": "0,00 Kz",
+          "balanceKz": "800 000,00 Kz"
+        },
+        {
+          "account": "32.1 Fornecedores",
+          "debitCentimos": "75000000",
+          "creditCentimos": "180000000",
+          "debitKz": "750 000,00 Kz",
+          "creditKz": "1 800 000,00 Kz",
+          "balanceKz": "-1 050 000,00 Kz"
+        },
+        {
+          "account": "31.1 Clientes",
+          "debitCentimos": "100000000",
+          "creditCentimos": "75000000",
+          "debitKz": "1 000 000,00 Kz",
+          "creditKz": "750 000,00 Kz",
+          "balanceKz": "250 000,00 Kz"
+        },
+        {
+          "account": "61.1 Vendas/Prestações",
+          "debitCentimos": "0",
+          "creditCentimos": "45000000",
+          "debitKz": "0,00 Kz",
+          "creditKz": "450 000,00 Kz",
+          "balanceKz": "-450 000,00 Kz"
+        },
+        {
+          "account": "61.2 Prestações de Serviços",
+          "debitCentimos": "0",
+          "creditCentimos": "55000000",
+          "debitKz": "0,00 Kz",
+          "creditKz": "550 000,00 Kz",
+          "balanceKz": "-550 000,00 Kz"
+        },
+        {
+          "account": "43.1 Bancos",
+          "debitCentimos": "80000000",
+          "creditCentimos": "75000000",
+          "debitKz": "800 000,00 Kz",
+          "creditKz": "750 000,00 Kz",
+          "balanceKz": "50 000,00 Kz"
+        },
+        {
+          "account": "11.1 Imobilizado Corpóreo",
+          "debitCentimos": "55000000",
+          "creditCentimos": "0",
+          "debitKz": "550 000,00 Kz",
+          "creditKz": "0,00 Kz",
+          "balanceKz": "550 000,00 Kz"
+        },
+        {
+          "account": "22.1 Mercadorias/Materiais",
+          "debitCentimos": "45000000",
+          "creditCentimos": "0",
+          "debitKz": "450 000,00 Kz",
+          "creditKz": "0,00 Kz",
+          "balanceKz": "450 000,00 Kz"
+        },
+        {
+          "account": "61.9 Devoluções/Notas de Crédito",
+          "debitCentimos": "10000000",
+          "creditCentimos": "0",
+          "debitKz": "100 000,00 Kz",
+          "creditKz": "0,00 Kz",
+          "balanceKz": "100 000,00 Kz"
+        },
+        {
+          "account": "45.1 Regularizações Bancárias",
+          "debitCentimos": "0",
+          "creditCentimos": "15000000",
+          "debitKz": "0,00 Kz",
+          "creditKz": "150 000,00 Kz",
+          "balanceKz": "-150 000,00 Kz"
+        },
+        {
+          "account": "75.9 Outros Custos/Regularizações",
+          "debitCentimos": "20000000",
+          "creditCentimos": "0",
+          "debitKz": "200 000,00 Kz",
+          "creditKz": "0,00 Kz",
+          "balanceKz": "200 000,00 Kz"
+        },
+        {
+          "account": "37.9 Outras Contas a Pagar",
+          "debitCentimos": "0",
+          "creditCentimos": "20000000",
+          "debitKz": "0,00 Kz",
+          "creditKz": "200 000,00 Kz",
+          "balanceKz": "-200 000,00 Kz"
+        }
+      ]
+    },
+    "oracle": {
+      "totalDocumentsAnalyzed": 20,
+      "duplicatesCount": 2,
+      "incompleteCount": 0,
+      "outOfPeriodCount": 0,
+      "eligibleCount": 18,
+      "differenceCentimos": "0"
+    }
+  },
+  "atlantico": {
+    "produced": {
+      "totalDocumentsAnalyzed": 50,
+      "duplicatesCount": 3,
+      "incompleteCount": 2,
+      "outOfPeriodCount": 0,
+      "unsupportedCount": 0,
+      "eligibleCount": 45,
+      "duplicateIds": [
+        "ATL-DUP-01",
+        "ATL-DUP-02",
+        "ATL-DUP-03"
+      ],
+      "incompleteIds": [
+        "ATL-INC-01",
+        "ATL-INC-02"
+      ],
+      "outOfPeriodIds": [],
+      "unsupportedIds": [],
+      "exclusionsMutuallyExclusive": true,
+      "exceptions": [
+        {
+          "docId": "ATL-DUP-01",
+          "category": "DUPLICACAO_CONFIRMADA",
+          "reason": "DUPLICACAO_CONFIRMADA: igual a ATL-DOC-01 (Fornecedor ATL-1 / ATL/2026/100 / 100 000,00 Kz)."
+        },
+        {
+          "docId": "ATL-DUP-02",
+          "category": "DUPLICACAO_CONFIRMADA",
+          "reason": "DUPLICACAO_CONFIRMADA: igual a ATL-DOC-02 (Cliente ATL-2 / ATL/2026/101 / 150 000,00 Kz)."
+        },
+        {
+          "docId": "ATL-DUP-03",
+          "category": "DUPLICACAO_CONFIRMADA",
+          "reason": "DUPLICACAO_CONFIRMADA: igual a ATL-DOC-03 (Fornecedor ATL-3 / ATL/2026/102 / 200 000,00 Kz)."
+        },
+        {
+          "docId": "ATL-INC-01",
+          "category": "DOCUMENTO_INCOMPLETO",
+          "reason": "DOCUMENTO_INCOMPLETO: campos em falta ou inválidos (entidade, valor)."
+        },
+        {
+          "docId": "ATL-INC-02",
+          "category": "DOCUMENTO_INCOMPLETO",
+          "reason": "DOCUMENTO_INCOMPLETO: campos em falta ou inválidos (entidade, valor)."
+        }
+      ],
+      "journalEntries": [
+        {
+          "docId": "ATL-DOC-01",
+          "documentNumber": "ATL/2026/100",
+          "date": "2026-12-01",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "10000000",
+          "amountKz": "100 000,00 Kz",
+          "justification": "Aquisição de bens/serviços operacionais"
+        },
+        {
+          "docId": "ATL-DOC-02",
+          "documentNumber": "ATL/2026/101",
+          "date": "2026-12-02",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.1 Vendas/Prestações",
+          "amountCentimos": "15000000",
+          "amountKz": "150 000,00 Kz",
+          "justification": "Reconhecimento de venda/serviço emitido"
+        },
+        {
+          "docId": "ATL-DOC-03",
+          "documentNumber": "ATL/2026/102",
+          "date": "2026-12-03",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.2 Prestações de Serviços",
+          "amountCentimos": "20000000",
+          "amountKz": "200 000,00 Kz",
+          "justification": "Reconhecimento de prestação de serviços"
+        },
+        {
+          "docId": "ATL-DOC-04",
+          "documentNumber": "ATL/2026/103",
+          "date": "2026-12-04",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "25000000",
+          "amountKz": "250 000,00 Kz",
+          "justification": "Liquidação de cliente por entrada bancária"
+        },
+        {
+          "docId": "ATL-DOC-05",
+          "documentNumber": "ATL/2026/104",
+          "date": "2026-12-05",
+          "debitAccount": "32.1 Fornecedores",
+          "creditAccount": "43.1 Bancos",
+          "amountCentimos": "30000000",
+          "amountKz": "300 000,00 Kz",
+          "justification": "Pagamento a fornecedor por saída bancária"
+        },
+        {
+          "docId": "ATL-DOC-06",
+          "documentNumber": "ATL/2026/105",
+          "date": "2026-12-06",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "35000000",
+          "amountKz": "350 000,00 Kz",
+          "justification": "Registo de despesa operacional"
+        },
+        {
+          "docId": "ATL-DOC-07",
+          "documentNumber": "ATL/2026/106",
+          "date": "2026-12-07",
+          "debitAccount": "11.1 Imobilizado Corpóreo",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "40000000",
+          "amountKz": "400 000,00 Kz",
+          "justification": "Aquisição de activo fixo"
+        },
+        {
+          "docId": "ATL-DOC-08",
+          "documentNumber": "ATL/2026/107",
+          "date": "2026-12-08",
+          "debitAccount": "22.1 Mercadorias/Materiais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "45000000",
+          "amountKz": "450 000,00 Kz",
+          "justification": "Entrada de existências/inventário"
+        },
+        {
+          "docId": "ATL-DOC-09",
+          "documentNumber": "ATL/2026/108",
+          "date": "2026-12-09",
+          "debitAccount": "61.9 Devoluções/Notas de Crédito",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "10000000",
+          "amountKz": "100 000,00 Kz",
+          "justification": "Anulação/rectificação de facturação"
+        },
+        {
+          "docId": "ATL-DOC-10",
+          "documentNumber": "ATL/2026/109",
+          "date": "2026-12-10",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "45.1 Regularizações Bancárias",
+          "amountCentimos": "15000000",
+          "amountKz": "150 000,00 Kz",
+          "justification": "Movimento de tesouraria para conciliação"
+        },
+        {
+          "docId": "ATL-DOC-11",
+          "documentNumber": "ATL/2026/110",
+          "date": "2026-12-11",
+          "debitAccount": "75.9 Outros Custos/Regularizações",
+          "creditAccount": "37.9 Outras Contas a Pagar",
+          "amountCentimos": "20000000",
+          "amountKz": "200 000,00 Kz",
+          "justification": "Lançamento de regularização sujeito a validação"
+        },
+        {
+          "docId": "ATL-DOC-12",
+          "documentNumber": "ATL/2026/111",
+          "date": "2026-12-12",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "25000000",
+          "amountKz": "250 000,00 Kz",
+          "justification": "Aquisição de bens/serviços operacionais"
+        },
+        {
+          "docId": "ATL-DOC-13",
+          "documentNumber": "ATL/2026/112",
+          "date": "2026-12-13",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.1 Vendas/Prestações",
+          "amountCentimos": "30000000",
+          "amountKz": "300 000,00 Kz",
+          "justification": "Reconhecimento de venda/serviço emitido"
+        },
+        {
+          "docId": "ATL-DOC-14",
+          "documentNumber": "ATL/2026/113",
+          "date": "2026-12-14",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.2 Prestações de Serviços",
+          "amountCentimos": "35000000",
+          "amountKz": "350 000,00 Kz",
+          "justification": "Reconhecimento de prestação de serviços"
+        },
+        {
+          "docId": "ATL-DOC-15",
+          "documentNumber": "ATL/2026/114",
+          "date": "2026-12-15",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "40000000",
+          "amountKz": "400 000,00 Kz",
+          "justification": "Liquidação de cliente por entrada bancária"
+        },
+        {
+          "docId": "ATL-DOC-16",
+          "documentNumber": "ATL/2026/115",
+          "date": "2026-12-16",
+          "debitAccount": "32.1 Fornecedores",
+          "creditAccount": "43.1 Bancos",
+          "amountCentimos": "45000000",
+          "amountKz": "450 000,00 Kz",
+          "justification": "Pagamento a fornecedor por saída bancária"
+        },
+        {
+          "docId": "ATL-DOC-17",
+          "documentNumber": "ATL/2026/116",
+          "date": "2026-12-17",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "10000000",
+          "amountKz": "100 000,00 Kz",
+          "justification": "Registo de despesa operacional"
+        },
+        {
+          "docId": "ATL-DOC-18",
+          "documentNumber": "ATL/2026/117",
+          "date": "2026-12-18",
+          "debitAccount": "11.1 Imobilizado Corpóreo",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "15000000",
+          "amountKz": "150 000,00 Kz",
+          "justification": "Aquisição de activo fixo"
+        },
+        {
+          "docId": "ATL-DOC-19",
+          "documentNumber": "ATL/2026/118",
+          "date": "2026-12-19",
+          "debitAccount": "22.1 Mercadorias/Materiais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "20000000",
+          "amountKz": "200 000,00 Kz",
+          "justification": "Entrada de existências/inventário"
+        },
+        {
+          "docId": "ATL-DOC-20",
+          "documentNumber": "ATL/2026/119",
+          "date": "2026-12-20",
+          "debitAccount": "61.9 Devoluções/Notas de Crédito",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "25000000",
+          "amountKz": "250 000,00 Kz",
+          "justification": "Anulação/rectificação de facturação"
+        },
+        {
+          "docId": "ATL-DOC-21",
+          "documentNumber": "ATL/2026/120",
+          "date": "2026-12-21",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "45.1 Regularizações Bancárias",
+          "amountCentimos": "30000000",
+          "amountKz": "300 000,00 Kz",
+          "justification": "Movimento de tesouraria para conciliação"
+        },
+        {
+          "docId": "ATL-DOC-22",
+          "documentNumber": "ATL/2026/121",
+          "date": "2026-12-22",
+          "debitAccount": "75.9 Outros Custos/Regularizações",
+          "creditAccount": "37.9 Outras Contas a Pagar",
+          "amountCentimos": "35000000",
+          "amountKz": "350 000,00 Kz",
+          "justification": "Lançamento de regularização sujeito a validação"
+        },
+        {
+          "docId": "ATL-DOC-23",
+          "documentNumber": "ATL/2026/122",
+          "date": "2026-12-23",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "40000000",
+          "amountKz": "400 000,00 Kz",
+          "justification": "Aquisição de bens/serviços operacionais"
+        },
+        {
+          "docId": "ATL-DOC-24",
+          "documentNumber": "ATL/2026/123",
+          "date": "2026-12-24",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.1 Vendas/Prestações",
+          "amountCentimos": "45000000",
+          "amountKz": "450 000,00 Kz",
+          "justification": "Reconhecimento de venda/serviço emitido"
+        },
+        {
+          "docId": "ATL-DOC-25",
+          "documentNumber": "ATL/2026/124",
+          "date": "2026-12-01",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.2 Prestações de Serviços",
+          "amountCentimos": "10000000",
+          "amountKz": "100 000,00 Kz",
+          "justification": "Reconhecimento de prestação de serviços"
+        },
+        {
+          "docId": "ATL-DOC-26",
+          "documentNumber": "ATL/2026/125",
+          "date": "2026-12-02",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "15000000",
+          "amountKz": "150 000,00 Kz",
+          "justification": "Liquidação de cliente por entrada bancária"
+        },
+        {
+          "docId": "ATL-DOC-27",
+          "documentNumber": "ATL/2026/126",
+          "date": "2026-12-03",
+          "debitAccount": "32.1 Fornecedores",
+          "creditAccount": "43.1 Bancos",
+          "amountCentimos": "20000000",
+          "amountKz": "200 000,00 Kz",
+          "justification": "Pagamento a fornecedor por saída bancária"
+        },
+        {
+          "docId": "ATL-DOC-28",
+          "documentNumber": "ATL/2026/127",
+          "date": "2026-12-04",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "25000000",
+          "amountKz": "250 000,00 Kz",
+          "justification": "Registo de despesa operacional"
+        },
+        {
+          "docId": "ATL-DOC-29",
+          "documentNumber": "ATL/2026/128",
+          "date": "2026-12-05",
+          "debitAccount": "11.1 Imobilizado Corpóreo",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "30000000",
+          "amountKz": "300 000,00 Kz",
+          "justification": "Aquisição de activo fixo"
+        },
+        {
+          "docId": "ATL-DOC-30",
+          "documentNumber": "ATL/2026/129",
+          "date": "2026-12-06",
+          "debitAccount": "22.1 Mercadorias/Materiais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "35000000",
+          "amountKz": "350 000,00 Kz",
+          "justification": "Entrada de existências/inventário"
+        },
+        {
+          "docId": "ATL-DOC-31",
+          "documentNumber": "ATL/2026/130",
+          "date": "2026-12-07",
+          "debitAccount": "61.9 Devoluções/Notas de Crédito",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "40000000",
+          "amountKz": "400 000,00 Kz",
+          "justification": "Anulação/rectificação de facturação"
+        },
+        {
+          "docId": "ATL-DOC-32",
+          "documentNumber": "ATL/2026/131",
+          "date": "2026-12-08",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "45.1 Regularizações Bancárias",
+          "amountCentimos": "45000000",
+          "amountKz": "450 000,00 Kz",
+          "justification": "Movimento de tesouraria para conciliação"
+        },
+        {
+          "docId": "ATL-DOC-33",
+          "documentNumber": "ATL/2026/132",
+          "date": "2026-12-09",
+          "debitAccount": "75.9 Outros Custos/Regularizações",
+          "creditAccount": "37.9 Outras Contas a Pagar",
+          "amountCentimos": "10000000",
+          "amountKz": "100 000,00 Kz",
+          "justification": "Lançamento de regularização sujeito a validação"
+        },
+        {
+          "docId": "ATL-DOC-34",
+          "documentNumber": "ATL/2026/133",
+          "date": "2026-12-10",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "15000000",
+          "amountKz": "150 000,00 Kz",
+          "justification": "Aquisição de bens/serviços operacionais"
+        },
+        {
+          "docId": "ATL-DOC-35",
+          "documentNumber": "ATL/2026/134",
+          "date": "2026-12-11",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.1 Vendas/Prestações",
+          "amountCentimos": "20000000",
+          "amountKz": "200 000,00 Kz",
+          "justification": "Reconhecimento de venda/serviço emitido"
+        },
+        {
+          "docId": "ATL-DOC-36",
+          "documentNumber": "ATL/2026/135",
+          "date": "2026-12-12",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.2 Prestações de Serviços",
+          "amountCentimos": "25000000",
+          "amountKz": "250 000,00 Kz",
+          "justification": "Reconhecimento de prestação de serviços"
+        },
+        {
+          "docId": "ATL-DOC-37",
+          "documentNumber": "ATL/2026/136",
+          "date": "2026-12-13",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "30000000",
+          "amountKz": "300 000,00 Kz",
+          "justification": "Liquidação de cliente por entrada bancária"
+        },
+        {
+          "docId": "ATL-DOC-38",
+          "documentNumber": "ATL/2026/137",
+          "date": "2026-12-14",
+          "debitAccount": "32.1 Fornecedores",
+          "creditAccount": "43.1 Bancos",
+          "amountCentimos": "35000000",
+          "amountKz": "350 000,00 Kz",
+          "justification": "Pagamento a fornecedor por saída bancária"
+        },
+        {
+          "docId": "ATL-DOC-39",
+          "documentNumber": "ATL/2026/138",
+          "date": "2026-12-15",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "40000000",
+          "amountKz": "400 000,00 Kz",
+          "justification": "Registo de despesa operacional"
+        },
+        {
+          "docId": "ATL-DOC-40",
+          "documentNumber": "ATL/2026/139",
+          "date": "2026-12-16",
+          "debitAccount": "11.1 Imobilizado Corpóreo",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "45000000",
+          "amountKz": "450 000,00 Kz",
+          "justification": "Aquisição de activo fixo"
+        },
+        {
+          "docId": "ATL-DOC-41",
+          "documentNumber": "ATL/2026/140",
+          "date": "2026-12-17",
+          "debitAccount": "22.1 Mercadorias/Materiais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "10000000",
+          "amountKz": "100 000,00 Kz",
+          "justification": "Entrada de existências/inventário"
+        },
+        {
+          "docId": "ATL-DOC-42",
+          "documentNumber": "ATL/2026/141",
+          "date": "2026-12-18",
+          "debitAccount": "61.9 Devoluções/Notas de Crédito",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "15000000",
+          "amountKz": "150 000,00 Kz",
+          "justification": "Anulação/rectificação de facturação"
+        },
+        {
+          "docId": "ATL-DOC-43",
+          "documentNumber": "ATL/2026/142",
+          "date": "2026-12-19",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "45.1 Regularizações Bancárias",
+          "amountCentimos": "20000000",
+          "amountKz": "200 000,00 Kz",
+          "justification": "Movimento de tesouraria para conciliação"
+        },
+        {
+          "docId": "ATL-DOC-44",
+          "documentNumber": "ATL/2026/143",
+          "date": "2026-12-20",
+          "debitAccount": "75.9 Outros Custos/Regularizações",
+          "creditAccount": "37.9 Outras Contas a Pagar",
+          "amountCentimos": "25000000",
+          "amountKz": "250 000,00 Kz",
+          "justification": "Lançamento de regularização sujeito a validação"
+        },
+        {
+          "docId": "ATL-DOC-45",
+          "documentNumber": "ATL/2026/144",
+          "date": "2026-12-21",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "30000000",
+          "amountKz": "300 000,00 Kz",
+          "justification": "Aquisição de bens/serviços operacionais"
+        }
+      ],
+      "trialBalance": {
+        "totalDebitCentimos": "1200000000",
+        "totalCreditCentimos": "1200000000",
+        "differenceCentimos": "0",
+        "totalDebitKz": "12 000 000,00 Kz",
+        "totalCreditKz": "12 000 000,00 Kz",
+        "differenceKz": "0,00 Kz",
+        "balanced": true
+      },
+      "mapsReconciled": true,
+      "financialStatementsReady": false,
+      "missingElements": [
+        "Saldos iniciais de abertura (necessários para Balanço completo)",
+        "2 documento(s) incompleto(s) aguardam regularização"
+      ],
+      "accountsSummary": [
+        {
+          "account": "75.2 Custos Operacionais",
+          "debitCentimos": "230000000",
+          "creditCentimos": "0",
+          "debitKz": "2 300 000,00 Kz",
+          "creditKz": "0,00 Kz",
+          "balanceKz": "2 300 000,00 Kz"
+        },
+        {
+          "account": "32.1 Fornecedores",
+          "debitCentimos": "130000000",
+          "creditCentimos": "470000000",
+          "debitKz": "1 300 000,00 Kz",
+          "creditKz": "4 700 000,00 Kz",
+          "balanceKz": "-3 400 000,00 Kz"
+        },
+        {
+          "account": "31.1 Clientes",
+          "debitCentimos": "200000000",
+          "creditCentimos": "200000000",
+          "debitKz": "2 000 000,00 Kz",
+          "creditKz": "2 000 000,00 Kz",
+          "balanceKz": "0,00 Kz"
+        },
+        {
+          "account": "61.1 Vendas/Prestações",
+          "debitCentimos": "0",
+          "creditCentimos": "110000000",
+          "debitKz": "0,00 Kz",
+          "creditKz": "1 100 000,00 Kz",
+          "balanceKz": "-1 100 000,00 Kz"
+        },
+        {
+          "account": "61.2 Prestações de Serviços",
+          "debitCentimos": "0",
+          "creditCentimos": "90000000",
+          "debitKz": "0,00 Kz",
+          "creditKz": "900 000,00 Kz",
+          "balanceKz": "-900 000,00 Kz"
+        },
+        {
+          "account": "43.1 Bancos",
+          "debitCentimos": "220000000",
+          "creditCentimos": "130000000",
+          "debitKz": "2 200 000,00 Kz",
+          "creditKz": "1 300 000,00 Kz",
+          "balanceKz": "900 000,00 Kz"
+        },
+        {
+          "account": "11.1 Imobilizado Corpóreo",
+          "debitCentimos": "130000000",
+          "creditCentimos": "0",
+          "debitKz": "1 300 000,00 Kz",
+          "creditKz": "0,00 Kz",
+          "balanceKz": "1 300 000,00 Kz"
+        },
+        {
+          "account": "22.1 Mercadorias/Materiais",
+          "debitCentimos": "110000000",
+          "creditCentimos": "0",
+          "debitKz": "1 100 000,00 Kz",
+          "creditKz": "0,00 Kz",
+          "balanceKz": "1 100 000,00 Kz"
+        },
+        {
+          "account": "61.9 Devoluções/Notas de Crédito",
+          "debitCentimos": "90000000",
+          "creditCentimos": "0",
+          "debitKz": "900 000,00 Kz",
+          "creditKz": "0,00 Kz",
+          "balanceKz": "900 000,00 Kz"
+        },
+        {
+          "account": "45.1 Regularizações Bancárias",
+          "debitCentimos": "0",
+          "creditCentimos": "110000000",
+          "debitKz": "0,00 Kz",
+          "creditKz": "1 100 000,00 Kz",
+          "balanceKz": "-1 100 000,00 Kz"
+        },
+        {
+          "account": "75.9 Outros Custos/Regularizações",
+          "debitCentimos": "90000000",
+          "creditCentimos": "0",
+          "debitKz": "900 000,00 Kz",
+          "creditKz": "0,00 Kz",
+          "balanceKz": "900 000,00 Kz"
+        },
+        {
+          "account": "37.9 Outras Contas a Pagar",
+          "debitCentimos": "0",
+          "creditCentimos": "90000000",
+          "debitKz": "0,00 Kz",
+          "creditKz": "900 000,00 Kz",
+          "balanceKz": "-900 000,00 Kz"
+        }
+      ]
+    },
+    "oracle": {
+      "totalDocumentsAnalyzed": 50,
+      "duplicatesCount": 3,
+      "incompleteCount": 2,
+      "outOfPeriodCount": 0,
+      "eligibleCount": 45,
+      "differenceCentimos": "0"
+    }
+  },
+  "kilamba": {
+    "produced": {
+      "totalDocumentsAnalyzed": 35,
+      "duplicatesCount": 2,
+      "incompleteCount": 3,
+      "outOfPeriodCount": 2,
+      "unsupportedCount": 0,
+      "eligibleCount": 28,
+      "duplicateIds": [
+        "KIL-DUP-01",
+        "KIL-DUP-02"
+      ],
+      "incompleteIds": [
+        "KIL-INC-01",
+        "KIL-INC-02",
+        "KIL-INC-03"
+      ],
+      "outOfPeriodIds": [
+        "KIL-OOP-01",
+        "KIL-OOP-02"
+      ],
+      "unsupportedIds": [],
+      "exclusionsMutuallyExclusive": true,
+      "exceptions": [
+        {
+          "docId": "KIL-DUP-01",
+          "category": "DUPLICACAO_CONFIRMADA",
+          "reason": "DUPLICACAO_CONFIRMADA: igual a KIL-DOC-01 (Fornecedor KIL-1 / KIL/2026/100 / 100 000,00 Kz)."
+        },
+        {
+          "docId": "KIL-DUP-02",
+          "category": "DUPLICACAO_CONFIRMADA",
+          "reason": "DUPLICACAO_CONFIRMADA: igual a KIL-DOC-02 (Cliente KIL-2 / KIL/2026/101 / 150 000,00 Kz)."
+        },
+        {
+          "docId": "KIL-INC-01",
+          "category": "DOCUMENTO_INCOMPLETO",
+          "reason": "DOCUMENTO_INCOMPLETO: campos em falta ou inválidos (entidade, valor)."
+        },
+        {
+          "docId": "KIL-INC-02",
+          "category": "DOCUMENTO_INCOMPLETO",
+          "reason": "DOCUMENTO_INCOMPLETO: campos em falta ou inválidos (entidade, valor)."
+        },
+        {
+          "docId": "KIL-INC-03",
+          "category": "DOCUMENTO_INCOMPLETO",
+          "reason": "DOCUMENTO_INCOMPLETO: campos em falta ou inválidos (entidade, valor)."
+        },
+        {
+          "docId": "KIL-OOP-01",
+          "category": "FORA_DO_PERIODO",
+          "reason": "FORA_DO_PERIODO: data 2026-10-12 fora do período 2026-12."
+        },
+        {
+          "docId": "KIL-OOP-02",
+          "category": "FORA_DO_PERIODO",
+          "reason": "FORA_DO_PERIODO: data 2026-10-12 fora do período 2026-12."
+        }
+      ],
+      "journalEntries": [
+        {
+          "docId": "KIL-DOC-01",
+          "documentNumber": "KIL/2026/100",
+          "date": "2026-12-01",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "10000000",
+          "amountKz": "100 000,00 Kz",
+          "justification": "Aquisição de bens/serviços operacionais"
+        },
+        {
+          "docId": "KIL-DOC-02",
+          "documentNumber": "KIL/2026/101",
+          "date": "2026-12-02",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.1 Vendas/Prestações",
+          "amountCentimos": "15000000",
+          "amountKz": "150 000,00 Kz",
+          "justification": "Reconhecimento de venda/serviço emitido"
+        },
+        {
+          "docId": "KIL-DOC-03",
+          "documentNumber": "KIL/2026/102",
+          "date": "2026-12-03",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.2 Prestações de Serviços",
+          "amountCentimos": "20000000",
+          "amountKz": "200 000,00 Kz",
+          "justification": "Reconhecimento de prestação de serviços"
+        },
+        {
+          "docId": "KIL-DOC-04",
+          "documentNumber": "KIL/2026/103",
+          "date": "2026-12-04",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "25000000",
+          "amountKz": "250 000,00 Kz",
+          "justification": "Liquidação de cliente por entrada bancária"
+        },
+        {
+          "docId": "KIL-DOC-05",
+          "documentNumber": "KIL/2026/104",
+          "date": "2026-12-05",
+          "debitAccount": "32.1 Fornecedores",
+          "creditAccount": "43.1 Bancos",
+          "amountCentimos": "30000000",
+          "amountKz": "300 000,00 Kz",
+          "justification": "Pagamento a fornecedor por saída bancária"
+        },
+        {
+          "docId": "KIL-DOC-06",
+          "documentNumber": "KIL/2026/105",
+          "date": "2026-12-06",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "35000000",
+          "amountKz": "350 000,00 Kz",
+          "justification": "Registo de despesa operacional"
+        },
+        {
+          "docId": "KIL-DOC-07",
+          "documentNumber": "KIL/2026/106",
+          "date": "2026-12-07",
+          "debitAccount": "11.1 Imobilizado Corpóreo",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "40000000",
+          "amountKz": "400 000,00 Kz",
+          "justification": "Aquisição de activo fixo"
+        },
+        {
+          "docId": "KIL-DOC-08",
+          "documentNumber": "KIL/2026/107",
+          "date": "2026-12-08",
+          "debitAccount": "22.1 Mercadorias/Materiais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "45000000",
+          "amountKz": "450 000,00 Kz",
+          "justification": "Entrada de existências/inventário"
+        },
+        {
+          "docId": "KIL-DOC-09",
+          "documentNumber": "KIL/2026/108",
+          "date": "2026-12-09",
+          "debitAccount": "61.9 Devoluções/Notas de Crédito",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "10000000",
+          "amountKz": "100 000,00 Kz",
+          "justification": "Anulação/rectificação de facturação"
+        },
+        {
+          "docId": "KIL-DOC-10",
+          "documentNumber": "KIL/2026/109",
+          "date": "2026-12-10",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "45.1 Regularizações Bancárias",
+          "amountCentimos": "15000000",
+          "amountKz": "150 000,00 Kz",
+          "justification": "Movimento de tesouraria para conciliação"
+        },
+        {
+          "docId": "KIL-DOC-11",
+          "documentNumber": "KIL/2026/110",
+          "date": "2026-12-11",
+          "debitAccount": "75.9 Outros Custos/Regularizações",
+          "creditAccount": "37.9 Outras Contas a Pagar",
+          "amountCentimos": "20000000",
+          "amountKz": "200 000,00 Kz",
+          "justification": "Lançamento de regularização sujeito a validação"
+        },
+        {
+          "docId": "KIL-DOC-12",
+          "documentNumber": "KIL/2026/111",
+          "date": "2026-12-12",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "25000000",
+          "amountKz": "250 000,00 Kz",
+          "justification": "Aquisição de bens/serviços operacionais"
+        },
+        {
+          "docId": "KIL-DOC-13",
+          "documentNumber": "KIL/2026/112",
+          "date": "2026-12-13",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.1 Vendas/Prestações",
+          "amountCentimos": "30000000",
+          "amountKz": "300 000,00 Kz",
+          "justification": "Reconhecimento de venda/serviço emitido"
+        },
+        {
+          "docId": "KIL-DOC-14",
+          "documentNumber": "KIL/2026/113",
+          "date": "2026-12-14",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.2 Prestações de Serviços",
+          "amountCentimos": "35000000",
+          "amountKz": "350 000,00 Kz",
+          "justification": "Reconhecimento de prestação de serviços"
+        },
+        {
+          "docId": "KIL-DOC-15",
+          "documentNumber": "KIL/2026/114",
+          "date": "2026-12-15",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "40000000",
+          "amountKz": "400 000,00 Kz",
+          "justification": "Liquidação de cliente por entrada bancária"
+        },
+        {
+          "docId": "KIL-DOC-16",
+          "documentNumber": "KIL/2026/115",
+          "date": "2026-12-16",
+          "debitAccount": "32.1 Fornecedores",
+          "creditAccount": "43.1 Bancos",
+          "amountCentimos": "45000000",
+          "amountKz": "450 000,00 Kz",
+          "justification": "Pagamento a fornecedor por saída bancária"
+        },
+        {
+          "docId": "KIL-DOC-17",
+          "documentNumber": "KIL/2026/116",
+          "date": "2026-12-17",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "10000000",
+          "amountKz": "100 000,00 Kz",
+          "justification": "Registo de despesa operacional"
+        },
+        {
+          "docId": "KIL-DOC-18",
+          "documentNumber": "KIL/2026/117",
+          "date": "2026-12-18",
+          "debitAccount": "11.1 Imobilizado Corpóreo",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "15000000",
+          "amountKz": "150 000,00 Kz",
+          "justification": "Aquisição de activo fixo"
+        },
+        {
+          "docId": "KIL-DOC-19",
+          "documentNumber": "KIL/2026/118",
+          "date": "2026-12-19",
+          "debitAccount": "22.1 Mercadorias/Materiais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "20000000",
+          "amountKz": "200 000,00 Kz",
+          "justification": "Entrada de existências/inventário"
+        },
+        {
+          "docId": "KIL-DOC-20",
+          "documentNumber": "KIL/2026/119",
+          "date": "2026-12-20",
+          "debitAccount": "61.9 Devoluções/Notas de Crédito",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "25000000",
+          "amountKz": "250 000,00 Kz",
+          "justification": "Anulação/rectificação de facturação"
+        },
+        {
+          "docId": "KIL-DOC-21",
+          "documentNumber": "KIL/2026/120",
+          "date": "2026-12-21",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "45.1 Regularizações Bancárias",
+          "amountCentimos": "30000000",
+          "amountKz": "300 000,00 Kz",
+          "justification": "Movimento de tesouraria para conciliação"
+        },
+        {
+          "docId": "KIL-DOC-22",
+          "documentNumber": "KIL/2026/121",
+          "date": "2026-12-22",
+          "debitAccount": "75.9 Outros Custos/Regularizações",
+          "creditAccount": "37.9 Outras Contas a Pagar",
+          "amountCentimos": "35000000",
+          "amountKz": "350 000,00 Kz",
+          "justification": "Lançamento de regularização sujeito a validação"
+        },
+        {
+          "docId": "KIL-DOC-23",
+          "documentNumber": "KIL/2026/122",
+          "date": "2026-12-23",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "40000000",
+          "amountKz": "400 000,00 Kz",
+          "justification": "Aquisição de bens/serviços operacionais"
+        },
+        {
+          "docId": "KIL-DOC-24",
+          "documentNumber": "KIL/2026/123",
+          "date": "2026-12-24",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.1 Vendas/Prestações",
+          "amountCentimos": "45000000",
+          "amountKz": "450 000,00 Kz",
+          "justification": "Reconhecimento de venda/serviço emitido"
+        },
+        {
+          "docId": "KIL-DOC-25",
+          "documentNumber": "KIL/2026/124",
+          "date": "2026-12-01",
+          "debitAccount": "31.1 Clientes",
+          "creditAccount": "61.2 Prestações de Serviços",
+          "amountCentimos": "10000000",
+          "amountKz": "100 000,00 Kz",
+          "justification": "Reconhecimento de prestação de serviços"
+        },
+        {
+          "docId": "KIL-DOC-26",
+          "documentNumber": "KIL/2026/125",
+          "date": "2026-12-02",
+          "debitAccount": "43.1 Bancos",
+          "creditAccount": "31.1 Clientes",
+          "amountCentimos": "15000000",
+          "amountKz": "150 000,00 Kz",
+          "justification": "Liquidação de cliente por entrada bancária"
+        },
+        {
+          "docId": "KIL-DOC-27",
+          "documentNumber": "KIL/2026/126",
+          "date": "2026-12-03",
+          "debitAccount": "32.1 Fornecedores",
+          "creditAccount": "43.1 Bancos",
+          "amountCentimos": "20000000",
+          "amountKz": "200 000,00 Kz",
+          "justification": "Pagamento a fornecedor por saída bancária"
+        },
+        {
+          "docId": "KIL-DOC-28",
+          "documentNumber": "KIL/2026/127",
+          "date": "2026-12-04",
+          "debitAccount": "75.2 Custos Operacionais",
+          "creditAccount": "32.1 Fornecedores",
+          "amountCentimos": "25000000",
+          "amountKz": "250 000,00 Kz",
+          "justification": "Registo de despesa operacional"
+        }
+      ],
+      "trialBalance": {
+        "totalDebitCentimos": "730000000",
+        "totalCreditCentimos": "730000000",
+        "differenceCentimos": "0",
+        "totalDebitKz": "7 300 000,00 Kz",
+        "totalCreditKz": "7 300 000,00 Kz",
+        "differenceKz": "0,00 Kz",
+        "balanced": true
+      },
+      "mapsReconciled": true,
+      "financialStatementsReady": false,
+      "missingElements": [
+        "Saldos iniciais de abertura (necessários para Balanço completo)",
+        "3 documento(s) incompleto(s) aguardam regularização",
+        "2 documento(s) fora do período exigem confirmação de corte (cut-off)"
+      ],
+      "accountsSummary": [
+        {
+          "account": "75.2 Custos Operacionais",
+          "debitCentimos": "145000000",
+          "creditCentimos": "0",
+          "debitKz": "1 450 000,00 Kz",
+          "creditKz": "0,00 Kz",
+          "balanceKz": "1 450 000,00 Kz"
+        },
+        {
+          "account": "32.1 Fornecedores",
+          "debitCentimos": "95000000",
+          "creditCentimos": "265000000",
+          "debitKz": "950 000,00 Kz",
+          "creditKz": "2 650 000,00 Kz",
+          "balanceKz": "-1 700 000,00 Kz"
+        },
+        {
+          "account": "31.1 Clientes",
+          "debitCentimos": "155000000",
+          "creditCentimos": "115000000",
+          "debitKz": "1 550 000,00 Kz",
+          "creditKz": "1 150 000,00 Kz",
+          "balanceKz": "400 000,00 Kz"
+        },
+        {
+          "account": "61.1 Vendas/Prestações",
+          "debitCentimos": "0",
+          "creditCentimos": "90000000",
+          "debitKz": "0,00 Kz",
+          "creditKz": "900 000,00 Kz",
+          "balanceKz": "-900 000,00 Kz"
+        },
+        {
+          "account": "61.2 Prestações de Serviços",
+          "debitCentimos": "0",
+          "creditCentimos": "65000000",
+          "debitKz": "0,00 Kz",
+          "creditKz": "650 000,00 Kz",
+          "balanceKz": "-650 000,00 Kz"
+        },
+        {
+          "account": "43.1 Bancos",
+          "debitCentimos": "125000000",
+          "creditCentimos": "95000000",
+          "debitKz": "1 250 000,00 Kz",
+          "creditKz": "950 000,00 Kz",
+          "balanceKz": "300 000,00 Kz"
+        },
+        {
+          "account": "11.1 Imobilizado Corpóreo",
+          "debitCentimos": "55000000",
+          "creditCentimos": "0",
+          "debitKz": "550 000,00 Kz",
+          "creditKz": "0,00 Kz",
+          "balanceKz": "550 000,00 Kz"
+        },
+        {
+          "account": "22.1 Mercadorias/Materiais",
+          "debitCentimos": "65000000",
+          "creditCentimos": "0",
+          "debitKz": "650 000,00 Kz",
+          "creditKz": "0,00 Kz",
+          "balanceKz": "650 000,00 Kz"
+        },
+        {
+          "account": "61.9 Devoluções/Notas de Crédito",
+          "debitCentimos": "35000000",
+          "creditCentimos": "0",
+          "debitKz": "350 000,00 Kz",
+          "creditKz": "0,00 Kz",
+          "balanceKz": "350 000,00 Kz"
+        },
+        {
+          "account": "45.1 Regularizações Bancárias",
+          "debitCentimos": "0",
+          "creditCentimos": "45000000",
+          "debitKz": "0,00 Kz",
+          "creditKz": "450 000,00 Kz",
+          "balanceKz": "-450 000,00 Kz"
+        },
+        {
+          "account": "75.9 Outros Custos/Regularizações",
+          "debitCentimos": "55000000",
+          "creditCentimos": "0",
+          "debitKz": "550 000,00 Kz",
+          "creditKz": "0,00 Kz",
+          "balanceKz": "550 000,00 Kz"
+        },
+        {
+          "account": "37.9 Outras Contas a Pagar",
+          "debitCentimos": "0",
+          "creditCentimos": "55000000",
+          "debitKz": "0,00 Kz",
+          "creditKz": "550 000,00 Kz",
+          "balanceKz": "-550 000,00 Kz"
+        }
+      ]
+    },
+    "oracle": {
+      "totalDocumentsAnalyzed": 35,
+      "duplicatesCount": 2,
+      "incompleteCount": 3,
+      "outOfPeriodCount": 2,
+      "eligibleCount": 28,
+      "differenceCentimos": "0"
+    }
+  }
+}

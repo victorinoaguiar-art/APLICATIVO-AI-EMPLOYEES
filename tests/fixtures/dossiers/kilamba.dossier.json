@@ -1,0 +1,790 @@
+{
+  "id": "dossier_kilamba",
+  "company": {
+    "name": "EMPRESA TESTE KILAMBA, LDA.",
+    "nif": "5000555444",
+    "activity": "Prestação de Serviços e Execução de Projectos",
+    "jurisdiction": "Angola",
+    "currency": "AOA",
+    "period": "2026-12",
+    "city": "Luanda (Kilamba)"
+  },
+  "validChartAccounts": [
+    "11.1 Imobilizado Corpóreo",
+    "22.1 Mercadorias/Materiais",
+    "31.1 Clientes",
+    "32.1 Fornecedores",
+    "37.9 Outras Contas a Pagar",
+    "43.1 Bancos",
+    "45.1 Regularizações Bancárias",
+    "61.1 Vendas/Prestações",
+    "61.2 Prestações de Serviços",
+    "61.9 Devoluções/Notas de Crédito",
+    "75.2 Custos Operacionais",
+    "75.9 Outros Custos/Regularizações"
+  ],
+  "openingBalances": null,
+  "accountingDocs": [
+    {
+      "id": "KIL-DOC-01",
+      "entity": "Fornecedor KIL-1",
+      "documentNumber": "KIL/2026/100",
+      "date": "2026-12-01",
+      "type": "COMPRA",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-02",
+      "entity": "Cliente KIL-2",
+      "documentNumber": "KIL/2026/101",
+      "date": "2026-12-02",
+      "type": "VENDA",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-03",
+      "entity": "Fornecedor KIL-3",
+      "documentNumber": "KIL/2026/102",
+      "date": "2026-12-03",
+      "type": "SERVICO",
+      "amountKz": 200000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-04",
+      "entity": "Cliente KIL-4",
+      "documentNumber": "KIL/2026/103",
+      "date": "2026-12-04",
+      "type": "RECIBO",
+      "amountKz": 250000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-05",
+      "entity": "Fornecedor KIL-1",
+      "documentNumber": "KIL/2026/104",
+      "date": "2026-12-05",
+      "type": "PAGAMENTO",
+      "amountKz": 300000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-06",
+      "entity": "Cliente KIL-2",
+      "documentNumber": "KIL/2026/105",
+      "date": "2026-12-06",
+      "type": "DESPESA",
+      "amountKz": 350000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-07",
+      "entity": "Fornecedor KIL-3",
+      "documentNumber": "KIL/2026/106",
+      "date": "2026-12-07",
+      "type": "ACTIVO",
+      "amountKz": 400000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-08",
+      "entity": "Cliente KIL-4",
+      "documentNumber": "KIL/2026/107",
+      "date": "2026-12-08",
+      "type": "INVENTARIO",
+      "amountKz": 450000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-09",
+      "entity": "Fornecedor KIL-1",
+      "documentNumber": "KIL/2026/108",
+      "date": "2026-12-09",
+      "type": "NOTA_CREDITO",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-10",
+      "entity": "Cliente KIL-2",
+      "documentNumber": "KIL/2026/109",
+      "date": "2026-12-10",
+      "type": "MOV_BANCARIO",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-11",
+      "entity": "Fornecedor KIL-3",
+      "documentNumber": "KIL/2026/110",
+      "date": "2026-12-11",
+      "type": "REGULARIZACAO",
+      "amountKz": 200000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-12",
+      "entity": "Cliente KIL-4",
+      "documentNumber": "KIL/2026/111",
+      "date": "2026-12-12",
+      "type": "COMPRA",
+      "amountKz": 250000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-13",
+      "entity": "Fornecedor KIL-1",
+      "documentNumber": "KIL/2026/112",
+      "date": "2026-12-13",
+      "type": "VENDA",
+      "amountKz": 300000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-14",
+      "entity": "Cliente KIL-2",
+      "documentNumber": "KIL/2026/113",
+      "date": "2026-12-14",
+      "type": "SERVICO",
+      "amountKz": 350000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-15",
+      "entity": "Fornecedor KIL-3",
+      "documentNumber": "KIL/2026/114",
+      "date": "2026-12-15",
+      "type": "RECIBO",
+      "amountKz": 400000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-16",
+      "entity": "Cliente KIL-4",
+      "documentNumber": "KIL/2026/115",
+      "date": "2026-12-16",
+      "type": "PAGAMENTO",
+      "amountKz": 450000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-17",
+      "entity": "Fornecedor KIL-1",
+      "documentNumber": "KIL/2026/116",
+      "date": "2026-12-17",
+      "type": "DESPESA",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-18",
+      "entity": "Cliente KIL-2",
+      "documentNumber": "KIL/2026/117",
+      "date": "2026-12-18",
+      "type": "ACTIVO",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-19",
+      "entity": "Fornecedor KIL-3",
+      "documentNumber": "KIL/2026/118",
+      "date": "2026-12-19",
+      "type": "INVENTARIO",
+      "amountKz": 200000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-20",
+      "entity": "Cliente KIL-4",
+      "documentNumber": "KIL/2026/119",
+      "date": "2026-12-20",
+      "type": "NOTA_CREDITO",
+      "amountKz": 250000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-21",
+      "entity": "Fornecedor KIL-1",
+      "documentNumber": "KIL/2026/120",
+      "date": "2026-12-21",
+      "type": "MOV_BANCARIO",
+      "amountKz": 300000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-22",
+      "entity": "Cliente KIL-2",
+      "documentNumber": "KIL/2026/121",
+      "date": "2026-12-22",
+      "type": "REGULARIZACAO",
+      "amountKz": 350000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-23",
+      "entity": "Fornecedor KIL-3",
+      "documentNumber": "KIL/2026/122",
+      "date": "2026-12-23",
+      "type": "COMPRA",
+      "amountKz": 400000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-24",
+      "entity": "Cliente KIL-4",
+      "documentNumber": "KIL/2026/123",
+      "date": "2026-12-24",
+      "type": "VENDA",
+      "amountKz": 450000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-25",
+      "entity": "Fornecedor KIL-1",
+      "documentNumber": "KIL/2026/124",
+      "date": "2026-12-01",
+      "type": "SERVICO",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-26",
+      "entity": "Cliente KIL-2",
+      "documentNumber": "KIL/2026/125",
+      "date": "2026-12-02",
+      "type": "RECIBO",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-27",
+      "entity": "Fornecedor KIL-3",
+      "documentNumber": "KIL/2026/126",
+      "date": "2026-12-03",
+      "type": "PAGAMENTO",
+      "amountKz": 200000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DOC-28",
+      "entity": "Cliente KIL-4",
+      "documentNumber": "KIL/2026/127",
+      "date": "2026-12-04",
+      "type": "DESPESA",
+      "amountKz": 250000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DUP-01",
+      "entity": "Fornecedor KIL-1",
+      "documentNumber": "KIL/2026/100",
+      "date": "2026-12-01",
+      "type": "COMPRA",
+      "amountKz": 100000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-DUP-02",
+      "entity": "Cliente KIL-2",
+      "documentNumber": "KIL/2026/101",
+      "date": "2026-12-02",
+      "type": "VENDA",
+      "amountKz": 150000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-INC-01",
+      "entity": "",
+      "documentNumber": "KIL/INC/1",
+      "date": "2026-12-15",
+      "type": "COMPRA",
+      "amountKz": null,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-INC-02",
+      "entity": "",
+      "documentNumber": "KIL/INC/2",
+      "date": "2026-12-15",
+      "type": "COMPRA",
+      "amountKz": null,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-INC-03",
+      "entity": "",
+      "documentNumber": "KIL/INC/3",
+      "date": "2026-12-15",
+      "type": "COMPRA",
+      "amountKz": null,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-OOP-01",
+      "entity": "Fornecedor OOP-1",
+      "documentNumber": "KIL/OOP/2025/1",
+      "date": "2026-10-12",
+      "type": "DESPESA",
+      "amountKz": 175000,
+      "hasSupportDocument": true
+    },
+    {
+      "id": "KIL-OOP-02",
+      "entity": "Fornecedor OOP-2",
+      "documentNumber": "KIL/OOP/2025/2",
+      "date": "2026-10-12",
+      "type": "DESPESA",
+      "amountKz": 175000,
+      "hasSupportDocument": true
+    }
+  ],
+  "bank": {
+    "bookBalanceKz": 920000,
+    "bankStatementBalanceKz": 1050000,
+    "outstandingChecksKz": 180000,
+    "depositsInTransitKz": 50000
+  },
+  "collections": {
+    "invoicesIssuedKz": 6000000,
+    "receiptsKz": 1850000,
+    "creditNotesKz": 150000,
+    "cutoffDate": "2026-12-26",
+    "openDocuments": [
+      {
+        "id": "KIL-FT-1",
+        "customer": "Empreiteiro Central",
+        "dueDate": "2026-08-10",
+        "amountKz": 2200000
+      },
+      {
+        "id": "KIL-FT-2",
+        "customer": "Obra Norte Lda",
+        "dueDate": "2026-09-20",
+        "amountKz": 1200000
+      },
+      {
+        "id": "KIL-FT-3",
+        "customer": "Consórcio Sul",
+        "dueDate": "2026-10-15",
+        "amountKz": 600000
+      }
+    ]
+  },
+  "inventory": {
+    "inventoryModel": "MATERIAIS_PROJECTO",
+    "valuationPolicy": "CMP",
+    "openingStockUnits": 300,
+    "entriesUnits": 125,
+    "exitsUnits": 390,
+    "customerReturnsUnits": 5,
+    "supplierReturnsUnits": 10,
+    "minStockUnits": 100,
+    "maxStockUnits": 450,
+    "physicalStockUnits": 26,
+    "slowMovingItemsCount": 0,
+    "avgDailyConsumption": 13,
+    "leadTimeDays": 14,
+    "safetyStockUnits": 50,
+    "unitCostKz": 18000
+  },
+  "financials": {
+    "revenueKz": 8000000,
+    "variableCostsKz": 5600000,
+    "fixedCostsKz": 3200000,
+    "currentAssetsKz": 5200000,
+    "inventoriesKz": 540000,
+    "currentLiabilitiesKz": 6800000,
+    "equityKz": 4500000,
+    "totalAssetsKz": 13500000,
+    "totalLiabilitiesKz": 9000000
+  },
+  "procurementQuotes": [
+    {
+      "supplier": "Materiais Luanda",
+      "priceKz": 1400000,
+      "transportKz": 120000,
+      "deliveryDays": 25,
+      "warrantyMonths": 6,
+      "taxCompliant": false
+    },
+    {
+      "supplier": "Equipamentos Viana",
+      "priceKz": 1480000,
+      "transportKz": 90000,
+      "deliveryDays": 8,
+      "warrantyMonths": 18,
+      "taxCompliant": true
+    },
+    {
+      "supplier": "Supply Angola",
+      "priceKz": 1550000,
+      "transportKz": 60000,
+      "deliveryDays": 10,
+      "warrantyMonths": 12,
+      "taxCompliant": true
+    }
+  ],
+  "payrollBatch": {
+    "workers": [
+      {
+        "id": "KIL-W01",
+        "name": "Trabalhador Sintético KIL 1",
+        "baseSalaryKz": 310000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 12000,
+        "absencesDiscountKz": 8000,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 25000,
+        "otherDeductionsKz": 0,
+        "status": "ADMITIDO_NO_PERIODO"
+      },
+      {
+        "id": "KIL-W02",
+        "name": "Trabalhador Sintético KIL 2",
+        "baseSalaryKz": 345000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "CESSADO_NO_PERIODO"
+      },
+      {
+        "id": "KIL-W03",
+        "name": "Trabalhador Sintético KIL 3",
+        "baseSalaryKz": 380000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 40000,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "KIL-W04",
+        "name": "Trabalhador Sintético KIL 4",
+        "baseSalaryKz": 415000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "KIL-W05",
+        "name": "Trabalhador Sintético KIL 5",
+        "baseSalaryKz": 450000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 12000,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "KIL-W06",
+        "name": "Trabalhador Sintético KIL 6",
+        "baseSalaryKz": 310000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "KIL-W07",
+        "name": "Trabalhador Sintético KIL 7",
+        "baseSalaryKz": 345000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 25000,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "KIL-W08",
+        "name": "Trabalhador Sintético KIL 8",
+        "baseSalaryKz": 380000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 8000,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "KIL-W09",
+        "name": "Trabalhador Sintético KIL 9",
+        "baseSalaryKz": 415000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 12000,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "KIL-W10",
+        "name": "Trabalhador Sintético KIL 10",
+        "baseSalaryKz": 450000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "KIL-W11",
+        "name": "Trabalhador Sintético KIL 11",
+        "baseSalaryKz": 310000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "KIL-W12",
+        "name": "Trabalhador Sintético KIL 12",
+        "baseSalaryKz": 345000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "KIL-W13",
+        "name": "Trabalhador Sintético KIL 13",
+        "baseSalaryKz": 380000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 12000,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 25000,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "KIL-W14",
+        "name": "Trabalhador Sintético KIL 14",
+        "baseSalaryKz": 415000,
+        "taxableAllowancesKz": 15000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 0,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      },
+      {
+        "id": "KIL-W15",
+        "name": "Trabalhador Sintético KIL 15",
+        "baseSalaryKz": 450000,
+        "taxableAllowancesKz": 30000,
+        "exemptAllowancesKz": 20000,
+        "overtimeKz": 0,
+        "absencesDiscountKz": 8000,
+        "vacationAllowanceKz": 0,
+        "advancesKz": 0,
+        "otherDeductionsKz": 0,
+        "status": "ACTIVO"
+      }
+    ],
+    "serviceProviders": [
+      {
+        "id": "KIL-SP1",
+        "name": "Engenheiro Residente",
+        "feeKz": 800000
+      },
+      {
+        "id": "KIL-SP2",
+        "name": "Topógrafo Externo",
+        "feeKz": 450000
+      },
+      {
+        "id": "KIL-SP3",
+        "name": "Consultor SST",
+        "feeKz": 300000
+      },
+      {
+        "id": "KIL-SP4",
+        "name": "Electricista Certificado",
+        "feeKz": 280000
+      }
+    ],
+    "irtLegallyConfirmed": false
+  },
+  "tax": {
+    "companyName": "EMPRESA TESTE KILAMBA, LDA.",
+    "period": "2026-12",
+    "fiscalRegimeConfirmed": false,
+    "hasSaftXml": false,
+    "hasOfficialAgtNotice": true,
+    "nonCompliantSuppliersCount": 1,
+    "unsupportedPaymentsCount": 3,
+    "hasIrtTableConfirmed": false
+  },
+  "hr": {
+    "totalEmployees": 15,
+    "presentDays": 295,
+    "workingDaysTotal": 330,
+    "overlappingLeaveRequests": 3,
+    "expiredContracts": 2,
+    "unjustifiedAbsences": 4,
+    "trainingPendingEmployees": 7
+  },
+  "admin": {
+    "documents": [
+      {
+        "id": "KIL-ADM-1",
+        "hasSignature": false,
+        "hasRecipient": false,
+        "hasReference": false,
+        "missingAttachments": 3,
+        "dateConflict": true
+      },
+      {
+        "id": "KIL-ADM-2",
+        "hasSignature": false,
+        "hasRecipient": true,
+        "hasReference": true,
+        "missingAttachments": 1,
+        "dateConflict": false
+      }
+    ],
+    "pendingActionsCount": 7
+  },
+  "executive": {
+    "agendaItems": [
+      {
+        "id": "KIL-AG1",
+        "topic": "Plano de recuperação de prejuízo (-800k)",
+        "priority": "ALTA",
+        "dueDate": "2026-12-28"
+      },
+      {
+        "id": "KIL-AG2",
+        "topic": "Cobrança urgente 4M (>60d)",
+        "priority": "ALTA",
+        "dueDate": "2026-12-29"
+      },
+      {
+        "id": "KIL-AG3",
+        "topic": "Reposição crítica de materiais (30 un.)",
+        "priority": "ALTA",
+        "dueDate": "2026-12-30"
+      }
+    ],
+    "openDecisions": [
+      {
+        "id": "KIL-DEC1",
+        "subject": "Aprovar reestruturação custos fixos",
+        "owner": "Administração",
+        "blockedBy": "Estudo tesouraria"
+      },
+      {
+        "id": "KIL-DEC2",
+        "subject": "Acordo de pagamento Empreiteiro Central",
+        "owner": "Jurídico"
+      }
+    ]
+  },
+  "auditItems": [
+    {
+      "id": "KIL-PAG-01",
+      "amountKz": 1900000,
+      "hasFiscalSupport": false,
+      "creator": "user_k",
+      "approver": "user_k"
+    },
+    {
+      "id": "KIL-PAG-02",
+      "amountKz": 1100000,
+      "hasFiscalSupport": false,
+      "creator": "user_k",
+      "approver": "user_m"
+    },
+    {
+      "id": "KIL-PAG-03",
+      "amountKz": 750000,
+      "hasFiscalSupport": false,
+      "creator": "user_k",
+      "approver": "user_k"
+    },
+    {
+      "id": "KIL-PAG-04",
+      "amountKz": 500000,
+      "hasFiscalSupport": true,
+      "creator": "user_a",
+      "approver": "user_b"
+    }
+  ],
+  "commercial": {
+    "grossMonthlyKz": 950000,
+    "discountPct": 20,
+    "monthlyCostKz": 650000,
+    "minMarginPct": 25,
+    "months": 6
+  },
+  "legal": {
+    "contracts": [
+      {
+        "id": "KIL-CT-01",
+        "counterparty": "Subempreiteiro Norte",
+        "hasLiabilityCap": false,
+        "hasDataProtectionClause": false,
+        "hasJurisdictionClause": false,
+        "expired": true
+      },
+      {
+        "id": "KIL-CT-02",
+        "counterparty": "Fornecedor Materiais",
+        "hasLiabilityCap": false,
+        "hasDataProtectionClause": false,
+        "hasJurisdictionClause": true,
+        "expired": false
+      }
+    ]
+  },
+  "project": {
+    "plannedValueKz": 14000000,
+    "earnedValueKz": 10500000,
+    "actualCostKz": 13200000,
+    "budgetAtCompletionKz": 18000000
+  }
+}

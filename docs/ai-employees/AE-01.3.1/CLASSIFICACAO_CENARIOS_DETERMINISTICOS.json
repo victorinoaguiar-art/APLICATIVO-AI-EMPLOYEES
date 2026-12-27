@@ -1,0 +1,18 @@
+{
+  "implementationCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+  "generatedAt": "2026-12-27T16:14:43.356Z",
+  "previousAe013Count": 1720,
+  "actualEligibleCount": 1665,
+  "delta": -55,
+  "rationalePt": "No AE-01.3, cenários INTERMEDIA/SIMPLES eram marcados como determinísticos apenas pela associação do cargo a um motor. No AE-01.3.1, cada cenário só é elegível quando possui dados de entrada concretos, motor/regra executável, ferramenta disponível e oráculo independente verificável.",
+  "counts": {
+    "deterministicEligible": 1665,
+    "toolAvailable": 3500,
+    "runtimeExecutable": 1165,
+    "requiresRealAi": 1835,
+    "requiresExternalInfo": 22,
+    "requiresHumanReview": 1100,
+    "structurallyInvalid": 0,
+    "notImplementedYet": 1835
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "implementationCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+  "salesIncreaseUpdatesTotal": true,
+  "duplicateDoesNotInflateEligible": true,
+  "receiptDecreasesBalance": true,
+  "supplierReturnDecreasesStock": true,
+  "fixedCostIncreaseRaisesBreakeven": true,
+  "kilambaOperatingLossDetected": true,
+  "equalBalanceDifferentStrategy": true
+}

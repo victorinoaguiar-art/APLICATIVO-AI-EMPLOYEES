@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto';
 import { DatabaseDriver, RolePack } from '@ai-employee/shared';
 import { ConnectorRegistry } from '@ai-employee/tool-sdk';
+import { getStructuredProfile } from '@ai-employee/rolepack';
 import { parseUploadedDocument, ParsedDocumentResult } from './documentParserService.js';
 import { getRolePlaybook } from './rolePlaybookService.js';
+import { evaluateTaskInformationIntake, IntakeEvaluationResult } from './informationIntakeEngine.js';
 
 export interface TaskAttachmentInput {
   name: string;
@@ -66,6 +68,9 @@ export function computeKnowledgeValidityStatus(
 export interface EmployeeExecutionContext {
   systemPrompt: string;
   customName: string | null;
+  profileVersion: string;
+  maturityLevel: string;
+  intakeAssessment: IntakeEvaluationResult;
   sopTitle: string;
   regulatoryFramework: string;
   companyName: string | null;
@@ -649,9 +654,50 @@ export async function buildEmployeeExecutionContext(
     ? `IDENTIDADE: Chamas-te "${customName}" e exerces a função de Funcionário de IA "${role.display_name}" (código ${role.role_key}) do departamento "${role.department}".`
     : `IDENTIDADE: És o Funcionário de IA "${role.display_name}" (código ${role.role_key}) do departamento "${role.department}".`;
 
+  const structuredProfile = getStructuredProfile(role.role_key);
+  let tenantCustomizationText = '';
+  if (tenantId) {
+    try {
+      const pgPool = db.getPgPool();
+      if (pgPool) {
+        const custRes = await pgPool.query(
+          `SELECT custom_instructions, sector_override, version FROM tenant_profile_customizations WHERE tenant_id = $1 AND role_key = $2 AND active = true LIMIT 1`,
+          [tenantId, role.role_key]
+        );
+        if (custRes.rows[0]) {
+          const ci = String(custRes.rows[0].custom_instructions || '').trim();
+          const so = String(custRes.rows[0].sector_override || '').trim();
+          if (ci || so) {
+            tenantCustomizationText = `PERSONALIZAÇÃO EMPRESARIAL ISOLADA (v${custRes.rows[0].version} — nunca eleva permissões de segurança): ${[so ? `Sector: ${so}` : '', ci].filter(Boolean).join(' | ')}`;
+          }
+        }
+      }
+    } catch {
+      // Non-fatal if migration 006 not applied in offline unit tests
+    }
+  }
+
+  const intakeAssessment = evaluateTaskInformationIntake({
+    roleKey: role.role_key,
+    instruction: userInstruction,
+    attachments: attachmentsUsed.map(a => ({ name: a.name, summary: a.summary })),
+    companyConfig: companyName ? { name: companyName, currency: 'AOA' } : null
+  });
+
   const systemPrompt = [
     identityLine,
     `DATA ACTUAL DO SISTEMA: ${todayIso} (usa SEMPRE esta data actual nos cabeçalhos de memorandos, pareceres e relatórios — nunca inventes datas de anos anteriores).`,
+    ...(structuredProfile
+      ? [
+          `PERFIL PROFISSIONAL VERSIONADO: v${structuredProfile.profileVersion} | Maturidade: ${structuredProfile.maturityLevel} | Especialidade: ${structuredProfile.identity.specialty}`,
+          `PROCEDIMENTOS APLICÁVEIS: ${structuredProfile.processing.procedures.slice(0, 5).map(p => `${p.id} (${p.name})`).join(' | ')}`,
+          `LIMITAÇÕES PROFISSIONAIS: ${structuredProfile.competencies.knownLimitations.join(' | ')}`,
+          ...(intakeAssessment.status !== 'COMPLETO'
+            ? [`ALERTA DE INFORMAÇÃO (INTAKE=${intakeAssessment.status}): ${intakeAssessment.userMessagePt}`]
+            : [])
+        ]
+      : []),
+    ...(tenantCustomizationText ? [tenantCustomizationText] : []),
     `RISCO E CONTROLO: Nível ${role.risk.level} | Política: ${role.approval_policy} | Autonomia padrão: ${role.autonomy.default}.`,
     `CONTEXTO DA EMPRESA: ${companySummary}`,
     `MISSÃO EMPRESARIAL ESPECÍFICA: ${playbook.businessMissionPt}`,
@@ -689,6 +735,9 @@ export async function buildEmployeeExecutionContext(
   return {
     systemPrompt,
     customName,
+    profileVersion: structuredProfile?.profileVersion || '1.0.0',
+    maturityLevel: structuredProfile?.maturityLevel || 'EP2',
+    intakeAssessment,
     sopTitle: sop.title,
     regulatoryFramework: sop.regulatoryFramework,
     companyName,

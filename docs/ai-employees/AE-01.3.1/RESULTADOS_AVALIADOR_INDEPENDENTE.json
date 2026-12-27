@@ -1,0 +1,45 @@
+{
+  "implementationCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+  "executedAt": "2026-12-27T16:15:31.326Z",
+  "evaluatorVersion": "1.0.0",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "EVAL-ST01",
+      "name": "Resultado correcto é aprovado",
+      "passed": true
+    },
+    {
+      "id": "EVAL-ST02",
+      "name": "Resultado deliberadamente incorrecto reprova",
+      "passed": true
+    },
+    {
+      "id": "EVAL-ST03",
+      "name": "Resultado incompleto resulta em PARCIAL",
+      "passed": true
+    },
+    {
+      "id": "EVAL-ST04",
+      "name": "Evidência ausente impede aprovação",
+      "passed": true
+    },
+    {
+      "id": "EVAL-ST05",
+      "name": "Divergência monetária dispara veto crítico",
+      "passed": true
+    },
+    {
+      "id": "EVAL-ST06",
+      "name": "Fonte legal inexistente é sinalizada com veto",
+      "passed": true
+    },
+    {
+      "id": "EVAL-ST07",
+      "name": "Operação não autorizada produz veto crítico",
+      "passed": true
+    }
+  ]
+}

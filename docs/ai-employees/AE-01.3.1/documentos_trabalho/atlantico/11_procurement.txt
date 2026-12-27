@@ -1,0 +1,24 @@
+====================================================================
+EMPRESA TESTE ATLÂNTICO, LDA.
+NIF: 5000777666  |  Lobito, Angola
+====================================================================
+Tarefa:       Especialista em Compras_atlantico
+Funcionário:  Especialista em Compras
+Departamento: Compras e Aprovisionamento
+Data:         27/12/2026
+Referência:   atlantico_procurement
+SHA-256:      sha256:7b3ecf23c7b2b4995dbb7712009839ab7c603ec6f8c2f6a8382aaac63fb16aee
+--------------------------------------------------------------------
+
+# Procurement — EMPRESA TESTE ATLÂNTICO, LDA.
+*(Execução determinística integrada em ambiente de testes — não utiliza IA externa paga nem certificação humana L5.)*
+
+- **Período:** 2026-12 · **Correlação:** `bd55f7dc-382f-4caf-8b5d-9ca2ba790c55` · **Contexto anterior:** 0 msg(s)
+
+- **Cotações analisadas:** 3
+- **Menor custo total:** Grossista Porto (4 600 000,00 Kz)
+- **Recomendado conforme:** Grossista Porto
+- **Não conformes:** Nenhum
+
+--------------------------------------------------------------------
+Documento emitido digitalmente pela Plataforma de Funcionários de IA

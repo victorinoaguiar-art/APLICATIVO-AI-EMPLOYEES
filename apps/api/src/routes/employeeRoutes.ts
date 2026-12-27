@@ -34,6 +34,7 @@ import {
   DeliveryTarget
 } from '../services/taskDeliveryService.js';
 import { buildCatalogAuditSummary, getRolePlaybook } from '../services/rolePlaybookService.js';
+import { dispatchDeterministicRuntimeTask } from '../services/deterministicRuntimeDispatcher.js';
 
 export interface DocumentOutlineSection {
   index: number;
@@ -856,6 +857,9 @@ export function createEmployeeRouter(): Router {
 
       const contextMetadata = {
         customName: execCtx.customName,
+        profileVersion: execCtx.profileVersion,
+        maturityLevel: execCtx.maturityLevel,
+        intakeStatus: execCtx.intakeAssessment.status,
         sopTitle: execCtx.sopTitle,
         regulatoryFramework: execCtx.regulatoryFramework,
         companyName: execCtx.companyName,
@@ -1531,46 +1535,41 @@ export function createEmployeeRouter(): Router {
       const effectiveDisplayName = execCtx.customName
         ? `${execCtx.customName} (${role.display_name})`
         : role.display_name;
-      const llmResponse =
+      const detDispatch =
         process.env.TEST_DETERMINISTIC_LLM === 'true' && process.env.NODE_ENV !== 'production'
-          ? {
-              provider: 'TEST_DETERMINISTIC_CONTROLLED' as const,
-              modelUsed: 'deterministic-e2e-fixture-v1',
-              output: [
-                `## Resposta Controlada de Teste — ${effectiveDisplayName}`,
-                '',
-                `*(Resposta determinística de ambiente de testes — não utiliza IA externa paga.)*`,
-                '',
-                `- **Pedido recebido:** ${instruction.trim().slice(0, 240)}`,
-                `- **Mensagens de contexto anteriores:** ${execCtx.historyMessagesUsed}`,
-                `- **Correlação:** \`${correlationId}\``,
-                '',
-                `| Serviço | Valor |`,
-                `| --- | --- |`,
-                `| Serviço A | 450 000,00 Kz |`,
-                `| Serviço B | 325 000,00 Kz |`,
-                `| Serviço C | 475 000,00 Kz |`,
-                `| Total | 1 250 000,00 Kz |`
-              ].join('\n'),
-              tokensEstimated: 120,
-              estimatedCostUsd: 0,
-              latencyMs: 5,
-              webSearchUsed: false,
-              webSearchFallbackReason: undefined as string | undefined,
-              groundingSources: []
-            }
-          : await ModelGateway.getInstance().generate({
-              taskId,
+          ? dispatchDeterministicRuntimeTask({
               roleKey: role.role_key,
-              employeeName: effectiveDisplayName,
-              systemPrompt: execCtx.systemPrompt,
-              userInstruction: instruction.trim(),
-              mediaParts: execCtx.mediaParts,
-              enableWebSearch: Boolean(enableWebSearch)
-            });
+              displayName: effectiveDisplayName,
+              instruction: instruction.trim(),
+              correlationId,
+              historyMessagesUsed: execCtx.historyMessagesUsed,
+              structuredData: (req.body as Record<string, unknown>)?.structuredData,
+              documentsText: [
+                ...resolvedDocuments.map(d => d.extractedText || ''),
+                ...validAttachments.map(a => a.content || '')
+              ],
+              companyName: execCtx.companyName || undefined
+            })
+          : null;
+      const llmResponse = detDispatch
+        ? detDispatch
+        : await ModelGateway.getInstance().generate({
+            taskId,
+            roleKey: role.role_key,
+            employeeName: effectiveDisplayName,
+            systemPrompt: execCtx.systemPrompt,
+            userInstruction: instruction.trim(),
+            mediaParts: execCtx.mediaParts,
+            enableWebSearch: Boolean(enableWebSearch)
+          });
 
       const contextMetadata = {
         customName: execCtx.customName,
+        profileVersion: execCtx.profileVersion,
+        maturityLevel: execCtx.maturityLevel,
+        intakeStatus: detDispatch ? detDispatch.intakeStatus : execCtx.intakeAssessment.status,
+        realAiUsed: detDispatch ? false : true,
+        ...(detDispatch ? { deterministicMetrics: detDispatch.metrics } : {}),
         sopTitle: execCtx.sopTitle,
         regulatoryFramework: execCtx.regulatoryFramework,
         companyName: execCtx.companyName,
@@ -1599,6 +1598,7 @@ export function createEmployeeRouter(): Router {
         tenantId,
         correlationId,
         roleKey: role.role_key,
+        profileVersion: execCtx.profileVersion,
         displayName: effectiveDisplayName,
         customName: execCtx.customName,
         department: role.department,

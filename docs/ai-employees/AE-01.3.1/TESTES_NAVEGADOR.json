@@ -1,0 +1,258 @@
+{
+  "implementationCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+  "executedAt": "2026-12-27T16:39:35.248Z",
+  "react418Errors": [],
+  "consoleErrorsCount": 0,
+  "pageErrorsCount": 0,
+  "screenshots": [
+    "01_competencias_visao_geral_unificada.png",
+    "02_competencias_catalogo_paginado_ep1.png",
+    "03_competencias_ficha_criterios_evidencias.png",
+    "04_competencias_comparacao_4.png",
+    "05_conversas_pos_15_execucoes.png"
+  ],
+  "browser15Runs": [
+    {
+      "roleKey": "accounting_assistant",
+      "labelPt": "Contabilista",
+      "ok": true,
+      "status": 200,
+      "taskId": "emp_task_1798389560721_0acbb510",
+      "hasOutput": true,
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "requiredApproval": false
+    },
+    {
+      "roleKey": "tax_review",
+      "labelPt": "Consultor Fiscal",
+      "ok": true,
+      "status": 200,
+      "taskId": "emp_task_1798389561606_dbbe0872",
+      "hasOutput": true,
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "requiredApproval": false
+    },
+    {
+      "roleKey": "internal_audit",
+      "labelPt": "Auditor",
+      "ok": true,
+      "status": 200,
+      "taskId": "emp_task_1798389562123_22a71b2b",
+      "hasOutput": true,
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "requiredApproval": false
+    },
+    {
+      "roleKey": "financial_analysis",
+      "labelPt": "Analista Financeiro",
+      "ok": true,
+      "status": 200,
+      "taskId": "emp_task_1798389562687_c6cd65c1",
+      "hasOutput": true,
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "requiredApproval": false
+    },
+    {
+      "roleKey": "payroll_tax",
+      "labelPt": "Técnico de Processamento Salarial",
+      "ok": true,
+      "status": 200,
+      "taskId": "emp_task_1798389564048_de699f41",
+      "hasOutput": true,
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "requiredApproval": true
+    },
+    {
+      "roleKey": "hr_employee",
+      "labelPt": "Gestor de Recursos Humanos",
+      "ok": true,
+      "status": 200,
+      "taskId": "emp_task_1798389564681_919e3564",
+      "hasOutput": true,
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "requiredApproval": false
+    },
+    {
+      "roleKey": "letter_employee",
+      "labelPt": "Assistente Administrativo",
+      "ok": true,
+      "status": 200,
+      "taskId": "emp_task_1798389565155_fb7785dd",
+      "hasOutput": true,
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "requiredApproval": false
+    },
+    {
+      "roleKey": "ceo_assistant",
+      "labelPt": "Secretário Executivo",
+      "ok": true,
+      "status": 200,
+      "taskId": "emp_task_1798389565735_8be0e8d2",
+      "hasOutput": true,
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "requiredApproval": false
+    },
+    {
+      "roleKey": "pipeline_manager",
+      "labelPt": "Gestor Comercial",
+      "ok": true,
+      "status": 200,
+      "taskId": "emp_task_1798389566208_74bbad41",
+      "hasOutput": true,
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "requiredApproval": false
+    },
+    {
+      "roleKey": "collections",
+      "labelPt": "Gestor de Cobranças",
+      "ok": true,
+      "status": 200,
+      "taskId": "emp_task_1798389566707_a6fdc875",
+      "hasOutput": true,
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "requiredApproval": false
+    },
+    {
+      "roleKey": "procurement",
+      "labelPt": "Especialista em Compras",
+      "ok": true,
+      "status": 200,
+      "taskId": "emp_task_1798389567306_39e157d0",
+      "hasOutput": true,
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "requiredApproval": false
+    },
+    {
+      "roleKey": "inventory",
+      "labelPt": "Gestor de Stock",
+      "ok": true,
+      "status": 200,
+      "taskId": "emp_task_1798389567911_55c41da3",
+      "hasOutput": true,
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "requiredApproval": false
+    },
+    {
+      "roleKey": "legal_assistant",
+      "labelPt": "Consultor Jurídico",
+      "ok": true,
+      "status": 200,
+      "taskId": "emp_task_1798389570050_42b5c97e",
+      "hasOutput": true,
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "requiredApproval": true
+    },
+    {
+      "roleKey": "project_manager",
+      "labelPt": "Gestor de Projectos",
+      "ok": true,
+      "status": 200,
+      "taskId": "emp_task_1798389570782_923a61f0",
+      "hasOutput": true,
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "requiredApproval": false
+    },
+    {
+      "roleKey": "decision_support_employee",
+      "labelPt": "Director-Geral",
+      "ok": true,
+      "status": 200,
+      "taskId": "emp_task_1798389571810_aea7c390",
+      "hasOutput": true,
+      "profileVersion": "1.1.0",
+      "realAiUsed": false,
+      "requiredApproval": false
+    }
+  ],
+  "qBrowser": [
+    {
+      "id": "Q46",
+      "group": "E",
+      "name": "Centro de Competências exibe indicadores unificados (EP1/EP2/EP3/NAO_AVALIADO)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q49",
+      "group": "E",
+      "name": "Pesquisa, filtro EP1 e paginação real (Página 2)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q48",
+      "group": "E",
+      "name": "Ficha profissional mostra justificação de maturidade e evidências",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q47",
+      "group": "E",
+      "name": "Comparação simultânea de 4 profissionais",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q50",
+      "group": "E",
+      "name": "Recuperação após F5 preserva personalização empresarial",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": null
+    },
+    {
+      "id": "Q58",
+      "group": "E",
+      "name": "Correcção P75 (build limpo + typecheck + lint + react418 = 0)",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "react418Count": 0
+      }
+    },
+    {
+      "id": "Q60",
+      "group": "E",
+      "name": "Build limpo completo + 15 execuções via navegador + React #418 = 0",
+      "executed": true,
+      "passed": true,
+      "status": "APROVADO",
+      "executionCommit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "details": {
+        "react418Count": 0,
+        "browser15Passed": 15
+      }
+    }
+  ]
+}

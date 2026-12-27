@@ -1,0 +1,24 @@
+====================================================================
+EMPRESA TESTE ATLÂNTICO, LDA.
+NIF: 5000777666  |  Lobito, Angola
+====================================================================
+Tarefa:       Auditor_atlantico
+Funcionário:  Auditor Interno
+Departamento: Auditoria Interna
+Data:         27/12/2026
+Referência:   atlantico_internal_audit
+SHA-256:      sha256:ea4e4c1eb5551245b017d94319b4dc044e987cccf0b81b7130ea86c4e81f6afe
+--------------------------------------------------------------------
+
+# Internal Audit — EMPRESA TESTE ATLÂNTICO, LDA.
+*(Execução determinística integrada em ambiente de testes — não utiliza IA externa paga nem certificação humana L5.)*
+
+- **Período:** 2026-12 · **Correlação:** `5390b25b-68b3-4ed2-9958-ab8f91037a45` · **Contexto anterior:** 0 msg(s)
+
+- **Amostra analisada:** 3
+- **Sem suporte fiscal:** 1 (33.33%) · 600 000,00 Kz
+- **Conflitos SoD:** 0
+  - [ALTA] ATL-PAG-03: FALTA_SUPORTE_FISCAL (600 000,00 Kz)
+
+--------------------------------------------------------------------
+Documento emitido digitalmente pela Plataforma de Funcionários de IA

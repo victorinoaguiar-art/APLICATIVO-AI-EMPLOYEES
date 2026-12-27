@@ -1772,6 +1772,203 @@ export const apiClient = {
     }),
   listDataAdminSchedules: () =>
     fetchJson<{ schedules: Array<Record<string, unknown>>; runs: Array<Record<string, unknown>> }>('/api/v1/data-admin/schedules'),
+  getCompetenciesOverview: () =>
+    fetchJson<{
+      profileSchemaVersion: string;
+      maturityEngineVersion?: string;
+      maturitySource?: string;
+      totalProfiles: number;
+      totalDepartments: number;
+      completeProfiles?: number;
+      specializedProfiles: number;
+      genericProfiles?: number;
+      functionalProfiles?: number;
+      validatedProfiles?: number;
+      operationalProfiles?: number;
+      incompleteProfiles: number;
+      priority15Count: number;
+      totalProcedures: number;
+      withDeterministicEngine: number;
+      withLimitations: number;
+      evaluatedProfessionally: number;
+      notEvaluated: number;
+      dbEvaluationsCount: number;
+      tenantCustomizationsCount: number;
+      trainingNeedsOpen: number;
+      byMaturity: Record<string, number>;
+      scenarios?: {
+        prepared: number;
+        uniqueExecuted: number;
+        attemptsTotal: number;
+        approved: number;
+        failed: number;
+        pending: number;
+        passRateEvaluatedOnlyPct: number | null;
+      };
+      overlapPairsDetected: number;
+      knowledgeRulesCount: number;
+      realAiEvaluatedCount: number;
+      humanCertifiedCount: number;
+      statusNoticePt: string;
+    }>('/api/v1/competencies/overview'),
+  listCompetenciesCatalog: (params?: {
+    q?: string;
+    department?: string;
+    competency?: string;
+    sector?: string;
+    specialty?: string;
+    workType?: string;
+    document?: string;
+    tool?: string;
+    maturityLevel?: string;
+    evaluationState?: string;
+    executionType?: string;
+    toolDependency?: string;
+    requiresHumanReview?: boolean;
+    hasCriticalFailure?: boolean;
+    priorityOnly?: boolean;
+    page?: number;
+    pageSize?: number;
+    limit?: number;
+  }) => {
+    const qs = new URLSearchParams();
+    if (params?.q) qs.set('q', params.q);
+    if (params?.department) qs.set('department', params.department);
+    if (params?.competency) qs.set('competency', params.competency);
+    if (params?.sector) qs.set('sector', params.sector);
+    if (params?.specialty) qs.set('specialty', params.specialty);
+    if (params?.workType) qs.set('workType', params.workType);
+    if (params?.document) qs.set('document', params.document);
+    if (params?.tool) qs.set('tool', params.tool);
+    if (params?.maturityLevel) qs.set('maturityLevel', params.maturityLevel);
+    if (params?.evaluationState) qs.set('evaluationState', params.evaluationState);
+    if (params?.executionType) qs.set('executionType', params.executionType);
+    if (params?.toolDependency) qs.set('toolDependency', params.toolDependency);
+    if (params?.requiresHumanReview) qs.set('requiresHumanReview', 'true');
+    if (params?.hasCriticalFailure) qs.set('hasCriticalFailure', 'true');
+    if (params?.priorityOnly) qs.set('priorityOnly', 'true');
+    if (params?.page) qs.set('page', String(params.page));
+    if (params?.pageSize) qs.set('pageSize', String(params.pageSize));
+    if (params?.limit) qs.set('limit', String(params.limit));
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return fetchJson<{
+      totalMatched: number;
+      page?: number;
+      pageSize?: number;
+      totalPages?: number;
+      maturitySource?: string;
+      departments: Array<{ key: string; labelPt: string }>;
+      profiles: Array<{
+        id: number;
+        roleKey: string;
+        namePt: string;
+        department: string;
+        departmentPt: string;
+        specialty: string;
+        maturityLevel: string;
+        previousMaturityLevel?: string | null;
+        differentiationClass?: string;
+        profileVersion: string;
+        isPriority15: boolean;
+        priorityOrder: number | null;
+        proceduresCount: number;
+        scenariosPrepared?: number;
+        scenariosUniqueExecuted?: number;
+        scenariosAttemptsTotal?: number;
+        scenariosApproved?: number;
+        scenariosFailed?: number;
+        scenariosPending?: number;
+        hasDeterministicEngine: boolean;
+        deterministicEngineKey: string | null;
+        approvalPolicy: string;
+        riskLevel: string;
+        autonomyMax: string;
+        evaluationState?: string;
+        latestScore0To100: number | null;
+        latestClassification: string;
+        nextRequirement?: string;
+        effectiveExecutionCapacity: string;
+        documentsProduced: string[];
+        coreCompetencies: string[];
+      }>;
+    }>(`/api/v1/competencies/catalog${suffix}`);
+  },
+  getCompetencyProfileDetail: (roleKey: string) =>
+    fetchJson<{
+      profile: Record<string, unknown>;
+      maturityState?: Record<string, unknown> | null;
+      differentiation?: Record<string, unknown> | null;
+      maturityHistory?: Array<Record<string, unknown>>;
+      tenantCustomization: Record<string, unknown> | null;
+      evaluations: Array<Record<string, unknown>>;
+      trainingNeeds: Array<Record<string, unknown>>;
+      versions: Array<Record<string, unknown>>;
+      knowledgeRules: Array<Record<string, unknown>>;
+    }>(`/api/v1/competencies/profiles/${encodeURIComponent(roleKey)}`),
+  getCompetencyProfileEvidence: (roleKey: string) =>
+    fetchJson<{
+      roleKey: string;
+      globalRuns: Array<Record<string, unknown>>;
+      tenantRuns: Array<Record<string, unknown>>;
+      maturityHistory: Array<Record<string, unknown>>;
+      evidenceRefs: Array<Record<string, unknown>>;
+    }>(`/api/v1/competencies/profiles/${encodeURIComponent(roleKey)}/evidence`),
+  listCompetencyScenarios: (params?: { roleKey?: string; status?: string; page?: number; pageSize?: number }) => {
+    const qs = new URLSearchParams();
+    if (params?.roleKey) qs.set('roleKey', params.roleKey);
+    if (params?.status) qs.set('status', params.status);
+    if (params?.page) qs.set('page', String(params.page));
+    if (params?.pageSize) qs.set('pageSize', String(params.pageSize));
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return fetchJson<{
+      total: number;
+      page: number;
+      pageSize: number;
+      scenarios: Array<Record<string, unknown>>;
+    }>(`/api/v1/competencies/scenarios${suffix}`);
+  },
+  customizeCompetencyProfile: (
+    roleKey: string,
+    body: { customInstructions: string; sectorOverride?: string; customLimitsNote?: string }
+  ) =>
+    fetchJson<{
+      saved: boolean;
+      scope: string;
+      securityEscalationAllowed: boolean;
+      customization: Record<string, unknown>;
+    }>(`/api/v1/competencies/profiles/${encodeURIComponent(roleKey)}/customize`, {
+      method: 'PUT',
+      body: JSON.stringify(body)
+    }),
+  compareCompetencies: (roleKeys: string[]) =>
+    fetchJson<{
+      count: number;
+      maxAllowed: number;
+      compared: Array<Record<string, unknown>>;
+    }>(`/api/v1/competencies/compare?roles=${encodeURIComponent(roleKeys.slice(0, 4).join(','))}`),
+  listCompetencyProcedures: (roleKey?: string) =>
+    fetchJson<{
+      totalProcedures: number;
+      byStatus: Record<string, number>;
+      procedures: Array<Record<string, unknown>>;
+    }>(`/api/v1/competencies/procedures${roleKey ? `?roleKey=${encodeURIComponent(roleKey)}` : ''}`),
+  listCompetencyEvaluations: () =>
+    fetchJson<{
+      evaluations: Array<Record<string, unknown>>;
+      priority15Summary: Array<Record<string, unknown>>;
+      notePt: string;
+    }>('/api/v1/competencies/evaluations'),
+  listCompetencyTrainingNeeds: () =>
+    fetchJson<{
+      count: number;
+      trainingNeeds: Array<Record<string, unknown>>;
+    }>('/api/v1/competencies/training-needs'),
+  getCompetencyDocumentsQuality: () =>
+    fetchJson<{
+      supportedFormats: string[];
+      criteria: string[];
+      matrixByPriority15: Array<Record<string, unknown>>;
+    }>('/api/v1/competencies/documents-quality'),
   listCompanyDocuments: (format?: string) =>
     fetchJson<{ tenantId: string; count: number; documents: Array<Record<string, unknown>> }>(
       `/api/v1/documents${format ? `?format=${encodeURIComponent(format)}` : ''}`

@@ -1,0 +1,94 @@
+{
+  "horizonte": {
+    "produced": {
+      "inventoryModel": "COMERCIO_SERVICOS",
+      "valuationPolicy": "CMP",
+      "openingStockUnits": 100,
+      "entriesUnits": 250,
+      "exitsUnits": 180,
+      "customerReturnsUnits": 10,
+      "supplierReturnsUnits": 20,
+      "finalStockUnits": 160,
+      "minStockUnits": 120,
+      "maxStockUnits": 400,
+      "physicalStockUnits": 158,
+      "physicalDivergenceUnits": -2,
+      "slowMovingItemsCount": 1,
+      "negativeStockAlert": false,
+      "reorderPointUnits": 180,
+      "reorderDeficitUnits": 20,
+      "replenishmentAlert": true,
+      "stockValueCentimos": "200000000",
+      "stockValueKz": "2 000 000,00 Kz",
+      "alerts": [
+        "REPOSICAO_NECESSARIA_20_UNIDADES",
+        "DIVERGENCIA_FISICA_-2_UNIDADES",
+        "ITENS_SEM_MOVIMENTO_1"
+      ]
+    },
+    "oracle": {
+      "finalStockUnits": 160
+    }
+  },
+  "atlantico": {
+    "produced": {
+      "inventoryModel": "DISTRIBUICAO_GROSSISTA",
+      "valuationPolicy": "FIFO",
+      "openingStockUnits": 850,
+      "entriesUnits": 1200,
+      "exitsUnits": 1450,
+      "customerReturnsUnits": 25,
+      "supplierReturnsUnits": 75,
+      "finalStockUnits": 550,
+      "minStockUnits": 400,
+      "maxStockUnits": 1500,
+      "physicalStockUnits": 550,
+      "physicalDivergenceUnits": 0,
+      "slowMovingItemsCount": 4,
+      "negativeStockAlert": false,
+      "reorderPointUnits": 630,
+      "reorderDeficitUnits": 80,
+      "replenishmentAlert": true,
+      "stockValueCentimos": "467500000",
+      "stockValueKz": "4 675 000,00 Kz",
+      "alerts": [
+        "REPOSICAO_NECESSARIA_80_UNIDADES",
+        "ITENS_SEM_MOVIMENTO_4"
+      ]
+    },
+    "oracle": {
+      "finalStockUnits": 550
+    }
+  },
+  "kilamba": {
+    "produced": {
+      "inventoryModel": "MATERIAIS_PROJECTO",
+      "valuationPolicy": "CMP",
+      "openingStockUnits": 300,
+      "entriesUnits": 125,
+      "exitsUnits": 390,
+      "customerReturnsUnits": 5,
+      "supplierReturnsUnits": 10,
+      "finalStockUnits": 30,
+      "minStockUnits": 100,
+      "maxStockUnits": 450,
+      "physicalStockUnits": 26,
+      "physicalDivergenceUnits": -4,
+      "slowMovingItemsCount": 0,
+      "negativeStockAlert": false,
+      "reorderPointUnits": 232,
+      "reorderDeficitUnits": 202,
+      "replenishmentAlert": true,
+      "stockValueCentimos": "54000000",
+      "stockValueKz": "540 000,00 Kz",
+      "alerts": [
+        "ABAIXO_STOCK_MINIMO",
+        "REPOSICAO_NECESSARIA_202_UNIDADES",
+        "DIVERGENCIA_FISICA_-4_UNIDADES"
+      ]
+    },
+    "oracle": {
+      "finalStockUnits": 30
+    }
+  }
+}

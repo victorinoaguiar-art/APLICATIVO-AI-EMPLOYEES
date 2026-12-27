@@ -1,0 +1,26 @@
+====================================================================
+EMPRESA TESTE KILAMBA, LDA.
+NIF: 5000555444  |  Luanda (Kilamba), Angola
+====================================================================
+Tarefa:       Gestor de Cobranças_kilamba
+Funcionário:  Gestor de Cobranças
+Departamento: Finanças
+Data:         27/12/2026
+Referência:   kilamba_collections
+SHA-256:      sha256:c59425e43646fd8e6c2d4a081d725049372c456b765cf0834466da45d814e8fb
+--------------------------------------------------------------------
+
+# Collections — EMPRESA TESTE KILAMBA, LDA.
+*(Execução determinística integrada em ambiente de testes — não utiliza IA externa paga nem certificação humana L5.)*
+
+- **Período:** 2026-12 · **Correlação:** `932ee488-ae74-40f5-89e6-44c5c2e002e1` · **Contexto anterior:** 0 msg(s)
+
+- **Saldo devedor:** 4 000 000,00 Kz
+- **A vencer / Vencido:** 0,00 Kz / 4 000 000,00 Kz
+- **Acima de 60 dias:** 4 000 000,00 Kz (100%)
+- **Estratégia:** `RECUPERACAO_INTENSIVA_PRIORITARIA`
+  - Escalar contas > 90 dias para negociação formal de acordo de pagamento com revisão jurídica.
+  - Suspender novos créditos comerciais para clientes com atrasos superiores a 60 dias.
+
+--------------------------------------------------------------------
+Documento emitido digitalmente pela Plataforma de Funcionários de IA

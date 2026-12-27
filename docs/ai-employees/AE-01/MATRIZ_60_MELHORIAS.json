@@ -17,7 +17,16 @@
       "VALIDADO_EM_PRODUCAO",
       "BLOQUEADO",
       "NAO_VERIFICADO"
-    ]
+    ],
+    "ultima_actualizacao_ae01_3": {
+      "commit_implementacao": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "data": "2026-12-26T21:32:46.762Z",
+      "requisitos_actualizados": 14
+    },
+    "ultima_actualizacao_ae01_3_1": {
+      "commit_implementacao": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "data": "2026-12-27T16:40:13.692Z"
+    }
   },
   "resumo_estados": {
     "NAO_IMPLEMENTADO": 22,
@@ -51,7 +60,8 @@
       "testes_existentes": "Testes locais de persistência de mensagens; sem teste de memória episódica multi-scope.",
       "evidencias_verificadas": [
         "apps/api/src/services/employeeContextBuilder.ts",
-        "packages/shared/src/db/dbDriver.ts"
+        "packages/shared/src/db/dbDriver.ts",
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/services/employeeContextBuilder.ts",
@@ -83,7 +93,11 @@
           "estado": "PARCIAL",
           "nota": "Infraestrutura relacional preparada (conversations, chat_messages_rel com FK composta e RLS); mantida PARCIAL — memória episódica multi-scope pertence ao AE-02."
         }
-      ]
+      ],
+      "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "ae01_3_estado_detalhado": "INFRAESTRUTURA_PREPARADA_AE02_PENDENTE",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "INFRAESTRUTURA_PREPARATORIA_NAO_CONCLUIDO_AE02_PENDENTE"
     },
     {
       "identificador": "M02",
@@ -104,7 +118,8 @@
       "testes_existentes": "Sem pipeline automatizado de promoção ou regressão de correcções.",
       "evidencias_verificadas": [
         "apps/api/src/routes/employeeRoutes.ts",
-        "packages/shared/src/db/dbDriver.ts"
+        "packages/shared/src/db/dbDriver.ts",
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/routes/employeeRoutes.ts",
@@ -122,7 +137,11 @@
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
-      "data_ultima_verificacao": "2026-12-26"
+      "data_ultima_verificacao": "2026-12-26",
+      "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "ae01_3_estado_detalhado": "INFRAESTRUTURA_PREPARADA_AE02_PENDENTE",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "INFRAESTRUTURA_PREPARATORIA_NAO_CONCLUIDO_AE02_PENDENTE"
     },
     {
       "identificador": "M03",
@@ -144,7 +163,8 @@
       "evidencias_verificadas": [
         "apps/api/src/services/documentParserService.ts",
         "apps/api/src/services/sectorPackService.ts",
-        "Teste live produção 2970adc"
+        "Teste live produção 2970adc",
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/services/documentParserService.ts",
@@ -163,7 +183,11 @@
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
-      "data_ultima_verificacao": "2026-12-26"
+      "data_ultima_verificacao": "2026-12-26",
+      "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "ae01_3_estado_detalhado": "INFRAESTRUTURA_PREPARADA_AE02_PENDENTE",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "INFRAESTRUTURA_PREPARATORIA_NAO_CONCLUIDO_AE02_PENDENTE"
     },
     {
       "identificador": "M04",
@@ -184,7 +208,8 @@
       "testes_existentes": "evaluation.test.ts passa localmente; 3 500 cenários AE-01 preparados (não executados com IA real).",
       "evidencias_verificadas": [
         "packages/evaluation-sdk/src/runner/EvaluationRunner.ts",
-        "docs/ai-employees/AE-01/CENARIOS_3500_FUNCIONARIOS.json"
+        "docs/ai-employees/AE-01/CENARIOS_3500_FUNCIONARIOS.json",
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
       ],
       "ficheiros_relacionados": [
         "packages/evaluation-sdk/src/runner/EvaluationRunner.ts",
@@ -203,7 +228,11 @@
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
-      "data_ultima_verificacao": "2026-12-26"
+      "data_ultima_verificacao": "2026-12-26",
+      "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M05",
@@ -224,7 +253,8 @@
       "testes_existentes": "Inventário AE-01 mediu exactamente a sobreposição de templates entre as 500 funções.",
       "evidencias_verificadas": [
         "packages/rolepack/src/catalog/catalogDefinitions.ts",
-        "docs/ai-employees/AE-01/INVENTARIO_FUNCIONARIOS.json"
+        "docs/ai-employees/AE-01/INVENTARIO_FUNCIONARIOS.json",
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
       ],
       "ficheiros_relacionados": [
         "packages/rolepack/src/catalog/catalogDefinitions.ts",
@@ -244,7 +274,11 @@
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
-      "data_ultima_verificacao": "2026-12-26"
+      "data_ultima_verificacao": "2026-12-26",
+      "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M06",
@@ -264,7 +298,8 @@
       "permissoes_aplicaveis": "Isolado por tenant_id; bloqueia invenção de dados sem aprovação.",
       "testes_existentes": "Cenários INFO_INSUFICIENTE e INFO_CONTRADITORIA preparados no AE-01 (1 000 cenários).",
       "evidencias_verificadas": [
-        "apps/api/src/services/employeeContextBuilder.ts"
+        "apps/api/src/services/employeeContextBuilder.ts",
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/services/employeeContextBuilder.ts"
@@ -280,7 +315,11 @@
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
-      "data_ultima_verificacao": "2026-12-26"
+      "data_ultima_verificacao": "2026-12-26",
+      "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M07",
@@ -301,7 +340,8 @@
       "testes_existentes": "Export PDF com selo verificado em produção (commit 2970adc).",
       "evidencias_verificadas": [
         "apps/api/src/services/documentExportService.ts",
-        "packages/runtime/src/model/ModelGateway.ts"
+        "packages/runtime/src/model/ModelGateway.ts",
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/services/documentExportService.ts",
@@ -318,7 +358,11 @@
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
-      "data_ultima_verificacao": "2026-12-26"
+      "data_ultima_verificacao": "2026-12-26",
+      "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M08",
@@ -339,7 +383,8 @@
       "testes_existentes": "Sem testes dedicados de variação de tom/estilo.",
       "evidencias_verificadas": [
         "apps/web/components/ui/ChatboxWorkspace.tsx",
-        "apps/api/src/routes/companyRoutes.ts"
+        "apps/api/src/routes/companyRoutes.ts",
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/routes/companyRoutes.ts",
@@ -356,7 +401,11 @@
       "prioridade": "P3",
       "prompt_responsavel": "AE-02",
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
-      "data_ultima_verificacao": "2026-12-26"
+      "data_ultima_verificacao": "2026-12-26",
+      "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M09",
@@ -569,7 +618,8 @@
       "permissoes_aplicaveis": "Revisor deve diferir do produtor.",
       "testes_existentes": "Nenhum.",
       "evidencias_verificadas": [
-        "Inspecção de apps/api/src/routes/employeeRoutes.ts"
+        "Inspecção de apps/api/src/routes/employeeRoutes.ts",
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
       ],
       "ficheiros_relacionados": [
         "packages/runtime/src/orchestrator/Orchestrator.ts",
@@ -587,7 +637,11 @@
       "prioridade": "P1",
       "prompt_responsavel": "AE-03",
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
-      "data_ultima_verificacao": "2026-12-26"
+      "data_ultima_verificacao": "2026-12-26",
+      "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "ae01_3_estado_detalhado": "INFRAESTRUTURA_PREPARADA_AE02_PENDENTE",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M15",
@@ -1301,7 +1355,8 @@
       "permissoes_aplicaveis": "ADMIN/APPROVER.",
       "testes_existentes": "Nenhum por funcionário.",
       "evidencias_verificadas": [
-        "apps/api/src/routes/growthRoutes.ts"
+        "apps/api/src/routes/growthRoutes.ts",
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/routes/growthRoutes.ts",
@@ -1321,7 +1376,11 @@
       "prioridade": "P2",
       "prompt_responsavel": "AE-07",
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
-      "data_ultima_verificacao": "2026-12-26"
+      "data_ultima_verificacao": "2026-12-26",
+      "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M34",
@@ -1378,7 +1437,8 @@
       "permissoes_aplicaveis": "ADMIN/AUDITOR.",
       "testes_existentes": "Nenhum.",
       "evidencias_verificadas": [
-        "apps/api/src/routes/growthRoutes.ts"
+        "apps/api/src/routes/growthRoutes.ts",
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/routes/growthRoutes.ts",
@@ -1396,7 +1456,11 @@
       "prioridade": "P2",
       "prompt_responsavel": "AE-07",
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
-      "data_ultima_verificacao": "2026-12-26"
+      "data_ultima_verificacao": "2026-12-26",
+      "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M36",
@@ -1531,7 +1595,8 @@
       "permissoes_aplicaveis": "ADMIN/AUDITOR.",
       "testes_existentes": "Listagem de tarefas validada localmente e em produção.",
       "evidencias_verificadas": [
-        "apps/api/src/routes/employeeRoutes.ts"
+        "apps/api/src/routes/employeeRoutes.ts",
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/routes/employeeRoutes.ts"
@@ -1548,7 +1613,11 @@
       "prioridade": "P3",
       "prompt_responsavel": "AE-07",
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
-      "data_ultima_verificacao": "2026-12-26"
+      "data_ultima_verificacao": "2026-12-26",
+      "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M40",
@@ -1568,7 +1637,8 @@
       "permissoes_aplicaveis": "ADMIN.",
       "testes_existentes": "Nenhum.",
       "evidencias_verificadas": [
-        "Inspecção do repositório no commit 34caf51"
+        "Inspecção do repositório no commit 34caf51",
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
       ],
       "ficheiros_relacionados": [],
       "dependencias": [
@@ -1585,7 +1655,11 @@
       "prioridade": "P3",
       "prompt_responsavel": "AE-07",
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
-      "data_ultima_verificacao": "2026-12-26"
+      "data_ultima_verificacao": "2026-12-26",
+      "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M41",
@@ -2376,7 +2450,8 @@
       "permissoes_aplicaveis": "ADMIN; risco mínimo validado por PolicyEngine.",
       "testes_existentes": "Nenhum.",
       "evidencias_verificadas": [
-        "packages/rolepack/src/registry/RolePackRegistry.ts"
+        "packages/rolepack/src/registry/RolePackRegistry.ts",
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
       ],
       "ficheiros_relacionados": [
         "packages/rolepack/src/registry/RolePackRegistry.ts"
@@ -2394,7 +2469,11 @@
       "prioridade": "P2",
       "prompt_responsavel": "AE-10",
       "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
-      "data_ultima_verificacao": "2026-12-26"
+      "data_ultima_verificacao": "2026-12-26",
+      "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
+      "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
+      "ae01_3_1_commit": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
+      "ae01_3_1_estado_detalhado": "IMPLEMENTADO_DETERMINISTICO_PENDENTE_IA_REAL_E_REVISAO_HUMANA"
     },
     {
       "identificador": "M57",

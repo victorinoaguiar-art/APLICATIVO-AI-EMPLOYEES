@@ -1,0 +1,30 @@
+====================================================================
+EMPRESA TESTE HORIZONTE, LDA.
+NIF: 5000999888  |  Luanda, Angola
+====================================================================
+Tarefa:       Analista Financeiro_horizonte
+Funcionário:  Analista Financeiro
+Departamento: Finanças
+Data:         27/12/2026
+Referência:   horizonte_financial_analysis
+SHA-256:      sha256:c51d121ed0f175a587c6c27d28d973bc2d7f27484f999d216a928ee8a6891355
+--------------------------------------------------------------------
+
+# Financial Analysis — EMPRESA TESTE HORIZONTE, LDA.
+*(Execução determinística integrada em ambiente de testes — não utiliza IA externa paga nem certificação humana L5.)*
+
+- **Período:** 2026-12 · **Correlação:** `8372c83c-7a6e-4d61-b6a6-60a609497b83` · **Contexto anterior:** 2 msg(s)
+
+| Indicador | Resultado |
+| --- | --- |
+| Volume de negócios | 12 000 000,00 Kz |
+| Custos variáveis | 7 200 000,00 Kz |
+| Custos fixos | 3 000 000,00 Kz |
+| Margem de contribuição | 4 800 000,00 Kz (40%) |
+| Resultado operacional | 1 800 000,00 Kz |
+| Ponto de equilíbrio | 7 500 000,00 Kz |
+
+**Recomendação:** VIABILIDADE_CONDICIONADA: margem saudável; validar tesouraria e risco cambial antes de investir.
+
+--------------------------------------------------------------------
+Documento emitido digitalmente pela Plataforma de Funcionários de IA

@@ -127,10 +127,14 @@ export function validateDeliverableDataset({ repoRoot, baseDir, manifest, matrix
  * NEVER defaults to APROVADO; unexecuted cases stay NAO_EXECUTADO.
  */
 export function resolveTestStatus(rawResult) {
-  if (!rawResult || rawResult.executed === false || rawResult.status === 'NAO_EXECUTADO') {
+  if (!rawResult) {
     return 'NAO_EXECUTADO';
   }
   if (rawResult.status === 'BLOQUEADO') return 'BLOQUEADO';
+  if (rawResult.status === 'PARCIAL') return 'PARCIAL';
+  if (rawResult.executed === false || rawResult.status === 'NAO_EXECUTADO') {
+    return 'NAO_EXECUTADO';
+  }
   if (rawResult.status === 'APROVADO' && rawResult.passed === false) {
     throw new Error(`CONTRADICTORY_RESULT: ${rawResult.id || 'unknown'} marked APROVADO with passed=false`);
   }
