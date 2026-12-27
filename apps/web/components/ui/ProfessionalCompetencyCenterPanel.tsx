@@ -37,17 +37,27 @@ interface CatalogSummaryItem {
   departmentPt: string;
   specialty: string;
   maturityLevel: string;
+  previousMaturityLevel?: string | null;
+  differentiationClass?: string;
   profileVersion: string;
   isPriority15: boolean;
   priorityOrder: number | null;
   proceduresCount: number;
+  scenariosPrepared?: number;
+  scenariosUniqueExecuted?: number;
+  scenariosAttemptsTotal?: number;
+  scenariosApproved?: number;
+  scenariosFailed?: number;
+  scenariosPending?: number;
   hasDeterministicEngine: boolean;
   deterministicEngineKey: string | null;
   approvalPolicy: string;
   riskLevel: string;
   autonomyMax: string;
+  evaluationState?: string;
   latestScore0To100: number | null;
   latestClassification: string;
+  nextRequirement?: string;
   effectiveExecutionCapacity: string;
   documentsProduced: string[];
   coreCompetencies: string[];
@@ -55,9 +65,16 @@ interface CatalogSummaryItem {
 
 interface OverviewData {
   profileSchemaVersion: string;
+  maturityEngineVersion?: string;
+  maturitySource?: string;
   totalProfiles: number;
   totalDepartments: number;
+  completeProfiles?: number;
   specializedProfiles: number;
+  genericProfiles?: number;
+  functionalProfiles?: number;
+  validatedProfiles?: number;
+  operationalProfiles?: number;
   incompleteProfiles: number;
   priority15Count: number;
   totalProcedures: number;
@@ -69,6 +86,15 @@ interface OverviewData {
   tenantCustomizationsCount: number;
   trainingNeedsOpen: number;
   byMaturity: Record<string, number>;
+  scenarios?: {
+    prepared: number;
+    uniqueExecuted: number;
+    attemptsTotal: number;
+    approved: number;
+    failed: number;
+    pending: number;
+    passRateEvaluatedOnlyPct: number | null;
+  };
   overlapPairsDetected: number;
   knowledgeRulesCount: number;
   realAiEvaluatedCount: number;
@@ -100,21 +126,37 @@ export const ProfessionalCompetencyCenterPanel: React.FC<{ isDark?: boolean }> =
   const [catalog, setCatalog] = useState<CatalogSummaryItem[]>([]);
   const [totalMatched, setTotalMatched] = useState(0);
 
-  // Filters
+  // Filters & Pagination (§27)
   const [query, setQuery] = useState('');
   const [deptFilter, setDeptFilter] = useState('');
   const [competencyFilter, setCompetencyFilter] = useState('');
+  const [maturityFilter, setMaturityFilter] = useState('');
+  const [evalStateFilter, setEvalStateFilter] = useState('');
+  const [execTypeFilter, setExecTypeFilter] = useState('');
+  const [toolDepFilter, setToolDepFilter] = useState('');
+  const [humanReviewOnly, setHumanReviewOnly] = useState(false);
+  const [criticalFailOnly, setCriticalFailOnly] = useState(false);
   const [priorityOnly, setPriorityOnly] = useState(false);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
 
   // Selected profile & customization
   const [selectedRoleKey, setSelectedRoleKey] = useState('accounting_assistant');
   const [profileDetail, setProfileDetail] = useState<{
     profile: Record<string, unknown>;
+    maturityState?: Record<string, unknown> | null;
+    differentiation?: Record<string, unknown> | null;
+    maturityHistory?: Array<Record<string, unknown>>;
     tenantCustomization: Record<string, unknown> | null;
     evaluations: Array<Record<string, unknown>>;
     trainingNeeds: Array<Record<string, unknown>>;
     versions: Array<Record<string, unknown>>;
     knowledgeRules: Array<Record<string, unknown>>;
+  } | null>(null);
+  const [profileEvidence, setProfileEvidence] = useState<{
+    globalRuns: Array<Record<string, unknown>>;
+    tenantRuns: Array<Record<string, unknown>>;
+    maturityHistory: Array<Record<string, unknown>>;
   } | null>(null);
   const [customInstructions, setCustomInstructions] = useState('');
   const [sectorOverride, setSectorOverride] = useState('');
@@ -163,26 +205,38 @@ export const ProfessionalCompetencyCenterPanel: React.FC<{ isDark?: boolean }> =
           q: query || undefined,
           department: deptFilter || undefined,
           competency: competencyFilter || undefined,
+          maturityLevel: maturityFilter || undefined,
+          evaluationState: evalStateFilter || undefined,
+          executionType: execTypeFilter || undefined,
+          toolDependency: toolDepFilter || undefined,
+          requiresHumanReview: humanReviewOnly || undefined,
+          hasCriticalFailure: criticalFailOnly || undefined,
           priorityOnly,
-          limit: 120
+          page,
+          pageSize: 25
         })
       ]);
       setOverview(ov);
       setCatalog(cat.profiles);
       setTotalMatched(cat.totalMatched);
+      setTotalPages(cat.totalPages || 1);
       setDepartments(cat.departments);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Erro ao carregar Centro de Competências.');
     } finally {
       setLoading(false);
     }
-  }, [query, deptFilter, competencyFilter, priorityOnly]);
+  }, [query, deptFilter, competencyFilter, maturityFilter, evalStateFilter, execTypeFilter, toolDepFilter, humanReviewOnly, criticalFailOnly, priorityOnly, page]);
 
   const loadProfile = useCallback(async (rk: string) => {
     setErrorMsg(null);
     try {
-      const det = await apiClient.getCompetencyProfileDetail(rk);
+      const [det, ev] = await Promise.all([
+        apiClient.getCompetencyProfileDetail(rk),
+        apiClient.getCompetencyProfileEvidence(rk).catch(() => ({ roleKey: rk, globalRuns: [], tenantRuns: [], maturityHistory: [], evidenceRefs: [] }))
+      ]);
       setProfileDetail(det);
+      setProfileEvidence({ globalRuns: ev.globalRuns, tenantRuns: ev.tenantRuns, maturityHistory: ev.maturityHistory });
       setCustomInstructions(String(det.tenantCustomization?.custom_instructions || ''));
       setSectorOverride(String(det.tenantCustomization?.sector_override || ''));
     } catch (err) {
@@ -344,18 +398,20 @@ export const ProfessionalCompetencyCenterPanel: React.FC<{ isDark?: boolean }> =
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '12px' }}>
             {[
-              { label: 'Total de Funcionários', val: overview.totalProfiles, sub: `${overview.totalDepartments} departamentos` },
-              { label: 'Perfis Especializados (EP2)', val: overview.specializedProfiles, sub: `${overview.incompleteProfiles} incompletos` },
-              { label: 'Procedimentos Definidos', val: overview.totalProcedures, sub: `${overview.priority15Count} prioritários × 10+` },
-              { label: 'Avaliados Profissionalmente', val: overview.evaluatedProfessionally, sub: `${overview.notEvaluated} NAO_AVALIADO` },
-              { label: 'Certificados IA Real / Humano', val: `${overview.realAiEvaluatedCount} / ${overview.humanCertifiedCount}`, sub: 'Pendente orçamento e revisão' },
-              { label: 'Motores Determinísticos', val: overview.withDeterministicEngine, sub: `${overview.withLimitations} com limitações` },
-              { label: 'Necessidades de Formação', val: overview.trainingNeedsOpen, sub: 'Lacunas rastreadas' },
-              { label: 'Personalizações da Empresa', val: overview.tenantCustomizationsCount, sub: 'Isoladas via RLS' }
+              { label: 'Total de Profissionais', val: overview.totalProfiles, sub: `${overview.totalDepartments} departamentos · Fonte: ${overview.maturitySource || 'ENGINE'}` },
+              { label: 'Perfis Completos (EP1+)', val: overview.completeProfiles ?? (overview.totalProfiles - overview.incompleteProfiles), sub: `${overview.incompleteProfiles} EP0 incompletos` },
+              { label: 'Genéricos (EP1)', val: overview.genericProfiles ?? (overview.byMaturity.EP1 || 0), sub: 'Sobreposição / template base' },
+              { label: 'Especializados (EP2)', val: overview.byMaturity.EP2 || 0, sub: 'Diferenciação material comprovada' },
+              { label: 'Funcionais (EP3)', val: overview.functionalProfiles ?? (overview.byMaturity.EP3 || 0), sub: 'Runtime + >=3 tarefas + >=2 dossiers' },
+              { label: 'Validados / Operacionais (EP4/EP5)', val: `${overview.validatedProfiles ?? 0} / ${overview.operationalProfiles ?? 0}`, sub: 'Pendente IA real + revisão humana' },
+              { label: 'Não Avaliados (Profissional)', val: overview.notEvaluated, sub: `${overview.evaluatedProfessionally} validados por humano` },
+              { label: 'Cenários Únicos Executados', val: overview.scenarios ? `${overview.scenarios.uniqueExecuted} / ${overview.scenarios.prepared}` : '0 / 3500', sub: overview.scenarios ? `${overview.scenarios.attemptsTotal} tentativas · ${overview.scenarios.pending} pendentes` : '0 tentativas' },
+              { label: 'Aprovação (só avaliados)', val: overview.scenarios && overview.scenarios.passRateEvaluatedOnlyPct !== null ? `${overview.scenarios.passRateEvaluatedOnlyPct}%` : 'NAO_AVALIADO', sub: overview.scenarios ? `${overview.scenarios.approved} aprov. / ${overview.scenarios.failed} reprov.` : 'Sem execuções' },
+              { label: 'Personalizações (RLS)', val: overview.tenantCustomizationsCount, sub: `${overview.totalProcedures} procedimentos no catálogo` }
             ].map(card => (
               <div key={card.label} style={{ padding: '14px', borderRadius: '12px', background: cardBg, border: borderCol }}>
                 <div style={{ fontSize: '0.72rem', color: textSub }}>{card.label}</div>
-                <div style={{ fontSize: '1.3rem', fontWeight: 800, marginTop: '4px' }}>{String(card.val)}</div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 800, marginTop: '4px' }}>{String(card.val)}</div>
                 <div style={{ fontSize: '0.7rem', color: textSub, marginTop: '2px' }}>{card.sub}</div>
               </div>
             ))}
@@ -375,39 +431,74 @@ export const ProfessionalCompetencyCenterPanel: React.FC<{ isDark?: boolean }> =
               data-testid="comp-search-q"
               placeholder="Pesquisar por profissão, nome ou especialidade..."
               value={query}
-              onChange={e => setQuery(e.target.value)}
-              style={{ ...inputStyle, minWidth: '240px' }}
+              onChange={e => { setQuery(e.target.value); setPage(1); }}
+              style={{ ...inputStyle, minWidth: '220px' }}
             />
-            <select value={deptFilter} onChange={e => setDeptFilter(e.target.value)} style={inputStyle}>
+            <select data-testid="comp-filter-dept" value={deptFilter} onChange={e => { setDeptFilter(e.target.value); setPage(1); }} style={inputStyle}>
               <option value="">Todos os departamentos</option>
               {departments.map(d => (
                 <option key={d.key} value={d.key}>{d.labelPt}</option>
               ))}
             </select>
+            <select data-testid="comp-filter-maturity" value={maturityFilter} onChange={e => { setMaturityFilter(e.target.value); setPage(1); }} style={inputStyle}>
+              <option value="">Todas maturidades</option>
+              <option value="EP0">EP0 · Incompleto</option>
+              <option value="EP1">EP1 · Genérico</option>
+              <option value="EP2">EP2 · Especializado</option>
+              <option value="EP3">EP3 · Funcional</option>
+              <option value="EP4">EP4 · Validado</option>
+              <option value="EP5">EP5 · Operacional</option>
+            </select>
+            <select data-testid="comp-filter-eval" value={evalStateFilter} onChange={e => { setEvalStateFilter(e.target.value); setPage(1); }} style={inputStyle}>
+              <option value="">Todos estados avaliação</option>
+              <option value="NAO_AVALIADO">NAO_AVALIADO</option>
+              <option value="AVALIADO_PARCIAL">AVALIADO_PARCIAL</option>
+              <option value="VALIDADO_HUMANO">VALIDADO_HUMANO</option>
+              <option value="REPROVADO_CRITICO">REPROVADO_CRITICO</option>
+            </select>
+            <select value={execTypeFilter} onChange={e => { setExecTypeFilter(e.target.value); setPage(1); }} style={inputStyle}>
+              <option value="">Qualquer execução</option>
+              <option value="DETERMINISTICA">Com motor determinístico</option>
+              <option value="EXECUTADO">Com cenários executados</option>
+              <option value="NAO_EXECUTADO">Sem cenários executados</option>
+            </select>
+            <select value={toolDepFilter} onChange={e => { setToolDepFilter(e.target.value); setPage(1); }} style={inputStyle}>
+              <option value="">Qualquer ferramenta</option>
+              <option value="INTERNA">Apenas interna</option>
+              <option value="EXTERNA">Depende externa</option>
+            </select>
             <input
               data-testid="comp-search-competency"
               placeholder="Filtrar por competência (ex.: PGC, IVA, Stock)..."
               value={competencyFilter}
-              onChange={e => setCompetencyFilter(e.target.value)}
-              style={{ ...inputStyle, minWidth: '220px' }}
+              onChange={e => { setCompetencyFilter(e.target.value); setPage(1); }}
+              style={{ ...inputStyle, minWidth: '200px' }}
             />
-            <label style={{ fontSize: '0.78rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <input type="checkbox" checked={priorityOnly} onChange={e => setPriorityOnly(e.target.checked)} />
-              Apenas 15 prioritários
+            <label style={{ fontSize: '0.75rem', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <input type="checkbox" checked={priorityOnly} onChange={e => { setPriorityOnly(e.target.checked); setPage(1); }} />
+              15 prioritários
+            </label>
+            <label style={{ fontSize: '0.75rem', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <input type="checkbox" checked={humanReviewOnly} onChange={e => { setHumanReviewOnly(e.target.checked); setPage(1); }} />
+              HITL obrigatório
+            </label>
+            <label style={{ fontSize: '0.75rem', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <input type="checkbox" checked={criticalFailOnly} onChange={e => { setCriticalFailOnly(e.target.checked); setPage(1); }} />
+              Falha crítica
             </label>
             <span style={{ fontSize: '0.75rem', color: textSub }}>{totalMatched} encontrados</span>
           </div>
 
           <div style={{ overflowX: 'auto', borderRadius: '12px', border: borderCol, background: cardBg }}>
-            <table style={{ width: '100%', minWidth: '780px', borderCollapse: 'collapse', fontSize: '0.76rem', textAlign: 'left' }}>
+            <table style={{ width: '100%', minWidth: '860px', borderCollapse: 'collapse', fontSize: '0.75rem', textAlign: 'left' }}>
               <thead>
                 <tr style={{ borderBottom: borderCol, color: textSub }}>
                   <th style={{ padding: '8px' }}>ID / Nome</th>
                   <th style={{ padding: '8px' }}>Departamento</th>
                   <th style={{ padding: '8px' }}>Maturidade</th>
                   <th style={{ padding: '8px' }}>Proced.</th>
+                  <th style={{ padding: '8px' }}>Cenários (Exec/Aprov/Pend)</th>
                   <th style={{ padding: '8px' }}>Avaliação</th>
-                  <th style={{ padding: '8px' }}>Política</th>
                   <th style={{ padding: '8px' }}>Acções</th>
                 </tr>
               </thead>
@@ -421,7 +512,7 @@ export const ProfessionalCompetencyCenterPanel: React.FC<{ isDark?: boolean }> =
                         <div style={{ fontWeight: 700 }}>
                           #{item.id} {item.namePt} {item.isPriority15 && <span style={{ color: '#38bdf8', fontSize: '0.68rem' }}>[P{item.priorityOrder}]</span>}
                         </div>
-                        <div style={{ fontSize: '0.7rem', color: textSub }}>{item.specialty.slice(0, 75)}</div>
+                        <div style={{ fontSize: '0.68rem', color: textSub }}>{item.differentiationClass || ''} · {item.specialty.slice(0, 60)}</div>
                       </td>
                       <td style={{ padding: '8px' }}>{item.departmentPt}</td>
                       <td style={{ padding: '8px' }}>
@@ -429,13 +520,15 @@ export const ProfessionalCompetencyCenterPanel: React.FC<{ isDark?: boolean }> =
                       </td>
                       <td style={{ padding: '8px' }}>{item.proceduresCount}</td>
                       <td style={{ padding: '8px' }}>
+                        {item.scenariosUniqueExecuted ?? 0} / {item.scenariosApproved ?? 0} / {item.scenariosPending ?? 7}
+                      </td>
+                      <td style={{ padding: '8px' }}>
                         {item.latestScore0To100 === null ? (
-                          <span style={{ color: '#94a3b8' }}>NAO_AVALIADO</span>
+                          <span style={{ color: '#94a3b8' }}>{item.evaluationState || 'NAO_AVALIADO'}</span>
                         ) : (
                           <span>{item.latestScore0To100}/100 ({item.latestClassification})</span>
                         )}
                       </td>
-                      <td style={{ padding: '8px' }}><code>{item.approvalPolicy}</code></td>
                       <td style={{ padding: '8px', display: 'flex', gap: '6px' }}>
                         <button
                           type="button"
@@ -457,6 +550,13 @@ export const ProfessionalCompetencyCenterPanel: React.FC<{ isDark?: boolean }> =
                 })}
               </tbody>
             </table>
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.76rem', color: textSub }}>
+            <span>Página {page} de {totalPages} ({totalMatched} perfis)</span>
+            <div style={{ display: 'flex', gap: '8px' }}>
+              <button type="button" data-testid="comp-page-prev" disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))} style={{ padding: '5px 10px', borderRadius: '6px', border: borderCol, background: cardBg, color: textMain, cursor: page <= 1 ? 'not-allowed' : 'pointer' }}>Anterior</button>
+              <button type="button" data-testid="comp-page-next" disabled={page >= totalPages} onClick={() => setPage(p => Math.min(totalPages, p + 1))} style={{ padding: '5px 10px', borderRadius: '6px', border: borderCol, background: cardBg, color: textMain, cursor: page >= totalPages ? 'not-allowed' : 'pointer' }}>Seguinte</button>
+            </div>
           </div>
         </div>
       )}
@@ -494,6 +594,39 @@ export const ProfessionalCompetencyCenterPanel: React.FC<{ isDark?: boolean }> =
               <div><strong>Dados Obrigatórios:</strong><ul style={{ margin: '4px 0', paddingLeft: '16px', color: textSub }}>{asStringArray(pInputs.mandatoryData).map((d, i) => <li key={i}>{d}</li>)}</ul></div>
               <div><strong>Documentos Produzidos:</strong><ul style={{ margin: '4px 0', paddingLeft: '16px', color: textSub }}>{asStringArray(pOutputs.documentsProduced).map((d, i) => <li key={i}>{d}</li>)}</ul></div>
               <div><strong>Limitações &amp; Proibições:</strong><ul style={{ margin: '4px 0', paddingLeft: '16px', color: '#fca5a5' }}>{[...asStringArray(pComp.knownLimitations), ...asStringArray(pControl.prohibitedOperations)].slice(0, 6).map((l, i) => <li key={i}>{l}</li>)}</ul></div>
+            </div>
+
+            {/* AE-01.3.1 — Maturity Rationale, Criteria Met/Unmet, Runs & Evidence */}
+            <div style={{ marginTop: '14px', padding: '12px', borderRadius: '10px', border: borderCol, background: isDark ? 'rgba(2,6,23,0.45)' : '#f8fafc', fontSize: '0.76rem' }}>
+              <div style={{ fontWeight: 800, marginBottom: '6px', color: '#38bdf8' }}>
+                Justificação de Maturidade ({String(activeProf.maturityLevel || 'EP1')}) &amp; Próximo Requisito
+              </div>
+              <div style={{ color: textSub, marginBottom: '6px' }}>
+                <strong>Classificação de diferenciação:</strong> {String(asRecord(profileDetail.differentiation).classification || asRecord(profileDetail.maturityState).differentiation_class || 'PERFIL_GENERICO')}
+                {' · '}
+                <strong>Próximo requisito:</strong> {String(asRecord(profileDetail.maturityState).next_requirement || activeProf.nextIntervention || '')}
+              </div>
+              {profileDetail.maturityState && (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
+                  <div>
+                    <strong style={{ color: '#10b981' }}>Critérios Cumpridos:</strong>
+                    <ul style={{ margin: '4px 0', paddingLeft: '16px', color: textSub }}>
+                      {asStringArray(asRecord(profileDetail.maturityState).criteria_met_json).slice(0, 8).map((c, i) => <li key={i}>{c}</li>)}
+                    </ul>
+                  </div>
+                  <div>
+                    <strong style={{ color: '#f59e0b' }}>Critérios em Falta / Razão do Nível Actual:</strong>
+                    <ul style={{ margin: '4px 0', paddingLeft: '16px', color: textSub }}>
+                      {asStringArray(asRecord(profileDetail.maturityState).criteria_unmet_json).slice(0, 8).map((c, i) => <li key={i}>{c}</li>)}
+                    </ul>
+                  </div>
+                </div>
+              )}
+              {profileEvidence && (profileEvidence.globalRuns.length > 0 || profileEvidence.tenantRuns.length > 0 || profileEvidence.maturityHistory.length > 0) && (
+                <div style={{ marginTop: '8px', color: textSub }}>
+                  <strong>Evidências Persistidas:</strong> {profileEvidence.globalRuns.length} execução(ões) global(is) · {profileEvidence.tenantRuns.length} execução(ões) da empresa · {profileEvidence.maturityHistory.length} registo(s) de histórico.
+                </div>
+              )}
             </div>
           </div>
 

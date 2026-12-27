@@ -110,6 +110,8 @@ export function evaluateTaskInformationIntake(input: EvaluateIntakeInput): Intak
   const attachmentsText = (input.attachments || []).map(a => `${a.name}\n${a.summary || ''}\n${a.content || ''}`).join('\n');
   const combinedText = [input.instruction, historyText, attachmentsText].filter(Boolean).join('\n');
   const normCombined = normalize(combinedText);
+  // Strip negated clauses like "sem fornecer ..." so missing items named in the prompt never count as supplied!
+  const positiveCombined = normCombined.replace(/sem\s+(fornecer|indicar|incluir|anexar|enviar|apresentar)\s+[^.;\n]+/g, ' ');
   const dataObj = input.structuredData || {};
 
   const classifiedInputs: ClassifiedIntakeItem[] = [];
@@ -154,28 +156,30 @@ export function evaluateTaskInformationIntake(input: EvaluateIntakeInput): Intak
       const rule = FIELD_KEYWORDS.find(k => k.match.test(fNorm));
       if (rule) {
         for (const k of rule.keys) {
-          if (dataObj[k] !== undefined && dataObj[k] !== null && dataObj[k] !== '') {
+          const val = dataObj[k];
+          const isNonEmpty = val !== undefined && val !== null && val !== '' && (!Array.isArray(val) || val.length > 0);
+          if (isNonEmpty) {
             state = 'DISPONIVEL';
-            value = typeof dataObj[k] === 'object' ? '[estruturado]' : String(dataObj[k]);
+            value = typeof val === 'object' ? '[estruturado]' : String(val);
             source = `DADOS_ESTRUTURADOS.${k}`;
             note = 'Fornecido nos dados estruturados da tarefa.';
             break;
           }
         }
-        if (state === 'EM_FALTA' && rule.regex && rule.regex.test(combinedText)) {
-          const m = combinedText.match(rule.regex);
+        if (state === 'EM_FALTA' && rule.regex && rule.regex.test(positiveCombined)) {
+          const m = positiveCombined.match(rule.regex);
           state = 'DISPONIVEL';
           value = m ? m[0].slice(0, 60) : 'presente';
-          source = attachmentsText && rule.regex.test(attachmentsText) ? 'ANEXO' : 'CONVERSA_OU_PEDIDO';
+          source = attachmentsText && rule.regex.test(normalize(attachmentsText)) ? 'ANEXO' : 'CONVERSA_OU_PEDIDO';
           note = 'Identificado no pedido, histórico ou anexos autorizados.';
         }
       }
     }
 
-    // 3. Direct token overlap fallback against combined text
+    // 3. Direct token overlap fallback against POSITIVE context only (never "sem fornecer X")
     if (state === 'EM_FALTA') {
       const tokens = fNorm.split(/[^a-z0-9]+/).filter(t => t.length >= 5);
-      if (tokens.length > 0 && tokens.every(t => normCombined.includes(t))) {
+      if (tokens.length > 0 && tokens.every(t => positiveCombined.includes(t))) {
         state = 'DISPONIVEL';
         value = 'referenciado';
         source = 'CONVERSA_OU_PEDIDO';
