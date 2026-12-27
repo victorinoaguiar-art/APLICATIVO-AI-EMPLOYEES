@@ -168,10 +168,9 @@ CREATE TABLE IF NOT EXISTS professional_validation_reviews_rel (
 );
 CREATE INDEX IF NOT EXISTS idx_prof_val_rev_tenant ON professional_validation_reviews_rel (tenant_id, role_key);
 
--- 7. FORCE ROW LEVEL SECURITY on all tenant-owned tables
+-- 7. FORCE ROW LEVEL SECURITY on all tenant-owned tables (aligned with migrations 004/006)
 DO $$
 BEGIN
-  -- professional_maturity_history allows reading GLOBAL_CATALOG + own tenant private rows; writes restricted to own tenant private
   ALTER TABLE professional_maturity_history ENABLE ROW LEVEL SECURITY;
   ALTER TABLE professional_maturity_history FORCE ROW LEVEL SECURITY;
   DROP POLICY IF EXISTS rls_maturity_hist_select ON professional_maturity_history;
@@ -180,16 +179,18 @@ BEGIN
   CREATE POLICY rls_maturity_hist_select ON professional_maturity_history
     FOR SELECT USING (
       scope = 'GLOBAL_CATALOG'
-      OR tenant_id = NULLIF(current_setting('app.tenant_id', true), '')
-      OR current_setting('app.is_platform_admin', true) = 'true'
+      OR app_is_platform_admin()
+      OR tenant_id = app_current_tenant_id()
     );
   CREATE POLICY rls_maturity_hist_insert ON professional_maturity_history
     FOR INSERT WITH CHECK (
-      scope = 'TENANT_PRIVATE'
-      AND tenant_id = NULLIF(current_setting('app.tenant_id', true), '')
+      app_is_platform_admin()
+      OR (scope = 'TENANT_PRIVATE' AND tenant_id = app_current_tenant_id())
     );
-  CREATE POLICY rls_backup_role_select ON professional_maturity_history
-    FOR SELECT USING (current_user = 'ae_backup_role');
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ae_backup_role') THEN
+    CREATE POLICY rls_backup_role_select ON professional_maturity_history
+      FOR SELECT TO ae_backup_role USING (true);
+  END IF;
 END $$;
 
 DO $$
@@ -205,15 +206,22 @@ BEGIN
     EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', tbl);
     EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY', tbl);
     EXECUTE format('DROP POLICY IF EXISTS rls_tenant_isolation ON %I', tbl);
+    EXECUTE format('DROP POLICY IF EXISTS rls_worker_access ON %I', tbl);
     EXECUTE format('DROP POLICY IF EXISTS rls_backup_role_select ON %I', tbl);
     EXECUTE format(
-      'CREATE POLICY rls_tenant_isolation ON %I FOR ALL USING (tenant_id = NULLIF(current_setting(''app.tenant_id'', true), '''') OR current_setting(''app.is_platform_admin'', true) = ''true'') WITH CHECK (tenant_id = NULLIF(current_setting(''app.tenant_id'', true), ''''))',
+      'CREATE POLICY rls_tenant_isolation ON %I FOR ALL USING (app_is_platform_admin() OR tenant_id = app_current_tenant_id()) WITH CHECK (app_is_platform_admin() OR tenant_id = app_current_tenant_id())',
       tbl
     );
     EXECUTE format(
-      'CREATE POLICY rls_backup_role_select ON %I FOR SELECT USING (current_user = ''ae_backup_role'')',
+      'CREATE POLICY rls_worker_access ON %I FOR ALL USING (app_is_worker()) WITH CHECK (app_is_worker())',
       tbl
     );
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ae_backup_role') THEN
+      EXECUTE format(
+        'CREATE POLICY rls_backup_role_select ON %I FOR SELECT TO ae_backup_role USING (true)',
+        tbl
+      );
+    END IF;
   END LOOP;
 END $$;
 

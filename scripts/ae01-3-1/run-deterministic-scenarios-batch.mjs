@@ -25,7 +25,7 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 
 const implCommit = process.env.IMPLEMENTATION_COMMIT || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const scnData = JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'MATRIZ_3500_CENARIOS_ACTUALIZADA.json'), 'utf8'));
-const horizons = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'dossiers', 'horizonte.dossier.json'), 'utf8'));
+const horizonte = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'dossiers', 'horizonte.dossier.json'), 'utf8'));
 const atlantico = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'dossiers', 'atlantico.dossier.json'), 'utf8'));
 const kilamba = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'dossiers', 'kilamba.dossier.json'), 'utf8'));
 const DOSSIERS = { horizonte, atlantico, kilamba };
@@ -40,7 +40,7 @@ function executeOne(scn) {
   let produced = null;
 
   if (inp.mode === 'DETERMINISTIC_ENGINE') {
-    const d = DOSSIERS[inp.dossier] || horizons;
+    const d = DOSSIERS[inp.dossier] || horizonte;
     if (inp.engine === 'ACCOUNTING_BATCH') {
       const r = runAccountingBatchEngine(d.accountingDocs, { expectedPeriod: d.company.period, validChartAccounts: d.validChartAccounts });
       produced = {

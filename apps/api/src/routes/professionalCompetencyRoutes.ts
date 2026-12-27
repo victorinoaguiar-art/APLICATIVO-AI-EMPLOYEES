@@ -436,17 +436,21 @@ export function createProfessionalCompetencyRouter(): Router {
     const classification = String(req.body?.classification || 'NAO_AVALIADO');
     const evidenceRef = req.body?.evidenceRef ? String(req.body.evidenceRef) : null;
 
-    await pool.query(
-      `INSERT INTO professional_evaluations_rel (id, tenant_id, role_key, profile_version, evaluation_layer, score_0_100, classification, evidence_ref, evaluated_by)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
-      [id, tenantId, profile.identity.roleKey, profile.profileVersion, layer, score, classification, evidenceRef, auth?.user_id || 'operator']
-    );
-    await pool.query(
-      `INSERT INTO professional_maturity_history (id, scope, tenant_id, role_key, profile_version, previous_level, new_level, reason, evidence_ref, commit_sha, changed_by)
-       VALUES ($1,'TENANT_PRIVATE',$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
-      [`mhist_${randomUUID().slice(0, 12)}`, tenantId, profile.identity.roleKey, profile.profileVersion, profile.maturityLevel, profile.maturityLevel, `Avaliação privada (${layer}): ${classification}`, evidenceRef, process.env.IMPLEMENTATION_COMMIT || 'runtime', auth?.user_id || 'operator']
-    );
-    return res.status(201).json({ saved: true, id, tenantId, roleKey: profile.identity.roleKey, scope: 'TENANT_PRIVATE_RLS' });
+    try {
+      await pool.query(
+        `INSERT INTO professional_evaluations_rel (id, tenant_id, role_key, profile_version, evaluation_layer, score_0_100, classification, evidence_ref, evaluated_by)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+        [id, tenantId, profile.identity.roleKey, profile.profileVersion, layer, score, classification, evidenceRef, auth?.user_id || 'operator']
+      );
+      await pool.query(
+        `INSERT INTO professional_maturity_history (id, scope, tenant_id, role_key, profile_version, previous_level, new_level, reason, evidence_ref, commit_sha, changed_by)
+         VALUES ($1,'TENANT_PRIVATE',$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+        [`mhist_${randomUUID().slice(0, 12)}`, tenantId, profile.identity.roleKey, profile.profileVersion, profile.maturityLevel, profile.maturityLevel, `Avaliação privada (${layer}): ${classification}`, evidenceRef, process.env.IMPLEMENTATION_COMMIT || 'runtime', auth?.user_id || 'operator']
+      );
+      return res.status(201).json({ saved: true, id, tenantId, roleKey: profile.identity.roleKey, scope: 'TENANT_PRIVATE_RLS' });
+    } catch (err) {
+      return res.status(500).json({ error: err instanceof Error ? err.message : 'Erro ao persistir avaliação privada.' });
+    }
   });
 
   // Pesquisa paginada sobre os 3 500 cenários executados (§27)
