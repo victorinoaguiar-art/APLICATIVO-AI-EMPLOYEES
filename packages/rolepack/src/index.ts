@@ -6,4 +6,6 @@ export * from './specialization/profileSchema.js';
 export * from './specialization/knowledgeCatalog.js';
 export * from './specialization/departmentSpecs.js';
 export * from './specialization/priority15Profiles.js';
+export * from './specialization/materialDifferentiationAnalyzer.js';
+export * from './specialization/maturityEngine.js';
 export * from './specialization/roleSpecializer.js';

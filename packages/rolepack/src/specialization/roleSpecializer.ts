@@ -16,7 +16,16 @@ import {
   buildPriorityProcedures
 } from './priority15Profiles.js';
 
-export const PROFILE_SCHEMA_VERSION = '1.0.0';
+import {
+  analyzeMaterialDifferentiation500,
+  ProfileDifferentiationReport
+} from './materialDifferentiationAnalyzer.js';
+import {
+  EMPTY_MATURITY_EVIDENCE,
+  ProfessionalMaturityEngine
+} from './maturityEngine.js';
+
+export const PROFILE_SCHEMA_VERSION = '1.1.0';
 
 // Archetype descriptions in Portuguese (Portugal) for genuine functional composition
 const ARCHETYPE_FUNCTIONS: Record<string, { label: string; method: string; output: string; step: string }> = {
@@ -251,12 +260,12 @@ export function buildStructuredProfileForRole(role: RolePack): StructuredProfess
 
   const isTestedDeterministically = procedures.some(p => p.status === 'TESTADO');
 
-  // Strict honesty rule (AE-01.3 §7):
-  // - Never grant EP4 or EP5 without real AI (L4) and human review (L5).
-  // - All 500 structurally specialized profiles achieve EP2.
-  // - Only roles with real deterministic proofs executed can be promoted to EP3 by the evaluator.
-  const initialMaturityLevel: MaturityLevel = blueprint ? 'EP1' : 'EP1';
-  const maturityLevel: MaturityLevel = 'EP2';
+  // Strict honesty rule (AE-01.3.1 §4–§6):
+  // NEVER assign EP2/EP3/EP4/EP5 automatically during profile construction.
+  // Baseline starts at EP1 until ProfessionalMaturityEngine evaluates material
+  // differentiation (EP2) and persisted runtime evidence (EP3+).
+  const initialMaturityLevel: MaturityLevel = 'EP1';
+  const maturityLevel: MaturityLevel = 'EP1';
 
   const profile: StructuredProfessionalProfile = {
     profileVersion: PROFILE_SCHEMA_VERSION,
@@ -484,11 +493,16 @@ export function buildStructuredProfileForRole(role: RolePack): StructuredProfess
 
   const validation = validateProfessionalProfile(profile);
   profile.evaluation.layerStatus.L1_ESTRUTURAL = validation.valid ? 'APROVADO' : 'REPROVADO';
+  if (!validation.valid) {
+    profile.maturityLevel = 'EP0';
+    profile.initialMaturityLevel = 'EP0';
+  }
   return profile;
 }
 
 let cachedProfiles: StructuredProfessionalProfile[] | null = null;
 let cachedProfilesByKey: Map<string, StructuredProfessionalProfile> | null = null;
+let cachedDiffByKey: Map<string, ProfileDifferentiationReport> | null = null;
 
 export function buildAll500StructuredProfiles(
   catalog: RolePack[] = CANONICAL_500_ROLES
@@ -497,11 +511,30 @@ export function buildAll500StructuredProfiles(
     return cachedProfiles;
   }
   const built = catalog.map(role => buildStructuredProfileForRole(role));
+  // AE-01.3.1: Evaluate material differentiation & compute honest baseline maturity
+  // strictly via ProfessionalMaturityEngine (NO hardcoded EP2 / NO priority EP3!).
+  const diffSummary = analyzeMaterialDifferentiation500(built);
+  const diffByKey = new Map(diffSummary.profiles.map(d => [d.roleKey, d]));
+  for (const p of built) {
+    const diff = diffByKey.get(p.identity.roleKey);
+    if (!diff) continue;
+    const mat = ProfessionalMaturityEngine.evaluate(p, diff, EMPTY_MATURITY_EVIDENCE, null);
+    p.initialMaturityLevel = mat.calculatedLevel;
+    p.maturityLevel = mat.calculatedLevel;
+    p.maturityEvidence = `${diff.rationalePt} Motor de maturidade v${ProfessionalMaturityEngine.version}.`;
+    p.nextIntervention = mat.nextRequirement;
+  }
   if (catalog === CANONICAL_500_ROLES) {
     cachedProfiles = built;
     cachedProfilesByKey = new Map(built.map(p => [p.identity.roleKey, p]));
+    cachedDiffByKey = diffByKey;
   }
   return built;
+}
+
+export function getProfileDifferentiation(roleKey: string): ProfileDifferentiationReport | undefined {
+  if (!cachedDiffByKey) buildAll500StructuredProfiles();
+  return cachedDiffByKey?.get(roleKey);
 }
 
 export function getStructuredProfile(roleKey: string): StructuredProfessionalProfile | undefined {
