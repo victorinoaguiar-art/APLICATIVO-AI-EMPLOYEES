@@ -1,0 +1,168 @@
+{
+  "prompt": "AE-03",
+  "implementationCommit": "c9d4728d28177ac2650a51103ee3bfe4b4f737fc",
+  "generatedAt": "2026-12-28T13:02:49.270Z",
+  "totalFiles": 32,
+  "files": [
+    {
+      "path": "docs/ai-employees/AE-03/ARQUITECTURA_EXECUCAO_AE03.md",
+      "sizeBytes": 529,
+      "sha256": "d8e7d9a31782f6efc757410362786f08864eb0683a1b751f798cb0a31ec05f06"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/AUDITORIA_1_E_CORRECCOES.md",
+      "sizeBytes": 2431,
+      "sha256": "d6c742f5a9cc46351a435759a39e2cd52d8b5c3d65c9c25abcc77341a4a365d5"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/AUDITORIA_2_FINAL.md",
+      "sizeBytes": 1659,
+      "sha256": "9c349c0a66c5a7cba81606425e171b0be4a2e81dd084d4abc820ce7e5ad1ace2"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/AUTOMACOES_E_PROACTIVIDADE_M25.md",
+      "sizeBytes": 221,
+      "sha256": "99118d873ddbd0a689c5991dfea92e70a6a5d37d993d75ff9783336b15d0f190"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/CATALOGO_FERRAMENTAS_M17.json",
+      "sizeBytes": 325,
+      "sha256": "59fa94d557c0c366f95409e874e5ec04e62e7983f14f0c7d39a7ce6895f0615b"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/CONTROLO_CUSTOS_AE03.md",
+      "sizeBytes": 179,
+      "sha256": "9c65bdc9d695912c9eb032c668b924f15d7dca86cedb82c9b3f97e0b18b3f3b7"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/EVIDENCIAS_12_PROCESSOS.md",
+      "sizeBytes": 1372,
+      "sha256": "0b46f69bd1e11bade58a26ee186d4ece06a3633ed65b5b98f601c00898107395"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/GESTAO_RISCOS_M41_M48.md",
+      "sizeBytes": 362,
+      "sha256": "0356b2feafcf9a8f5795f2bc6550c1ed81fd00fcdae194761dbaca1a222ec6d1"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/INDICADORES_DESEMPENHO_M33_M40.json",
+      "sizeBytes": 191,
+      "sha256": "f4765bfea00202f979ff25158d323cafe4a358245b88715269344c4789af86a8"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/INTEGRACOES_E_ADAPTADORES_M18_M19_M23.md",
+      "sizeBytes": 443,
+      "sha256": "b86251b4af04a16ec1757aa218732524b2436da04d647221a4a7cd8420ecc2c7"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/MATRIZ_60_MELHORIAS_AE03.json",
+      "sizeBytes": 149275,
+      "sha256": "63cd87e0dca6a9dda065bb511bc78f7cf044afa9fca301cb7ebaaea6e2dc42ea"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/MATRIZ_M17_A_M48.json",
+      "sizeBytes": 6920,
+      "sha256": "959f7496743f5fa45f0f3396566f29e1dc94945d0398b86be308f51d7f713183"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/MATRIZ_M17_A_M48.md",
+      "sizeBytes": 4920,
+      "sha256": "4caf59673239445dacbc42acf951aa27730047f54c68955ad8e26126d9a44077"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/MATRIZ_M17_M48_E_PROCESSOS_AE03.xlsx",
+      "sizeBytes": 7226,
+      "sha256": "d4b500cb87d34ed7eb036c728c5833d2e1c819721b27ca37d96164c1cca9c01e"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/MODELOS_EXCEL_M20.md",
+      "sizeBytes": 314,
+      "sha256": "393476d7f5023934560e2fef64e962a37b27c3bd622f9e405c612e2722167796"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/PREPARACAO_AE04.md",
+      "sizeBytes": 435,
+      "sha256": "73769b32ec2f7483849ebe87ba3d19966daee5599e95e0ae0f8855c0774ffd0a"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/PROGRESSO_EXECUCAO_AE03.json",
+      "sizeBytes": 1642,
+      "sha256": "8f250216c5d465f99b845fb94261b68a29fd34df502ddc5f73d99ec6acd4e354"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/RELATORIO_BUILD_CI_AE03.md",
+      "sizeBytes": 280,
+      "sha256": "87b0bdbf6846197d11bb14e48707416d03ba6b6c00b19b571d52c5a114c0d13e"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/RELATORIO_EXECUTIVO_AE03.md",
+      "sizeBytes": 797,
+      "sha256": "a061958ab47e51beb94dd72bec39fd0c7f071b09f399594c18fc8af76cca6a07"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/RELATORIO_EXECUTIVO_AE03.pdf",
+      "sizeBytes": 3322,
+      "sha256": "69ce96ba1e8b94998b643aee6ee9d6fc918e007990eb8ccdea86de3876b89ce8"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/RELATORIO_REGRESSAO_AE03.md",
+      "sizeBytes": 243,
+      "sha256": "5752b00132817e408fc5dc4414b42534f6cdcd680496cb904721d4c4f261267b"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/TESTES_NAVEGADOR.json",
+      "sizeBytes": 1309,
+      "sha256": "396e8d2cfc6108621b6a87275b2d05b60330ca7c1e59853c19a4338dfdd45d3c"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/TESTES_RECUPERACAO_M24.json",
+      "sizeBytes": 310,
+      "sha256": "b39d72b85703868ccce0d81dc04350e88ed55e4458460edfe219564dbefaff99"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/TESTES_RESPONSIVIDADE_5_VIEWPORTS.json",
+      "sizeBytes": 1226,
+      "sha256": "562aa2c6b4046c84f43fbd71bf5827ba33492f8d9bf4d240e91d30bae3e63746"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/resultados/backend_ae03_results.json",
+      "sizeBytes": 6044,
+      "sha256": "d7b01857f16ef332c71e924fd1021d0a55a19c63e07df6bc65f08fff0d647794"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/resultados/clean_build_ae03.txt",
+      "sizeBytes": 2150,
+      "sha256": "59b9c6bbe36308acba1d6b3df046b0743e75ce8a86dee90d094b7a831b8f46f0"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/screenshots/01_ae03_operacoes_processos.png",
+      "sizeBytes": 198001,
+      "sha256": "234e9651bab16fcefe4a1cf4c0d1b9603efcb9fbe1793ef54e8c03ff26149fa2"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/screenshots/02_ae03_bi_tesouraria_diario.png",
+      "sizeBytes": 198568,
+      "sha256": "3bb900504354684bb8e5990ec3e3ac4669be57dd64f649f1f2b5b671f3bcacd6"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/screenshots/03_resp_360x800.png",
+      "sizeBytes": 101042,
+      "sha256": "06725a8b364a3ac20f2968532b2ffdb8dd6d2295cda9eabfdf25f14e4144905e"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/screenshots/04_resp_390x844.png",
+      "sizeBytes": 109317,
+      "sha256": "96779b917940d7c5a7cfcc51ef9d71e783bee2f37010ed34e45e6346a1c427e2"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/screenshots/05_resp_768x1024.png",
+      "sizeBytes": 152046,
+      "sha256": "8e0b016d5bfde6d43f4d421d61c54b04320c66102136e00212c40bc43f030f4a"
+    },
+    {
+      "path": "docs/ai-employees/AE-03/screenshots/06_resp_1920x1080.png",
+      "sizeBytes": 356375,
+      "sha256": "f6f1d4f0d6aeba778f699479561da31bf71e8cb81d31f78739599adc0cb691c1"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Modelos Avançados de Excel (M20 — Realidade Angolana)
+
+11 modelos disponíveis: `BALANCETE`, `RECONCILIACAO_BANCARIA`, `CONTAS_CORRENTES`, `COBRANCAS`, `FOLHA_SALARIAL`, `ORCAMENTO`, `CUSTOS`, `STOCK`, `VIABILIDADE`, `FLUXOS_CAIXA`, `ANALISE_VENDAS`.
+Macros/`.xlsm` bloqueados (`400 SECURITY_MACRO_BLOCKED`).

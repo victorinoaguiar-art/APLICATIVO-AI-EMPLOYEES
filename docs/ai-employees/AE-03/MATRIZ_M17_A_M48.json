@@ -1,0 +1,199 @@
+{
+  "implementationCommit": "c9d4728d28177ac2650a51103ee3bfe4b4f737fc",
+  "generatedAt": "2026-12-28T13:02:49.211Z",
+  "totalModules": 32,
+  "modules": [
+    {
+      "id": "M17",
+      "nome": "Operação de aplicações empresariais",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Catálogo de operações registadas; bloqueia operações não registadas (403)."
+    },
+    {
+      "id": "M18",
+      "nome": "Gestão inteligente de e-mails",
+      "estado": "PARCIAL",
+      "nota": "Classificação, dedup SHA-256, firewall prompt-injection, aprovação e envio via TEST_ADAPTER (sem conta SMTP/IMAP real em produção)."
+    },
+    {
+      "id": "M19",
+      "nome": "WhatsApp Business oficial",
+      "estado": "PARCIAL",
+      "nota": "Adaptador oficial Cloud API em TEST_ADAPTER com consentimento e opt-out (409); aguarda credenciais Meta em produção."
+    },
+    {
+      "id": "M20",
+      "nome": "Operação avançada de Excel",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "11 modelos angolanos, exportação .xlsx editável AOA e bloqueio de macros/.xlsm (400)."
+    },
+    {
+      "id": "M21",
+      "nome": "Gestão documental automática",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Lote com resultado individual por ficheiro, dedup SHA-256, extracção NIF/valor/vencimento."
+    },
+    {
+      "id": "M22",
+      "nome": "Preenchimento de formulários",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "11 tipos, validação, diff, separação preenchimento (PREVIEWED) vs submissão teste (SUBMITTED_TEST)."
+    },
+    {
+      "id": "M23",
+      "nome": "Monitorização de portais autorizados",
+      "estado": "PARCIAL",
+      "nota": "Importação manual / read-only oficial com bloqueio de passwords em texto simples (400); sem scraping nem submissões reais."
+    },
+    {
+      "id": "M24",
+      "nome": "Continuidade e retoma automática",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Checkpoints append-only + retoma pós-reinício (PID distinto) sem repetir etapas com efeito lateral (P08)."
+    },
+    {
+      "id": "M25",
+      "nome": "Funcionários proactivos",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Regras configuráveis, anti-spam dedup/agrupamento e horários comerciais."
+    },
+    {
+      "id": "M26",
+      "nome": "Diagnóstico empresarial periódico",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Fórmulas auditáveis sem índices arbitrários nem invenção de dados em falta."
+    },
+    {
+      "id": "M27",
+      "nome": "Detecção de desperdícios",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Fingerprint único (sem dupla contagem) e 4 estágios (ESTIMATED/POTENTIAL/APPROVED/REALIZED)."
+    },
+    {
+      "id": "M28",
+      "nome": "Previsão de tesouraria",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Horizontes 7–90d/12m, 3 cenários, detecção de ruptura em AOA e exportação XLSX/PDF."
+    },
+    {
+      "id": "M29",
+      "nome": "Detecção de anomalias",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Invariante DB is_confirmed_fraud=FALSE; investigação e encerramento justificado."
+    },
+    {
+      "id": "M30",
+      "nome": "Identificação de oportunidades",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Exige fonte interna autorizada (groundedSourceRef); não inventa mercado externo."
+    },
+    {
+      "id": "M31",
+      "nome": "Simulação de decisões",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Invariante DB mutates_official_books=FALSE; cenários independentes."
+    },
+    {
+      "id": "M32",
+      "nome": "Relatório diário do administrador",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Agregação real da BD PostgreSQL com drill-down e custo IA = 0,00 Kz."
+    },
+    {
+      "id": "M33",
+      "nome": "Avaliação individual de desempenho",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Snapshots persistidos em PostgreSQL com fórmulas explícitas."
+    },
+    {
+      "id": "M34",
+      "nome": "Medição de produtividade",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Taxa de conclusão e poupança de tempo com guarda de denominador zero."
+    },
+    {
+      "id": "M35",
+      "nome": "Taxa de erros e retrabalho",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Cálculo rigoroso com null quando denominador = 0 (nunca NaN)."
+    },
+    {
+      "id": "M36",
+      "nome": "Custo individual por funcionário",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Custo por trabalho aceite em cêntimos AOA."
+    },
+    {
+      "id": "M37",
+      "nome": "Retorno do investimento (ROI)",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Distingue benefício ESTIMATED vs PROVEN; divisor zero tratado."
+    },
+    {
+      "id": "M38",
+      "nome": "Gestão da carga de trabalho",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Contagem de carga activa integrada nos snapshots e organograma."
+    },
+    {
+      "id": "M39",
+      "nome": "Histórico profissional",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Histórico append-only por funcionário em PostgreSQL."
+    },
+    {
+      "id": "M40",
+      "nome": "Plano individual de melhoria",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Ligação directa ao Centro de Formação M03 do AE-02."
+    },
+    {
+      "id": "M41",
+      "nome": "Níveis de autonomia configuráveis",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Gating proporcional via PolicyEngine integrado no motor central."
+    },
+    {
+      "id": "M42",
+      "nome": "Limites financeiros e operacionais",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Reutiliza FinancialLimitEngine em AOA."
+    },
+    {
+      "id": "M43",
+      "nome": "Aprovação por excepção",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Baixo risco autónomo; R4/R5 exigem aprovação humana (P01)."
+    },
+    {
+      "id": "M44",
+      "nome": "Auditoria integral",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Histórico, checkpoints e reversões append-only."
+    },
+    {
+      "id": "M45",
+      "nome": "Suspensão de emergência",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Verificação live antes de cada etapa trava imediatamente em SUSPENDED (P11)."
+    },
+    {
+      "id": "M46",
+      "nome": "Ambiente de simulação",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Sandboxes isolados com etiqueta SIMULATION e reset controlado."
+    },
+    {
+      "id": "M47",
+      "nome": "Reversão e compensação",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Reversão/estorno append-only preservando registo original; RBAC APPROVER/ADMIN (P12)."
+    },
+    {
+      "id": "M48",
+      "nome": "Protecção de dados empresariais",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "FORCE RLS nas 24 tabelas da migração 009 + backup/restauro isolado comprovado."
+    }
+  ]
+}

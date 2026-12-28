@@ -1,0 +1,51 @@
+{
+  "implementationCommit": "d2d6871bd94454c8b69d1950d051c2e51d800ac6",
+  "executedAt": "2026-12-28T13:00:41.481Z",
+  "buildCleanOutsideOneDrive": true,
+  "screenshots": [
+    "01_ae03_operacoes_processos.png",
+    "02_ae03_bi_tesouraria_diario.png",
+    "03_resp_360x800.png",
+    "04_resp_390x844.png",
+    "05_resp_768x1024.png",
+    "06_resp_1920x1080.png"
+  ],
+  "react418Errors": [],
+  "consoleErrorsCount": 0,
+  "pageErrorsCount": 0,
+  "checks": [
+    {
+      "id": "AE03-UI-OPS",
+      "name": "Painel Operações cria processo, executa e persiste após F5",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {}
+    },
+    {
+      "id": "AE03-UI-BI",
+      "name": "Painel BI gera Relatório Diário real e Previsão de Tesouraria",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {}
+    },
+    {
+      "id": "AE03-UI-RESP5",
+      "name": "Responsividade verificada nos 5 viewports obrigatórios (360–1920px)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "viewports": 5
+      }
+    },
+    {
+      "id": "AE03-UI-R418",
+      "name": "Zero erros React #418 / hidratação no navegador",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "react418Count": 0,
+        "consoleErrors": 0
+      }
+    }
+  ]
+}

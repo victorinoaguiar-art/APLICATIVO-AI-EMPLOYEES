@@ -1,0 +1,227 @@
+{
+  "implementationCommit": "c9d4728d28177ac2650a51103ee3bfe4b4f737fc",
+  "executedAt": "2026-12-28T12:59:53.875Z",
+  "environment": "TEST_DOCKER_PG16_LEAST_PRIVILEGE_AE_APP_RUNTIME",
+  "paidAiCostKz": "0,00 Kz",
+  "summary": {
+    "checksTotal": 7,
+    "checksPassed": 7,
+    "processesTotal": 12,
+    "processesPassed": 12
+  },
+  "recoveryProof": {
+    "processId": "wproc_a9ce8537-eca",
+    "pid1": 17432,
+    "pid2": 14868,
+    "distinctPid": true,
+    "run1Executed": 2,
+    "run2Executed": 1,
+    "run2SkippedAlreadyDone": 2,
+    "finalStatus": "CONCLUIDA"
+  },
+  "tests": [
+    {
+      "id": "AE03-DB-01",
+      "module": "DB",
+      "name": "Migração 009 aplicada com FORCE RLS em 24 tabelas",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "checked": 14
+      },
+      "commitSha": "c9d4728d28177ac2650a51103ee3bfe4b4f737fc"
+    },
+    {
+      "id": "AE03-M17-01",
+      "module": "M17",
+      "name": "Operação não registada bloqueada (403 UNREGISTERED_TOOL_OPERATION)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "status": 403
+      },
+      "commitSha": "c9d4728d28177ac2650a51103ee3bfe4b4f737fc"
+    },
+    {
+      "id": "AE03-M20-01",
+      "module": "M20",
+      "name": "Bloqueio de macros/ficheiros .xlsm (400)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "status": 400
+      },
+      "commitSha": "c9d4728d28177ac2650a51103ee3bfe4b4f737fc"
+    },
+    {
+      "id": "AE03-M23-01",
+      "module": "M23",
+      "name": "Bloqueio de armazenamento de password em texto simples (400)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "status": 400
+      },
+      "commitSha": "c9d4728d28177ac2650a51103ee3bfe4b4f737fc"
+    },
+    {
+      "id": "AE03-RBAC-01",
+      "module": "RBAC",
+      "name": "OPERATOR impedido de criar regras proactivas ou cancelar processos (403)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "ruleStatus": 403,
+        "cancelStatus": 403
+      },
+      "commitSha": "c9d4728d28177ac2650a51103ee3bfe4b4f737fc"
+    },
+    {
+      "id": "AE03-RLS-01",
+      "module": "RLS",
+      "name": "Isolamento multiempresa verificado em migração 009 (Beta vê 0 registos Alfa)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "procs": 0,
+        "emails": 0
+      },
+      "commitSha": "c9d4728d28177ac2650a51103ee3bfe4b4f737fc"
+    },
+    {
+      "id": "AE03-BKP-01",
+      "module": "BACKUP",
+      "name": "Backup encriptado e restauro isolado preservam tabelas da migração 009",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "restoredProcesses": 3,
+        "restoredReversals": 1
+      },
+      "commitSha": "c9d4728d28177ac2650a51103ee3bfe4b4f737fc"
+    }
+  ],
+  "processes12": [
+    {
+      "id": "P01",
+      "name": "Recepção documental em lote, classificação, aprovação e relatório",
+      "passed": true,
+      "status": "APROVADO",
+      "evidence": {
+        "batch": "bat_c68cccb7-f",
+        "statusAfterAppr": "CONCLUIDA"
+      }
+    },
+    {
+      "id": "P02",
+      "name": "Solicitação comercial (firewall e-mail, aprovação envio teste e opt-out WhatsApp)",
+      "passed": true,
+      "status": "APROVADO",
+      "evidence": {
+        "flags": 2,
+        "waBlock": 409
+      }
+    },
+    {
+      "id": "P03",
+      "name": "Facturas vencidas e plano de cobranças com exportação Excel editável",
+      "passed": true,
+      "status": "APROVADO",
+      "evidence": {
+        "xlsxBytes": 2737
+      }
+    },
+    {
+      "id": "P04",
+      "name": "Análise salarial, snapshot de desempenho e plano individual de melhoria",
+      "passed": true,
+      "status": "APROVADO",
+      "evidence": {
+        "completionPct": 90
+      }
+    },
+    {
+      "id": "P05",
+      "name": "Previsão de tesouraria com detecção de ruptura e exportação XLSX/PDF",
+      "passed": true,
+      "status": "APROVADO",
+      "evidence": {
+        "shortfallDate": "2027-01-12",
+        "deficitCentimos": 69000000
+      }
+    },
+    {
+      "id": "P06",
+      "name": "Análise de stock, formulário (preview != submissão) e deduplicação de desperdício",
+      "passed": true,
+      "status": "APROVADO",
+      "evidence": {
+        "wasteDup": true
+      }
+    },
+    {
+      "id": "P07",
+      "name": "Contrato, monitorização manual de portal e agrupamento anti-spam proactivo",
+      "passed": true,
+      "status": "APROVADO",
+      "evidence": {
+        "occurrences": 2
+      }
+    },
+    {
+      "id": "P08",
+      "name": "Recuperação pós-reinício (PID distinto) sem repetir etapa com efeito lateral",
+      "passed": true,
+      "status": "APROVADO",
+      "evidence": {
+        "processId": "wproc_a9ce8537-eca",
+        "pid1": 17432,
+        "pid2": 14868,
+        "distinctPid": true,
+        "run1Executed": 2,
+        "run2Executed": 1,
+        "run2SkippedAlreadyDone": 2,
+        "finalStatus": "CONCLUIDA"
+      }
+    },
+    {
+      "id": "P09",
+      "name": "Detecção de anomalia (is_confirmed_fraud=false) e encerramento justificado",
+      "passed": true,
+      "status": "APROVADO",
+      "evidence": {
+        "fraudFlag": false
+      }
+    },
+    {
+      "id": "P10",
+      "name": "Relatório diário real, ROI seguro com divisor zero e simulador isolado",
+      "passed": true,
+      "status": "APROVADO",
+      "evidence": {
+        "processesDone": 2,
+        "roiZero": null
+      }
+    },
+    {
+      "id": "P11",
+      "name": "Suspensão de emergência trava imediatamente etapa de processo (SUSPENDED)",
+      "passed": true,
+      "status": "APROVADO",
+      "evidence": {
+        "suspCreated": 201,
+        "procStatus": "SUSPENSA"
+      }
+    },
+    {
+      "id": "P12",
+      "name": "Reversão/estorno controlado preserva registo original e exige APPROVER/ADMIN",
+      "passed": true,
+      "status": "APROVADO",
+      "evidence": {
+        "opStatus": 403,
+        "compType": "ACCOUNTING_STORN"
+      }
+    }
+  ]
+}
