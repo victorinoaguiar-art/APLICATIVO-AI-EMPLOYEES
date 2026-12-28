@@ -139,6 +139,9 @@ export function createIntelligenceRouter(): Router {
   router.put('/api/v1/memory/:id', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    if (!isApproverOrAdmin(getAuthenticatedRoles(req))) {
+      return res.status(403).json({ error: 'FORBIDDEN: Apenas APPROVER ou ADMIN podem rectificar memórias empresariais.' });
+    }
     try {
       const updated = await updateMemoryEntry({
         tenantId,
@@ -158,6 +161,9 @@ export function createIntelligenceRouter(): Router {
   router.post('/api/v1/memory/:id/status', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    if (!isApproverOrAdmin(getAuthenticatedRoles(req))) {
+      return res.status(403).json({ error: 'FORBIDDEN: Apenas APPROVER ou ADMIN podem revogar/eliminar/reactivar memórias.' });
+    }
     const status = String(req.body?.status || '').toUpperCase();
     if (!['REVOKED', 'DELETED', 'ACTIVE'].includes(status)) {
       return res.status(400).json({ error: 'Status inválido (REVOKED, DELETED, ACTIVE).' });

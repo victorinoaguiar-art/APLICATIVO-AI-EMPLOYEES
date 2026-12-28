@@ -46,6 +46,9 @@ export function createDigitalOrgRouter(): Router {
   router.post('/api/v1/org-chart/nodes', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    if (!isApproverOrAdmin(getAuthenticatedRoles(req))) {
+      return res.status(403).json({ error: 'FORBIDDEN: Apenas APPROVER ou ADMIN podem alterar o organograma empresarial.' });
+    }
     try {
       const node = await createOrgNode({
         tenantId,
@@ -73,6 +76,9 @@ export function createDigitalOrgRouter(): Router {
   router.put('/api/v1/org-chart/nodes/:id', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    if (!isApproverOrAdmin(getAuthenticatedRoles(req))) {
+      return res.status(403).json({ error: 'FORBIDDEN: Apenas APPROVER ou ADMIN podem actualizar o organograma empresarial.' });
+    }
     try {
       const node = await updateOrgNode({
         tenantId,

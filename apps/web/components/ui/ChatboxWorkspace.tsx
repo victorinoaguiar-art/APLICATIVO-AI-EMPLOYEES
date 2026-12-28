@@ -1489,7 +1489,7 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
               void apiClient.upsertCommunicationProfile(activeRoleKey, { style }).catch(() => {
                 // Silencioso em modo offline/demo sem PG
               });
-              notify(`Estilo de comunicação definido para ${style} (M08).`, 'info');
+              notify({ title: `Estilo de comunicação definido para ${style} (M08).`, variant: 'info' });
             }}
             style={{
               padding: '6px 8px',
@@ -1907,7 +1907,7 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
                           type="button"
                           data-testid="chat-propose-correction-btn"
                           onClick={async () => {
-                            const corr = await requestPrompt({ title: 'Propor Correcção (M02)', message: 'Indique a regra/correcção pretendida (fica sujeita a aprovação humana):' });
+                            const corr = await requestPrompt('Propor Correcção (M02) — indique a regra pretendida (sujeita a aprovação humana):');
                             if (!corr?.trim()) return;
                             try {
                               await apiClient.createLearningProposal({
@@ -1918,9 +1918,9 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
                                 correctedContent: corr.trim(),
                                 rationale: 'Correcção proposta a partir da conversa (M02).'
                               });
-                              notify('Proposta de aprendizagem (M02) registada para aprovação humana.', 'success');
+                              notify({ title: 'Proposta de aprendizagem (M02) registada para aprovação humana.', variant: 'success' });
                             } catch (err) {
-                              notify(err instanceof Error ? err.message : 'Erro ao registar proposta M02.', 'error');
+                              notify({ title: err instanceof Error ? err.message : 'Erro ao registar proposta M02.', variant: 'error' });
                             }
                           }}
                           style={{
