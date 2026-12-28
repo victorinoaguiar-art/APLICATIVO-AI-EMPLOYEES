@@ -33,6 +33,8 @@ import { createSecurityControlRouter, ensureSecurityControlReady } from './route
 import { createDataAdminRouter } from './routes/dataAdminRoutes.js';
 import { createDocumentRouter } from './routes/documentRoutes.js';
 import { createProfessionalCompetencyRouter } from './routes/professionalCompetencyRoutes.js';
+import { createIntelligenceRouter } from './routes/intelligenceRoutes.js';
+import { createDigitalOrgRouter } from './routes/digitalOrgRoutes.js';
 import { startRoutineScheduler } from './services/routineSchedulerService.js';
 import { getDeliveryChannelsStatus } from './services/taskDeliveryService.js';
 import { getMultimodalChannelsStatus } from './services/multimodalIntakeService.js';
@@ -496,6 +498,8 @@ app.use(createGrowthRouter());
 app.use(createSecurityControlRouter());
 app.use(createDataAdminRouter());
 app.use(createProfessionalCompetencyRouter());
+app.use(createIntelligenceRouter());
+app.use(createDigitalOrgRouter());
 app.use(createLegacyEnginesRouter());
 
 const PORT = process.env.PORT || 4000;
