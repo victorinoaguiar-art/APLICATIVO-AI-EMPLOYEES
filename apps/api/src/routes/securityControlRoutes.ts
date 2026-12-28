@@ -8,6 +8,7 @@ import {
   applyProfessionalSpecializationMigrations,
   applyMaturityAndScenarioRunsMigrations,
   applyAe02IntelligenceAndOrgMigrations,
+  applyAe03EnterpriseExecutionMigrations,
   hasAllRequiredMigrations,
   safeUUID,
   type EmergencySuspensionScope,
@@ -82,6 +83,7 @@ export async function ensureSecurityControlReady(): Promise<void> {
         await applyProfessionalSpecializationMigrations(pool, { skipIfUnprivileged: true });
         await applyMaturityAndScenarioRunsMigrations(pool, { skipIfUnprivileged: true });
         await applyAe02IntelligenceAndOrgMigrations(pool, { skipIfUnprivileged: true });
+        await applyAe03EnterpriseExecutionMigrations(pool, { skipIfUnprivileged: true });
       }
       Orchestrator.configureOperationalServices({ approvals, limits, suspensions });
       if (suspensions) {

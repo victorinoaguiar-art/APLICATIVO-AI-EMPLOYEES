@@ -1,0 +1,26 @@
+-- AE-03 Migration 009 DOWN (reversible rollback)
+DROP TABLE IF EXISTS employee_improvement_plans_rel CASCADE;
+DROP TABLE IF EXISTS employee_performance_snapshots_rel CASCADE;
+DROP TABLE IF EXISTS daily_admin_reports_rel CASCADE;
+DROP TABLE IF EXISTS decision_simulations_rel CASCADE;
+DROP TABLE IF EXISTS business_opportunities_rel CASCADE;
+DROP TABLE IF EXISTS anomaly_alerts_rel CASCADE;
+DROP TABLE IF EXISTS treasury_forecasts_rel CASCADE;
+DROP TABLE IF EXISTS waste_opportunities_rel CASCADE;
+DROP TABLE IF EXISTS business_diagnostics_rel CASCADE;
+DROP TABLE IF EXISTS proactive_events_rel CASCADE;
+DROP TABLE IF EXISTS proactive_rules_rel CASCADE;
+DROP TABLE IF EXISTS portal_monitors_rel CASCADE;
+DROP TABLE IF EXISTS enterprise_forms_rel CASCADE;
+DROP TABLE IF EXISTS enterprise_documents_v2_rel CASCADE;
+DROP TABLE IF EXISTS spreadsheet_workbooks_rel CASCADE;
+DROP TABLE IF EXISTS whatsapp_business_threads_rel CASCADE;
+DROP TABLE IF EXISTS smart_emails_rel CASCADE;
+DROP TABLE IF EXISTS tool_operation_executions_rel CASCADE;
+DROP TABLE IF EXISTS tool_operations_catalog_rel CASCADE;
+DROP TABLE IF EXISTS operation_reversals_rel CASCADE;
+DROP TABLE IF EXISTS simulation_sandboxes_rel CASCADE;
+DROP TABLE IF EXISTS work_process_checkpoints_rel CASCADE;
+DROP TABLE IF EXISTS work_process_steps_rel CASCADE;
+DROP TABLE IF EXISTS work_processes_rel CASCADE;
+DELETE FROM schema_migrations WHERE version = '009_ae03_enterprise_execution_bi_performance';
