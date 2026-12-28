@@ -77,6 +77,10 @@ export function createCommercialProductRouter(): Router {
   router.post('/api/v1/product/interviews/:id/lifecycle', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    const action = String(req.body?.action || '').toUpperCase();
+    if (['HIRE', 'SUSPEND', 'REPLACE', 'TERMINATE'].includes(action) && !isApproverOrAdmin(getAuthenticatedRoles(req))) {
+      return res.status(403).json({ error: 'FORBIDDEN: Apenas ADMIN/APPROVER pode contratar, suspender, substituir ou encerrar.' });
+    }
     try {
       const interview = await updateHiringInterviewLifecycle({
         tenantId,
