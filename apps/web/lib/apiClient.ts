@@ -2180,5 +2180,70 @@ export const apiClient = {
   listSubstitutions: () =>
     fetchJson<{ count: number; substitutions: Array<Record<string, unknown>> }>('/api/v1/digital-org/substitutions'),
   createSubstitution: (payload: Record<string, unknown>) =>
-    fetchJson<Record<string, unknown>>('/api/v1/digital-org/substitutions', { method: 'POST', body: JSON.stringify(payload) })
+    fetchJson<Record<string, unknown>>('/api/v1/digital-org/substitutions', { method: 'POST', body: JSON.stringify(payload) }),
+
+  // === AE-03: M17–M48 (Execução Empresarial, BI, Tesouraria, Desempenho, Simulação & Reversão) ===
+  enterpriseSearch: (q: string) =>
+    fetchJson<{ query: string; count: number; results: Array<Record<string, unknown>> }>(`/api/v1/enterprise/search?q=${encodeURIComponent(q)}`),
+  listWorkProcesses: (status?: string) =>
+    fetchJson<{ count: number; processes: Array<Record<string, unknown>> }>(`/api/v1/enterprise/processes${status ? `?status=${encodeURIComponent(status)}` : ''}`),
+  createWorkProcess: (payload: Record<string, unknown>) =>
+    fetchJson<{ process: Record<string, unknown>; steps: Array<Record<string, unknown>>; duplicatePrevented: boolean }>('/api/v1/enterprise/processes', { method: 'POST', body: JSON.stringify(payload) }),
+  executeWorkProcess: (id: string, payload?: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/enterprise/processes/${encodeURIComponent(id)}/execute`, { method: 'POST', body: JSON.stringify(payload || {}) }),
+  listToolOperations: () =>
+    fetchJson<{ count: number; operations: Array<Record<string, unknown>> }>('/api/v1/enterprise/tools'),
+  executeToolOperation: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/enterprise/tools/execute', { method: 'POST', body: JSON.stringify(payload) }),
+  listSmartEmails: (category?: string) =>
+    fetchJson<{ count: number; emails: Array<Record<string, unknown>> }>(`/api/v1/enterprise/emails${category ? `?category=${encodeURIComponent(category)}` : ''}`),
+  ingestSmartEmail: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/enterprise/emails/ingest', { method: 'POST', body: JSON.stringify(payload) }),
+  listWhatsAppThreads: () =>
+    fetchJson<{ count: number; adapterMode: string; threads: Array<Record<string, unknown>> }>('/api/v1/enterprise/whatsapp'),
+  listExcelWorkbooks: () =>
+    fetchJson<{ templates: string[]; workbooks: Array<Record<string, unknown>> }>('/api/v1/enterprise/excel'),
+  createExcelWorkbook: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/enterprise/excel', { method: 'POST', body: JSON.stringify(payload) }),
+  listEnterpriseDocuments: (folder?: string) =>
+    fetchJson<{ count: number; documents: Array<Record<string, unknown>> }>(`/api/v1/enterprise/documents${folder ? `?folder=${encodeURIComponent(folder)}` : ''}`),
+  ingestDocumentBatch: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/enterprise/documents/batch', { method: 'POST', body: JSON.stringify(payload) }),
+  listEnterpriseForms: () =>
+    fetchJson<{ count: number; forms: Array<Record<string, unknown>> }>('/api/v1/enterprise/forms'),
+  listPortalMonitors: () =>
+    fetchJson<{ portals: Array<Record<string, unknown>> }>('/api/v1/enterprise/portals'),
+  listSimulationSandboxes: () =>
+    fetchJson<{ sandboxes: Array<Record<string, unknown>> }>('/api/v1/enterprise/sandboxes'),
+  createSimulationSandbox: (payload: Record<string, unknown>) =>
+    fetchJson<{ sandbox: Record<string, unknown> }>('/api/v1/enterprise/sandboxes', { method: 'POST', body: JSON.stringify(payload) }),
+  listOperationReversals: () =>
+    fetchJson<{ reversals: Array<Record<string, unknown>> }>('/api/v1/enterprise/reversals'),
+
+  listProactive: () =>
+    fetchJson<{ rules: Array<Record<string, unknown>>; events: Array<Record<string, unknown>> }>('/api/v1/bi/proactive'),
+  listWaste: () =>
+    fetchJson<{ items: Array<Record<string, unknown>> }>('/api/v1/bi/waste'),
+  listTreasuryForecasts: () =>
+    fetchJson<{ forecasts: Array<Record<string, unknown>> }>('/api/v1/bi/treasury'),
+  generateTreasuryForecast: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/bi/treasury', { method: 'POST', body: JSON.stringify(payload) }),
+  listAnomalies: () =>
+    fetchJson<{ anomalies: Array<Record<string, unknown>> }>('/api/v1/bi/anomalies'),
+  resolveAnomaly: (id: string, status: string, note: string) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/bi/anomalies/${encodeURIComponent(id)}/resolve`, { method: 'POST', body: JSON.stringify({ status, note }) }),
+  listOpportunities: () =>
+    fetchJson<{ opportunities: Array<Record<string, unknown>> }>('/api/v1/bi/opportunities'),
+  listDecisionSimulations: () =>
+    fetchJson<{ simulations: Array<Record<string, unknown>> }>('/api/v1/bi/simulations'),
+  runDecisionSimulation: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/bi/simulations', { method: 'POST', body: JSON.stringify(payload) }),
+  listDailyAdminReports: () =>
+    fetchJson<{ reports: Array<Record<string, unknown>> }>('/api/v1/bi/daily-reports'),
+  generateDailyAdminReport: () =>
+    fetchJson<Record<string, unknown>>('/api/v1/bi/daily-reports/generate', { method: 'POST' }),
+  listPerformanceSnapshots: (roleKey?: string) =>
+    fetchJson<{ snapshots: Array<Record<string, unknown>> }>(`/api/v1/performance/snapshots${roleKey ? `?roleKey=${encodeURIComponent(roleKey)}` : ''}`),
+  listImprovementPlans: () =>
+    fetchJson<{ plans: Array<Record<string, unknown>> }>('/api/v1/performance/improvement-plans')
 };

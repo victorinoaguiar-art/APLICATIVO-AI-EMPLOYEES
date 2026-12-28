@@ -1,0 +1,9 @@
+{
+  "implementationCommit": "c9d4728d28177ac2650a51103ee3bfe4b4f737fc",
+  "zeroDenominatorSafe": true,
+  "benefitClassificationSupported": [
+    "ESTIMATED",
+    "PROVEN",
+    "NO_DATA"
+  ]
+}

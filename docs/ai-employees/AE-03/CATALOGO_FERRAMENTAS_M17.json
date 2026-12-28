@@ -1,0 +1,14 @@
+{
+  "implementationCommit": "c9d4728d28177ac2650a51103ee3bfe4b4f737fc",
+  "operations": [
+    "ERP_READ_BALANCE",
+    "DOC_DRAFT_CREATE",
+    "RECORD_PREPARE_UPDATE",
+    "STATUS_QUERY",
+    "DATA_SEARCH",
+    "REPORT_EXPORT",
+    "LEDGER_RECONCILE",
+    "EXTERNAL_EMAIL_SEND"
+  ],
+  "unregisteredOperationBlockedHttp": 403
+}

@@ -1,0 +1,56 @@
+{
+  "implementationCommit": "d2d6871bd94454c8b69d1950d051c2e51d800ac6",
+  "executedAt": "2026-12-28T13:00:41.477Z",
+  "viewports": [
+    {
+      "name": "mobile_360x800",
+      "width": 360,
+      "height": 800,
+      "file": "03_resp_360x800.png",
+      "innerWidth": 360,
+      "panelVisible": true,
+      "panelWidth": 296,
+      "ok": true
+    },
+    {
+      "name": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "file": "04_resp_390x844.png",
+      "innerWidth": 390,
+      "panelVisible": true,
+      "panelWidth": 326,
+      "ok": true
+    },
+    {
+      "name": "tablet_768x1024",
+      "width": 768,
+      "height": 1024,
+      "file": "05_resp_768x1024.png",
+      "innerWidth": 768,
+      "panelVisible": true,
+      "panelWidth": 704,
+      "ok": true
+    },
+    {
+      "name": "laptop_1366x768",
+      "width": 1366,
+      "height": 768,
+      "file": null,
+      "innerWidth": 1366,
+      "panelVisible": true,
+      "panelWidth": 1026,
+      "ok": true
+    },
+    {
+      "name": "desktop_1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "file": "06_resp_1920x1080.png",
+      "innerWidth": 1920,
+      "panelVisible": true,
+      "panelWidth": 1496,
+      "ok": true
+    }
+  ]
+}

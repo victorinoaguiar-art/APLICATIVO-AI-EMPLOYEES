@@ -1,0 +1,13 @@
+{
+  "implementationCommit": "c9d4728d28177ac2650a51103ee3bfe4b4f737fc",
+  "recoveryProof": {
+    "processId": "wproc_a9ce8537-eca",
+    "pid1": 17432,
+    "pid2": 14868,
+    "distinctPid": true,
+    "run1Executed": 2,
+    "run2Executed": 1,
+    "run2SkippedAlreadyDone": 2,
+    "finalStatus": "CONCLUIDA"
+  }
+}

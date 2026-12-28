@@ -1,0 +1,19 @@
+{
+  "prompt": "AE-03",
+  "title": "Execução Empresarial e Gestão Operacional (M17–M48)",
+  "branch": "feat/ae-03-enterprise-execution-intelligence-control",
+  "baseBranch": "feat/ae-02-intelligence-memory-digital-teams",
+  "baseCommit": "9525066311eff987b181556d8bab0cd9d54a6078",
+  "updatedAt": "2026-12-28T13:02:00Z",
+  "checkpoints": [
+    { "etapa": "ETAPA_0_BRANCH_E_PROGRESSO", "requisitos": ["§2"], "estado": "CONCLUIDA", "commit": "9525066", "pendencias": [] },
+    { "etapa": "ETAPA_1_MIGRACAO_009_RLS", "requisitos": ["M17–M48 DB"], "estado": "CONCLUIDA", "commit": "fb17620", "pendencias": [] },
+    { "etapa": "ETAPA_2_SERVICOS_M17_M24_M46_M47", "requisitos": ["M17–M24", "M41–M48"], "estado": "CONCLUIDA", "commit": "bd11393", "pendencias": [] },
+    { "etapa": "ETAPA_3_SERVICOS_M25_M40_BI_PERF", "requisitos": ["M25–M40"], "estado": "CONCLUIDA", "commit": "bd11393", "pendencias": [] },
+    { "etapa": "ETAPA_4_FRONTEND_5_VIEWPORTS", "requisitos": ["§23"], "estado": "CONCLUIDA", "commit": "d2d6871", "pendencias": [] },
+    { "etapa": "ETAPA_5_12_PROCESSOS_E2E_ENTREGAVEIS", "requisitos": ["§24", "§25"], "estado": "CONCLUIDA", "commit": "c9d4728", "pendencias": [] },
+    { "etapa": "FASE_2_AUDITORIA_1", "requisitos": ["1.ª Auditoria e Correcções"], "estado": "CONCLUIDA", "commit": "c9d4728", "pendencias": [] },
+    { "etapa": "FASE_3_AUDITORIA_2", "requisitos": ["2.ª Auditoria Final"], "estado": "CONCLUIDA", "commit": "c9d4728", "pendencias": [] },
+    { "etapa": "FASE_4_GITHUB_PR_CI", "requisitos": ["Push", "Draft PR", "CI verde"], "estado": "EM_CURSO", "commit": null, "pendencias": [] }
+  ]
+}
