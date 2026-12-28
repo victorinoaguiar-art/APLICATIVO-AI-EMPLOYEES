@@ -1,0 +1,191 @@
+{
+  "implementationCommit": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
+  "executedAt": "2026-12-28T12:09:48.052Z",
+  "buildCleanOutsideOneDrive": true,
+  "screenshots": [
+    "02_ae02_memoria_aprendizagem_m01_m02.png",
+    "03_ae02_formacao_avaliacao_m03_m06.png",
+    "04_ae02_organograma_director_m09_m11.png",
+    "05_ae02_equipas_reunioes_conflitos_m12_m16.png",
+    "01_ae02_chatbox_15_prioritarios.png"
+  ],
+  "react418Errors": [],
+  "consoleErrorsCount": 0,
+  "pageErrorsCount": 0,
+  "chatbox15Runs": [
+    {
+      "order": 1,
+      "roleKey": "accounting_assistant",
+      "labelPt": "Contabilista",
+      "sentViaRealUiControls": true,
+      "approvalHandledInline": false,
+      "gotReply": true,
+      "realAiUsed": false
+    },
+    {
+      "order": 2,
+      "roleKey": "tax_review",
+      "labelPt": "Consultor Fiscal",
+      "sentViaRealUiControls": true,
+      "approvalHandledInline": false,
+      "gotReply": true,
+      "realAiUsed": false
+    },
+    {
+      "order": 3,
+      "roleKey": "internal_audit",
+      "labelPt": "Auditor",
+      "sentViaRealUiControls": true,
+      "approvalHandledInline": false,
+      "gotReply": true,
+      "realAiUsed": false
+    },
+    {
+      "order": 4,
+      "roleKey": "financial_analysis",
+      "labelPt": "Analista Financeiro",
+      "sentViaRealUiControls": true,
+      "approvalHandledInline": false,
+      "gotReply": true,
+      "realAiUsed": false
+    },
+    {
+      "order": 5,
+      "roleKey": "payroll_tax",
+      "labelPt": "Técnico de Processamento Salarial",
+      "sentViaRealUiControls": true,
+      "approvalHandledInline": true,
+      "gotReply": true,
+      "realAiUsed": false
+    },
+    {
+      "order": 6,
+      "roleKey": "hr_employee",
+      "labelPt": "Gestor de Recursos Humanos",
+      "sentViaRealUiControls": true,
+      "approvalHandledInline": false,
+      "gotReply": true,
+      "realAiUsed": false
+    },
+    {
+      "order": 7,
+      "roleKey": "letter_employee",
+      "labelPt": "Assistente Administrativo",
+      "sentViaRealUiControls": true,
+      "approvalHandledInline": false,
+      "gotReply": true,
+      "realAiUsed": false
+    },
+    {
+      "order": 8,
+      "roleKey": "ceo_assistant",
+      "labelPt": "Secretário Executivo",
+      "sentViaRealUiControls": true,
+      "approvalHandledInline": false,
+      "gotReply": true,
+      "realAiUsed": false
+    },
+    {
+      "order": 9,
+      "roleKey": "pipeline_manager",
+      "labelPt": "Gestor Comercial",
+      "sentViaRealUiControls": true,
+      "approvalHandledInline": false,
+      "gotReply": true,
+      "realAiUsed": false
+    },
+    {
+      "order": 10,
+      "roleKey": "collections",
+      "labelPt": "Gestor de Cobranças",
+      "sentViaRealUiControls": true,
+      "approvalHandledInline": false,
+      "gotReply": true,
+      "realAiUsed": false
+    },
+    {
+      "order": 11,
+      "roleKey": "procurement",
+      "labelPt": "Especialista em Compras",
+      "sentViaRealUiControls": true,
+      "approvalHandledInline": false,
+      "gotReply": true,
+      "realAiUsed": false
+    },
+    {
+      "order": 12,
+      "roleKey": "inventory",
+      "labelPt": "Gestor de Stock",
+      "sentViaRealUiControls": true,
+      "approvalHandledInline": false,
+      "gotReply": true,
+      "realAiUsed": false
+    },
+    {
+      "order": 13,
+      "roleKey": "legal_assistant",
+      "labelPt": "Consultor Jurídico",
+      "sentViaRealUiControls": true,
+      "approvalHandledInline": true,
+      "gotReply": true,
+      "realAiUsed": false
+    },
+    {
+      "order": 14,
+      "roleKey": "project_manager",
+      "labelPt": "Gestor de Projectos",
+      "sentViaRealUiControls": true,
+      "approvalHandledInline": false,
+      "gotReply": true,
+      "realAiUsed": false
+    },
+    {
+      "order": 15,
+      "roleKey": "decision_support_employee",
+      "labelPt": "Director-Geral",
+      "sentViaRealUiControls": true,
+      "approvalHandledInline": false,
+      "gotReply": true,
+      "realAiUsed": false
+    }
+  ],
+  "checks": [
+    {
+      "id": "AE02-UI-M01",
+      "name": "Painel Memória/Aprendizagem/Formação cria registo e persiste após F5",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "memSavedNotice": "Memória persistida com sucesso em PostgreSQL.",
+        "memPersistedAfterF5": true
+      }
+    },
+    {
+      "id": "AE02-UI-M09-M16",
+      "name": "Painel Organograma & Equipas cria nó e executa Director-Geral Digital",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {}
+    },
+    {
+      "id": "AE02-UI-CHAT15",
+      "name": "15 profissionais prioritários executados via controlos visuais reais do Chatbox (§4C)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "chatPassed": 15,
+        "total": 15
+      }
+    },
+    {
+      "id": "AE02-UI-R418",
+      "name": "Zero erros React #418 / hidratação no navegador",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "react418Count": 0,
+        "consoleErrorsCount": 0
+      }
+    }
+  ]
+}
