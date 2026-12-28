@@ -88,7 +88,11 @@ export interface StructuredProfessionalProfile {
   isPriority15: boolean;
   priorityOrder: number | null;
   priorityLabelPt: string | null;
-  specializationOrigin: 'INDIVIDUAL_PRIORITARIO' | 'INDIVIDUAL_CONTRASTE' | 'OVERRIDE_COMPOSTO' | 'COMPOSICAO_DEPARTAMENTAL_DOMINIO';
+  specializationOrigin: 'INDIVIDUAL_PRIORITARIO' | 'INDIVIDUAL_CONTRASTE' | 'INDIVIDUAL_ESPECIALIZADO' | 'OVERRIDE_COMPOSTO' | 'COMPOSICAO_DEPARTAMENTAL_DOMINIO';
+  typicalActivities?: string[];
+  peerRelations?: string[];
+  verifiableSources?: string[];
+  retainEp1Justification?: string | null;
   deterministicEngineKey: string | null;
   hasDeterministicEngine: boolean;
 

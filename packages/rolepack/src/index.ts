@@ -8,4 +8,5 @@ export * from './specialization/departmentSpecs.js';
 export * from './specialization/priority15Profiles.js';
 export * from './specialization/materialDifferentiationAnalyzer.js';
 export * from './specialization/maturityEngine.js';
+export * from './specialization/domains/index.js';
 export * from './specialization/roleSpecializer.js';
