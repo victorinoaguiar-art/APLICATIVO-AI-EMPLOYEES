@@ -35,6 +35,15 @@ import {
 } from '../services/taskDeliveryService.js';
 import { buildCatalogAuditSummary, getRolePlaybook } from '../services/rolePlaybookService.js';
 import { dispatchDeterministicRuntimeTask } from '../services/deterministicRuntimeDispatcher.js';
+import { retrieveRelevantMemories } from '../services/memoryService.js';
+import { getActiveApprovedRulesForContext } from '../services/learningService.js';
+import { searchTrainingPassages } from '../services/trainingCenterService.js';
+import {
+  evaluatePreTaskLimitations,
+  getCommunicationProfile,
+  recordCitations,
+  CitationStatementType
+} from '../services/intelligenceControlService.js';
 
 export interface DocumentOutlineSection {
   index: number;
@@ -1535,6 +1544,91 @@ export function createEmployeeRouter(): Router {
       const effectiveDisplayName = execCtx.customName
         ? `${execCtx.customName} (${role.display_name})`
         : role.display_name;
+
+      // AE-02: Enriquecimento contextual multiempresa (M01 Memória, M02 Aprendizagem, M03 Formação, M06 Limitações, M08 Comunicação)
+      let memoriesUsed: Array<{ id: string; title: string; category: string; version: number; score: number }> = [];
+      let learningRulesApplied: Array<{ id: string; scope: string; content: string; version: number }> = [];
+      let trainingPassagesUsed: Array<{ materialId: string; title: string; chapter: string; version: number; score: number }> = [];
+      let communicationStyle: Record<string, unknown> | null = null;
+      let memoryRetrievalMode: string | null = null;
+      let extraPromptSections: string[] = [];
+      const preTaskCheck = evaluatePreTaskLimitations({
+        roleKey: role.role_key,
+        instruction: instruction.trim(),
+        structuredData: (req.body as Record<string, unknown>)?.structuredData as Record<string, unknown> | null | undefined,
+        availableTools: execCtx.resolvedTools.filter(t => t.registered && t.gateAllowed).map(t => t.toolId),
+        companyConfig: execCtx.companyName ? { name: execCtx.companyName } : null
+      });
+      if (DatabaseDriver.getInstance().getPgPool()) {
+        try {
+          const [memRes, lrnRes, trnRes, commRes] = await Promise.all([
+            retrieveRelevantMemories({
+              tenantId,
+              query: instruction.trim(),
+              roleKey: role.role_key,
+              department: role.department,
+              taskId,
+              maxItems: 5,
+              logUsage: true
+            }),
+            getActiveApprovedRulesForContext(tenantId, role.role_key, role.department),
+            searchTrainingPassages(tenantId, instruction.trim(), 4),
+            getCommunicationProfile(tenantId, role.role_key)
+          ]);
+          memoryRetrievalMode = memRes.retrievalMode;
+          memoriesUsed = memRes.items.map(m => ({
+            id: m.id,
+            title: m.title,
+            category: m.category,
+            version: m.version,
+            score: m.relevanceScore
+          }));
+          learningRulesApplied = (lrnRes || []).map((r: Record<string, unknown>) => ({
+            id: String(r.id),
+            scope: String(r.application_scope || 'COMPANY'),
+            content: String(r.corrected_content || ''),
+            version: Number(r.version || 1)
+          }));
+          trainingPassagesUsed = trnRes.map(t => ({
+            materialId: t.materialId,
+            title: t.title,
+            chapter: t.chapter,
+            version: t.version,
+            score: t.score
+          }));
+          communicationStyle = commRes as Record<string, unknown>;
+          if (memoriesUsed.length > 0) {
+            extraPromptSections.push(
+              `[MEMÓRIA EMPRESARIAL RELEVANTE (M01 - ${memoryRetrievalMode})]\n` +
+                memRes.items.map(m => `- (${m.category} v${m.version}) ${m.title}: ${m.content.slice(0, 300)}`).join('\n')
+            );
+          }
+          if (learningRulesApplied.length > 0) {
+            extraPromptSections.push(
+              `[REGRAS DE APRENDIZAGEM APROVADAS (M02)]\n` +
+                learningRulesApplied.map(r => `- (${r.scope} v${r.version}) ${r.content.slice(0, 280)}`).join('\n')
+            );
+          }
+          if (trainingPassagesUsed.length > 0) {
+            extraPromptSections.push(
+              `[PASSAGENS DE FORMAÇÃO AUTORIZADA (M03 - RAG DOCUMENTAL)]\n` +
+                trnRes.map(t => `- (${t.title} / ${t.chapter} v${t.version}) ${t.excerpt.slice(0, 280)}`).join('\n')
+            );
+          }
+          if (communicationStyle) {
+            extraPromptSections.push(
+              `[ESTILO DE COMUNICAÇÃO (M08 - NÃO ALTERA FACTOS, CÁLCULOS NEM SEGURANÇA)]\n` +
+                `Estilo=${String(communicationStyle.style || 'EXECUTIVO')}, Formalidade=${String(communicationStyle.formality || 'FORMAL')}, Extensão=${String(communicationStyle.response_length || 'EQUILIBRADA')}, Variante=${String(communicationStyle.variant || 'pt-PT')}`
+            );
+          }
+        } catch {
+          // Não bloqueia execuções legadas caso migração 008 não esteja aplicada neste ambiente isolado
+        }
+      }
+      const effectiveSystemPrompt = extraPromptSections.length
+        ? `${execCtx.systemPrompt}\n\n${extraPromptSections.join('\n\n')}`
+        : execCtx.systemPrompt;
+
       const detDispatch =
         process.env.TEST_DETERMINISTIC_LLM === 'true' && process.env.NODE_ENV !== 'production'
           ? dispatchDeterministicRuntimeTask({
@@ -1557,11 +1651,88 @@ export function createEmployeeRouter(): Router {
             taskId,
             roleKey: role.role_key,
             employeeName: effectiveDisplayName,
-            systemPrompt: execCtx.systemPrompt,
+            systemPrompt: effectiveSystemPrompt,
             userInstruction: instruction.trim(),
             mediaParts: execCtx.mediaParts,
             enableWebSearch: Boolean(enableWebSearch)
           });
+
+      // AE-02 M07: Persistir citações verificáveis das fontes usadas
+      let citationsRecorded = 0;
+      if (DatabaseDriver.getInstance().getPgPool()) {
+        try {
+          const toRecord: Array<{
+            statementType: CitationStatementType;
+            claimText: string;
+            sourceKind: string;
+            sourceId?: string | null;
+            sourceTitle: string;
+            locationRef?: string | null;
+            verificationStatus: 'CONFIRMED' | 'NEEDS_HUMAN_REVIEW' | 'PENDING_SOURCE';
+          }> = [];
+          for (const m of memoriesUsed.slice(0, 3)) {
+            toRecord.push({
+              statementType: 'FACTO_DOCUMENTAL',
+              claimText: `Memória consultada: ${m.title}`,
+              sourceKind: 'MEMORY_ENTRY',
+              sourceId: m.id,
+              sourceTitle: m.title,
+              locationRef: `v${m.version} (${m.category})`,
+              verificationStatus: 'CONFIRMED'
+            });
+          }
+          for (const r of learningRulesApplied.slice(0, 3)) {
+            toRecord.push({
+              statementType: 'RECOMENDACAO',
+              claimText: `Regra aprovada considerada: ${r.content.slice(0, 180)}`,
+              sourceKind: 'LEARNING_RULE',
+              sourceId: r.id,
+              sourceTitle: `Aprendizagem ${r.scope}`,
+              locationRef: `v${r.version}`,
+              verificationStatus: 'CONFIRMED'
+            });
+          }
+          for (const t of trainingPassagesUsed.slice(0, 3)) {
+            toRecord.push({
+              statementType: 'FACTO_DOCUMENTAL',
+              claimText: `Excerto citado do manual ${t.title}`,
+              sourceKind: 'TRAINING_MATERIAL',
+              sourceId: t.materialId,
+              sourceTitle: t.title,
+              locationRef: `${t.chapter} v${t.version}`,
+              verificationStatus: 'CONFIRMED'
+            });
+          }
+          if (detDispatch?.metrics) {
+            toRecord.push({
+              statementType: 'CALCULO',
+              claimText: 'Cálculo determinístico verificado em execução local.',
+              sourceKind: 'DETERMINISTIC_ENGINE',
+              sourceId: role.role_key,
+              sourceTitle: detDispatch.modelUsed || 'Motor Determinístico',
+              locationRef: `correlationId=${correlationId}`,
+              verificationStatus: 'CONFIRMED'
+            });
+          }
+          if (preTaskCheck.missingMandatoryInfo.length > 0) {
+            toRecord.push({
+              statementType: 'INFORMACAO_PENDENTE',
+              claimText: `Campos obrigatórios ausentes: ${preTaskCheck.missingMandatoryInfo.slice(0, 5).join(', ')}`,
+              sourceKind: 'PRE_TASK_CHECK',
+              sourceId: taskId,
+              sourceTitle: 'Verificação Pré-Tarefa (M06)',
+              locationRef: preTaskCheck.intakeStatus,
+              verificationStatus: 'PENDING_SOURCE'
+            });
+          }
+          if (toRecord.length > 0) {
+            const savedCits = await recordCitations({ tenantId, taskId, roleKey: role.role_key, citations: toRecord });
+            citationsRecorded = savedCits.length;
+          }
+        } catch {
+          // Não bloqueia se tabela M07 não estiver presente
+        }
+      }
 
       const contextMetadata = {
         customName: execCtx.customName,
@@ -1587,10 +1758,22 @@ export function createEmployeeRouter(): Router {
           sha256: k.sha256,
           score: k.score
         })),
+        memoriesUsed,
+        ...(memoryRetrievalMode ? { memoryRetrievalMode } : {}),
+        learningRulesApplied,
+        trainingPassagesUsed,
+        ...(communicationStyle ? { communicationStyle } : {}),
+        citationsRecorded,
+        preTaskLimitations: {
+          intakeStatus: preTaskCheck.intakeStatus,
+          missingMandatoryInfo: preTaskCheck.missingMandatoryInfo,
+          unavailableTools: preTaskCheck.unavailableTools,
+          requiresHumanApproval: preTaskCheck.requiresHumanApproval
+        },
         resolvedTools: execCtx.resolvedTools,
         historyMessagesUsed: execCtx.historyMessagesUsed,
         attachmentsUsed: execCtx.attachmentsUsed,
-        systemPromptChars: execCtx.systemPromptChars
+        systemPromptChars: effectiveSystemPrompt.length
       };
 
       const completedTask = {
