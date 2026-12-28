@@ -9,6 +9,7 @@ import {
   applyMaturityAndScenarioRunsMigrations,
   applyAe02IntelligenceAndOrgMigrations,
   applyAe03EnterpriseExecutionMigrations,
+  applyAe04IntegrationsAndCommercialMigrations,
   getAppliedSchemaMigrations
 } from '@ai-employee/shared';
 
@@ -56,6 +57,7 @@ async function main() {
     const r7 = await applyMaturityAndScenarioRunsMigrations(pool, { skipIfUnprivileged: false });
     const r8 = await applyAe02IntelligenceAndOrgMigrations(pool, { skipIfUnprivileged: false });
     const r9 = await applyAe03EnterpriseExecutionMigrations(pool, { skipIfUnprivileged: false });
+    const r10 = await applyAe04IntegrationsAndCommercialMigrations(pool, { skipIfUnprivileged: false });
 
     const generatedCreds = {};
     if (args['provision-test-roles']) {
@@ -80,6 +82,7 @@ async function main() {
       await applyMaturityAndScenarioRunsMigrations(pool, { skipIfUnprivileged: false });
       await applyAe02IntelligenceAndOrgMigrations(pool, { skipIfUnprivileged: false });
       await applyAe03EnterpriseExecutionMigrations(pool, { skipIfUnprivileged: false });
+      await applyAe04IntegrationsAndCommercialMigrations(pool, { skipIfUnprivileged: false });
     }
 
     const applied = Array.from(await getAppliedSchemaMigrations(pool)).sort();
@@ -93,6 +96,7 @@ async function main() {
       r7,
       r8,
       r9,
+      r10,
       appliedVersions: applied,
       ...(args['emit-role-creds'] ? { roleCredentials: generatedCreds } : {})
     }));

@@ -1,0 +1,24 @@
+-- AE-04 Migration 010 DOWN (reversible rollback)
+DROP TABLE IF EXISTS commercial_usage_ledger_rel CASCADE;
+DROP TABLE IF EXISTS tenant_subscriptions_rel CASCADE;
+DROP TABLE IF EXISTS commercial_plans_rel CASCADE;
+DROP TABLE IF EXISTS digital_company_blueprints_rel CASCADE;
+DROP TABLE IF EXISTS marketplace_settlements_rel CASCADE;
+DROP TABLE IF EXISTS marketplace_reviews_rel CASCADE;
+DROP TABLE IF EXISTS marketplace_listings_rel CASCADE;
+DROP TABLE IF EXISTS marketplace_creators_rel CASCADE;
+DROP TABLE IF EXISTS mobile_sync_queue_rel CASCADE;
+DROP TABLE IF EXISTS voice_sessions_rel CASCADE;
+DROP TABLE IF EXISTS custom_employee_versions_rel CASCADE;
+DROP TABLE IF EXISTS custom_employees_rel CASCADE;
+DROP TABLE IF EXISTS hiring_interviews_rel CASCADE;
+DROP TABLE IF EXISTS bank_payment_orders_rel CASCADE;
+DROP TABLE IF EXISTS bank_statement_movements_rel CASCADE;
+DROP TABLE IF EXISTS bank_statement_imports_rel CASCADE;
+DROP TABLE IF EXISTS erp_staging_proposals_rel CASCADE;
+DROP TABLE IF EXISTS erp_entity_mappings_rel CASCADE;
+DROP TABLE IF EXISTS integration_conflict_versions_rel CASCADE;
+DROP TABLE IF EXISTS integration_sync_jobs_rel CASCADE;
+DROP TABLE IF EXISTS integration_credentials_vault_rel CASCADE;
+DROP TABLE IF EXISTS integration_connectors_rel CASCADE;
+DELETE FROM schema_migrations WHERE version = '010_ae04_integrations_commercial_marketplace_mobile';

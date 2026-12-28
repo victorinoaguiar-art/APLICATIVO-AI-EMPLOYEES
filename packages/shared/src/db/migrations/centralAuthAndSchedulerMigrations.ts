@@ -5,6 +5,7 @@ export const AE01_3_MIGRATION_VERSION = '006_ae01_3_professional_specialization'
 export const AE01_3_1_MIGRATION_VERSION = '007_ae01_3_1_maturity_and_scenario_runs';
 export const AE02_MIGRATION_VERSION = '008_ae02_memory_learning_training_org_teams';
 export const AE03_MIGRATION_VERSION = '009_ae03_enterprise_execution_bi_performance';
+export const AE04_MIGRATION_VERSION = '010_ae04_integrations_commercial_marketplace_mobile';
 
 export const REQUIRED_SCHEMA_MIGRATIONS = [
   '001_ae01_1_operational_security',
@@ -15,7 +16,8 @@ export const REQUIRED_SCHEMA_MIGRATIONS = [
   '006_ae01_3_professional_specialization',
   '007_ae01_3_1_maturity_and_scenario_runs',
   '008_ae02_memory_learning_training_org_teams',
-  '009_ae03_enterprise_execution_bi_performance'
+  '009_ae03_enterprise_execution_bi_performance',
+  '010_ae04_integrations_commercial_marketplace_mobile'
 ];
 
 function readMigrationSql(filename: string): string {
@@ -208,4 +210,35 @@ export async function applyAe03EnterpriseExecutionMigrations(
 export async function rollbackAe03EnterpriseExecutionMigrations(pool: PgPoolLike): Promise<void> {
   const down009 = readMigrationSql('009_ae03_enterprise_execution_bi_performance.down.sql');
   await pool.query(down009);
+}
+
+export async function applyAe04IntegrationsAndCommercialMigrations(
+  pool: PgPoolLike,
+  options?: { skipIfUnprivileged?: boolean }
+): Promise<{ applied: boolean; version: string; warning?: string }> {
+  if (!pool) {
+    throw new Error('POSTGRES_REQUIRED: Cannot apply AE-04 migration without PostgreSQL pool.');
+  }
+  try {
+    const prev = await pool.query(`SELECT version FROM schema_migrations WHERE version = $1`, [
+      AE04_MIGRATION_VERSION
+    ]);
+    const up010 = readMigrationSql('010_ae04_integrations_commercial_marketplace_mobile.up.sql');
+    await pool.query(up010);
+    return { applied: prev.rows.length === 0, version: AE04_MIGRATION_VERSION };
+  } catch (err) {
+    if (options?.skipIfUnprivileged) {
+      return {
+        applied: false,
+        version: AE04_MIGRATION_VERSION,
+        warning: err instanceof Error ? err.message : String(err)
+      };
+    }
+    throw err;
+  }
+}
+
+export async function rollbackAe04IntegrationsAndCommercialMigrations(pool: PgPoolLike): Promise<void> {
+  const down010 = readMigrationSql('010_ae04_integrations_commercial_marketplace_mobile.down.sql');
+  await pool.query(down010);
 }
