@@ -3,6 +3,7 @@ import type { PgPoolLike } from '../dbDriver.js';
 export const AE01_2_1_MIGRATION_VERSION = '005_ae01_2_1_central_auth_and_scheduler';
 export const AE01_3_MIGRATION_VERSION = '006_ae01_3_professional_specialization';
 export const AE01_3_1_MIGRATION_VERSION = '007_ae01_3_1_maturity_and_scenario_runs';
+export const AE02_MIGRATION_VERSION = '008_ae02_memory_learning_training_org_teams';
 
 export const REQUIRED_SCHEMA_MIGRATIONS = [
   '001_ae01_1_operational_security',
@@ -11,7 +12,8 @@ export const REQUIRED_SCHEMA_MIGRATIONS = [
   '004_ae01_2_rls_and_roles',
   '005_ae01_2_1_central_auth_and_scheduler',
   '006_ae01_3_professional_specialization',
-  '007_ae01_3_1_maturity_and_scenario_runs'
+  '007_ae01_3_1_maturity_and_scenario_runs',
+  '008_ae02_memory_learning_training_org_teams'
 ];
 
 function readMigrationSql(filename: string): string {
@@ -142,4 +144,35 @@ export async function applyMaturityAndScenarioRunsMigrations(
 export async function rollbackMaturityAndScenarioRunsMigrations(pool: PgPoolLike): Promise<void> {
   const down007 = readMigrationSql('007_ae01_3_1_maturity_and_scenario_runs.down.sql');
   await pool.query(down007);
+}
+
+export async function applyAe02IntelligenceAndOrgMigrations(
+  pool: PgPoolLike,
+  options?: { skipIfUnprivileged?: boolean }
+): Promise<{ applied: boolean; version: string; warning?: string }> {
+  if (!pool) {
+    throw new Error('POSTGRES_REQUIRED: Cannot apply AE-02 migration without PostgreSQL pool.');
+  }
+  try {
+    const prev = await pool.query(`SELECT version FROM schema_migrations WHERE version = $1`, [
+      AE02_MIGRATION_VERSION
+    ]);
+    const up008 = readMigrationSql('008_ae02_memory_learning_training_org_teams.up.sql');
+    await pool.query(up008);
+    return { applied: prev.rows.length === 0, version: AE02_MIGRATION_VERSION };
+  } catch (err) {
+    if (options?.skipIfUnprivileged) {
+      return {
+        applied: false,
+        version: AE02_MIGRATION_VERSION,
+        warning: err instanceof Error ? err.message : String(err)
+      };
+    }
+    throw err;
+  }
+}
+
+export async function rollbackAe02IntelligenceAndOrgMigrations(pool: PgPoolLike): Promise<void> {
+  const down008 = readMigrationSql('008_ae02_memory_learning_training_org_teams.down.sql');
+  await pool.query(down008);
 }
