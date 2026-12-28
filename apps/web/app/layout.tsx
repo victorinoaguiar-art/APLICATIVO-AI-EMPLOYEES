@@ -10,6 +10,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: 'Plataforma de Funcionários de IA — Sistema Operacional de Força de Trabalho Digital',
   description: 'Plataforma empresarial B2B de gestão de 500 Funcionários de IA em 44 Departamentos com controlo humano, segurança e persistência PostgreSQL/SQLite.',
+  manifest: '/manifest.webmanifest',
   other: {
     google: 'notranslate'
   }

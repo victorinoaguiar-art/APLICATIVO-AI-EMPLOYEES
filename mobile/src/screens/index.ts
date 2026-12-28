@@ -1,0 +1,20 @@
+export const MOBILE_SCREENS_18 = [
+  { id: 'login', title: 'Início de Sessão', offlineAllowed: false },
+  { id: 'company_select', title: 'Selecção de Empresa', offlineAllowed: true },
+  { id: 'dashboard', title: 'Dashboard', offlineAllowed: true },
+  { id: 'catalog', title: 'Catálogo (500 Funcionários)', offlineAllowed: true },
+  { id: 'hiring', title: 'Contratação', offlineAllowed: false },
+  { id: 'chat', title: 'Chat', offlineAllowed: true },
+  { id: 'voice', title: 'Voz (Confirmação Visual)', offlineAllowed: false },
+  { id: 'document_upload', title: 'Upload de Documentos', offlineAllowed: true },
+  { id: 'camera', title: 'Câmara', offlineAllowed: true },
+  { id: 'document_scan', title: 'Digitalização de Documentos', offlineAllowed: true },
+  { id: 'approvals', title: 'Aprovações (Online Apenas)', offlineAllowed: false },
+  { id: 'alerts', title: 'Alertas', offlineAllowed: true },
+  { id: 'pending_tasks', title: 'Trabalhos Pendentes', offlineAllowed: true },
+  { id: 'downloads', title: 'Download', offlineAllowed: true },
+  { id: 'reports', title: 'Consulta de Relatórios', offlineAllowed: true },
+  { id: 'emergency_suspend', title: 'Suspensão de Emergência (Online Apenas)', offlineAllowed: false },
+  { id: 'settings', title: 'Configurações', offlineAllowed: true },
+  { id: 'history', title: 'Histórico', offlineAllowed: true }
+] as const;

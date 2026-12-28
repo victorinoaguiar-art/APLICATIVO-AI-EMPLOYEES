@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "AI Employees Platform",
+    "slug": "ai-employees-platform",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "aiemployees",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ao.aiemployees.app"
+    },
+    "android": {
+      "package": "ao.aiemployees.app",
+      "permissions": ["CAMERA", "RECORD_AUDIO"]
+    },
+    "extra": {
+      "buildStatus": "SOURCE_READY_PENDING_NATIVE_SDK_AND_STORE_ACCOUNTS",
+      "currency": "AOA",
+      "timezone": "Africa/Luanda"
+    }
+  }
+}

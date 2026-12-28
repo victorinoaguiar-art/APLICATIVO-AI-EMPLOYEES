@@ -193,6 +193,9 @@ import { MemoryLearningTrainingPanel } from '../components/ui/MemoryLearningTrai
 import { OrgChartAndTeamsPanel } from '../components/ui/OrgChartAndTeamsPanel';
 import { EnterpriseOperationsPanel } from '../components/ui/EnterpriseOperationsPanel';
 import { BusinessIntelligenceControlPanel } from '../components/ui/BusinessIntelligenceControlPanel';
+import { IntegrationHubPanel } from '../components/ui/IntegrationHubPanel';
+import { ProductStudioPanel } from '../components/ui/ProductStudioPanel';
+import { DigitalCompanyCommercePanel } from '../components/ui/DigitalCompanyCommercePanel';
 
 export default function PlatformMasterPage() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
@@ -1158,6 +1161,15 @@ export default function PlatformMasterPage() {
               <button data-testid="nav-bi-performance-center" onClick={() => setActiveTab('bi_performance_center')} style={navItemStyle('bi_performance_center')}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><BarChart3 size={15} color="#34d399" /> Inteligência, Tesouraria & ROI</span>
               </button>
+              <button data-testid="nav-integration-hub" onClick={() => setActiveTab('integration_hub')} style={navItemStyle('integration_hub')}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><LinkIcon size={15} color="#38bdf8" /> Integration Hub (M49–M54)</span>
+              </button>
+              <button data-testid="nav-product-studio" onClick={() => setActiveTab('product_studio')} style={navItemStyle('product_studio')}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Sparkles size={15} color="#c084fc" /> Entrevista, Voz & Marketplace</span>
+              </button>
+              <button data-testid="nav-digital-company-commerce" onClick={() => setActiveTab('digital_company_commerce')} style={navItemStyle('digital_company_commerce')}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Building size={15} color="#fbbf24" /> Criar Empresa Digital & Planos</span>
+              </button>
               <button onClick={() => setActiveTab('plans_subscriptions')} style={navItemStyle('plans_subscriptions')}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Coins size={15} /> Plano & Facturação</span>
               </button>
@@ -1408,6 +1420,9 @@ export default function PlatformMasterPage() {
           {activeTab === 'org_teams_center' && <OrgChartAndTeamsPanel isDark={isDark} />}
           {activeTab === 'enterprise_ops_center' && <EnterpriseOperationsPanel isDark={isDark} />}
           {activeTab === 'bi_performance_center' && <BusinessIntelligenceControlPanel isDark={isDark} />}
+          {activeTab === 'integration_hub' && <IntegrationHubPanel isDark={isDark} />}
+          {activeTab === 'product_studio' && <ProductStudioPanel isDark={isDark} />}
+          {activeTab === 'digital_company_commerce' && <DigitalCompanyCommercePanel isDark={isDark} />}
           {activeTab === 'plans_subscriptions' && <PlansSubscriptionsScreen />}
           {activeTab === 'billing_payments' && <BillingPaymentsScreen />}
           {activeTab === 'discovery_expansion' && <DiscoveryExpansionScreen />}

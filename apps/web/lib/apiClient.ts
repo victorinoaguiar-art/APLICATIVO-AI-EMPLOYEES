@@ -2245,5 +2245,74 @@ export const apiClient = {
   listPerformanceSnapshots: (roleKey?: string) =>
     fetchJson<{ snapshots: Array<Record<string, unknown>> }>(`/api/v1/performance/snapshots${roleKey ? `?roleKey=${encodeURIComponent(roleKey)}` : ''}`),
   listImprovementPlans: () =>
-    fetchJson<{ plans: Array<Record<string, unknown>> }>('/api/v1/performance/improvement-plans')
+    fetchJson<{ plans: Array<Record<string, unknown>> }>('/api/v1/performance/improvement-plans'),
+
+  // === AE-04: M49–M60 (Integration Hub, Entrevista, Custom Employees, Voz, Móvel, Marketplace, Empresa Digital & Comercial) ===
+  listIntegrationConnectors: () =>
+    fetchJson<{ count: number; connectors: Array<Record<string, unknown>> }>('/api/v1/integrations/connectors'),
+  storeConnectorCredential: (connectorKey: string, payload: { authType: string; secretValue: string; scopes?: string[] }) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/integrations/connectors/${encodeURIComponent(connectorKey)}/credentials`, { method: 'POST', body: JSON.stringify(payload) }),
+  toggleConnectorOperation: (connectorKey: string, payload: { operation: string; enabled: boolean }) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/integrations/connectors/${encodeURIComponent(connectorKey)}/toggle`, { method: 'POST', body: JSON.stringify(payload) }),
+  syncConnector: (connectorKey: string, payload: { syncMode?: string; idempotencyKey?: string; items?: Array<Record<string, unknown>> }) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/integrations/connectors/${encodeURIComponent(connectorKey)}/sync`, { method: 'POST', body: JSON.stringify(payload) }),
+  listIntegrationConflicts: () =>
+    fetchJson<{ count: number; conflicts: Array<Record<string, unknown>> }>('/api/v1/integrations/conflicts'),
+  resolveIntegrationConflict: (conflictId: string, resolution: string) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/integrations/conflicts/${encodeURIComponent(conflictId)}/resolve`, { method: 'POST', body: JSON.stringify({ resolution }) }),
+  listErpProposals: (erpKey?: string) =>
+    fetchJson<{ count: number; proposals: Array<Record<string, unknown>> }>(`/api/v1/integrations/erp/proposals${erpKey ? `?erpKey=${encodeURIComponent(erpKey)}` : ''}`),
+  stageErpProposal: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/integrations/erp/proposals', { method: 'POST', body: JSON.stringify(payload) }),
+  approveErpProposal: (id: string) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/integrations/erp/proposals/${encodeURIComponent(id)}/approve`, { method: 'POST', body: JSON.stringify({}) }),
+  listBankData: () =>
+    fetchJson<{ statements: Array<Record<string, unknown>>; paymentOrders: Array<Record<string, unknown>> }>('/api/v1/integrations/banking'),
+  importBankStatement: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/integrations/banking/statements/import', { method: 'POST', body: JSON.stringify(payload) }),
+  prepareBankOrder: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/integrations/banking/orders', { method: 'POST', body: JSON.stringify(payload) }),
+  transitionBankOrder: (id: string, action: string, note?: string) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/integrations/banking/orders/${encodeURIComponent(id)}/transition`, { method: 'POST', body: JSON.stringify({ action, note }) }),
+
+  listHiringInterviews: () =>
+    fetchJson<{ count: number; interviews: Array<Record<string, unknown>> }>('/api/v1/product/interviews'),
+  createHiringInterview: (payload: { roleKey: string; department?: string; businessContext: string }) =>
+    fetchJson<Record<string, unknown>>('/api/v1/product/interviews', { method: 'POST', body: JSON.stringify(payload) }),
+  updateHiringInterviewLifecycle: (id: string, payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/product/interviews/${encodeURIComponent(id)}/lifecycle`, { method: 'POST', body: JSON.stringify(payload) }),
+  listCustomEmployees: () =>
+    fetchJson<{ count: number; employees: Array<Record<string, unknown>> }>('/api/v1/product/custom-employees'),
+  createCustomEmployee: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/product/custom-employees', { method: 'POST', body: JSON.stringify(payload) }),
+  listVoiceSessions: () =>
+    fetchJson<{ count: number; sessions: Array<Record<string, unknown>> }>('/api/v1/product/voice/sessions'),
+  createVoiceSession: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/product/voice/sessions', { method: 'POST', body: JSON.stringify(payload) }),
+  confirmVoiceSessionVisual: (id: string) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/product/voice/sessions/${encodeURIComponent(id)}/confirm-visual`, { method: 'POST', body: JSON.stringify({}) }),
+  listMarketplaceListings: () =>
+    fetchJson<{ count: number; listings: Array<Record<string, unknown>> }>('/api/v1/marketplace/listings'),
+  createMarketplaceListing: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/marketplace/listings', { method: 'POST', body: JSON.stringify(payload) }),
+  transitionMarketplaceListing: (id: string, payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/marketplace/listings/${encodeURIComponent(id)}/transition`, { method: 'POST', body: JSON.stringify(payload) }),
+
+  listTwentySectorPackages: () =>
+    fetchJson<{ count: number; packages: Array<Record<string, unknown>> }>('/api/v1/commerce/sector-packages'),
+  listDigitalCompanyBlueprints: () =>
+    fetchJson<{ count: number; blueprints: Array<Record<string, unknown>> }>('/api/v1/commerce/blueprints'),
+  createDigitalCompanyBlueprint: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/commerce/blueprints', { method: 'POST', body: JSON.stringify(payload) }),
+  confirmDigitalCompanyBlueprint: (id: string) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/commerce/blueprints/${encodeURIComponent(id)}/confirm`, { method: 'POST', body: JSON.stringify({}) }),
+  listCommercialPlans: () =>
+    fetchJson<{ count: number; plans: Array<Record<string, unknown>> }>('/api/v1/commerce/plans'),
+  getCommercialMetrics: (params?: { avgArpuKz?: number; monthlyChurnPct?: number }) => {
+    const qs = new URLSearchParams();
+    if (params?.avgArpuKz !== undefined) qs.set('avgArpuKz', String(params.avgArpuKz));
+    if (params?.monthlyChurnPct !== undefined) qs.set('monthlyChurnPct', String(params.monthlyChurnPct));
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return fetchJson<Record<string, unknown>>(`/api/v1/commerce/metrics${suffix}`);
+  }
 };
