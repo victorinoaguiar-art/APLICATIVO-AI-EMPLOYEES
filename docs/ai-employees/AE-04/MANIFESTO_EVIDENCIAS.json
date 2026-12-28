@@ -1,0 +1,280 @@
+{
+  "implementationCommit": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
+  "generatedAt": "2026-12-28T14:21:34.279Z",
+  "totalFiles": 52,
+  "matriz60Summary": {
+    "NAO_IMPLEMENTADO": 0,
+    "APENAS_INTERFACE": 0,
+    "SIMULADO": 0,
+    "PARCIAL": 12,
+    "IMPLEMENTADO_NAO_VALIDADO": 0,
+    "VALIDADO_LOCALMENTE": 48,
+    "VALIDADO_EM_HOMOLOGACAO": 0,
+    "VALIDADO_EM_PRODUCAO": 0,
+    "BLOQUEADO": 0,
+    "NAO_VERIFICADO": 0
+  },
+  "matriz60Sum": 60,
+  "files": [
+    {
+      "file": "AUDITORIA_1_E_CORRECCOES.md",
+      "sizeBytes": 3133,
+      "sha256": "85f6b6482f3a4964eb692a29bd45b2ad2c58e3484b21a3331b2feb78e7c62119"
+    },
+    {
+      "file": "AUDITORIA_2_FINAL.md",
+      "sizeBytes": 2033,
+      "sha256": "1a8ce1cc0026bb99311cbde6d87c5ef2bf2e6c329a551509bd7417ec9a196e08"
+    },
+    {
+      "file": "CATALOGO_500_FUNCIONARIOS.xlsx",
+      "sizeBytes": 25277,
+      "sha256": "8b8a14891c3376aa1e9f3800bc6922362be70cbc0f788e3b4ca9cf7f6d52d1c6"
+    },
+    {
+      "file": "CATALOGO_PROFISSIONAL.pdf",
+      "sizeBytes": 2255,
+      "sha256": "28ad9aabddf02f5237466cb391178024a9c75eb0d780e9997db546b9cefc325a"
+    },
+    {
+      "file": "DECISAO_FINAL_PRONTIDAO.md",
+      "sizeBytes": 951,
+      "sha256": "b596f7cd02dc16c65168e13a8ecaea7f79dd63dce83395462d7f7cc892797262"
+    },
+    {
+      "file": "DOCUMENTACAO_BANCARIA.md",
+      "sizeBytes": 382,
+      "sha256": "2cf4015bfe0ca3c41c68ebf18cfb5eacd54a26561a1abd2f2e57286b61853645"
+    },
+    {
+      "file": "DOCUMENTACAO_GOOGLE_WORKSPACE.md",
+      "sizeBytes": 289,
+      "sha256": "0526969297bd20279a36f4c6f7245f6856f18a4396541a68f77299b2807f8e8a"
+    },
+    {
+      "file": "DOCUMENTACAO_KWANZACONTROL.md",
+      "sizeBytes": 238,
+      "sha256": "a8fca332e4bf2a037485e6506d5c2da3380741e115c8fb1807cd23611a344848"
+    },
+    {
+      "file": "DOCUMENTACAO_MARVINE.md",
+      "sizeBytes": 250,
+      "sha256": "a11a52cc82306ea1c191739f83b98eefd93d57ab30d335c5168b04ccc4f991f2"
+    },
+    {
+      "file": "DOCUMENTACAO_MICROSOFT_365.md",
+      "sizeBytes": 284,
+      "sha256": "649c2bca2f1ba28140312583380c36d9058f65ddd0eccc60ce3cdb036f5fab7e"
+    },
+    {
+      "file": "DOCUMENTACAO_PRIMAVERA_ERP.md",
+      "sizeBytes": 237,
+      "sha256": "1c921723e83fd0d6cf298431523fecd0519e911ee62725ccd5a6b74ff147ce71"
+    },
+    {
+      "file": "INVENTARIO_PENDENCIAS.md",
+      "sizeBytes": 549,
+      "sha256": "17c2735dcbfe10ebae12425580984b4f8f8b50e395f3206fd9817eb4329a61ab"
+    },
+    {
+      "file": "MANUAL_ADMINISTRADOR.pdf",
+      "sizeBytes": 2253,
+      "sha256": "2c71dba37bc314486a3d63407ff7b2b805847e35b59804c80dffe67516778e6a"
+    },
+    {
+      "file": "MANUAL_APLICACAO_MOVEL.md",
+      "sizeBytes": 438,
+      "sha256": "59c30f8f1a4d0aa730e4278ec5b0108a2973e5fab4dc731651b77149b3930851"
+    },
+    {
+      "file": "MANUAL_EMPRESA_DIGITAL.md",
+      "sizeBytes": 285,
+      "sha256": "a3c642b1dc98bdfc0f662dcc2e4213f8730c3375d3001a145b6c0e5b8295e35b"
+    },
+    {
+      "file": "MANUAL_FUNCIONARIOS_PERSONALIZADOS.md",
+      "sizeBytes": 257,
+      "sha256": "04376cb13d63c54a020ba079e8f001f5d395d1bef28b0b09fd407c391c9ed008"
+    },
+    {
+      "file": "MANUAL_IMPLANTACAO.pdf",
+      "sizeBytes": 2298,
+      "sha256": "643c722c8f29127cb1a2c21af57ad63885361cd37ca4bd558888a4a8f57cda16"
+    },
+    {
+      "file": "MANUAL_MARKETPLACE.md",
+      "sizeBytes": 353,
+      "sha256": "c75eb9d71f67be86ddb6d6f2671f6c38632132f336557f360e4b7f139a6882d1"
+    },
+    {
+      "file": "MANUAL_UTILIZADOR.pdf",
+      "sizeBytes": 2353,
+      "sha256": "f1d1ecd4199fd2d0878e7544163999f0c50ce87616f04b70ab5597af3959f29c"
+    },
+    {
+      "file": "MATRIZ_FINAL_500_FUNCIONARIOS.json",
+      "sizeBytes": 207162,
+      "sha256": "65af555121615d61692996fbe70e55c19e2252a68864c9251e1c4b4b2f9d93bc"
+    },
+    {
+      "file": "MATRIZ_FINAL_60_MELHORIAS.json",
+      "sizeBytes": 152888,
+      "sha256": "bd0989efda5b21ae7131dc60e2bef93e183ca9a0022988e57ed0d9935a0fcdfa"
+    },
+    {
+      "file": "MATRIZ_FINAL_60_MELHORIAS.xlsx",
+      "sizeBytes": 5096,
+      "sha256": "202cf3d58e1cfc4348ff775205403a460a5f603cf11f0e313867e86f5c629346"
+    },
+    {
+      "file": "MATRIZ_INTEGRACOES.md",
+      "sizeBytes": 1376,
+      "sha256": "9761a5546189d92825a13bf08bbaa092d6b915fa68dbeaf499c020a3ab66d34b"
+    },
+    {
+      "file": "MATRIZ_INTEGRACOES.xlsx",
+      "sizeBytes": 3399,
+      "sha256": "434bfc40325d5474af24e906062c46f9948fbe792e1a6e8ef23488a1b0c349ce"
+    },
+    {
+      "file": "MATRIZ_RISCOS.md",
+      "sizeBytes": 507,
+      "sha256": "87669732edb5b40d16a473dab1729740235276b52f99145fc6ac3af94f9d3ccc"
+    },
+    {
+      "file": "MATRIZ_TESTES.xlsx",
+      "sizeBytes": 6024,
+      "sha256": "5d08ce1849e974ee81c7829e48133fed9428b3d7acf6c7bc500d35bf84e214c0"
+    },
+    {
+      "file": "MODELO_COMERCIAL.md",
+      "sizeBytes": 290,
+      "sha256": "c10274d1a55a3c8384ad285a05a9f6a58782202f696f698503c1685937dba857"
+    },
+    {
+      "file": "PLANO_HOMOLOGACAO.md",
+      "sizeBytes": 458,
+      "sha256": "b156022c834eb132a79515cbec4bd1799deae467530adef97ddf0495b93a6ba0"
+    },
+    {
+      "file": "PLANO_PILOTO.md",
+      "sizeBytes": 292,
+      "sha256": "b712e023045791fb4b3a895aaadcf3ffc29bb8bae69a1ce29ce9d4205eef358c"
+    },
+    {
+      "file": "PLANO_PRODUCAO.md",
+      "sizeBytes": 187,
+      "sha256": "7dd420b51c7980f78284f204eb7a124e957f25eab7e16d9468dd67bfc6505091"
+    },
+    {
+      "file": "PLANO_ROLLBACK.md",
+      "sizeBytes": 269,
+      "sha256": "323a7f1f8a4a6084397fee8fbdc55b23c0882246f8e2ae12cf6a447cefff1eb1"
+    },
+    {
+      "file": "PROGRESSO_EXECUCAO_AE04.json",
+      "sizeBytes": 1259,
+      "sha256": "29954efc719b0423b2417049586db9d9ed0d65d76f03cfa23627e09e5a423ad3"
+    },
+    {
+      "file": "RELATORIO_BACKUP_RESTAURO.md",
+      "sizeBytes": 372,
+      "sha256": "be176a9e3b513768cb6d352a6d921dda6670ccbe12ca371668365957e89d9d5e"
+    },
+    {
+      "file": "RELATORIO_BUILD_CI.md",
+      "sizeBytes": 270,
+      "sha256": "be6de7a1f75b495c3010ac2f1261fe2200b6bce11d1c15c91308b6e060be02f3"
+    },
+    {
+      "file": "RELATORIO_DESEMPENHO.md",
+      "sizeBytes": 658,
+      "sha256": "c2ae966ed21088843e1fb360b27736370cf662142ef665c5c312444e39c096dd"
+    },
+    {
+      "file": "RELATORIO_EXECUTIVO_FINAL.md",
+      "sizeBytes": 1302,
+      "sha256": "45938db2f8a75ceac59259fc8debc9c70b5aba0160a86c3ed0ff06c4dec2a32b"
+    },
+    {
+      "file": "RELATORIO_EXECUTIVO_FINAL.pdf",
+      "sizeBytes": 4438,
+      "sha256": "ebe2aba2c371d694b3840f424c008511cc48ca62aa278bbd225bfd62e94c6e26"
+    },
+    {
+      "file": "RELATORIO_SEGURANCA.md",
+      "sizeBytes": 612,
+      "sha256": "bf91b47d1d167414fad430309ba427c4e4524c2de2243219dc0793583dd87a2b"
+    },
+    {
+      "file": "resultados/backend_ae04_results.json",
+      "sizeBytes": 11998,
+      "sha256": "71b448cbeeee48d2fe84e0e8aae899cb8c4c0eae932ab1c32ba74fddd0447f74"
+    },
+    {
+      "file": "resultados/clean_build_ae04.txt",
+      "sizeBytes": 121,
+      "sha256": "225eb59093d4cdb74ced4c13e3f7f1dbbc4463a7a7bedc7236aac9a5c4d2e6a6"
+    },
+    {
+      "file": "RESULTADOS_3500_CENARIOS.json",
+      "sizeBytes": 827,
+      "sha256": "1d4fa79633595e1455962ccb002c25a40ad54628b53b44cc9460e5b788e9ab55"
+    },
+    {
+      "file": "RESULTADOS_TESTES_INTEGRADOS.md",
+      "sizeBytes": 269,
+      "sha256": "c956c37be880781e5bc8891c547fa45ce2e2d5d256933a67e17eaebe350c58fb"
+    },
+    {
+      "file": "screenshots/01_ae04_integration_hub.png",
+      "sizeBytes": 220702,
+      "sha256": "c4474f31776033ab71875bef12137b0b349e908848b4a5832d7c9bfe95f269f6"
+    },
+    {
+      "file": "screenshots/02_ae04_product_studio.png",
+      "sizeBytes": 161314,
+      "sha256": "9819b3c47c4a680b02c515a8abd66eb0216111ed956432ab2d3ac0a7b40d24cf"
+    },
+    {
+      "file": "screenshots/03_ae04_empresa_digital_planos.png",
+      "sizeBytes": 204957,
+      "sha256": "11be2f6d1f13ecd5ca6eac0203fd68af7403d798892f21215fa4e7ef5937aba3"
+    },
+    {
+      "file": "screenshots/04_resp_360x800.png",
+      "sizeBytes": 97054,
+      "sha256": "754ebe2ebbba962d3be92969ef3922d53e8d055ef15afe76a919d6cf1c2706be"
+    },
+    {
+      "file": "screenshots/05_resp_390x844.png",
+      "sizeBytes": 106913,
+      "sha256": "ccc2e8177fb656561639eb0e6eeead4fa649bb309f5c10ef875da98802a25211"
+    },
+    {
+      "file": "screenshots/06_resp_768x1024.png",
+      "sizeBytes": 200788,
+      "sha256": "8579cda62e67020f455882b7b768f01636d064410e66395178f2fd80ddd9b5d2"
+    },
+    {
+      "file": "screenshots/07_resp_1920x1080.png",
+      "sizeBytes": 493549,
+      "sha256": "22ef7367ea8130046b5083c4246a08510bab523f94981fd100e73a3541c765b7"
+    },
+    {
+      "file": "SIMULACAO_CUSTOS.md",
+      "sizeBytes": 254,
+      "sha256": "00ab1ce212180b46c86f90806a7bf2a3f4b6b9013f4ad75ea2880f42187fa27c"
+    },
+    {
+      "file": "SIMULADOR_RENTABILIDADE_AOA.xlsx",
+      "sizeBytes": 2940,
+      "sha256": "0627b45358ed0a53107cfd4131f7bd48c35b33de3f94423a462969a75bea8613"
+    },
+    {
+      "file": "TESTES_NAVEGADOR.json",
+      "sizeBytes": 2625,
+      "sha256": "0a181db0008d88913cd8c2abf79864b356097a1e7272514033993cc5678b6981"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "implementationCommit": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
+  "executedAt": "2026-12-28T14:16:58.901Z",
+  "buildCleanOutsideOneDrive": true,
+  "pwaManifestOk": true,
+  "react418Errors": [],
+  "consoleErrorsCount": 0,
+  "pageErrorsCount": 0,
+  "checks": [
+    {
+      "id": "AE04-UI-HUB",
+      "name": "Integration Hub renderiza 12 conectores reais e persiste após F5",
+      "passed": true,
+      "status": "APROVADO"
+    },
+    {
+      "id": "AE04-UI-PROD",
+      "name": "Product Studio (Entrevista/Personalizados/Voz/Marketplace) sem erro HTTP",
+      "passed": true,
+      "status": "APROVADO"
+    },
+    {
+      "id": "AE04-UI-COMM",
+      "name": "Empresa Digital, 20 pacotes reais e Planos AOA renderizam",
+      "passed": true,
+      "status": "APROVADO"
+    },
+    {
+      "id": "AE04-UI-PWA",
+      "name": "Manifest PWA (/manifest.webmanifest) acessível HTTP 200",
+      "passed": true,
+      "status": "APROVADO"
+    },
+    {
+      "id": "AE04-UI-RESP5",
+      "name": "Responsividade verificada nos 5 viewports (360–1920px)",
+      "passed": true,
+      "status": "APROVADO"
+    },
+    {
+      "id": "AE04-UI-R418",
+      "name": "Zero erros React #418 / hidratação / consola",
+      "passed": true,
+      "status": "APROVADO"
+    }
+  ],
+  "viewports": [
+    {
+      "name": "mobile_360x800",
+      "width": 360,
+      "height": 800,
+      "file": "04_resp_360x800.png",
+      "innerWidth": 360,
+      "panelVisible": true,
+      "panelWidth": 296,
+      "ok": true
+    },
+    {
+      "name": "mobile_390x844",
+      "width": 390,
+      "height": 844,
+      "file": "05_resp_390x844.png",
+      "innerWidth": 390,
+      "panelVisible": true,
+      "panelWidth": 326,
+      "ok": true
+    },
+    {
+      "name": "tablet_768x1024",
+      "width": 768,
+      "height": 1024,
+      "file": "06_resp_768x1024.png",
+      "innerWidth": 768,
+      "panelVisible": true,
+      "panelWidth": 697,
+      "ok": true
+    },
+    {
+      "name": "laptop_1366x768",
+      "width": 1366,
+      "height": 768,
+      "file": null,
+      "innerWidth": 1366,
+      "panelVisible": true,
+      "panelWidth": 1019,
+      "ok": true
+    },
+    {
+      "name": "desktop_1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "file": "07_resp_1920x1080.png",
+      "innerWidth": 1920,
+      "panelVisible": true,
+      "panelWidth": 1496,
+      "ok": true
+    }
+  ],
+  "screenshots": [
+    "01_ae04_integration_hub.png",
+    "02_ae04_product_studio.png",
+    "03_ae04_empresa_digital_planos.png",
+    "04_resp_360x800.png",
+    "05_resp_390x844.png",
+    "06_resp_768x1024.png",
+    "07_resp_1920x1080.png"
+  ]
+}
