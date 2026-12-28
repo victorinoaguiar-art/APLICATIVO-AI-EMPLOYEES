@@ -36,15 +36,20 @@
       "commit_implementacao": "c9d4728d28177ac2650a51103ee3bfe4b4f737fc",
       "data": "2026-12-28T13:02:49.224Z",
       "requisitos_actualizados": 32
+    },
+    "ultima_actualizacao_ae04": {
+      "commit_implementacao": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
+      "data": "2026-12-28T14:21:34.078Z",
+      "requisitos_actualizados": 12
     }
   },
   "resumo_estados": {
-    "NAO_IMPLEMENTADO": 7,
+    "NAO_IMPLEMENTADO": 0,
     "APENAS_INTERFACE": 0,
-    "SIMULADO": 1,
-    "PARCIAL": 7,
+    "SIMULADO": 0,
+    "PARCIAL": 12,
     "IMPLEMENTADO_NAO_VALIDADO": 0,
-    "VALIDADO_LOCALMENTE": 45,
+    "VALIDADO_LOCALMENTE": 48,
     "VALIDADO_EM_HOMOLOGACAO": 0,
     "VALIDADO_EM_PRODUCAO": 0,
     "BLOQUEADO": 0,
@@ -2294,7 +2299,7 @@
       "nome": "Microsoft 365",
       "descricao_funcional": "Integração oficial Microsoft Graph (Outlook, OneDrive, Excel Online, Teams).",
       "objectivo_empresarial": "Operar directamente no ambiente Office empresarial.",
-      "estado_actual": "NAO_IMPLEMENTADO",
+      "estado_actual": "PARCIAL",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Menção em ecrãs de integrações.",
@@ -2305,7 +2310,10 @@
       "permissoes_aplicaveis": "OAuth delegated scopes mínimos.",
       "testes_existentes": "Nenhum.",
       "evidencias_verificadas": [
-        "Inspecção de packages/tool-sdk/src/connectors/"
+        "Inspecção de packages/tool-sdk/src/connectors/",
+        "docs/ai-employees/AE-04/resultados/backend_ae04_results.json",
+        "docs/ai-employees/AE-04/TESTES_NAVEGADOR.json",
+        "docs/ai-employees/AE-04/MATRIZ_INTEGRACOES.md"
       ],
       "ficheiros_relacionados": [
         "packages/tool-sdk/src/connectors/realConnectors.ts"
@@ -2314,14 +2322,14 @@
         "M17",
         "M48"
       ],
-      "lacunas": "Inexistente.",
+      "lacunas": "Adaptador Microsoft Graph, cofre AES-256-GCM, consentimento por operação e sync idempotente validados localmente; aguarda app Entra ID / OAuth live.",
       "riscos": "Empresas que usam Outlook/OneDrive precisam de upload/download manual.",
       "correccoes_necessarias": "Implementar MicrosoftGraphAdapter com OAuth2 PKCE e cofre por tenant.",
       "criterios_aceitacao": "Lê/grava ficheiro OneDrive e envia rascunho Outlook em tenant de teste.",
       "complexidade_estimada": "ALTA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-09",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2331,7 +2339,7 @@
       "nome": "Google Workspace",
       "descricao_funcional": "Integração oficial Gmail, Google Drive e Google Sheets via OAuth2.",
       "objectivo_empresarial": "Operar directamente em Google Workspace.",
-      "estado_actual": "SIMULADO",
+      "estado_actual": "PARCIAL",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "SSO Google configurado na UI de login.",
@@ -2343,7 +2351,10 @@
       "testes_existentes": "Sem teste real com conta Google Workspace.",
       "evidencias_verificadas": [
         "packages/tool-sdk/src/connectors/realConnectors.ts",
-        "apps/api/src/routes/authRoutes.ts"
+        "apps/api/src/routes/authRoutes.ts",
+        "docs/ai-employees/AE-04/resultados/backend_ae04_results.json",
+        "docs/ai-employees/AE-04/TESTES_NAVEGADOR.json",
+        "docs/ai-employees/AE-04/MATRIZ_INTEGRACOES.md"
       ],
       "ficheiros_relacionados": [
         "packages/tool-sdk/src/connectors/realConnectors.ts",
@@ -2353,14 +2364,14 @@
         "M17",
         "M48"
       ],
-      "lacunas": "Falta OAuth por tenant, Gmail inbound, Google Drive e Google Sheets.",
+      "lacunas": "Adaptador Google Workspace, controlo optimista de conflitos (409 VERSION_CONFLICT_HUMAN_NEWER) e cofre AES-256-GCM validados localmente; aguarda credenciais OAuth Google Cloud.",
       "riscos": "Não opera nativamente nos documentos Google dos clientes.",
       "correccoes_necessarias": "Implementar adaptador completo OAuth2 Google Workspace com persistência encriptada.",
       "criterios_aceitacao": "Sincroniza folha Sheets e envia rascunho Gmail em conta de homologação.",
       "complexidade_estimada": "ALTA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-09",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2370,7 +2381,7 @@
       "nome": "Primavera e outros ERP",
       "descricao_funcional": "Conectores oficiais/importação SAF-T (AO) para Primavera ERP e outros ERPs de mercado.",
       "objectivo_empresarial": "Sincronizar facturação, contabilidade e tesouraria sem duplicação manual.",
-      "estado_actual": "NAO_IMPLEMENTADO",
+      "estado_actual": "PARCIAL",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Menção textual em telas/SOPs.",
@@ -2381,7 +2392,10 @@
       "permissoes_aplicaveis": "Leitura primeiro; escrita sempre sob HITL.",
       "testes_existentes": "Nenhum.",
       "evidencias_verificadas": [
-        "Inspecção de packages/tool-sdk/src/connectors/ e apps/api/src/routes/"
+        "Inspecção de packages/tool-sdk/src/connectors/ e apps/api/src/routes/",
+        "docs/ai-employees/AE-04/resultados/backend_ae04_results.json",
+        "docs/ai-employees/AE-04/TESTES_NAVEGADOR.json",
+        "docs/ai-employees/AE-04/MATRIZ_INTEGRACOES.md"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/services/fiscalValidationService.ts"
@@ -2391,14 +2405,14 @@
         "M20",
         "M48"
       ],
-      "lacunas": "Sem conector REST/WebAPI Primavera nem importador automático SAF-T -> balancete.",
+      "lacunas": "Modelo comum ERP, importação/staging com dedup, mapeamento de contas e bloqueio de escrita directa em tabelas proprietárias (403); aguarda SDK/WebAPI Primavera.",
       "riscos": "Principal barreira à adopção profunda por médias empresas angolanas.",
       "correccoes_necessarias": "Começar por importador determinístico SAF-T (AO) XML + adaptador API opcional.",
       "criterios_aceitacao": "Importa SAF-T (AO) sintético reconciliando facturas e totais IVA sem erro.",
       "complexidade_estimada": "ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-09",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2408,7 +2422,7 @@
       "nome": "Marvine Suite Fiscal",
       "descricao_funcional": "Integração documental/API com Marvine Suite Fiscal (Angola).",
       "objectivo_empresarial": "Consolidar obrigações fiscais angolanas no ecossistema.",
-      "estado_actual": "NAO_IMPLEMENTADO",
+      "estado_actual": "PARCIAL",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Nenhuma.",
@@ -2419,7 +2433,10 @@
       "permissoes_aplicaveis": "A definir mediante documentação oficial.",
       "testes_existentes": "Nenhum.",
       "evidencias_verificadas": [
-        "Pesquisa no repositório: zero implementações encontradas"
+        "Pesquisa no repositório: zero implementações encontradas",
+        "docs/ai-employees/AE-04/resultados/backend_ae04_results.json",
+        "docs/ai-employees/AE-04/TESTES_NAVEGADOR.json",
+        "docs/ai-employees/AE-04/MATRIZ_INTEGRACOES.md"
       ],
       "ficheiros_relacionados": [],
       "dependencias": [
@@ -2427,14 +2444,14 @@
         "M17",
         "M48"
       ],
-      "lacunas": "Sem especificação técnica nem adaptador.",
+      "lacunas": "Contratos preparados para os 6 funcionários prioritários, bloqueio de período encerrado (409) e zero publicação automática; aguarda API oficial Marvine Suite Fiscal.",
       "riscos": "Não assumir existência de API pública sem confirmação documental.",
       "correccoes_necessarias": "Solicitar contrato/API oficial ou definir intercâmbio via ficheiros SAF-T/CSV auditados.",
       "criterios_aceitacao": "Especificação oficial validada e adaptador testado em sandbox.",
       "complexidade_estimada": "ALTA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-09",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2444,7 +2461,7 @@
       "nome": "KwanzaControl ERP",
       "descricao_funcional": "Integração bidireccional controlada com KwanzaControl ERP.",
       "objectivo_empresarial": "Unificar dados financeiros, stock e facturação do ecossistema KwanzaControl.",
-      "estado_actual": "NAO_IMPLEMENTADO",
+      "estado_actual": "PARCIAL",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Nenhuma.",
@@ -2455,7 +2472,10 @@
       "permissoes_aplicaveis": "OAuth/API key por tenant.",
       "testes_existentes": "Nenhum.",
       "evidencias_verificadas": [
-        "Pesquisa no repositório: zero implementações encontradas"
+        "Pesquisa no repositório: zero implementações encontradas",
+        "docs/ai-employees/AE-04/resultados/backend_ae04_results.json",
+        "docs/ai-employees/AE-04/TESTES_NAVEGADOR.json",
+        "docs/ai-employees/AE-04/MATRIZ_INTEGRACOES.md"
       ],
       "ficheiros_relacionados": [],
       "dependencias": [
@@ -2463,14 +2483,14 @@
         "M17",
         "M48"
       ],
-      "lacunas": "Inexistente.",
+      "lacunas": "Contratos preparados, isolamento PostgreSQL e bloqueio de emissão fiscal definitiva fora do ERP certificado (403); aguarda API oficial KwanzaControl ERP.",
       "riscos": "Risco de integração frágil sem contrato versionado.",
       "correccoes_necessarias": "Definir contrato REST/webhook OpenAPI e implementar adaptador somente leitura + HITL escrita.",
       "criterios_aceitacao": "Sincronização de clientes/facturas em sandbox sem duplicações.",
       "complexidade_estimada": "ALTA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-09",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2493,7 +2513,10 @@
       "evidencias_verificadas": [
         "packages/marketplace-billing/src/adapters/ExpressPayPaymentAdapter.ts",
         "packages/marketplace-billing/src/adapters/StripePaymentAdapter.ts",
-        "scripts/verify-security.mjs"
+        "scripts/verify-security.mjs",
+        "docs/ai-employees/AE-04/resultados/backend_ae04_results.json",
+        "docs/ai-employees/AE-04/TESTES_NAVEGADOR.json",
+        "docs/ai-employees/AE-04/MATRIZ_INTEGRACOES.md"
       ],
       "ficheiros_relacionados": [
         "packages/marketplace-billing/src/paymentGateway.ts",
@@ -2504,14 +2527,14 @@
         "M43",
         "Contratos EMIS/bancos"
       ],
-      "lacunas": "Sem open-banking/importação OFX/MT940 automática nem checkout live em produção.",
+      "lacunas": "Importador CSV/OFX, reconciliação e ciclo completo de ordens em TEST_FINANCIAL_ADAPTER (incl. recuperação pós-reinício PID distinto); sem liquidação bancária real.",
       "riscos": "Facturação comercial SaaS e reconciliação bancária ainda dependem de processos manuais.",
       "correccoes_necessarias": "Validar webhook em sandbox ExpressPay/Stripe e criar importador CSV/OFX de extractos bancários.",
       "criterios_aceitacao": "Pagamento sandbox activa subscrição idempotente e extracto reconcilia deterministicamente.",
       "complexidade_estimada": "MUITO_ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-09",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2521,7 +2544,7 @@
       "nome": "Contratação através de entrevista",
       "descricao_funcional": "Processo guiado onde a empresa entrevista e configura o funcionário digital antes de contratar.",
       "objectivo_empresarial": "Tornar o onboarding intuitivo e assegurar alinhamento de objectivos desde o primeiro dia.",
-      "estado_actual": "NAO_IMPLEMENTADO",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Contratação directa por clique em WorkforceScreens.tsx.",
@@ -2533,7 +2556,10 @@
       "testes_existentes": "Contratação directa testada (Demo 60s em produção).",
       "evidencias_verificadas": [
         "apps/web/components/screens/WorkforceScreens.tsx",
-        "apps/api/src/routes/companyRoutes.ts"
+        "apps/api/src/routes/companyRoutes.ts",
+        "docs/ai-employees/AE-04/resultados/backend_ae04_results.json",
+        "docs/ai-employees/AE-04/TESTES_NAVEGADOR.json",
+        "docs/ai-employees/AE-04/MATRIZ_INTEGRACOES.md"
       ],
       "ficheiros_relacionados": [
         "apps/web/components/screens/WorkforceScreens.tsx",
@@ -2544,14 +2570,14 @@
         "M08",
         "M41"
       ],
-      "lacunas": "Inexiste entrevista de requisitos, definição de KPIs ou plano de 30 dias no momento da contratação.",
+      "lacunas": "Fluxo completo de entrevista contextualizada (marcada não certificada), tarefa experimental, avaliação, contratação, suspensão, substituição e encerramento em PostgreSQL.",
       "riscos": "Baixa personalização inicial gera expectativas desalinhadas.",
       "correccoes_necessarias": "Criar wizard conversacional de 5 perguntas que gera perfil de missão, tom e rotina inicial.",
       "criterios_aceitacao": "Entrevista produz instância configurada com memória inicial e rotina sugerida.",
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-10",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2561,7 +2587,7 @@
       "nome": "Criação de funcionários personalizados",
       "descricao_funcional": "Construtor self-service para criar novos funcionários além dos 500 canónicos sem alterar código.",
       "objectivo_empresarial": "Permitir adaptar a plataforma a funções exclusivas de cada cliente.",
-      "estado_actual": "NAO_IMPLEMENTADO",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Nenhuma.",
@@ -2573,7 +2599,10 @@
       "testes_existentes": "Nenhum.",
       "evidencias_verificadas": [
         "packages/rolepack/src/registry/RolePackRegistry.ts",
-        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md",
+        "docs/ai-employees/AE-04/resultados/backend_ae04_results.json",
+        "docs/ai-employees/AE-04/TESTES_NAVEGADOR.json",
+        "docs/ai-employees/AE-04/MATRIZ_INTEGRACOES.md"
       ],
       "ficheiros_relacionados": [
         "packages/rolepack/src/registry/RolePackRegistry.ts"
@@ -2583,14 +2612,14 @@
         "M41",
         "M48"
       ],
-      "lacunas": "Inexistente.",
+      "lacunas": "Construtor de funcionários personalizados com 5 origens, bloqueio de escalação (403), AP.HUMAN_REQUIRED automático, versionamento e rollback.",
       "riscos": "Clientes com funções específicas ficam presos ao catálogo estático.",
       "correccoes_necessarias": "Criar custom_rolepacks isolados por tenant com validação de schema e limites de autonomia.",
       "criterios_aceitacao": "ADMIN cria funcionário personalizado sem ultrapassar as permissões máximas do tenant.",
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-10",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
       "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
@@ -2616,7 +2645,10 @@
       "testes_existentes": "GET /api/v1/intake/channels funcional; telefone real não validado.",
       "evidencias_verificadas": [
         "apps/api/src/services/multimodalIntakeService.ts",
-        "apps/api/src/services/telephonyService.ts"
+        "apps/api/src/services/telephonyService.ts",
+        "docs/ai-employees/AE-04/resultados/backend_ae04_results.json",
+        "docs/ai-employees/AE-04/TESTES_NAVEGADOR.json",
+        "docs/ai-employees/AE-04/MATRIZ_INTEGRACOES.md"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/services/multimodalIntakeService.ts",
@@ -2626,14 +2658,14 @@
         "M19",
         "Credenciais Twilio"
       ],
-      "lacunas": "Sem síntese de voz (TTS) natural PT-PT nem chamada telefónica real validada.",
+      "lacunas": "Consola e sessões de voz PT-PT em TEST_ADAPTER com gate obrigatório de confirmação visual (428); aguarda fornecedor STT/TTS externo autorizado.",
       "riscos": "Experiência incompleta fora de navegadores Chromium.",
       "correccoes_necessarias": "Validar webhook Twilio em homologação e adicionar TTS opcional.",
       "criterios_aceitacao": "Áudio enviado em PT-PT é transcrito, executado e devolve resposta escrita/áudio.",
       "complexidade_estimada": "MEDIA",
       "prioridade": "P3",
       "prompt_responsavel": "AE-10",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2643,7 +2675,7 @@
       "nome": "Aplicação móvel",
       "descricao_funcional": "Aplicação móvel dedicada ou PWA instalável com notificações push e aprovações HITL rápidas.",
       "objectivo_empresarial": "Permitir aprovar pagamentos, consultar alertas e falar com funcionários no telemóvel.",
-      "estado_actual": "NAO_IMPLEMENTADO",
+      "estado_actual": "PARCIAL",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Apenas Next.js web (sem manifest PWA nem app nativa/Capacitor/React Native).",
@@ -2654,7 +2686,10 @@
       "permissoes_aplicaveis": "Autenticação biométrica/sessão segura móvel.",
       "testes_existentes": "Auditoria responsiva documentada em AUDITORIA_INTERFACE.md.",
       "evidencias_verificadas": [
-        "apps/web/app/layout.tsx"
+        "apps/web/app/layout.tsx",
+        "docs/ai-employees/AE-04/resultados/backend_ae04_results.json",
+        "docs/ai-employees/AE-04/TESTES_NAVEGADOR.json",
+        "docs/ai-employees/AE-04/MATRIZ_INTEGRACOES.md"
       ],
       "ficheiros_relacionados": [
         "apps/web/app/layout.tsx",
@@ -2664,14 +2699,14 @@
         "M19",
         "M43"
       ],
-      "lacunas": "Ausência de layout móvel optimizado, PWA e push notifications.",
+      "lacunas": "PWA instalável (/manifest.webmanifest + sw.js read-only) e código-fonte React Native/Expo (mobile/, 18 ecrãs, fila offline idempotente + 2/2 testes); builds nativos Android/iOS e lojas pendentes.",
       "riscos": "Gestores em deslocação em Angola não conseguem aprovar pedidos comodamente.",
       "correccoes_necessarias": "Evoluir primeiro para PWA responsiva com Web Push e avaliar app nativa após piloto.",
       "criterios_aceitacao": "Instalável em Android/iOS, sem scroll horizontal em 360×800 e com aprovação HITL em 2 toques.",
       "complexidade_estimada": "ALTA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-10",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2694,7 +2729,10 @@
       "evidencias_verificadas": [
         "apps/api/src/services/sectorPackService.ts",
         "apps/web/components/ui/SectorPacksPanel.tsx",
-        "Teste live produção 2970adc"
+        "Teste live produção 2970adc",
+        "docs/ai-employees/AE-04/resultados/backend_ae04_results.json",
+        "docs/ai-employees/AE-04/TESTES_NAVEGADOR.json",
+        "docs/ai-employees/AE-04/MATRIZ_INTEGRACOES.md"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/services/sectorPackService.ts",
@@ -2704,14 +2742,14 @@
         "M04",
         "M54"
       ],
-      "lacunas": "Faltam avaliações reais, pré-visualização de entregas certificadas e checkout comercial live.",
+      "lacunas": "Marketplace com 7 estados exactos, RBAC (403), liquidação 30/70 configurável e isolamento de criador externo; checkout comercial live pendente de credenciais.",
       "riscos": "Activações em catálogo sem monetização automática completa.",
       "correccoes_necessarias": "Ligar contratação paga ao ExpressPay/Stripe e exibir nota 0–100 certificada.",
       "criterios_aceitacao": "Fluxo completo descoberta -> teste -> pagamento sandbox -> activação automática.",
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-10",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -2721,7 +2759,7 @@
       "nome": "Configuração empresarial inteligente",
       "descricao_funcional": "Onboarding automatizado que diagnostica sector, dimensão, regime fiscal e monta equipa + conhecimento inicial em minutos.",
       "objectivo_empresarial": "Reduzir tempo até ao primeiro valor (TTFV) para menos de 10 minutos.",
-      "estado_actual": "PARCIAL",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Modal de criação de conta + SectorPacksPanel.tsx + Demo 60s em OverviewScreens.tsx.",
@@ -2734,7 +2772,10 @@
       "evidencias_verificadas": [
         "apps/api/src/routes/authRoutes.ts",
         "apps/api/src/services/sectorPackService.ts",
-        "Teste live produção 2970adc"
+        "Teste live produção 2970adc",
+        "docs/ai-employees/AE-04/resultados/backend_ae04_results.json",
+        "docs/ai-employees/AE-04/TESTES_NAVEGADOR.json",
+        "docs/ai-employees/AE-04/MATRIZ_INTEGRACOES.md"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/services/sectorPackService.ts",
@@ -2745,14 +2786,14 @@
         "M41",
         "M55"
       ],
-      "lacunas": "Onboarding não pergunta automaticamente regime fiscal (geral/simplificado), ERP, dimensão nem cria limites AOA.",
+      "lacunas": "Assistente Criar a Minha Empresa Digital, 20 pacotes sectoriais angolanos, 3 configurações (Essencial/Profissional/Empresarial) e zero contratação paga automática.",
       "riscos": "Empresa recém-criada precisa de configuração manual de limites e marca.",
       "correccoes_necessarias": "Wizard guiado em 4 passos: empresa/regime fiscal -> equipa recomendada -> documentos base -> limites AOA.",
       "criterios_aceitacao": "Nova empresa completa onboarding e executa primeira tarefa útil com dados próprios em <10 min.",
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-10",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
       "data_ultima_verificacao": "2026-12-26"
     }
   ]

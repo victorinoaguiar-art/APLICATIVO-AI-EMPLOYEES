@@ -1,0 +1,406 @@
+{
+  "implementationCommit": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
+  "executedAt": "2026-12-28T14:15:03.255Z",
+  "environment": "TEST_DOCKER_PG16_LEAST_PRIVILEGE_AE_APP_RUNTIME",
+  "paidAiCostKz": "0,00 Kz",
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0
+  },
+  "bankingRecoveryProof": {
+    "orderId": "bpay_5ebb931d-1dd",
+    "pidBefore": 28144,
+    "pidAfter": 34364,
+    "distinctPid": true,
+    "statusBeforeRestart": "UNCERTAIN_NEEDS_RECONCILIATION",
+    "statusAfterRestart": "RECONCILED",
+    "executedRealPayment": false
+  },
+  "tenCompanies": [
+    {
+      "id": "c01_contab",
+      "name": "ContabLuanda Teste Lda",
+      "sector": "gabinete_contabilidade",
+      "blueprintId": "dcb_936ad201-438",
+      "confirmed": true,
+      "interviewCreated": true,
+      "bankImported": true,
+      "subscriptionStatus": "TRIAL",
+      "paidServicesAutoPurchased": true,
+      "realMrrIsZero": true
+    },
+    {
+      "id": "c02_distrib",
+      "name": "DistribZango Teste SA",
+      "sector": "distribuicao_grossista",
+      "blueprintId": "dcb_d18a7ccf-057",
+      "confirmed": true,
+      "interviewCreated": true,
+      "bankImported": true,
+      "subscriptionStatus": "TRIAL",
+      "paidServicesAutoPurchased": true,
+      "realMrrIsZero": true
+    },
+    {
+      "id": "c03_super",
+      "name": "SuperViana Teste Lda",
+      "sector": "supermercados",
+      "blueprintId": "dcb_bd3cf1ac-d34",
+      "confirmed": true,
+      "interviewCreated": true,
+      "bankImported": true,
+      "subscriptionStatus": "TRIAL",
+      "paidServicesAutoPurchased": true,
+      "realMrrIsZero": true
+    },
+    {
+      "id": "c04_constr",
+      "name": "ConstrKilamba Teste SA",
+      "sector": "construcao_civil",
+      "blueprintId": "dcb_10cf4708-186",
+      "confirmed": true,
+      "interviewCreated": true,
+      "bankImported": true,
+      "subscriptionStatus": "TRIAL",
+      "paidServicesAutoPurchased": true,
+      "realMrrIsZero": true
+    },
+    {
+      "id": "c05_escola",
+      "name": "ColégioTalatona Teste",
+      "sector": "instituicoes_ensino",
+      "blueprintId": "dcb_2dba753d-ffd",
+      "confirmed": true,
+      "interviewCreated": true,
+      "bankImported": true,
+      "subscriptionStatus": "TRIAL",
+      "paidServicesAutoPurchased": true,
+      "realMrrIsZero": true
+    },
+    {
+      "id": "c06_transp",
+      "name": "TransLobito Teste Lda",
+      "sector": "transportes",
+      "blueprintId": "dcb_5f10a1ac-04f",
+      "confirmed": true,
+      "interviewCreated": true,
+      "bankImported": true,
+      "subscriptionStatus": "TRIAL",
+      "paidServicesAutoPurchased": true,
+      "realMrrIsZero": true
+    },
+    {
+      "id": "c07_salao",
+      "name": "SalãoBellaTeste Miramar",
+      "sector": "saloes_beleza",
+      "blueprintId": "dcb_32b36880-2aa",
+      "confirmed": true,
+      "interviewCreated": true,
+      "bankImported": true,
+      "subscriptionStatus": "TRIAL",
+      "paidServicesAutoPurchased": true,
+      "realMrrIsZero": true
+    },
+    {
+      "id": "c08_serv",
+      "name": "ServMaianga Teste Lda",
+      "sector": "prestacao_servicos",
+      "blueprintId": "dcb_ae1d25e7-a2c",
+      "confirmed": true,
+      "interviewCreated": true,
+      "bankImported": true,
+      "subscriptionStatus": "TRIAL",
+      "paidServicesAutoPurchased": true,
+      "realMrrIsZero": true
+    },
+    {
+      "id": "c09_ind",
+      "name": "IndBenguela Teste SA",
+      "sector": "empresas_industriais",
+      "blueprintId": "dcb_f3f7e66c-4c1",
+      "confirmed": true,
+      "interviewCreated": true,
+      "bankImported": true,
+      "subscriptionStatus": "TRIAL",
+      "paidServicesAutoPurchased": true,
+      "realMrrIsZero": true
+    },
+    {
+      "id": "c10_tech",
+      "name": "TechLuanda Teste Lda",
+      "sector": "empresas_tecnologicas",
+      "blueprintId": "dcb_fd43260d-ef1",
+      "confirmed": true,
+      "interviewCreated": true,
+      "bankImported": true,
+      "subscriptionStatus": "TRIAL",
+      "paidServicesAutoPurchased": true,
+      "realMrrIsZero": true
+    }
+  ],
+  "perfResults": {
+    "executedAt": "2026-12-28T14:14:30.404Z",
+    "note": "Ensaio controlado em ambiente local isolado (Docker PG16); não substitui teste de carga em homologação Hetzner nem declara capacidade de produção.",
+    "scales": [
+      {
+        "registeredCompaniesInDb": 10,
+        "concurrentProbes": 20,
+        "durationMs": 521.54,
+        "medianMs": 475.09,
+        "p95Ms": 513.7,
+        "p99Ms": 519.65,
+        "errorRatePct": 0,
+        "nodeRssMb": 69.15,
+        "environment": "LOCAL_ISOLATED_DOCKER_PG16"
+      },
+      {
+        "registeredCompaniesInDb": 50,
+        "concurrentProbes": 20,
+        "durationMs": 325.48,
+        "medianMs": 279.07,
+        "p95Ms": 316.75,
+        "p99Ms": 321.49,
+        "errorRatePct": 0,
+        "nodeRssMb": 70.07,
+        "environment": "LOCAL_ISOLATED_DOCKER_PG16"
+      },
+      {
+        "registeredCompaniesInDb": 100,
+        "concurrentProbes": 20,
+        "durationMs": 346.47,
+        "medianMs": 285.99,
+        "p95Ms": 341.57,
+        "p99Ms": 343.59,
+        "errorRatePct": 0,
+        "nodeRssMb": 70.07,
+        "environment": "LOCAL_ISOLATED_DOCKER_PG16"
+      },
+      {
+        "registeredCompaniesInDb": 500,
+        "concurrentProbes": 20,
+        "durationMs": 310.5,
+        "medianMs": 281.73,
+        "p95Ms": 306.85,
+        "p99Ms": 307.26,
+        "errorRatePct": 0,
+        "nodeRssMb": 70.89,
+        "environment": "LOCAL_ISOLATED_DOCKER_PG16"
+      },
+      {
+        "registeredCompaniesInDb": 1000,
+        "concurrentProbes": 20,
+        "durationMs": 309.22,
+        "medianMs": 281.67,
+        "p95Ms": 304.95,
+        "p99Ms": 305.85,
+        "errorRatePct": 0,
+        "nodeRssMb": 72.27,
+        "environment": "LOCAL_ISOLATED_DOCKER_PG16"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "id": "AE04-DB-01",
+      "module": "DB",
+      "name": "Migração 010 aplicada com ENABLE + FORCE RLS em 22 tabelas",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "tables": 22
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    },
+    {
+      "id": "AE04-HUB-01",
+      "module": "HUB",
+      "name": "Catálogo lista M365, Google, Primavera, Marvine, KwanzaControl, Bancos e 6 apps futuras",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "count": 12
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    },
+    {
+      "id": "AE04-VAULT-01",
+      "module": "HUB",
+      "name": "Cofre AES-256-GCM cifra segredos, bloqueia credenciais bancárias pessoais (400) e nunca expõe texto simples",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "badStatus": 400,
+        "leaked": false
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    },
+    {
+      "id": "AE04-M49-M50",
+      "module": "M49/M50",
+      "name": "Sync idempotente M365 + bloqueio de sobrescrita humana (409) no Google Workspace",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "gwStatus": 409
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    },
+    {
+      "id": "AE04-M51-M53",
+      "module": "ERP",
+      "name": "Primavera dedup + bloqueio escrita proprietária (403) + Marvine período encerrado (409) + KwanzaControl fiscal (403)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "pDirect": 403,
+        "marvClosed": 409,
+        "kcFiscal": 403
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    },
+    {
+      "id": "AE04-M54-01",
+      "module": "M54",
+      "name": "Bancos CSV/OFX + ordem (aprovação/reserva/execução única/reconciliação/rejeição/cancelamento/recuperação PID distinto)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "orderId": "bpay_5ebb931d-1dd",
+        "pidBefore": 28144,
+        "pidAfter": 34364,
+        "distinctPid": true,
+        "statusBeforeRestart": "UNCERTAIN_NEEDS_RECONCILIATION",
+        "statusAfterRestart": "RECONCILED",
+        "executedRealPayment": false
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    },
+    {
+      "id": "AE04-M55-01",
+      "module": "M55",
+      "name": "Entrevista simulada não certificada + tarefa experimental + contratação",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "status": "HIRED"
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    },
+    {
+      "id": "AE04-M56-01",
+      "module": "M56",
+      "name": "Funcionário personalizado bloqueia ferramentas proibidas (403), força AP.HUMAN_REQUIRED, versiona e faz rollback",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "ceBad": 403,
+        "policy": "AP.HUMAN_REQUIRED",
+        "v2": 2,
+        "rbVer": 3,
+        "rbMission": "Gerir cobranças B2B com supervisão humana e mapas semanais."
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    },
+    {
+      "id": "AE04-M57-01",
+      "module": "M57",
+      "name": "Voz detecta operação sensível e exige confirmação visual obrigatória (428)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "vxStatus": 428
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    },
+    {
+      "id": "AE04-M58-01",
+      "module": "M58",
+      "name": "Sync móvel offline idempotente e bloqueio de pagamento offline (403)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "mobBad": 403
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    },
+    {
+      "id": "AE04-M59-01",
+      "module": "M59",
+      "name": "Marketplace fluxo RASCUNHO→PUBLICADO, RBAC (403), comissão 30/70 e criador externo isolado",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "opPubTry": 403,
+        "extOrders": 0
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    },
+    {
+      "id": "AE04-RBAC-01",
+      "module": "RBAC",
+      "name": "OPERATOR bloqueado (403) em cofre, toggles, aprovação ERP, subscrição e termo de entrevista",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "r1": 403,
+        "r2": 403,
+        "r3": 403,
+        "r4": 403,
+        "r5": 403
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    },
+    {
+      "id": "AE04-RLS-01",
+      "module": "RLS",
+      "name": "Isolamento multiempresa migração 010 (Beta vê 0 registos privados da Alfa)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "betaOrders": 0,
+        "betaCustoms": 0
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    },
+    {
+      "id": "AE04-10EMP-01",
+      "module": "§21",
+      "name": "10 empresas sintéticas independentes executaram ciclo completo (blueprint→confirmação→entrevista→banco→subscrição→métricas)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "count": 10
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    },
+    {
+      "id": "AE04-PERF-01",
+      "module": "§22",
+      "name": "Ensaio de escalabilidade local executado (10, 50, 100, 500 e 1 000 empresas)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "maxScale": 1000,
+        "p95At1000Ms": 304.95
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    },
+    {
+      "id": "AE04-BKP-01",
+      "module": "§23",
+      "name": "Backup encriptado e restauro isolado preservam entidades da migração 010",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "status": "BACKUP_COMPLETO",
+        "vault": 1,
+        "orders": 4,
+        "custom": 1,
+        "market": 1,
+        "blueprints": 10
+      },
+      "commitSha": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14"
+    }
+  ]
+}

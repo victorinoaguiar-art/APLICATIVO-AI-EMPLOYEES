@@ -1,0 +1,11 @@
+{
+  "name": "AI Employees Platform",
+  "short_name": "AI Employees",
+  "description": "Plataforma empresarial de funcionários digitais especializados (Angola / AOA).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060b18",
+  "theme_color": "#1d4ed8",
+  "lang": "pt-AO",
+  "icons": []
+}

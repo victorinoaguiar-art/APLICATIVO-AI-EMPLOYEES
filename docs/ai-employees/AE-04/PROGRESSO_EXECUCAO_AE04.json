@@ -1,0 +1,20 @@
+{
+  "prompt": "AE-04",
+  "branch": "feat/ae-04-integrations-commercial-product-readiness",
+  "baseBranch": "feat/ae-03-enterprise-execution-intelligence-control",
+  "baseCommit": "c9098ab",
+  "implementationCommit": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
+  "paidAiBudgetKz": "0,00 Kz",
+  "currency": "AOA",
+  "timezone": "Africa/Luanda",
+  "stages": [
+    { "id": "S1", "name": "Branch base e checkpoint inicial", "status": "DONE" },
+    { "id": "S2", "name": "Migração 010 com FORCE RLS e invariantes", "status": "DONE", "commit": "fd9e795" },
+    { "id": "S3", "name": "Backend: Integration Hub, M49-M60, 20 pacotes, comércio", "status": "DONE", "commit": "5246dfe" },
+    { "id": "S4", "name": "Frontend Web responsivo, PWA e app móvel (mobile/)", "status": "DONE", "commit": "e2276c3" },
+    { "id": "S5", "name": "Suites backend (16/16), 10 empresas, perf, backup e E2E (6/6)", "status": "DONE", "commit": "c095aca" },
+    { "id": "S6", "name": "1.ª Auditoria independente e correcções", "status": "DONE", "commit": "c095aca" },
+    { "id": "S7", "name": "2.ª Auditoria independente, regressão e 40 entregáveis", "status": "DONE" },
+    { "id": "S8", "name": "Push, Draft PR #13 e CI GitHub Actions verde", "status": "IN_PROGRESS" }
+  ]
+}

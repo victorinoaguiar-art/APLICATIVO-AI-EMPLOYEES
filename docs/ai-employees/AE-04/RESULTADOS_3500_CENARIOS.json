@@ -1,0 +1,23 @@
+{
+  "implementationCommit": "c095aca6e6b9459db0c1a785f37e60b9d36cbd14",
+  "sourceBaseline": "docs/ai-employees/AE-01.3.1/MATRIZ_3500_CENARIOS_ACTUALIZADA.json",
+  "summary": {
+    "totalScenarios": 3500,
+    "preservedLegacyIds": 3500,
+    "previousGeneric290kCount": 500,
+    "currentGeneric290kCount": 0,
+    "uniqueInstructions": 3500,
+    "uniqueExpectedOutcomes": 2370,
+    "previousAe013DeterministicCount": 1720,
+    "deltaVsAe013Deterministic": -55,
+    "deterministicEligible": 1665,
+    "toolAvailable": 3500,
+    "runtimeExecutable": 1165,
+    "requiresRealAi": 1835,
+    "requiresExternalInfo": 22,
+    "requiresHumanReview": 1100,
+    "structurallyInvalid": 0,
+    "notImplementedYet": 1835
+  },
+  "note": "Cenários que exigem IA real paga (1 835) permanecem pendentes de orçamento autorizado (0,00 Kz gasto)."
+}
