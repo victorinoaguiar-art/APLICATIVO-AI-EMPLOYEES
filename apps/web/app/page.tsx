@@ -191,6 +191,8 @@ import { DataBackupRecoveryPanel } from '../components/ui/DataBackupRecoveryPane
 import { ProfessionalCompetencyCenterPanel } from '../components/ui/ProfessionalCompetencyCenterPanel';
 import { MemoryLearningTrainingPanel } from '../components/ui/MemoryLearningTrainingPanel';
 import { OrgChartAndTeamsPanel } from '../components/ui/OrgChartAndTeamsPanel';
+import { EnterpriseOperationsPanel } from '../components/ui/EnterpriseOperationsPanel';
+import { BusinessIntelligenceControlPanel } from '../components/ui/BusinessIntelligenceControlPanel';
 
 export default function PlatformMasterPage() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
@@ -1150,6 +1152,12 @@ export default function PlatformMasterPage() {
               <button data-testid="nav-org-teams-center" onClick={() => setActiveTab('org_teams_center')} style={navItemStyle('org_teams_center')}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Network size={15} color="#38bdf8" /> Organograma & Equipas Digitais</span>
               </button>
+              <button data-testid="nav-enterprise-ops-center" onClick={() => setActiveTab('enterprise_ops_center')} style={navItemStyle('enterprise_ops_center')}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Zap size={15} color="#60a5fa" /> Operações & Processos (M17–M24)</span>
+              </button>
+              <button data-testid="nav-bi-performance-center" onClick={() => setActiveTab('bi_performance_center')} style={navItemStyle('bi_performance_center')}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><BarChart3 size={15} color="#34d399" /> Inteligência, Tesouraria & ROI</span>
+              </button>
               <button onClick={() => setActiveTab('plans_subscriptions')} style={navItemStyle('plans_subscriptions')}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Coins size={15} /> Plano & Facturação</span>
               </button>
@@ -1398,6 +1406,8 @@ export default function PlatformMasterPage() {
           {activeTab === 'competency_center' && <ProfessionalCompetencyCenterPanel isDark={isDark} />}
           {activeTab === 'intelligence_memory_center' && <MemoryLearningTrainingPanel isDark={isDark} />}
           {activeTab === 'org_teams_center' && <OrgChartAndTeamsPanel isDark={isDark} />}
+          {activeTab === 'enterprise_ops_center' && <EnterpriseOperationsPanel isDark={isDark} />}
+          {activeTab === 'bi_performance_center' && <BusinessIntelligenceControlPanel isDark={isDark} />}
           {activeTab === 'plans_subscriptions' && <PlansSubscriptionsScreen />}
           {activeTab === 'billing_payments' && <BillingPaymentsScreen />}
           {activeTab === 'discovery_expansion' && <DiscoveryExpansionScreen />}
