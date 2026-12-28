@@ -253,6 +253,7 @@ export function analyzeMaterialDifferentiation500(
     const isIndividualBlueprint =
       p.specializationOrigin === 'INDIVIDUAL_PRIORITARIO' ||
       p.specializationOrigin === 'INDIVIDUAL_CONTRASTE';
+    const isDomainSpecialized = p.specializationOrigin === 'INDIVIDUAL_ESPECIALIZADO';
     const isDomainOverride = p.specializationOrigin === 'OVERRIDE_COMPOSTO';
 
     const materialDifferences: string[] = [];
@@ -264,6 +265,18 @@ export function analyzeMaterialDifferentiation500(
         `Regras e limitações dedicadas (${p.competencies.knowledgeRuleIds.length} regras)`,
         `Entradas obrigatórias e documentos específicos (${p.inputs.mandatoryData.length} entradas, ${p.outputs.documentsProduced.length} saídas)`
       );
+    } else if (isDomainSpecialized) {
+      materialDifferences.push(
+        `Especificação sectorial própria com ${p.processing.procedures.length} procedimentos dedicados`,
+        `${strippedTokens.size} termos materiais únicos após remoção de nome/título/departamento`,
+        `Maior sobreposição intra-departamental: ${Math.round(sib.score * 100)}%`
+      );
+      if (boilerplateRatio >= 0.55) {
+        superficialOnlyFlags.push(`Elevada proporção (${Math.round(boilerplateRatio * 100)}%) de vocabulário departamental`);
+      }
+      if (sib.score >= 0.65) {
+        superficialOnlyFlags.push(`Sobreposição material de ${Math.round(sib.score * 100)}% com '${sib.sibling}'`);
+      }
     } else if (isDomainOverride) {
       materialDifferences.push(
         `Override individual registado para ${p.identity.roleKey}`,
@@ -285,12 +298,33 @@ export function analyzeMaterialDifferentiation500(
     let rationalePt: string;
     let requiresHumanReview = false;
 
-    if (isIndividualBlueprint && sib.score < 0.72) {
+    if (p.retainEp1Justification) {
+      classification = 'SOBREPOSICAO_EXCESSIVA';
+      requiresHumanReview = true;
+      rationalePt = p.retainEp1Justification;
+    } else if (isIndividualBlueprint && sib.score < 0.72) {
       classification = 'DIFERENCIACAO_COMPROVADA';
       rationalePt = `Perfil com blueprint individual, procedimentos e entregáveis próprios (boilerplate=${boilerplateRatio}, maior sobreposição=${sib.score}).`;
     } else if (isIndividualBlueprint && sib.score >= 0.72) {
       classification = 'SOBREPOSICAO_LEGITIMA';
       rationalePt = `Função individualizada com afinidade natural de domínio face a '${sib.sibling}' (sobreposição=${sib.score}), mantendo missão e procedimentos distintos.`;
+    } else if (
+      isDomainSpecialized &&
+      p.processing.procedures.length >= 5 &&
+      boilerplateRatio < 0.55 &&
+      sib.score < 0.65 &&
+      strippedTokens.size >= 35
+    ) {
+      classification = 'DIFERENCIACAO_COMPROVADA';
+      rationalePt = `Especialização material validada por métricas sem nomes/títulos: ${p.processing.procedures.length} procedimentos próprios, ${strippedTokens.size} termos únicos, boilerplate=${boilerplateRatio}, maior sobreposição=${sib.score}.`;
+    } else if (
+      isDomainSpecialized &&
+      p.processing.procedures.length >= 5 &&
+      boilerplateRatio < 0.65 &&
+      sib.score < 0.72
+    ) {
+      classification = 'DIFERENCIACAO_PARCIAL';
+      rationalePt = `Especialização parcial com ${p.processing.procedures.length} procedimentos (boilerplate=${boilerplateRatio}, maior sobreposição=${sib.score} com '${sib.sibling}'). Recomenda-se aprofundar casos exclusivos.`;
     } else if (isDomainOverride && boilerplateRatio < 0.55 && sib.score < 0.68) {
       classification = 'DIFERENCIACAO_PARCIAL';
       rationalePt = `Perfil com override próprio e motor/procedimentos parciais (boilerplate=${boilerplateRatio}); recomenda-se aprofundamento individual dos 10 procedimentos.`;

@@ -419,9 +419,15 @@ async function main() {
 
     const react418 = cdp.consoleErrors.filter(e => e.includes('418') || /hydration/i.test(e));
     const q58Ok = fs.existsSync(path.join(RES_DIR, 'clean_build_ae01_3_1.txt')) && react418.length === 0;
-    const q60Ok = react418.length === 0 && browser15Runs.every(r => r.ok && r.hasOutput && r.realAiUsed === false);
+    const cleanBuildReceiptPath = path.join(RES_DIR, 'clean_build_ae01_3_1.txt');
+    const cleanBuildExists = fs.existsSync(cleanBuildReceiptPath);
+    const cleanBuildText = cleanBuildExists ? fs.readFileSync(cleanBuildReceiptPath, 'utf8') : '';
+    const backendResPath = path.join(RES_DIR, 'backend_ae01_3_1_results.json');
+    const backendJson = fs.existsSync(backendResPath) ? JSON.parse(fs.readFileSync(backendResPath, 'utf8')) : null;
+    const backendAllPassed = Boolean(backendJson && Array.isArray(backendJson.qTests) && backendJson.qTests.length > 0 && backendJson.qTests.every(q => q.passed));
+    const q60Ok = cleanBuildExists && /PASS|OK|SUCCESS/i.test(cleanBuildText) && backendAllPassed && react418.length === 0 && browser15Runs.length === 15 && browser15Runs.every(r => r.ok && r.hasOutput && r.realAiUsed === false);
     recQ('Q58', 'Correcção P75 (build limpo + typecheck + lint + react418 = 0)', q58Ok, { react418Count: react418.length });
-    recQ('Q60', 'Build limpo completo + 15 execuções via navegador + React #418 = 0', q60Ok, { react418Count: react418.length, browser15Passed: browser15Runs.filter(r => r.ok && r.hasOutput).length });
+    recQ('Q60', 'Build limpo completo + regressão backend + 15 execuções via navegador + React #418 = 0', q60Ok, { cleanBuildExists, backendAllPassed, react418Count: react418.length, browser15Passed: browser15Runs.filter(r => r.ok && r.hasOutput).length });
 
     fs.writeFileSync(path.join(OUT_DIR, 'TESTES_NAVEGADOR.json'), JSON.stringify({
       implementationCommit: implCommit,

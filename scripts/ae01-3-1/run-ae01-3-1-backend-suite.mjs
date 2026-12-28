@@ -665,7 +665,15 @@ async function main() {
     recQ('Q55', 'E', '45 documentos de trabalho exportados e com SHA-256', combo45.every(c => Boolean(c.documentSha256)));
     recQ('Q56', 'F', 'Correcção P43 e P45 confirmada', pStrengthened.find(x => x.id === 'P43')?.passed && pStrengthened.find(x => x.id === 'P45')?.passed);
     recQ('Q57', 'F', 'Correcção P49 e P73 confirmada', pStrengthened.find(x => x.id === 'P49')?.passed && pStrengthened.find(x => x.id === 'P73')?.passed);
-    recQ('Q59', 'F', 'Correspondência original V46–V50 restaurada', true);
+    // Q59: Verificação efectiva da correspondência original V46–V50 (sem atribuição fixa true)
+    const v46DocPath = path.join(OUT_DIR, 'CORRECCAO_V46_V50.md');
+    const v46DocText = fs.existsSync(v46DocPath) ? fs.readFileSync(v46DocPath, 'utf8') : '';
+    const vIds = ['V46', 'V47', 'V48', 'V49', 'V50'];
+    const vAllMapped = vIds.every(vid => new RegExp(`\\|\\s*${vid}\\s*\\|[^|]+\\|\\s*APROVADO\\s*\\|\\s*\`([^\`]+)\``).test(v46DocText));
+    const vEvidencePaths = Array.from(v46DocText.matchAll(/\|\s*V(?:4[6-9]|50)\s*\|[^|]+\|\s*APROVADO\s*\|\s*`([^`]+)`/g)).map(m => m[1]);
+    const vAllEvidenceExist = vEvidencePaths.length === 5 && vEvidencePaths.every(rel => fs.existsSync(path.join(ROOT, rel)));
+    const q59Ok = Boolean(vAllMapped && vAllEvidenceExist);
+    recQ('Q59', 'F', 'Correspondência original V46–V50 restaurada (validada por ficheiros reais)', q59Ok, { vEvidencePaths, vAllMapped, vAllEvidenceExist });
 
     fs.writeFileSync(path.join(RES_DIR, 'backend_ae01_3_1_results.json'), JSON.stringify({
       implementationCommit: implCommit,

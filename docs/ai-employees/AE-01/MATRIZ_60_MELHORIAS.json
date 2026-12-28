@@ -26,15 +26,20 @@
     "ultima_actualizacao_ae01_3_1": {
       "commit_implementacao": "b23ce9ca51baee52638f58dd4191dd06b41a652e",
       "data": "2026-12-27T16:40:13.692Z"
+    },
+    "ultima_actualizacao_ae02": {
+      "commit_implementacao": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
+      "data": "2026-12-28T12:12:07.974Z",
+      "requisitos_actualizados": 16
     }
   },
   "resumo_estados": {
-    "NAO_IMPLEMENTADO": 22,
-    "APENAS_INTERFACE": 3,
+    "NAO_IMPLEMENTADO": 16,
+    "APENAS_INTERFACE": 2,
     "SIMULADO": 2,
-    "PARCIAL": 26,
+    "PARCIAL": 17,
     "IMPLEMENTADO_NAO_VALIDADO": 1,
-    "VALIDADO_LOCALMENTE": 6,
+    "VALIDADO_LOCALMENTE": 22,
     "VALIDADO_EM_HOMOLOGACAO": 0,
     "VALIDADO_EM_PRODUCAO": 0,
     "BLOQUEADO": 0,
@@ -48,7 +53,7 @@
       "nome": "Memória profissional permanente",
       "descricao_funcional": "Memória estruturada e persistente por empresa, departamento, funcionário, utilizador, cliente e projecto.",
       "objectivo_empresarial": "Permitir continuidade real entre sessões, tarefas e projectos sem perda de contexto.",
-      "estado_actual": "PARCIAL",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Histórico de mensagens no ChatboxWorkspace.tsx.",
@@ -61,7 +66,10 @@
       "evidencias_verificadas": [
         "apps/api/src/services/employeeContextBuilder.ts",
         "packages/shared/src/db/dbDriver.ts",
-        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/services/employeeContextBuilder.ts",
@@ -70,14 +78,14 @@
       "dependencias": [
         "M48 (isolamento multiempresa)"
       ],
-      "lacunas": "Faltam âmbitos estruturados (cliente, projecto, departamento, preferência), retenção/esquecimento autorizado e recuperação semântica.",
+      "lacunas": "Embeddings semânticos externos desligados por orçamento (alternativa lexical local validada).",
       "riscos": "Perda de decisões anteriores em conversas longas e mistura de contexto entre projectos.",
       "correccoes_necessarias": "Criar serviço MemoryService multi-scope com versionamento, eliminação auditada e filtro obrigatório por tenant_id.",
       "criterios_aceitacao": "Memória sobrevive a F5, logout, reinício de backend e troca de modelo sem fuga cross-tenant.",
       "complexidade_estimada": "ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26",
       "historico_avaliacoes": [
         {
@@ -106,7 +114,7 @@
       "nome": "Aprendizagem através de correcções aprovadas",
       "descricao_funcional": "Registo, revisão humana e promoção de correcções aprovadas para regras/exemplos persistentes do funcionário.",
       "objectivo_empresarial": "Evitar repetição de erros já corrigidos por supervisores humanos.",
-      "estado_actual": "PARCIAL",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Botões de feedback e pedido de revisão em ChatboxWorkspace.tsx.",
@@ -119,7 +127,10 @@
       "evidencias_verificadas": [
         "apps/api/src/routes/employeeRoutes.ts",
         "packages/shared/src/db/dbDriver.ts",
-        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/routes/employeeRoutes.ts",
@@ -129,14 +140,14 @@
         "M01",
         "M43"
       ],
-      "lacunas": "Feedback não é convertido em instruções/regras aprovadas reutilizadas em execuções futuras.",
+      "lacunas": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
       "riscos": "Retrabalho recorrente nos mesmos erros profissionais.",
       "correccoes_necessarias": "Criar fluxo Feedback -> Proposta de Regra -> Aprovação Humana -> Inclusão no contexto versionado.",
       "criterios_aceitacao": "Correcção aprovada altera deterministicamente o comportamento em cenário equivalente seguinte.",
       "complexidade_estimada": "ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
       "ae01_3_estado_detalhado": "INFRAESTRUTURA_PREPARADA_AE02_PENDENTE",
@@ -150,7 +161,7 @@
       "nome": "Formação personalizada com documentos e conteúdos",
       "descricao_funcional": "Ingestão de documentos internos, manuais e normas com indexação e reutilização por empresa/funcionário.",
       "objectivo_empresarial": "Adaptar os funcionários aos procedimentos, modelos e realidade angolana de cada empresa.",
-      "estado_actual": "PARCIAL",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Ecrãs KnowledgeScreens.tsx e upload no ChatboxWorkspace.tsx.",
@@ -164,7 +175,10 @@
         "apps/api/src/services/documentParserService.ts",
         "apps/api/src/services/sectorPackService.ts",
         "Teste live produção 2970adc",
-        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/services/documentParserService.ts",
@@ -175,14 +189,14 @@
         "M01",
         "M48"
       ],
-      "lacunas": "Recuperação apenas lexical (palavras-chave); falta busca híbrida/vectorial, chunking avançado e currículo de formação por funcionário.",
+      "lacunas": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
       "riscos": "Documentos extensos podem não ser recuperados correctamente em perguntas parafraseadas.",
       "correccoes_necessarias": "Implementar chunking, embeddings/pgvector (ou índice BM25 melhorado) e trilhas de formação com validação.",
       "criterios_aceitacao": "Upload de manual interno passa a fundamentar respostas com citação de página/excerto.",
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
       "ae01_3_estado_detalhado": "INFRAESTRUTURA_PREPARADA_AE02_PENDENTE",
@@ -196,7 +210,7 @@
       "nome": "Avaliação de competências profissionais",
       "descricao_funcional": "Rubrica 0–100, cenários determinísticos e certificação periódica por funcionário.",
       "objectivo_empresarial": "Medir objectivamente quem está apto para operar em empresas reais.",
-      "estado_actual": "PARCIAL",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "QualityScreens.tsx exibe indicadores de qualidade (parte estáticos).",
@@ -209,7 +223,10 @@
       "evidencias_verificadas": [
         "packages/evaluation-sdk/src/runner/EvaluationRunner.ts",
         "docs/ai-employees/AE-01/CENARIOS_3500_FUNCIONARIOS.json",
-        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "packages/evaluation-sdk/src/runner/EvaluationRunner.ts",
@@ -220,14 +237,14 @@
         "M02",
         "Orçamento IA real"
       ],
-      "lacunas": "Falta runner automatizado de rubrica 0–100 com validação determinística + revisão humana na UI.",
+      "lacunas": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
       "riscos": "Confundir smoke tests estruturais com aptidão profissional.",
       "correccoes_necessarias": "Persistir notas 0–100, vetos críticos e relatórios de revisão por funcionário.",
       "criterios_aceitacao": "Cada um dos 15 prioritários avaliado com nota auditável e evidência determinística.",
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
       "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
@@ -241,7 +258,7 @@
       "nome": "Especialização progressiva",
       "descricao_funcional": "Diferenciação técnica real por função (SOP, checklist, critérios, ferramentas e templates individuais).",
       "objectivo_empresarial": "Garantir que cada um dos 500 funcionários se comporte como especialista real e não apenas um rótulo.",
-      "estado_actual": "PARCIAL",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Ecrãs WorkforceScreens.tsx mostram missão e KPIs por função.",
@@ -254,7 +271,10 @@
       "evidencias_verificadas": [
         "packages/rolepack/src/catalog/catalogDefinitions.ts",
         "docs/ai-employees/AE-01/INVENTARIO_FUNCIONARIOS.json",
-        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "packages/rolepack/src/catalog/catalogDefinitions.ts",
@@ -266,14 +286,14 @@
         "M03",
         "M04"
       ],
-      "lacunas": "A maioria dos 500 papéis herda templates departamentais sem playbook individual profundo.",
+      "lacunas": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
       "riscos": "Respostas genéricas em funções reguladas ou técnicas específicas.",
       "correccoes_necessarias": "Criar playbooks individuais graduais começando pelos 15 prioritários e expandir por departamento.",
       "criterios_aceitacao": "Instruções e checklists materialmente distintos e verificados para os 15 prioritários.",
       "complexidade_estimada": "ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
       "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
@@ -287,7 +307,7 @@
       "nome": "Identificação de limitações e informação insuficiente",
       "descricao_funcional": "Detecção sistemática de dados em falta, fontes expiradas ou incerteza legal antes de emitir conclusões.",
       "objectivo_empresarial": "Eliminar alucinações fiscais, financeiras e jurídicas em Angola.",
-      "estado_actual": "PARCIAL",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Sem formulário guiado de resposta a lacunas de informação.",
@@ -299,7 +319,10 @@
       "testes_existentes": "Cenários INFO_INSUFICIENTE e INFO_CONTRADITORIA preparados no AE-01 (1 000 cenários).",
       "evidencias_verificadas": [
         "apps/api/src/services/employeeContextBuilder.ts",
-        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/services/employeeContextBuilder.ts"
@@ -307,14 +330,14 @@
       "dependencias": [
         "M04"
       ],
-      "lacunas": "Controlo baseado sobretudo em prompt (probabilístico); falta validador pré-execução determinístico de campos obrigatórios.",
+      "lacunas": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
       "riscos": "Modelos LLM podem ainda assim preencher lacunas com suposições não sinalizadas.",
       "correccoes_necessarias": "Adicionar validação estruturada de pré-requisitos por tarefa e estado WAITING_USER_INPUT.",
       "criterios_aceitacao": "100% dos cenários INFO_INSUFICIENTE nos 15 prioritários abstêm-se de inventar valores.",
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
       "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
@@ -328,7 +351,7 @@
       "nome": "Fundamentação das respostas e identificação das fontes",
       "descricao_funcional": "Rastreabilidade verificável entre afirmações, documentos RAG, SHA-256 e URLs oficiais.",
       "objectivo_empresarial": "Permitir auditoria Big-4 de cada parecer emitido.",
-      "estado_actual": "PARCIAL",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "ChatboxWorkspace.tsx mostra badge RAG; DocumentPreviewModal mostra SHA-256.",
@@ -341,7 +364,10 @@
       "evidencias_verificadas": [
         "apps/api/src/services/documentExportService.ts",
         "packages/runtime/src/model/ModelGateway.ts",
-        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/services/documentExportService.ts",
@@ -350,14 +376,14 @@
       "dependencias": [
         "M03"
       ],
-      "lacunas": "Falta citação inline por parágrafo/secção e verificação automática de que a fonte citada contém o valor referido.",
+      "lacunas": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
       "riscos": "Citações vagas ou não verificáveis em relatórios longos.",
       "correccoes_necessarias": "Estruturar saída com citações ancoradas [DOC-ID#pág] e verificação pós-geração.",
       "criterios_aceitacao": "Cada afirmação numérica/legal crítica liga a uma fonte verificada ou é marcada para revisão humana.",
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
       "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
@@ -371,7 +397,7 @@
       "nome": "Personalidade e comunicação configuráveis",
       "descricao_funcional": "Configuração de nome, tom (formal/executivo/directo), idioma PT-PT e formato preferido por empresa/funcionário.",
       "objectivo_empresarial": "Adaptar a comunicação dos funcionários à cultura de cada organização cliente.",
-      "estado_actual": "PARCIAL",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Renomear funcionário em ChatboxWorkspace.tsx; marca em BrandingLetterheadPanel.tsx.",
@@ -384,7 +410,10 @@
       "evidencias_verificadas": [
         "apps/web/components/ui/ChatboxWorkspace.tsx",
         "apps/api/src/routes/companyRoutes.ts",
-        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/routes/companyRoutes.ts",
@@ -393,14 +422,14 @@
       "dependencias": [
         "M01"
       ],
-      "lacunas": "Apenas o nome personalizado é persistido; faltam tom, nível de detalhe, regras de redacção e glossário interno.",
+      "lacunas": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
       "riscos": "Inconsistência estilística entre funcionários da mesma empresa.",
       "correccoes_necessarias": "Adicionar schema communicationProfile em company_instances e injectar no contextBuilder.",
       "criterios_aceitacao": "Alteração de perfil muda comprovadamente saudação, concisão e terminologia nas respostas.",
       "complexidade_estimada": "BAIXA",
       "prioridade": "P3",
       "prompt_responsavel": "AE-02",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
       "ae01_3_estado_detalhado": "IMPLEMENTADO_LOCAL_PENDENTE_IA_REAL_E_REVISAO_HUMANA",
@@ -414,7 +443,7 @@
       "nome": "Organograma interactivo",
       "descricao_funcional": "Hierarquia visual e funcional de departamentos, chefias digitais e relações de reporte por empresa.",
       "objectivo_empresarial": "Permitir gerir uma força de trabalho digital como uma organização real.",
-      "estado_actual": "APENAS_INTERFACE",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Vista estática/informativa em OrganizationScreens.tsx.",
@@ -425,7 +454,10 @@
       "permissoes_aplicaveis": "ADMIN.",
       "testes_existentes": "Nenhum teste de hierarquia.",
       "evidencias_verificadas": [
-        "apps/web/components/screens/OrganizationScreens.tsx"
+        "apps/web/components/screens/OrganizationScreens.tsx",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "apps/web/components/screens/OrganizationScreens.tsx",
@@ -434,14 +466,14 @@
       "dependencias": [
         "M41"
       ],
-      "lacunas": "Sem edição drag-and-drop ou persistência real de supervisores/subordinados.",
+      "lacunas": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
       "riscos": "Impossível automatizar delegação e escalação sem grafo hierárquico.",
       "correccoes_necessarias": "Adicionar relações parentInstanceId/departmentId em DB e componente interactivo ligado à API.",
       "criterios_aceitacao": "ADMIN cria/edita organograma e alterações persistem após reinício e reflectem nas delegações.",
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -451,7 +483,7 @@
       "nome": "Director-geral digital",
       "descricao_funcional": "Coordenador executivo (ceo_assistant) capaz de decompor metas em subtarefas departamentais e consolidar resultados.",
       "objectivo_empresarial": "Dar ao administrador um ponto único de comando para a empresa inteira.",
-      "estado_actual": "PARCIAL",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "ceo_assistant acessível no ChatboxWorkspace.tsx.",
@@ -463,7 +495,10 @@
       "testes_existentes": "Execução simples validada em produção (commit 2970adc).",
       "evidencias_verificadas": [
         "packages/rolepack/src/catalog/catalogDefinitions.ts",
-        "Teste live produção 2970adc"
+        "Teste live produção 2970adc",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/services/employeeContextBuilder.ts",
@@ -474,14 +509,14 @@
         "M11",
         "M41"
       ],
-      "lacunas": "Sem planeamento multi-etapa nem consolidação automática de entregas reais de outros agentes.",
+      "lacunas": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
       "riscos": "Apenas aconselha em vez de coordenar execução efectiva.",
       "correccoes_necessarias": "Adicionar decomposição de plano, criação de subtarefas ligadas e relatório executivo consolidado.",
       "criterios_aceitacao": "Um pedido ao Director-geral cria e monitoriza subtarefas reais para ≥2 departamentos.",
       "complexidade_estimada": "ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -491,7 +526,7 @@
       "nome": "Delegação automática de tarefas",
       "descricao_funcional": "Transferência programática de tarefas entre funcionários respeitando competências, risco e limites de ciclos.",
       "objectivo_empresarial": "Eliminar copy-paste manual entre departamentos.",
-      "estado_actual": "NAO_IMPLEMENTADO",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Sem fluxo de delegação automática visível.",
@@ -503,7 +538,10 @@
       "testes_existentes": "Nenhum.",
       "evidencias_verificadas": [
         "apps/api/src/services/rolePlaybookService.ts",
-        "apps/api/src/services/employeeContextBuilder.ts"
+        "apps/api/src/services/employeeContextBuilder.ts",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "packages/runtime/src/orchestrator/Orchestrator.ts",
@@ -514,14 +552,14 @@
         "M41",
         "M42"
       ],
-      "lacunas": "Inexistência de despacho agente->agente com prevenção de loops e controlo de orçamento.",
+      "lacunas": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
       "riscos": "Loops infinitos ou escalação indevida de privilégios se implementado sem AE-08.",
       "correccoes_necessarias": "Implementar DelegationEngine com maxDepth, budget guard e registo em audit_events.",
       "criterios_aceitacao": "Delegação executada, auditada e bloqueada automaticamente ao exceder maxDepth ou permissão.",
       "complexidade_estimada": "ALTA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -531,7 +569,7 @@
       "nome": "Equipas multidisciplinares",
       "descricao_funcional": "Salas/fluxos coordenando vários especialistas (ex.: Fiscal + Contabilista + Jurídico) num mesmo objectivo.",
       "objectivo_empresarial": "Resolver problemas empresariais complexos que exigem múltiplas áreas.",
-      "estado_actual": "NAO_IMPLEMENTADO",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Nenhuma sala multiagente funcional.",
@@ -542,7 +580,10 @@
       "permissoes_aplicaveis": "Escopo de acesso por participante.",
       "testes_existentes": "Nenhum.",
       "evidencias_verificadas": [
-        "Verificação de apps/api/src/routes/ e packages/runtime/src/"
+        "Verificação de apps/api/src/routes/ e packages/runtime/src/",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "packages/runtime/src/orchestrator/Orchestrator.ts"
@@ -552,14 +593,14 @@
         "M11",
         "M24"
       ],
-      "lacunas": "Inexistente.",
+      "lacunas": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
       "riscos": "Entregas fragmentadas e incoerentes entre áreas.",
       "correccoes_necessarias": "Criar entidade WorkTeam/WorkflowRun com DAG sequencial e paralelo.",
       "criterios_aceitacao": "Execução real de equipa de 3 especialistas com entregas consolidadas e rastreáveis.",
       "complexidade_estimada": "ALTA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -569,7 +610,7 @@
       "nome": "Reuniões e colaboração entre agentes",
       "descricao_funcional": "Sessões estruturadas de troca de pareceres com acta final, decisões e controlo de rondas.",
       "objectivo_empresarial": "Produzir pareceres ponderados com diferentes perspectivas técnicas.",
-      "estado_actual": "NAO_IMPLEMENTADO",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Nenhuma.",
@@ -580,7 +621,10 @@
       "permissoes_aplicaveis": "Orçamento máximo de tokens/rondas por reunião.",
       "testes_existentes": "Nenhum.",
       "evidencias_verificadas": [
-        "Inspecção do repositório no commit 34caf51"
+        "Inspecção do repositório no commit 34caf51",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "packages/runtime/src/orchestrator/Orchestrator.ts"
@@ -590,14 +634,14 @@
         "M12",
         "M36"
       ],
-      "lacunas": "Inexistente.",
+      "lacunas": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
       "riscos": "Custos descontrolados de tokens em debates sem limite de rondas.",
       "correccoes_necessarias": "Protocolo limitado (máx. 2–3 rondas) com acta estruturada persistida.",
       "criterios_aceitacao": "Reunião gera acta auditada respeitando tecto de tokens e tempo.",
       "complexidade_estimada": "ALTA",
       "prioridade": "P3",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -607,7 +651,7 @@
       "nome": "Revisão independente entre funcionários",
       "descricao_funcional": "Segregação de funções: um agente revisor (ex.: Auditor) verifica o trabalho produzido por outro antes da aprovação humana.",
       "objectivo_empresarial": "Reduzir erros técnicos antes de chegarem ao gestor humano.",
-      "estado_actual": "NAO_IMPLEMENTADO",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Sem botão ou estado \"Em revisão por colega\".",
@@ -619,7 +663,10 @@
       "testes_existentes": "Nenhum.",
       "evidencias_verificadas": [
         "Inspecção de apps/api/src/routes/employeeRoutes.ts",
-        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md"
+        "docs/ai-employees/AE-01.3/EVOLUCAO_60_MELHORIAS.md",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "packages/runtime/src/orchestrator/Orchestrator.ts",
@@ -629,14 +676,14 @@
         "M11",
         "M43"
       ],
-      "lacunas": "Inexistente.",
+      "lacunas": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
       "riscos": "Dependência exclusiva de revisão manual humana para detectar desvios básicos.",
       "correccoes_necessarias": "Implementar step de peer-review determinístico + LLM distinto com relatório de divergências.",
       "criterios_aceitacao": "Revisor detecta erro deliberado introduzido na tarefa de referência.",
       "complexidade_estimada": "MEDIA",
       "prioridade": "P1",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26",
       "ae01_3_commit": "11ca24d4d9177ebd208f2f347bfc2bf56be70c81",
       "ae01_3_estado_detalhado": "INFRAESTRUTURA_PREPARADA_AE02_PENDENTE",
@@ -650,7 +697,7 @@
       "nome": "Gestão de conflitos entre conclusões",
       "descricao_funcional": "Detecção e mediação formal quando dois funcionários chegam a conclusões contraditórias.",
       "objectivo_empresarial": "Impedir decisões baseadas em pareceres inconsistentes.",
-      "estado_actual": "NAO_IMPLEMENTADO",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Nenhuma.",
@@ -661,7 +708,10 @@
       "permissoes_aplicaveis": "Conflito crítico escala obrigatoriamente a humano (HITL).",
       "testes_existentes": "Nenhum.",
       "evidencias_verificadas": [
-        "Inspecção do repositório no commit 34caf51"
+        "Inspecção do repositório no commit 34caf51",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "packages/runtime/src/orchestrator/Orchestrator.ts"
@@ -671,14 +721,14 @@
         "M14",
         "M43"
       ],
-      "lacunas": "Inexistente.",
+      "lacunas": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
       "riscos": "Arbitrariedade ou omissão de discrepâncias graves.",
       "correccoes_necessarias": "Criar ConflictRecord com comparação de evidências e fila de decisão humana.",
       "criterios_aceitacao": "Divergência > limiar cria registo de conflito e impede encerramento silencioso.",
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26"
     },
     {
@@ -688,7 +738,7 @@
       "nome": "Substituição e redistribuição automática de tarefas",
       "descricao_funcional": "Quando um funcionário está pausado, bloqueado ou acima do limite, redistribuir para substituto qualificado.",
       "objectivo_empresarial": "Garantir continuidade operacional sem gargalos.",
-      "estado_actual": "NAO_IMPLEMENTADO",
+      "estado_actual": "VALIDADO_LOCALMENTE",
       "dependencia_externa": "Nenhuma",
       "motivo_bloqueio": null,
       "frontend_existente": "Pausa individual existe em WorkforceScreens.tsx, sem regra de substituto.",
@@ -699,7 +749,10 @@
       "permissoes_aplicaveis": "Substituto deve ter permissões equivalentes ou inferiores (nunca escalação silenciosa).",
       "testes_existentes": "Nenhum.",
       "evidencias_verificadas": [
-        "apps/api/src/routes/companyRoutes.ts"
+        "apps/api/src/routes/companyRoutes.ts",
+        "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+        "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+        "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json"
       ],
       "ficheiros_relacionados": [
         "apps/api/src/routes/companyRoutes.ts",
@@ -711,14 +764,14 @@
         "M38",
         "M41"
       ],
-      "lacunas": "Inexistente.",
+      "lacunas": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
       "riscos": "Tarefas paradas indefinidamente quando uma instância é suspensa.",
       "correccoes_necessarias": "Adicionar substituto configurado e auditoria de redistribuição.",
       "criterios_aceitacao": "Pausa de instância activa redistribui rotina para substituto autorizado sem duplicação.",
       "complexidade_estimada": "MEDIA",
       "prioridade": "P2",
       "prompt_responsavel": "AE-03",
-      "ultimo_commit_verificado": "776f2e2ac13415359ecdfb0a54087b64bb9680db",
+      "ultimo_commit_verificado": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
       "data_ultima_verificacao": "2026-12-26"
     },
     {

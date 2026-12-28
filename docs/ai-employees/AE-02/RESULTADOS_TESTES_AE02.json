@@ -1,0 +1,503 @@
+{
+  "implementationCommit": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
+  "generatedAt": "2026-12-28T12:12:08.151Z",
+  "backend": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0
+  },
+  "backendTests": [
+    {
+      "id": "AE02-DB-01",
+      "module": "DB",
+      "name": "Migração 008 aplicada com FORCE RLS em tabelas críticas",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "mig08": {
+          "applied": true,
+          "version": "008_ae02_memory_learning_training_org_teams"
+        },
+        "tablesChecked": 10
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:51:49.586Z"
+    },
+    {
+      "id": "AE02-M01-01",
+      "module": "M01",
+      "name": "Criação e persistência de memória empresarial em PostgreSQL",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "status": 201,
+        "memId": "mem_7548d0fd-41b"
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:06.737Z"
+    },
+    {
+      "id": "AE02-M01-02",
+      "module": "M01",
+      "name": "Isolamento RLS cross-tenant (Beta não vê memória da MARVINE)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "betaCount": 0
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:06.870Z"
+    },
+    {
+      "id": "AE02-M01-03",
+      "module": "M01",
+      "name": "Recuperação lexical local contextual (LEXICAL_LOCAL) com registo de uso",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "mode": "LEXICAL_LOCAL",
+        "hits": 1
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:06.975Z"
+    },
+    {
+      "id": "AE02-M01-04",
+      "module": "M01",
+      "name": "Rectificação versionada e histórico/uso append-only",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "version": 2,
+        "historyLen": 2,
+        "usageLen": 1
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:07.175Z"
+    },
+    {
+      "id": "AE02-M01-05",
+      "module": "M01",
+      "name": "Exportação JSON das memórias do tenant",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "count": 1
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:07.232Z"
+    },
+    {
+      "id": "AE02-M01-06",
+      "module": "M01",
+      "name": "RBAC impede OPERATOR de rectificar ou revogar memórias (403)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "updStatus": 403,
+        "revStatus": 403
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:07.295Z"
+    },
+    {
+      "id": "AE02-M02-01",
+      "module": "M02",
+      "name": "Bloqueio de tentativa de alterar lei/segurança/outras empresas (403)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "status": 403,
+        "error": "SECURITY_POLICY_VIOLATION: Uma correcção empresarial não pode alterar legislação, políticas de segurança, autonomia ou outras empresas."
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:07.340Z"
+    },
+    {
+      "id": "AE02-M02-02",
+      "module": "M02",
+      "name": "Operador sem perfil APPROVER/ADMIN impedido de aprovar regra (403)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "status": 403
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:07.455Z"
+    },
+    {
+      "id": "AE02-M02-03",
+      "module": "M02",
+      "name": "Aprovação supervisionada M02 + métrica de desempenho posterior",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "approveStatus": 200,
+        "positive": 1
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:07.732Z"
+    },
+    {
+      "id": "AE02-M02-04",
+      "module": "M02",
+      "name": "Detecção automática de regra contraditória (CONFLICT_DETECTED)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "status": "CONFLICT_DETECTED",
+        "contradictions": [
+          "lrn_0af0d266-9fa"
+        ]
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:07.817Z"
+    },
+    {
+      "id": "AE02-M02-05",
+      "module": "M02",
+      "name": "Reversão da aprendizagem revoga memória promovida associada",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "revokedCount": 1
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:08.163Z"
+    },
+    {
+      "id": "AE02-M03-01",
+      "module": "M03",
+      "name": "Upload, detecção de prompt-injection, duplicado SHA-256 e bloqueio formato inválido",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "flags": 2,
+        "isDup": true,
+        "badFmt": 400
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:09.193Z"
+    },
+    {
+      "id": "AE02-M03-02",
+      "module": "M03",
+      "name": "Pesquisa RAG documental e programa de formação com avaliação inicial->final",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "passages": 3,
+        "progStatus": "COMPLETED"
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:09.193Z"
+    },
+    {
+      "id": "AE02-M04-01",
+      "module": "M04",
+      "name": "Agendamento periódico de avaliação criado em PostgreSQL",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "id": "esched_cf8c7ebf-006"
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:10.722Z"
+    },
+    {
+      "id": "AE02-M05-01",
+      "module": "M05",
+      "name": "Especialização progressiva criada sem elevar permissões",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "elevated": false
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:10.722Z"
+    },
+    {
+      "id": "AE02-M06-01",
+      "module": "M06",
+      "name": "Verificação prévia identifica informação em falta e ferramentas",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "missing": 5,
+        "unavail": 1
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:10.722Z"
+    },
+    {
+      "id": "AE02-M07-01",
+      "module": "M07",
+      "name": "Persistência de citações tipificadas (CALCULO / INFORMACAO_PENDENTE)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "count": 2
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:10.722Z"
+    },
+    {
+      "id": "AE02-M08-01",
+      "module": "M08",
+      "name": "Perfil de comunicação preserva factos e números integralmente",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "factsPreserved": true
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:10.722Z"
+    },
+    {
+      "id": "AE02-M09-01",
+      "module": "M09",
+      "name": "Organograma criado, ciclo hierárquico bloqueado (409) e exportação CSV",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "cycleStatus": 409
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:11.565Z"
+    },
+    {
+      "id": "AE02-M09-02",
+      "module": "M09",
+      "name": "RBAC impede OPERATOR de alterar estrutura do organograma (403)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "createStatus": 403,
+        "updateStatus": 403
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:11.728Z"
+    },
+    {
+      "id": "AE02-M10-01",
+      "module": "M10",
+      "name": "Director-Geral Digital orquestra 3 dossiers e 8 especialistas (0,00 Kz IA paga)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "correlationId": "gd_691b7bcb-b60",
+        "teamId": "team_6917cb97-0d5",
+        "delegationsCount": 8,
+        "individualReportsCount": 24,
+        "reviewsCount": 6,
+        "conflictsCount": 3,
+        "realAiUsed": false,
+        "estimatedCostKz": "0,00 Kz"
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:13.683Z"
+    },
+    {
+      "id": "AE02-M11-01",
+      "module": "M11",
+      "name": "Bloqueio de ciclo multi-salto (A->B->C->A) e tecto de autonomia",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "loopStatus": 409,
+        "autoDelegatedRank": 1
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:14.222Z"
+    },
+    {
+      "id": "AE02-M12-01",
+      "module": "M12",
+      "name": "Criação de equipa multidisciplinar em PostgreSQL",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "teamId": "team_0864dc15-d6e"
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:14.275Z"
+    },
+    {
+      "id": "AE02-M13-01",
+      "module": "M13",
+      "name": "Reunião entre especialistas gera acta persistida com SHA-256",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "sha256": "bbf38076d7c70679b1e2de7ac797adc479138bea6b1892320295f0e3454c57b3"
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:14.404Z"
+    },
+    {
+      "id": "AE02-M14-01",
+      "module": "M14",
+      "name": "Segregação de funções (SoD) impede auto-revisão (409) e escala erro crítico",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "revBadStatus": 409,
+        "verdict": "REJEITADO"
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:14.505Z"
+    },
+    {
+      "id": "AE02-M15-01",
+      "module": "M15",
+      "name": "Conflito bloqueia maioria simples e exige decisão humana autorizada",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "majorityBlocked": true,
+        "unauthStatus": 403
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:14.724Z"
+    },
+    {
+      "id": "AE02-M16-01",
+      "module": "M16",
+      "name": "Substituição segura, idempotência e bloqueio de contorno de suspensão (409)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "dupPrevented": true,
+        "bypassStatus": 409
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:14.964Z"
+    },
+    {
+      "id": "AE02-RLS-01",
+      "module": "RLS",
+      "name": "Isolamento multiempresa verificado em M09, M12 e M13 (Beta vê 0 registos MARVINE)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "org": 0,
+        "teams": 0,
+        "meetings": 0
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:15.185Z"
+    },
+    {
+      "id": "AE02-REC-01",
+      "module": "RECOVERY",
+      "name": "Persistência pós-reinício da API (PID distinto) para memórias e organograma",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "pid1": 22280,
+        "pid2": 10020,
+        "memCount": 2,
+        "orgCount": 3
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:52:23.691Z"
+    },
+    {
+      "id": "AE02-BKP-01",
+      "module": "BACKUP",
+      "name": "Backup encriptado e restauro isolado preservam tabelas da migração 008",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "backupStatus": "BACKUP_COMPLETO",
+        "restoredMem": 2,
+        "restoredOrg": 3,
+        "restoredTeams": 2,
+        "restoreStatus": "RESTORED"
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:53:14.299Z"
+    },
+    {
+      "id": "AE02-MAT-01",
+      "module": "MATURITY",
+      "name": "Matriz oficial 500 perfis: EP0=0, EP1=9, EP2=476, EP3=15, EP4=0, EP5=0",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "byEp": {
+          "EP0": 0,
+          "EP1": 9,
+          "EP2": 476,
+          "EP3": 15,
+          "EP4": 0,
+          "EP5": 0
+        },
+        "totalProcedures": 2567,
+        "avgBoilerplateRatio": 0.086,
+        "overlapPairsCount": 0
+      },
+      "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+      "executedAt": "2026-12-28T11:53:18.839Z"
+    }
+  ],
+  "browser": {
+    "checks": [
+      {
+        "id": "AE02-UI-M01",
+        "name": "Painel Memória/Aprendizagem/Formação cria registo e persiste após F5",
+        "passed": true,
+        "status": "APROVADO",
+        "details": {
+          "memSavedNotice": "Memória persistida com sucesso em PostgreSQL.",
+          "memPersistedAfterF5": true
+        }
+      },
+      {
+        "id": "AE02-UI-M09-M16",
+        "name": "Painel Organograma & Equipas cria nó e executa Director-Geral Digital",
+        "passed": true,
+        "status": "APROVADO",
+        "details": {}
+      },
+      {
+        "id": "AE02-UI-CHAT15",
+        "name": "15 profissionais prioritários executados via controlos visuais reais do Chatbox (§4C)",
+        "passed": true,
+        "status": "APROVADO",
+        "details": {
+          "chatPassed": 15,
+          "total": 15
+        }
+      },
+      {
+        "id": "AE02-UI-R418",
+        "name": "Zero erros React #418 / hidratação no navegador",
+        "passed": true,
+        "status": "APROVADO",
+        "details": {
+          "react418Count": 0,
+          "consoleErrorsCount": 0
+        }
+      }
+    ],
+    "chatbox15Passed": 15,
+    "react418Count": 0,
+    "screenshots": [
+      "02_ae02_memoria_aprendizagem_m01_m02.png",
+      "03_ae02_formacao_avaliacao_m03_m06.png",
+      "04_ae02_organograma_director_m09_m11.png",
+      "05_ae02_equipas_reunioes_conflitos_m12_m16.png",
+      "01_ae02_chatbox_15_prioritarios.png"
+    ]
+  },
+  "byEp": {
+    "EP0": 0,
+    "EP1": 9,
+    "EP2": 476,
+    "EP3": 15,
+    "EP4": 0,
+    "EP5": 0
+  },
+  "costPaidAiKz": "0,00 Kz"
+}

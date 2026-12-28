@@ -1480,6 +1480,36 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
             <option value="Validação de Conformidade">Validação de Conformidade</option>
           </select>
 
+          <select
+            data-testid="chat-comm-style-select"
+            aria-label="Estilo de comunicação (M08)"
+            defaultValue="EXECUTIVO"
+            onChange={e => {
+              const style = e.target.value;
+              void apiClient.upsertCommunicationProfile(activeRoleKey, { style }).catch(() => {
+                // Silencioso em modo offline/demo sem PG
+              });
+              notify({ title: `Estilo de comunicação definido para ${style} (M08).`, variant: 'info' });
+            }}
+            style={{
+              padding: '6px 8px',
+              borderRadius: '8px',
+              border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1',
+              background: isDark ? '#1e293b' : '#ffffff',
+              color: isDark ? '#f8fafc' : '#0f172a',
+              fontSize: '0.74rem',
+              fontWeight: 600,
+              outline: 'none'
+            }}
+          >
+            <option value="EXECUTIVO">Estilo: Executivo</option>
+            <option value="FORMAL">Estilo: Formal</option>
+            <option value="TECNICO">Estilo: Técnico</option>
+            <option value="DIDACTICO">Estilo: Didáctico</option>
+            <option value="SIMPLIFICADO">Estilo: Simplificado</option>
+            <option value="CONSULTIVO">Estilo: Consultivo</option>
+          </select>
+
           <button
             type="button"
             onClick={() => setShowInspector(prev => !prev)}
@@ -1572,7 +1602,7 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
           borderRight: showInspector ? (isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid #e2e8f0') : 'none',
           background: isDark ? 'rgba(15, 23, 42, 0.4)' : '#ffffff'
         }}>
-          <div style={{ flex: 1, overflowY: 'auto', padding: '18px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div data-testid="chat-messages-list" style={{ flex: 1, overflowY: 'auto', padding: '18px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {messages.map(msg => {
               if (msg.type === 'event') {
   return (
@@ -1634,6 +1664,7 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
                       <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
                         <button
                           type="button"
+                          data-testid="chat-approve-inline-btn"
                           disabled={isSending}
                           onClick={() => { void handleApproveAndRun(msg); }}
                           style={{ padding: '5px 12px', borderRadius: '6px', background: '#16a34a', color: '#fff', fontWeight: 700, border: 'none', fontSize: '0.75rem', cursor: 'pointer' }}
@@ -1705,6 +1736,26 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
                           <span style={{ padding: '2px 7px', borderRadius: '6px', background: isDark ? 'rgba(139,92,246,0.12)' : '#f5f3ff', color: isDark ? '#c4b5fd' : '#6d28d9' }}>
                             Memória: {msg.contextMetadata.historyMessagesUsed || 0} msgs
                           </span>
+                          {(msg.contextMetadata.memoriesUsed?.length || 0) > 0 && (
+                            <span style={{ padding: '2px 7px', borderRadius: '6px', background: 'rgba(14,165,233,0.14)', color: isDark ? '#7dd3fc' : '#0369a1', fontWeight: 600 }}>
+                              M01: {msg.contextMetadata.memoriesUsed?.length}
+                            </span>
+                          )}
+                          {(msg.contextMetadata.learningRulesApplied?.length || 0) > 0 && (
+                            <span style={{ padding: '2px 7px', borderRadius: '6px', background: 'rgba(34,197,94,0.14)', color: isDark ? '#86efac' : '#15803d', fontWeight: 600 }}>
+                              M02: {msg.contextMetadata.learningRulesApplied?.length} regras
+                            </span>
+                          )}
+                          {(msg.contextMetadata.trainingPassagesUsed?.length || 0) > 0 && (
+                            <span style={{ padding: '2px 7px', borderRadius: '6px', background: 'rgba(234,179,8,0.14)', color: isDark ? '#fde047' : '#a16207', fontWeight: 600 }}>
+                              M03: {msg.contextMetadata.trainingPassagesUsed?.length} pass.
+                            </span>
+                          )}
+                          {(msg.contextMetadata.citationsRecorded || 0) > 0 && (
+                            <span style={{ padding: '2px 7px', borderRadius: '6px', background: 'rgba(99,102,241,0.14)', color: isDark ? '#a5b4fc' : '#4338ca', fontWeight: 600 }}>
+                              M07: {msg.contextMetadata.citationsRecorded} cit.
+                            </span>
+                          )}
                           <span style={{ padding: '2px 7px', borderRadius: '6px', background: isDark ? 'rgba(148,163,184,0.12)' : '#f1f5f9', color: isDark ? '#cbd5e1' : '#334155' }}>
                             Anexos: {msg.contextMetadata.attachmentsUsed?.length || 0}
                           </span>
@@ -1851,6 +1902,42 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
                           }}
                         >
                           <RotateCcw size={12} /> Pedir Revisão
+                        </button>
+                        <button
+                          type="button"
+                          data-testid="chat-propose-correction-btn"
+                          onClick={async () => {
+                            const corr = await requestPrompt('Propor Correcção (M02) — indique a regra pretendida (sujeita a aprovação humana):');
+                            if (!corr?.trim()) return;
+                            try {
+                              await apiClient.createLearningProposal({
+                                roleKey: activeRoleKey,
+                                taskId: msg.taskId || null,
+                                applicationScope: 'EMPLOYEE',
+                                originalOutputExcerpt: msg.text.slice(0, 300),
+                                correctedContent: corr.trim(),
+                                rationale: 'Correcção proposta a partir da conversa (M02).'
+                              });
+                              notify({ title: 'Proposta de aprendizagem (M02) registada para aprovação humana.', variant: 'success' });
+                            } catch (err) {
+                              notify({ title: err instanceof Error ? err.message : 'Erro ao registar proposta M02.', variant: 'error' });
+                            }
+                          }}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '4px',
+                            padding: '4px 9px',
+                            borderRadius: '6px',
+                            border: isDark ? '1px solid rgba(168,85,247,0.4)' : '1px solid #d8b4fe',
+                            background: isDark ? 'rgba(168,85,247,0.14)' : '#faf5ff',
+                            color: isDark ? '#d8b4fe' : '#7e22ce',
+                            fontSize: '0.7rem',
+                            fontWeight: 700,
+                            cursor: 'pointer'
+                          }}
+                        >
+                          <Pencil size={12} /> Propor Correcção (M02)
                         </button>
                         <button
                           type="button"
@@ -2608,6 +2695,7 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
 
             <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-end', flexWrap: 'wrap' }}>
               <textarea
+                data-testid="chat-input-textarea"
                 value={inputMessage}
                 onChange={e => setInputMessage(e.target.value)}
                 onKeyDown={e => {
@@ -2635,6 +2723,7 @@ export const ChatboxWorkspace: React.FC<ChatboxWorkspaceProps> = ({
               />
               <button
                 type="submit"
+                data-testid="chat-send-button"
                 disabled={isSending}
                 style={{
                   padding: '10px 18px',

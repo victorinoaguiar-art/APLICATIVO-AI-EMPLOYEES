@@ -173,16 +173,17 @@ export class ProfessionalMaturityEngine {
     const structuralScore = ep0Passed ? 100 : Math.max(0, Math.round((criteriaMet.length / 1) * 40));
 
     // ===== EP2 check (material specialization, NOT template-only or duplicated) =====
-    const minProcsRequired = profile.isPriority15 ? 10 : 3;
+    const minProcsRequired = profile.isPriority15 ? 10 : (profile.specializationOrigin === 'INDIVIDUAL_ESPECIALIZADO' ? 5 : 3);
     const hasMinProcs = profile.processing.procedures.length >= minProcsRequired;
     const hasMandatoryInputs = profile.inputs.mandatoryData.length >= 2;
     const hasQualityCriteria = profile.outputs.qualityCriteria.length >= 2;
     const hasApprovalPolicy = Boolean(profile.internalControl.approvalPolicy);
     const hasAssociatedScenarios = profile.evaluation.scenarioIds.length >= 7;
     const hasMaterialDifferentiation =
-      differentiation.classification === 'DIFERENCIACAO_COMPROVADA' ||
-      differentiation.classification === 'DIFERENCIACAO_PARCIAL' ||
-      differentiation.classification === 'SOBREPOSICAO_LEGITIMA';
+      !profile.retainEp1Justification &&
+      (differentiation.classification === 'DIFERENCIACAO_COMPROVADA' ||
+        differentiation.classification === 'DIFERENCIACAO_PARCIAL' ||
+        differentiation.classification === 'SOBREPOSICAO_LEGITIMA');
 
     const ep2Checks: Array<[boolean, string, string]> = [
       [ep0Passed, 'EP2_BASE_ESTRUTURAL', 'Base estrutural EP0 não cumprida'],

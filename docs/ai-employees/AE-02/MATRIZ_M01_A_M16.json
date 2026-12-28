@@ -1,0 +1,485 @@
+{
+  "implementationCommit": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
+  "generatedAt": "2026-12-28T12:12:07.937Z",
+  "totalModules": 16,
+  "modules": [
+    {
+      "id": "M01",
+      "nome": "Memória profissional permanente",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "PostgreSQL FORCE RLS multi-scope, LEXICAL_LOCAL, histórico/uso append-only, exportação, revogação, persistência pós-reinício e backup/restauro validados. Embeddings semânticos externos permanecem opcionais e desligados por defeito (0,00 Kz).",
+      "tests": [
+        {
+          "id": "AE02-M01-01",
+          "module": "M01",
+          "name": "Criação e persistência de memória empresarial em PostgreSQL",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "status": 201,
+            "memId": "mem_7548d0fd-41b"
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:06.737Z"
+        },
+        {
+          "id": "AE02-M01-02",
+          "module": "M01",
+          "name": "Isolamento RLS cross-tenant (Beta não vê memória da MARVINE)",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "betaCount": 0
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:06.870Z"
+        },
+        {
+          "id": "AE02-M01-03",
+          "module": "M01",
+          "name": "Recuperação lexical local contextual (LEXICAL_LOCAL) com registo de uso",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "mode": "LEXICAL_LOCAL",
+            "hits": 1
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:06.975Z"
+        },
+        {
+          "id": "AE02-M01-04",
+          "module": "M01",
+          "name": "Rectificação versionada e histórico/uso append-only",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "version": 2,
+            "historyLen": 2,
+            "usageLen": 1
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:07.175Z"
+        },
+        {
+          "id": "AE02-M01-05",
+          "module": "M01",
+          "name": "Exportação JSON das memórias do tenant",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "count": 1
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:07.232Z"
+        },
+        {
+          "id": "AE02-M01-06",
+          "module": "M01",
+          "name": "RBAC impede OPERATOR de rectificar ou revogar memórias (403)",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "updStatus": 403,
+            "revStatus": 403
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:07.295Z"
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "nome": "Aprendizagem por correcções supervisionadas",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Ciclo proposta -> detecção de contradição -> RBAC APPROVER/ADMIN -> aprovação/promoção -> métricas -> reversão com revogação da memória -> bloqueio de adulteração global (403).",
+      "tests": [
+        {
+          "id": "AE02-M02-01",
+          "module": "M02",
+          "name": "Bloqueio de tentativa de alterar lei/segurança/outras empresas (403)",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "status": 403,
+            "error": "SECURITY_POLICY_VIOLATION: Uma correcção empresarial não pode alterar legislação, políticas de segurança, autonomia ou outras empresas."
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:07.340Z"
+        },
+        {
+          "id": "AE02-M02-02",
+          "module": "M02",
+          "name": "Operador sem perfil APPROVER/ADMIN impedido de aprovar regra (403)",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "status": 403
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:07.455Z"
+        },
+        {
+          "id": "AE02-M02-03",
+          "module": "M02",
+          "name": "Aprovação supervisionada M02 + métrica de desempenho posterior",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "approveStatus": 200,
+            "positive": 1
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:07.732Z"
+        },
+        {
+          "id": "AE02-M02-04",
+          "module": "M02",
+          "name": "Detecção automática de regra contraditória (CONFLICT_DETECTED)",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "status": "CONFLICT_DETECTED",
+            "contradictions": [
+              "lrn_0af0d266-9fa"
+            ]
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:07.817Z"
+        },
+        {
+          "id": "AE02-M02-05",
+          "module": "M02",
+          "name": "Reversão da aprendizagem revoga memória promovida associada",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "revokedCount": 1
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:08.163Z"
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "nome": "Centro de formação personalizada",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Upload, validação de formato/tamanho, duplicado SHA-256, sinalização de prompt-injection, capítulos, pesquisa RAG lexical e programas com avaliação inicial->final. Explicitamente distinto de treino de pesos.",
+      "tests": [
+        {
+          "id": "AE02-M03-01",
+          "module": "M03",
+          "name": "Upload, detecção de prompt-injection, duplicado SHA-256 e bloqueio formato inválido",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "flags": 2,
+            "isDup": true,
+            "badFmt": 400
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:09.193Z"
+        },
+        {
+          "id": "AE02-M03-02",
+          "module": "M03",
+          "name": "Pesquisa RAG documental e programa de formação com avaliação inicial->final",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "passages": 3,
+            "progStatus": "COMPLETED"
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:09.193Z"
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "nome": "Avaliação contínua e periódica",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Agendamento periódico persistido em PostgreSQL (`evaluation_schedules_rel`) integrado com `ProfessionalMaturityEngine`.",
+      "tests": [
+        {
+          "id": "AE02-M04-01",
+          "module": "M04",
+          "name": "Agendamento periódico de avaliação criado em PostgreSQL",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "id": "esched_cf8c7ebf-006"
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:10.722Z"
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "nome": "Especialização progressiva por empresa/sector",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Versionamento por empresa/sector/país com invariante DB `permissions_elevated = FALSE`.",
+      "tests": [
+        {
+          "id": "AE02-M05-01",
+          "module": "M05",
+          "name": "Especialização progressiva criada sem elevar permissões",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "elevated": false
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:10.722Z"
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "nome": "Reconhecimento prévio de limitações",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Verificação pré-tarefa de campos em falta, ferramentas indisponíveis, jurisdição e aprovação humana.",
+      "tests": [
+        {
+          "id": "AE02-M06-01",
+          "module": "M06",
+          "name": "Verificação prévia identifica informação em falta e ferramentas",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "missing": 5,
+            "unavail": 1
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:10.722Z"
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "nome": "Fundamentação e citações verificáveis",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Persistência de citações tipificadas (`FACTO_DOCUMENTAL`, `CALCULO`, `ESTIMATIVA`, `PRESSUPOSTO`, `RECOMENDACAO`, `INFORMACAO_PENDENTE`) integrada na execução do chat.",
+      "tests": [
+        {
+          "id": "AE02-M07-01",
+          "module": "M07",
+          "name": "Persistência de citações tipificadas (CALCULO / INFORMACAO_PENDENTE)",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "count": 2
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:10.722Z"
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "nome": "Personalidade e comunicação configuráveis",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Perfis por empresa/função com garantia programática de preservação factual/numérica.",
+      "tests": [
+        {
+          "id": "AE02-M08-01",
+          "module": "M08",
+          "name": "Perfil de comunicação preserva factos e números integralmente",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "factsPreserved": true
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:10.722Z"
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "nome": "Organograma interactivo empresa/equipas",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Nós hierárquicos em PostgreSQL com detecção DFS de ciclos (`409 HIERARCHY_CYCLE_DETECTED`), pesquisa e exportação JSON/CSV.",
+      "tests": [
+        {
+          "id": "AE02-M09-01",
+          "module": "M09",
+          "name": "Organograma criado, ciclo hierárquico bloqueado (409) e exportação CSV",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "cycleStatus": 409
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:11.565Z"
+        },
+        {
+          "id": "AE02-M09-02",
+          "module": "M09",
+          "name": "RBAC impede OPERATOR de alterar estrutura do organograma (403)",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "createStatus": 403,
+            "updateStatus": 403
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:11.728Z"
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "nome": "Director-Geral Digital (orquestração)",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Orquestra equipa multidisciplinar, delegações, relatórios individuais, revisões independentes e conflitos sobre os 3 dossiers sintéticos da MARVINE TESTE DIGITAL (0,00 Kz IA paga).",
+      "tests": [
+        {
+          "id": "AE02-M10-01",
+          "module": "M10",
+          "name": "Director-Geral Digital orquestra 3 dossiers e 8 especialistas (0,00 Kz IA paga)",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "correlationId": "gd_691b7bcb-b60",
+            "teamId": "team_6917cb97-0d5",
+            "delegationsCount": 8,
+            "individualReportsCount": 24,
+            "reviewsCount": 6,
+            "conflictsCount": 3,
+            "realAiUsed": false,
+            "estimatedCostKz": "0,00 Kz"
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:13.683Z"
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "nome": "Delegação automática e manual",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Detecção de ciclos multi-salto (BFS), limite de profundidade e tecto estrito de autonomia (`delegated_autonomy_rank <= max_autonomy_rank`).",
+      "tests": [
+        {
+          "id": "AE02-M11-01",
+          "module": "M11",
+          "name": "Bloqueio de ciclo multi-salto (A->B->C->A) e tecto de autonomia",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "loopStatus": 409,
+            "autoDelegatedRank": 1
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:14.222Z"
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "nome": "Equipas multidisciplinares digitais",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Equipas permanentes e temporárias com participantes, modo de execução, orçamento em AOA e isolamento RLS.",
+      "tests": [
+        {
+          "id": "AE02-M12-01",
+          "module": "M12",
+          "name": "Criação de equipa multidisciplinar em PostgreSQL",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "teamId": "team_0864dc15-d6e"
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:14.275Z"
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "nome": "Reuniões entre funcionários digitais",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Agenda, pareceres profissionais sem raciocínio privado, decisões, tarefas de acompanhamento e acta persistida com SHA-256.",
+      "tests": [
+        {
+          "id": "AE02-M13-01",
+          "module": "M13",
+          "name": "Reunião entre especialistas gera acta persistida com SHA-256",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "sha256": "bbf38076d7c70679b1e2de7ac797adc479138bea6b1892320295f0e3454c57b3"
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:14.404Z"
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "nome": "Revisão independente (SoD)",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Invariante DB e API `preparer_role_key <> reviewer_role_key` (`409 SOD_VIOLATION`) e escalonamento automático em erro crítico.",
+      "tests": [
+        {
+          "id": "AE02-M14-01",
+          "module": "M14",
+          "name": "Segregação de funções (SoD) impede auto-revisão (409) e escala erro crítico",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "revBadStatus": 409,
+            "verdict": "REJEITADO"
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:14.505Z"
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "nome": "Gestão de conflitos e divergências",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Invariante DB `majority_auto_decision_blocked = TRUE`, comparação de pressupostos/valores e resolução humana restrita a APPROVER/ADMIN.",
+      "tests": [
+        {
+          "id": "AE02-M15-01",
+          "module": "M15",
+          "name": "Conflito bloqueia maioria simples e exige decisão humana autorizada",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "majorityBlocked": true,
+            "unauthStatus": 403
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:14.724Z"
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "nome": "Substituição automática segura",
+      "estado": "VALIDADO_LOCALMENTE",
+      "nota": "Idempotência, preservação de contexto e bloqueio absoluto de contorno de suspensão de emergência (`409`).",
+      "tests": [
+        {
+          "id": "AE02-M16-01",
+          "module": "M16",
+          "name": "Substituição segura, idempotência e bloqueio de contorno de suspensão (409)",
+          "passed": true,
+          "status": "APROVADO",
+          "details": {
+            "dupPrevented": true,
+            "bypassStatus": 409
+          },
+          "commitSha": "077a978c85c59e55fc1a9a3879cae1bef2860a3a",
+          "executedAt": "2026-12-28T11:52:14.964Z"
+        }
+      ]
+    }
+  ]
+}

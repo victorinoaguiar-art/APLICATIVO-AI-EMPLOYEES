@@ -693,6 +693,18 @@ export interface ApiExecuteEmployeeResponse {
     webSearchFallbackReason?: string;
     groundingSources?: Array<{ title: string; uri: string }>;
     knowledgeSourcesUsed?: Array<{ id: string; title: string; category?: string; version?: string; effectiveDate?: string; jurisdiction?: string; fileKind?: string; sha256?: string; score?: number }>;
+    memoriesUsed?: Array<{ id: string; title: string; category: string; version: number; score: number }>;
+    memoryRetrievalMode?: string;
+    learningRulesApplied?: Array<{ id: string; scope: string; content: string; version: number }>;
+    trainingPassagesUsed?: Array<{ materialId: string; title: string; chapter: string; version: number; score: number }>;
+    communicationStyle?: Record<string, unknown>;
+    citationsRecorded?: number;
+    preTaskLimitations?: {
+      intakeStatus: string;
+      missingMandatoryInfo: string[];
+      unavailableTools: string[];
+      requiresHumanApproval: boolean;
+    };
     historyMessagesUsed?: number;
     attachmentsUsed?: Array<{
       documentId?: string;
@@ -2005,5 +2017,168 @@ export const apiClient = {
     fetchJson<{ ok: boolean; jti: string; store: string }>(`/api/v1/auth/sessions/${encodeURIComponent(jti)}/revoke`, {
       method: 'POST',
       body: JSON.stringify({ reason: reason || 'ADMIN_REVOCATION' })
-    })
+    }),
+
+  // === AE-02: M01–M08 (Memória, Aprendizagem, Formação, Avaliação, Especialização, Limitações, Citações, Comunicação) ===
+  listMemories: (params?: { scopeType?: string; scopeId?: string; category?: string; status?: string; limit?: number }) => {
+    const qs = new URLSearchParams();
+    if (params?.scopeType) qs.set('scopeType', params.scopeType);
+    if (params?.scopeId) qs.set('scopeId', params.scopeId);
+    if (params?.category) qs.set('category', params.category);
+    if (params?.status) qs.set('status', params.status);
+    if (params?.limit) qs.set('limit', String(params.limit));
+    const q = qs.toString();
+    return fetchJson<{ count: number; items: Array<Record<string, unknown>> }>(`/api/v1/memory${q ? `?${q}` : ''}`);
+  },
+  createMemory: (payload: {
+    scopeType: string;
+    scopeId?: string;
+    category: string;
+    title: string;
+    content: string;
+    tags?: string[];
+    sourceRef?: string | null;
+    retentionPolicy?: string;
+    expiresAt?: string | null;
+  }) => fetchJson<{ saved: boolean; entry: Record<string, unknown> }>('/api/v1/memory', { method: 'POST', body: JSON.stringify(payload) }),
+  retrieveMemories: (payload: { query: string; roleKey?: string; department?: string; maxItems?: number; logUsage?: boolean }) =>
+    fetchJson<{ retrievalMode: string; semanticProviderConfigured: boolean; items: Array<Record<string, unknown>> }>('/api/v1/memory/retrieve', { method: 'POST', body: JSON.stringify(payload) }),
+  updateMemory: (id: string, payload: { title?: string; content?: string; reason?: string; action?: 'UPDATED' | 'RECTIFIED' }) =>
+    fetchJson<{ updated: boolean; entry: Record<string, unknown> }>(`/api/v1/memory/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  setMemoryStatus: (id: string, status: 'ACTIVE' | 'REVOKED' | 'DELETED', reason?: string) =>
+    fetchJson<{ updated: boolean; entry: Record<string, unknown> }>(`/api/v1/memory/${encodeURIComponent(id)}/status`, { method: 'POST', body: JSON.stringify({ status, reason }) }),
+  getMemoryHistory: (id: string) =>
+    fetchJson<{ history: Array<Record<string, unknown>>; usage: Array<Record<string, unknown>> }>(`/api/v1/memory/${encodeURIComponent(id)}/history`),
+  exportMemories: () =>
+    fetchJson<{ tenantId: string; exportedAt: string; count: number; entries: Array<Record<string, unknown>> }>('/api/v1/memory/export'),
+
+  listLearningProposals: (params?: { roleKey?: string; status?: string }) => {
+    const qs = new URLSearchParams();
+    if (params?.roleKey) qs.set('roleKey', params.roleKey);
+    if (params?.status) qs.set('status', params.status);
+    const q = qs.toString();
+    return fetchJson<{ count: number; proposals: Array<Record<string, unknown>> }>(`/api/v1/learning/proposals${q ? `?${q}` : ''}`);
+  },
+  createLearningProposal: (payload: {
+    roleKey: string;
+    taskId?: string | null;
+    conversationId?: string | null;
+    applicationScope: string;
+    scopeRef?: string | null;
+    originalOutputExcerpt?: string;
+    correctedContent: string;
+    rationale: string;
+    domainConditions?: Record<string, unknown>;
+  }) => fetchJson<{ proposal: Record<string, unknown>; contradictionsDetected: string[]; notePt: string }>('/api/v1/learning/proposals', { method: 'POST', body: JSON.stringify(payload) }),
+  reviewLearningProposal: (id: string, decision: 'APPROVED' | 'REJECTED', allowSupersedeConflicts?: boolean) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/learning/proposals/${encodeURIComponent(id)}/review`, { method: 'POST', body: JSON.stringify({ decision, allowSupersedeConflicts }) }),
+  revertLearningProposal: (id: string, reason: string) =>
+    fetchJson<{ reverted: boolean; proposal: Record<string, unknown> }>(`/api/v1/learning/proposals/${encodeURIComponent(id)}/revert`, { method: 'POST', body: JSON.stringify({ reason }) }),
+  recordLearningOutcome: (id: string, positive: boolean) =>
+    fetchJson<{ recorded: boolean; proposal: Record<string, unknown> }>(`/api/v1/learning/proposals/${encodeURIComponent(id)}/outcome`, { method: 'POST', body: JSON.stringify({ positive }) }),
+
+  listTrainingMaterials: (status?: string) =>
+    fetchJson<{ count: number; materials: Array<Record<string, unknown>> }>(`/api/v1/training/materials${status ? `?status=${encodeURIComponent(status)}` : ''}`),
+  uploadTrainingMaterial: (payload: {
+    title: string;
+    materialType: string;
+    fileName?: string;
+    contentText: string;
+    sourceLabel?: string;
+    expiresAt?: string | null;
+  }) => fetchJson<{ material: Record<string, unknown>; isDuplicate: boolean; duplicateOfId: string | null; securityFlags: string[]; distinctionNoticePt: string }>('/api/v1/training/materials', { method: 'POST', body: JSON.stringify(payload) }),
+  searchTrainingPassages: (q: string, limit = 5) =>
+    fetchJson<{ count: number; mechanism: string; passages: Array<Record<string, unknown>> }>(`/api/v1/training/search?q=${encodeURIComponent(q)}&limit=${limit}`),
+  listTrainingPrograms: (roleKey?: string) =>
+    fetchJson<{ count: number; programs: Array<Record<string, unknown>> }>(`/api/v1/training/programs${roleKey ? `?roleKey=${encodeURIComponent(roleKey)}` : ''}`),
+  createTrainingProgram: (payload: {
+    roleKey: string;
+    title: string;
+    objectives: string[];
+    materialIds?: string[];
+    expectedCompetencies?: string[];
+    exercises?: Array<{ title: string; prompt: string; expectedCriteria: string }>;
+    initialScore?: number | null;
+  }) => fetchJson<{ program: Record<string, unknown>; mechanismNoticePt: string }>('/api/v1/training/programs', { method: 'POST', body: JSON.stringify(payload) }),
+  completeTrainingProgram: (id: string, finalScore: number, needsReview?: boolean) =>
+    fetchJson<{ completed: boolean; program: Record<string, unknown> }>(`/api/v1/training/programs/${encodeURIComponent(id)}/complete`, { method: 'POST', body: JSON.stringify({ finalScore, needsReview }) }),
+
+  listEvaluationSchedules: (roleKey?: string) =>
+    fetchJson<{ count: number; schedules: Array<Record<string, unknown>> }>(`/api/v1/intelligence/evaluation-schedules${roleKey ? `?roleKey=${encodeURIComponent(roleKey)}` : ''}`),
+  createEvaluationSchedule: (payload: { roleKey: string; competencyFocus?: string; scenarioIds?: string[]; cadence: 'WEEKLY' | 'MONTHLY' | 'QUARTERLY' | 'ON_CHANGE' }) =>
+    fetchJson<{ saved: boolean; schedule: Record<string, unknown> }>('/api/v1/intelligence/evaluation-schedules', { method: 'POST', body: JSON.stringify(payload) }),
+  listProgressiveSpecializations: (roleKey?: string) =>
+    fetchJson<{ count: number; specializations: Array<Record<string, unknown>> }>(`/api/v1/intelligence/specializations${roleKey ? `?roleKey=${encodeURIComponent(roleKey)}` : ''}`),
+  createProgressiveSpecialization: (payload: {
+    baseRoleKey: string;
+    label: string;
+    sector?: string;
+    activity?: string;
+    country?: string;
+    companyType?: string;
+    complexityLevel?: 'BASICA' | 'MEDIA' | 'ALTA' | 'CRITICA';
+    proceduresFocus?: string[];
+    knowledgeArea?: string;
+  }) => fetchJson<{ specialization: Record<string, unknown>; permissionsElevated: boolean }>('/api/v1/intelligence/specializations', { method: 'POST', body: JSON.stringify(payload) }),
+  checkPreTaskLimitations: (payload: { roleKey: string; instruction: string; structuredData?: Record<string, unknown> | null }) =>
+    fetchJson<Record<string, unknown>>('/api/v1/intelligence/limitations/check', { method: 'POST', body: JSON.stringify(payload) }),
+  listCitations: (params?: { taskId?: string; roleKey?: string }) => {
+    const qs = new URLSearchParams();
+    if (params?.taskId) qs.set('taskId', params.taskId);
+    if (params?.roleKey) qs.set('roleKey', params.roleKey);
+    const q = qs.toString();
+    return fetchJson<{ count: number; citations: Array<Record<string, unknown>> }>(`/api/v1/intelligence/citations${q ? `?${q}` : ''}`);
+  },
+  recordCitations: (payload: { taskId?: string | null; roleKey: string; citations: Array<Record<string, unknown>> }) =>
+    fetchJson<{ count: number; citations: Array<Record<string, unknown>> }>('/api/v1/intelligence/citations', { method: 'POST', body: JSON.stringify(payload) }),
+  getCommunicationProfile: (roleKey: string) =>
+    fetchJson<{ profile: Record<string, unknown> }>(`/api/v1/intelligence/communication/${encodeURIComponent(roleKey)}`),
+  upsertCommunicationProfile: (roleKey: string, payload: Record<string, unknown>) =>
+    fetchJson<{ profile: Record<string, unknown>; invariantsGuaranteed: Record<string, boolean> }>(`/api/v1/intelligence/communication/${encodeURIComponent(roleKey)}`, { method: 'PUT', body: JSON.stringify(payload) }),
+
+  // === AE-02: M09–M16 (Organograma, Director-Geral, Delegação, Equipas, Reuniões, Revisão, Conflitos, Substituição) ===
+  listOrgChart: (q?: string) =>
+    fetchJson<{ count: number; nodes: Array<Record<string, unknown>> }>(`/api/v1/org-chart${q ? `?q=${encodeURIComponent(q)}` : ''}`),
+  createOrgNode: (payload: {
+    parentNodeId?: string | null;
+    nodeType: string;
+    name: string;
+    title?: string | null;
+    roleKey?: string | null;
+    department?: string | null;
+    relationType?: string;
+    workloadCapacity?: number;
+  }) => fetchJson<{ saved: boolean; node: Record<string, unknown> }>('/api/v1/org-chart/nodes', { method: 'POST', body: JSON.stringify(payload) }),
+  updateOrgNode: (id: string, payload: Record<string, unknown>) =>
+    fetchJson<{ updated: boolean; node: Record<string, unknown> }>(`/api/v1/org-chart/nodes/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  exportOrgChart: (format: 'json' | 'csv' = 'json') =>
+    fetchJson<Record<string, unknown>>(`/api/v1/org-chart/export?format=${format}`),
+  orchestrateGeneralDirector: (payload: { objective: string; dossiers: Array<Record<string, unknown>>; correlationId?: string }) =>
+    fetchJson<Record<string, unknown>>('/api/v1/digital-org/director/orchestrate', { method: 'POST', body: JSON.stringify(payload) }),
+  listDelegations: (correlationId?: string) =>
+    fetchJson<{ count: number; delegations: Array<Record<string, unknown>> }>(`/api/v1/digital-org/delegations${correlationId ? `?correlationId=${encodeURIComponent(correlationId)}` : ''}`),
+  createDelegation: (payload: Record<string, unknown>) =>
+    fetchJson<{ delegation: Record<string, unknown>; autonomyElevated: boolean }>('/api/v1/digital-org/delegations', { method: 'POST', body: JSON.stringify(payload) }),
+  listDigitalTeams: () =>
+    fetchJson<{ count: number; teams: Array<Record<string, unknown>> }>('/api/v1/digital-org/teams'),
+  createDigitalTeam: (payload: Record<string, unknown>) =>
+    fetchJson<{ saved: boolean; team: Record<string, unknown> }>('/api/v1/digital-org/teams', { method: 'POST', body: JSON.stringify(payload) }),
+  listAgentMeetings: () =>
+    fetchJson<{ count: number; meetings: Array<Record<string, unknown>> }>('/api/v1/digital-org/meetings'),
+  createAgentMeeting: (payload: { topic: string; agenda: string[]; participants: string[]; contextData?: Record<string, unknown> | null; maxRounds?: number }) =>
+    fetchJson<{ meeting: Record<string, unknown>; minutes: Record<string, unknown> }>('/api/v1/digital-org/meetings', { method: 'POST', body: JSON.stringify(payload) }),
+  listIndependentReviews: () =>
+    fetchJson<{ count: number; reviews: Array<Record<string, unknown>> }>('/api/v1/digital-org/reviews'),
+  createIndependentReview: (payload: Record<string, unknown>) =>
+    fetchJson<{ saved: boolean; review: Record<string, unknown> }>('/api/v1/digital-org/reviews', { method: 'POST', body: JSON.stringify(payload) }),
+  listConflicts: () =>
+    fetchJson<{ count: number; conflicts: Array<Record<string, unknown>> }>('/api/v1/digital-org/conflicts'),
+  createConflict: (payload: { subject: string; positions: Array<Record<string, unknown>>; correlationId?: string }) =>
+    fetchJson<{ conflict: Record<string, unknown>; hasDivergence: boolean; majorityAutoDecisionBlocked: boolean }>('/api/v1/digital-org/conflicts', { method: 'POST', body: JSON.stringify(payload) }),
+  resolveConflict: (id: string, note: string) =>
+    fetchJson<{ resolved: boolean; conflict: Record<string, unknown> }>(`/api/v1/digital-org/conflicts/${encodeURIComponent(id)}/resolve`, { method: 'POST', body: JSON.stringify({ note }) }),
+  listSubstitutions: () =>
+    fetchJson<{ count: number; substitutions: Array<Record<string, unknown>> }>('/api/v1/digital-org/substitutions'),
+  createSubstitution: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/digital-org/substitutions', { method: 'POST', body: JSON.stringify(payload) })
 };

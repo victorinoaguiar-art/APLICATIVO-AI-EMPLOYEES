@@ -1,0 +1,178 @@
+{
+  "prompt": "AE-02",
+  "implementationCommit": "2444d3119db47342b4a1e736cfb9ebb7910ff9d5",
+  "generatedAt": "2026-12-28T12:12:08.417Z",
+  "totalFiles": 34,
+  "files": [
+    {
+      "path": "docs/ai-employees/AE-02/ARQUITECTURA_MEMORIA_M01.md",
+      "sizeBytes": 598,
+      "sha256": "f56e91acee2c63bf8b2642c77eab9d3c2cf56a9dbe2379386e87028b61576f2d"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/AUDITORIA_1_E_CORRECCOES.md",
+      "sizeBytes": 3692,
+      "sha256": "e0fd510c86d9a98121c63f440f5efbf6901c08d822657033ec43b2e1c849b950"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/AUDITORIA_2_FINAL.md",
+      "sizeBytes": 2467,
+      "sha256": "0a3be1fbc4fd13ffb649f96018f11e65880bd85e8687204a41a825ee0572ed4d"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/CENTRO_FORMACAO_M03.md",
+      "sizeBytes": 408,
+      "sha256": "73776dcce56af5f5e9ff1c0deea637d9fd4b61f9c5e5e82803a998794314f793"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/COLABORACAO_MULTIAGENTE_M10_M16.md",
+      "sizeBytes": 837,
+      "sha256": "36246e6b7201f6aa528777a744b3254af17d7924877fd218b7c8029c1def92f5"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/COMPARACAO_MATURIDADE_AE01_3_1_VS_AE02.md",
+      "sizeBytes": 882,
+      "sha256": "a0d38c12404e8d69df173d702c305ee6cb349c5d8e101ec164fc75de279808c2"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/CONTINUIDADE_AE03.md",
+      "sizeBytes": 389,
+      "sha256": "2062fa1363aa88e8796b4c62b588375693f8c28d83c01b8d7d5e8a8051c41aa0"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/CONTROLO_CUSTOS_AE02.md",
+      "sizeBytes": 324,
+      "sha256": "d5d084a9464f14c1c0c14d4ddee8981ce6b229c87b7a7aa8e26ca14f04e10d1a"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/EVIDENCIAS_MARVINE_TESTE_DIGITAL.md",
+      "sizeBytes": 586,
+      "sha256": "eab9a221da47c7700d1020743bdf6265b786abdd290cd3c892971c566ca59838"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/INVENTARIO_500_FUNCIONARIOS_AE02.json",
+      "sizeBytes": 206966,
+      "sha256": "95822d8f211a82a44d73b8a1fd4506cab1ad9df976faf94cd50590bbd9582ef6"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/MATRIZ_500_FUNCIONARIOS_AE02.xlsx",
+      "sizeBytes": 31031,
+      "sha256": "971fe4d366f860a09e3804ea4a6a09a87073484acc39ca0e2989a72c64655843"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/MATRIZ_60_MELHORIAS_AE02.json",
+      "sizeBytes": 145325,
+      "sha256": "1063ca12946f1678b8873efe1f303cc0c1cf0216fcebf1f69c3974df111063d2"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.json",
+      "sizeBytes": 17250,
+      "sha256": "e66ab1cdcbb451894854e7b5d1e06f2ad5e62a142664e0a7137accbdc242d4e5"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/MATRIZ_M01_A_M16.md",
+      "sizeBytes": 3805,
+      "sha256": "4705f4e71b8bc1d2685fa6859e744e7b620b5df90821e2db4fd0cd82c384dff1"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/MATRIZ_M01_M16_E_TESTES_AE02.xlsx",
+      "sizeBytes": 6909,
+      "sha256": "55001a713577ec198977fa64e6fa13f93e0ca37a71443591aaa72350b963caf7"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/MODELO_APRENDIZAGEM_M02.md",
+      "sizeBytes": 532,
+      "sha256": "7d81eec0e84b546fa2d4fa55f4026f0534c6a6de71e96daa3e0536ab66ad2d6f"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/ORGANOGRAMA_DIGITAL_M09.md",
+      "sizeBytes": 215,
+      "sha256": "4ee9d9a5ba0e5b2b27a091cc8fe6af8f941f5b630e8ff9cb5292e621ce6913da"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/PROCEDIMENTOS_PROFISSIONAIS_AE02.json",
+      "sizeBytes": 239575,
+      "sha256": "d9005365ad1195f3dcefa9c1343719de991db8f181a07ab298856a9c5d3819c9"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/PROGRESSO_EXECUCAO_AE02.json",
+      "sizeBytes": 6644,
+      "sha256": "d868823afa00834dc9ffc83561eafec876d9598f3339b924420be747f5adb2b3"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/RELATORIO_BUILD_CI_AE02.md",
+      "sizeBytes": 268,
+      "sha256": "5b503616a9d7aa4fbe1807de498e74dae70d87a5b2b8c56d20bd143caece4a15"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/RELATORIO_ESPECIALIZACAO_481_EP1.md",
+      "sizeBytes": 1844,
+      "sha256": "7cd79f9ff1ca71f9907ba8c8ceac2a904cdeec8a45eaaeaa39d0c41e862549b1"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/RELATORIO_EXECUTIVO_AE02.md",
+      "sizeBytes": 1429,
+      "sha256": "1b97d0cecf7f33af53df1ca88452af0007784f869f7dedd4ac0d7c6852e2aa05"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/RELATORIO_EXECUTIVO_AE02.pdf",
+      "sizeBytes": 4628,
+      "sha256": "189864437f27cee336d2b22ee18450c157b453a8b43902d1ac04a091edc0c01e"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/RELATORIO_POSTGRESQL_MIGRACAO_008.md",
+      "sizeBytes": 436,
+      "sha256": "8ffe2a1d8d6260075973e5fb400b6029ba139e694814dc622741faecc00c2133"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/RESULTADOS_TESTES_AE02.json",
+      "sizeBytes": 14958,
+      "sha256": "40272886e15d21446c7b221eb21010954c87b21b0cfb5b763d7333107496a2b6"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/RISCOS_E_PENDENCIAS_AE02.md",
+      "sizeBytes": 423,
+      "sha256": "257a135850267ca47918b05d16b346f1560d2c4a87445adff5e45c368b874b34"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/TESTES_NAVEGADOR.json",
+      "sizeBytes": 5044,
+      "sha256": "8812d583436680d102f73e45b1d8f5fbc454a116a18f667c9442c14037927654"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/resultados/backend_ae02_results.json",
+      "sizeBytes": 173135,
+      "sha256": "50553469876ead34dbbfa93681b6a8bba9e65f34f20229dd17d7c5301ddebd64"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/resultados/clean_build_ae02.txt",
+      "sizeBytes": 2347,
+      "sha256": "604b9eabb4f9ebb627d0c94ee02bffdabbc32c0985c67d6633437e159b099763"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/screenshots/01_ae02_chatbox_15_prioritarios.png",
+      "sizeBytes": 343109,
+      "sha256": "c9add98188e3390d7fb30f02a761cc768c20a4e279a8d042702f11e7c39ba4e3"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/screenshots/02_ae02_memoria_aprendizagem_m01_m02.png",
+      "sizeBytes": 268041,
+      "sha256": "69e9912531b77d52d02f5e3308423752d9a655cdd0a2c01410df07e7f6dace76"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/screenshots/03_ae02_formacao_avaliacao_m03_m06.png",
+      "sizeBytes": 266251,
+      "sha256": "927fadd926bcf0eecfd323b1ecbc88fee58554b0b09f5057335cc62c51f220f5"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/screenshots/04_ae02_organograma_director_m09_m11.png",
+      "sizeBytes": 268021,
+      "sha256": "619fba9dd825cab9bc3e4b78b98e6ea1fcd8c2632303e3d2ea5a0c85a768635f"
+    },
+    {
+      "path": "docs/ai-employees/AE-02/screenshots/05_ae02_equipas_reunioes_conflitos_m12_m16.png",
+      "sizeBytes": 253099,
+      "sha256": "6d7bd6c9c5b677a3ed8f6120552ee40b7404154fee25e1499c863b4e32623d9c"
+    }
+  ]
+}

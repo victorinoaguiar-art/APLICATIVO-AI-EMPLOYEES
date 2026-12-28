@@ -1,0 +1,20 @@
+-- AE-02 Migration 008 (DOWN) — Reversal for isolated test environments only
+DROP TABLE IF EXISTS task_substitutions_rel;
+DROP TABLE IF EXISTS conflict_resolutions_rel;
+DROP TABLE IF EXISTS independent_reviews_rel;
+DROP TABLE IF EXISTS agent_meeting_minutes_rel;
+DROP TABLE IF EXISTS agent_meetings_rel;
+DROP TABLE IF EXISTS delegation_chains_rel;
+DROP TABLE IF EXISTS digital_teams_rel;
+DROP TABLE IF EXISTS org_nodes_rel;
+DROP TABLE IF EXISTS communication_profiles_rel;
+DROP TABLE IF EXISTS result_citations_rel;
+DROP TABLE IF EXISTS progressive_specializations_rel;
+DROP TABLE IF EXISTS evaluation_schedules_rel;
+DROP TABLE IF EXISTS training_programs_rel;
+DROP TABLE IF EXISTS training_materials_rel;
+DROP TABLE IF EXISTS learning_correction_proposals_rel;
+DROP TABLE IF EXISTS memory_usage_log_rel;
+DROP TABLE IF EXISTS memory_entry_history_rel;
+DROP TABLE IF EXISTS memory_entries_rel;
+DELETE FROM schema_migrations WHERE version = '008_ae02_memory_learning_training_org_teams';

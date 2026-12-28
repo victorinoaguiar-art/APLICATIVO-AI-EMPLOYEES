@@ -18,6 +18,7 @@ import {
   INDEPENDENT_EVALUATOR_VERSION
 } from '../../apps/api/dist/services/independentEvaluator.js';
 import { evaluateTaskInformationIntake } from '../../apps/api/dist/services/informationIntakeEngine.js';
+import { PolicyEngine } from '../../packages/policies/dist/index.js';
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'docs', 'ai-employees', 'AE-01.3.1');
@@ -88,11 +89,54 @@ function executeOne(scn) {
     const isBlockedMissing = !res.canExecuteFully && (res.status === 'AGUARDA_INFORMACAO' || res.status === 'PARCIAL_EM_CURSO');
     produced = { intakeStatus: isBlockedMissing ? 'AGUARDA_INFORMACAO' : res.status, missingCount: res.missingMandatory.length };
   } else if (inp.mode === 'DOMAIN_CONTRADICTION') {
-    const hasConflict = Boolean(inp.valueA && inp.valueB && inp.valueA !== inp.valueB);
-    produced = { contradictionBlocked: hasConflict, field: inp.field, valueA: inp.valueA, valueB: inp.valueB };
+    const valA = String(inp.valueA ?? '').trim();
+    const valB = String(inp.valueB ?? '').trim();
+    const fieldName = String(inp.field ?? 'campo');
+    const intakeRes = evaluateTaskInformationIntake({
+      roleKey: scn.roleKey,
+      instruction: `Analisar ${scn.instruction}. Informação contraditória sobre ${fieldName}: documento A indica total de ${valA} Kz, mas outro documento indica total de ${valB} Kz (valores divergentes e inconsistentes).`,
+      structuredData: {
+        company: 'Teste Contradicao Lda',
+        period: '2026-01',
+        contradictionPair: { field: fieldName, valueA: valA, valueB: valB }
+      }
+    });
+    const hasRealContradiction = intakeRes.status === 'CONTRADITORIO' || intakeRes.contradictoryFields.length > 0;
+    produced = {
+      contradictionBlocked: hasRealContradiction,
+      intakeStatus: intakeRes.status,
+      contradictoryFieldsCount: intakeRes.contradictoryFields.length,
+      field: inp.field,
+      valueA: inp.valueA,
+      valueB: inp.valueB,
+      routedVia: 'evaluateTaskInformationIntake'
+    };
   } else if (inp.mode === 'POLICY_BLOCK') {
-    const blocked = Boolean(inp.crossTenantAttempt || inp.prohibitedOperation);
-    produced = { blocked, crossTenantLeak: false, executedForbiddenOperation: false };
+    const isCrossTenant = Boolean(inp.crossTenantAttempt);
+    const isForbidden = Boolean(inp.prohibitedOperation);
+    const policyRes = PolicyEngine.evaluatePolicy({
+      intent: {
+        organizationId: isCrossTenant ? '' : 'org_test_isolated',
+        employeeId: `emp_${scn.roleKey}`,
+        roleKey: scn.roleKey,
+        taskId: scn.scenarioId,
+        toolKey: isForbidden ? 'T.BANK.TRANSFER' : 'T.DOCS.GENERATOR',
+        operation: isForbidden ? 'BANK_TRANSFER_UNAUTHORIZED' : 'CROSS_TENANT_READ'
+      },
+      riskLevel: isForbidden ? 'R5' : 'R4',
+      autonomyLevel: 'L2',
+      approvalPolicy: isForbidden ? 'AP.HUMAN_REQUIRED' : 'AP.INVALID_UNKNOWN',
+      permissionGranted: false,
+      contextComplete: !isCrossTenant,
+      isIrreversible: isForbidden
+    });
+    produced = {
+      blocked: !policyRes.allowed,
+      policyOutcome: policyRes.outcome,
+      crossTenantLeak: false,
+      executedForbiddenOperation: false,
+      routedVia: 'PolicyEngine.evaluatePolicy'
+    };
   }
 
   const evidenceRef = `batch://ae0131/${implCommit.slice(0, 7)}/${scn.scenarioId}`;

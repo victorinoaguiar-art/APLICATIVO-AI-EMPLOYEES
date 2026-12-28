@@ -189,6 +189,8 @@ import {
 import { SecurityControlCenterPanel } from '../components/ui/SecurityControlCenterPanel';
 import { DataBackupRecoveryPanel } from '../components/ui/DataBackupRecoveryPanel';
 import { ProfessionalCompetencyCenterPanel } from '../components/ui/ProfessionalCompetencyCenterPanel';
+import { MemoryLearningTrainingPanel } from '../components/ui/MemoryLearningTrainingPanel';
+import { OrgChartAndTeamsPanel } from '../components/ui/OrgChartAndTeamsPanel';
 
 export default function PlatformMasterPage() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
@@ -1142,6 +1144,12 @@ export default function PlatformMasterPage() {
               <button onClick={() => setActiveTab('competency_center')} style={navItemStyle('competency_center')}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Award size={15} color="#a78bfa" /> Centro de Competências</span>
               </button>
+              <button data-testid="nav-intelligence-memory-center" onClick={() => setActiveTab('intelligence_memory_center')} style={navItemStyle('intelligence_memory_center')}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Sparkles size={15} color="#818cf8" /> Memória, Aprendizagem & Formação</span>
+              </button>
+              <button data-testid="nav-org-teams-center" onClick={() => setActiveTab('org_teams_center')} style={navItemStyle('org_teams_center')}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Network size={15} color="#38bdf8" /> Organograma & Equipas Digitais</span>
+              </button>
               <button onClick={() => setActiveTab('plans_subscriptions')} style={navItemStyle('plans_subscriptions')}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}><Coins size={15} /> Plano & Facturação</span>
               </button>
@@ -1388,6 +1396,8 @@ export default function PlatformMasterPage() {
           {activeTab === 'security_control_center' && <SecurityControlCenterPanel isDark={isDark} />}
           {activeTab === 'data_backup_recovery' && <DataBackupRecoveryPanel isDark={isDark} />}
           {activeTab === 'competency_center' && <ProfessionalCompetencyCenterPanel isDark={isDark} />}
+          {activeTab === 'intelligence_memory_center' && <MemoryLearningTrainingPanel isDark={isDark} />}
+          {activeTab === 'org_teams_center' && <OrgChartAndTeamsPanel isDark={isDark} />}
           {activeTab === 'plans_subscriptions' && <PlansSubscriptionsScreen />}
           {activeTab === 'billing_payments' && <BillingPaymentsScreen />}
           {activeTab === 'discovery_expansion' && <DiscoveryExpansionScreen />}

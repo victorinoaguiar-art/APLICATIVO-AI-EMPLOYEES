@@ -15,6 +15,10 @@ import {
   PRIORITY_15_ROLE_KEYS,
   buildPriorityProcedures
 } from './priority15Profiles.js';
+import {
+  DOMAIN_SPECIALIZATION_BY_KEY,
+  materializeDomainProcedures
+} from './domains/index.js';
 
 import {
   analyzeMaterialDifferentiation500,
@@ -25,7 +29,7 @@ import {
   ProfessionalMaturityEngine
 } from './maturityEngine.js';
 
-export const PROFILE_SCHEMA_VERSION = '1.1.0';
+export const PROFILE_SCHEMA_VERSION = '1.2.0';
 
 // Archetype descriptions in Portuguese (Portugal) for genuine functional composition
 const ARCHETYPE_FUNCTIONS: Record<string, { label: string; method: string; output: string; step: string }> = {
@@ -229,6 +233,7 @@ function buildRoleProcedures(
 export function buildStructuredProfileForRole(role: RolePack): StructuredProfessionalProfile {
   const deptSpec = getDepartmentSpec(role.department);
   const blueprint = PRIORITY_15_AND_COMPANION_BLUEPRINTS[role.role_key];
+  const domainSpec = !blueprint ? DOMAIN_SPECIALIZATION_BY_KEY[role.role_key] : undefined;
   const deptEngine = deptSpec.deterministicEngineKey;
   const deterministicEngineKey = blueprint
     ? blueprint.deterministicEngineKey
@@ -244,15 +249,21 @@ export function buildStructuredProfileForRole(role: RolePack): StructuredProfess
   const isPriority15 = Boolean(blueprint && blueprint.priorityOrder !== null);
   const specializationOrigin: StructuredProfessionalProfile['specializationOrigin'] = blueprint
     ? (isPriority15 ? 'INDIVIDUAL_PRIORITARIO' : 'INDIVIDUAL_CONTRASTE')
-    : 'COMPOSICAO_DEPARTAMENTAL_DOMINIO';
+    : (domainSpec && !domainSpec.retainEp1Justification
+        ? 'INDIVIDUAL_ESPECIALIZADO'
+        : 'COMPOSICAO_DEPARTAMENTAL_DOMINIO');
 
   const specialty = blueprint
     ? blueprint.specialty
-    : `${deptSpec.departmentPt} — especialidade operacional em ${focusPt} (${archLabels.map(a => a.label).join(' + ')})`;
+    : (domainSpec
+        ? domainSpec.specialtyPt
+        : `${deptSpec.departmentPt} — especialidade operacional em ${focusPt} (${archLabels.map(a => a.label).join(' + ')})`);
 
   const procedures = blueprint
     ? buildPriorityProcedures(blueprint)
-    : buildRoleProcedures(role, deptSpec, specialty, deterministicEngineKey);
+    : (domainSpec
+        ? materializeDomainProcedures(domainSpec, deptSpec.humanOwner, PROFILE_SCHEMA_VERSION, role.approval_policy === 'AP.HUMAN_REQUIRED', Boolean(deterministicEngineKey))
+        : buildRoleProcedures(role, deptSpec, specialty, deterministicEngineKey));
 
   const requiredTools = role.tools.required.length ? [...role.tools.required] : ['T.DOCS.GENERATOR'];
   const availableTools = requiredTools.filter(t => t === 'T.DOCS.GENERATOR');
@@ -286,6 +297,14 @@ export function buildStructuredProfileForRole(role: RolePack): StructuredProfess
     priorityOrder: blueprint?.priorityOrder ?? null,
     priorityLabelPt: blueprint?.priorityLabelPt ?? null,
     specializationOrigin,
+    ...(domainSpec ? {
+      typicalActivities: domainSpec.typicalActivities,
+      peerRelations: domainSpec.peerRelations,
+      verifiableSources: domainSpec.verifiableSources,
+      retainEp1Justification: domainSpec.retainEp1Justification || null
+    } : {
+      retainEp1Justification: null
+    }),
     deterministicEngineKey,
     hasDeterministicEngine: Boolean(deterministicEngineKey),
 
@@ -301,21 +320,23 @@ export function buildStructuredProfileForRole(role: RolePack): StructuredProfess
       category: deptSpec.departmentPt,
       knowledgeArea: blueprint?.knowledgeArea || deptSpec.sectorPt,
       applicableSectors: [deptSpec.sectorPt, 'PMEs e Grandes Empresas em Angola'],
-      description: blueprint?.primaryPurpose || `${deptSpec.mission} Foco específico da função: ${focusPt}.`,
+      description: blueprint?.primaryPurpose || domainSpec?.purposePt || `${deptSpec.mission} Foco específico da função: ${focusPt}.`,
       responsibilityLevel: blueprint?.responsibilityLevel || getResponsibilityLevel(role)
     },
 
     mission: {
-      primaryPurpose: blueprint?.primaryPurpose || `${deptSpec.mission} Actuação dedicada em ${focusPt}.`,
+      primaryPurpose: blueprint?.primaryPurpose || domainSpec?.purposePt || `${deptSpec.mission} Actuação dedicada em ${focusPt}.`,
       expectedResults: blueprint
         ? blueprint.documentsProduced.slice(0, 4)
-        : [archLabels[0].output, ...deptSpec.documents.slice(0, 2)],
+        : (domainSpec ? domainSpec.documentsProduced : [archLabels[0].output, ...deptSpec.documents.slice(0, 2)]),
       responsibilities: blueprint
         ? blueprint.responsibilities
-        : [
-            `Executar tarefas de ${focusPt} no âmbito de ${deptSpec.departmentPt}`,
-            ...deptSpec.responsibilities.slice(0, 3)
-          ],
+        : (domainSpec
+            ? domainSpec.responsibilities
+            : [
+                `Executar tarefas de ${focusPt} no âmbito de ${deptSpec.departmentPt}`,
+                ...deptSpec.responsibilities.slice(0, 3)
+              ]),
       businessBenefits: [
         `Maior rigor e padronização em ${focusPt}`,
         'Redução de erros manuais e retrabalho documental',
@@ -326,16 +347,18 @@ export function buildStructuredProfileForRole(role: RolePack): StructuredProfess
     competencies: {
       core: blueprint
         ? blueprint.coreCompetencies
-        : [
-            `${archLabels[0].label} aplicada a ${focusPt}`,
-            ...deptSpec.commonCompetencies.slice(0, 3)
-          ],
+        : (domainSpec
+            ? domainSpec.competencies
+            : [
+                `${archLabels[0].label} aplicada a ${focusPt}`,
+                ...deptSpec.commonCompetencies.slice(0, 3)
+              ]),
       complementary: blueprint
         ? blueprint.complementaryCompetencies
         : ['Comunicação executiva PT-PT', 'Tratamento de informação insuficiente', 'Colaboração interdepartamental'],
       requiredKnowledge: blueprint
         ? blueprint.requiredKnowledge
-        : [...deptSpec.commonCompetencies.slice(0, 2), 'Jurisdição Angola (AO) e políticas internas'],
+        : (domainSpec ? domainSpec.verifiableSources : [...deptSpec.commonCompetencies.slice(0, 2), 'Jurisdição Angola (AO) e políticas internas']),
       knowledgeRuleIds,
       masteredTools: availableTools,
       requiredTools,
@@ -348,26 +371,28 @@ export function buildStructuredProfileForRole(role: RolePack): StructuredProfess
       ],
       knownLimitations: blueprint
         ? blueprint.knownLimitations
-        : [
-            ...deptSpec.limitations,
-            'Qualquer regra fiscal, legal ou sectorial dinâmica exige validação humana em Angola'
-          ]
+        : (domainSpec
+            ? [...domainSpec.limitations, 'Regras fiscais/legais dinâmicas exigem validação humana em Angola']
+            : [
+                ...deptSpec.limitations,
+                'Qualquer regra fiscal, legal ou sectorial dinâmica exige validação humana em Angola'
+              ])
     },
 
     inputs: {
       mandatoryData: blueprint
         ? blueprint.mandatoryData
-        : ['Identificação da empresa', 'Período de referência', `Dados específicos de ${focusPt}`, 'Objectivo esperado'],
+        : (domainSpec ? domainSpec.mandatoryInputs : ['Identificação da empresa', 'Período de referência', `Dados específicos de ${focusPt}`, 'Objectivo esperado']),
       optionalData: blueprint
         ? blueprint.optionalData
         : ['Histórico comparativo', 'Restrições de orçamento ou prazo', 'Documentos de contexto'],
       requiredDocuments: blueprint
         ? blueprint.requiredDocuments
-        : deptSpec.dependencies,
+        : (domainSpec ? domainSpec.documentsRequired : deptSpec.dependencies),
       referencePeriod: blueprint?.referencePeriod || 'Diária / Semanal / Mensal (conforme tarefa)',
       unitsOfMeasure: blueprint?.unitsOfMeasure || ['Kz (AOA)', 'Percentagem (%)', 'Unidades / Dias'],
       currency: 'AOA',
-      jurisdiction: deptSpec.defaultJurisdiction,
+      jurisdiction: domainSpec?.jurisdiction || deptSpec.defaultJurisdiction,
       acceptedFormats: ['PDF', 'DOCX', 'XLSX', 'CSV', 'TXT', 'JSON']
     },
 
@@ -376,7 +401,7 @@ export function buildStructuredProfileForRole(role: RolePack): StructuredProfess
       taskSequence: procedures.map(p => `${p.id}: ${p.name}`),
       calculationRules: blueprint
         ? blueprint.calculationRules
-        : (deterministicEngineKey ? [`Aplicar motor determinístico ${deterministicEngineKey} para valores exactos`] : ['Cálculos de contagem, percentagens e variações simples com precisão verificável']),
+        : (domainSpec ? [domainSpec.calculationMethod] : (deterministicEngineKey ? [`Aplicar motor determinístico ${deterministicEngineKey} para valores exactos`] : ['Cálculos de contagem, percentagens e variações simples com precisão verificável'])),
       validations: blueprint
         ? blueprint.validations
         : ['Confirmar completude das entradas antes de concluir', 'Separar facto observado de estimativa', 'Respeitar moeda AOA e idioma PT-PT'],
@@ -388,12 +413,12 @@ export function buildStructuredProfileForRole(role: RolePack): StructuredProfess
         : ['Assinalar dados em falta ou contraditórios sem fabricar respostas', 'Escalar operações sensíveis ou de risco elevado a revisão humana'],
       collaborationRoles: blueprint
         ? blueprint.collaborationRoles
-        : deptSpec.collaborationDepartments.map(d => d.toLowerCase().replace(/[^a-z0-9]+/g, '_'))
+        : (domainSpec ? domainSpec.peerRelations : deptSpec.collaborationDepartments.map(d => d.toLowerCase().replace(/[^a-z0-9]+/g, '_')))
     },
 
     outputs: {
-      documentsProduced: blueprint ? blueprint.documentsProduced : deptSpec.documents,
-      documentsAnalyzed: blueprint ? blueprint.documentsAnalyzed : deptSpec.dependencies,
+      documentsProduced: blueprint ? blueprint.documentsProduced : (domainSpec ? domainSpec.documentsProduced : deptSpec.documents),
+      documentsAnalyzed: blueprint ? blueprint.documentsAnalyzed : (domainSpec ? domainSpec.documentsRequired : deptSpec.dependencies),
       documentsReviewed: blueprint ? blueprint.documentsReviewed : [`Entregáveis preliminares de ${focusPt}`],
       documentsRequiringHumanSignature: blueprint
         ? blueprint.documentsRequiringHumanSignature
@@ -402,9 +427,9 @@ export function buildStructuredProfileForRole(role: RolePack): StructuredProfess
         ? blueprint.documentsDependingExternalInfo
         : [`Fontes e registos externos de ${deptSpec.sectorPt}`],
       reports: blueprint ? blueprint.documentsProduced.filter(d => /relat|mapa|análise|painel|síntese/i.test(d)) : [`Relatório de ${focusPt}`],
-      calculations: blueprint ? blueprint.calculationRules : ['Métricas e indicadores do domínio'],
+      calculations: blueprint ? blueprint.calculationRules : (domainSpec ? [domainSpec.calculationMethod] : ['Métricas e indicadores do domínio']),
       recommendations: [`Acções priorizadas de ${focusPt} com responsável, prazo e risco`],
-      kpis: blueprint ? blueprint.kpis : deptSpec.kpis,
+      kpis: blueprint ? blueprint.kpis : (domainSpec ? domainSpec.kpis : deptSpec.kpis),
       exportFormats: ['PDF', 'DOCX', 'XLSX', 'TXT'],
       qualityCriteria: [
         'Exactidão técnica e consistência numérica',

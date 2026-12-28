@@ -1,0 +1,153 @@
+{
+  "prompt": "AE-02",
+  "title": "Inteligência Profissional e Organização Digital (M01–M16)",
+  "branch": "feat/ae-02-intelligence-memory-digital-teams",
+  "baseCommit": "089e8751644082866a8267844559a732603bbcb9",
+  "workflow": [
+    "1. Execução integral (Etapas 0–6)",
+    "2. 1.ª Auditoria independente e correcções",
+    "3. 2.ª Auditoria independente e correcções finais",
+    "4. Envio ao GitHub (Draft PR + CI verde)"
+  ],
+  "updatedAt": "2026-12-28T12:15:00Z",
+  "checkpoints": [
+    {
+      "etapa": "ETAPA_0_BRANCH_E_PROGRESSO",
+      "requisitos": ["§2", "§3"],
+      "estado": "CONCLUIDA",
+      "ficheiros": ["docs/ai-employees/AE-02/PROGRESSO_EXECUCAO_AE02.json"],
+      "migracoes": [],
+      "testes": [],
+      "evidencias": ["Branch feat/ae-02-intelligence-memory-digital-teams criada a partir de 089e875"],
+      "commit": "089e8751644082866a8267844559a732603bbcb9",
+      "pendencias": [],
+      "proximaActividade": "ETAPA_1_ESPECIALIZACAO_481_EP1"
+    },
+    {
+      "etapa": "ETAPA_1_ESPECIALIZACAO_481_EP1",
+      "requisitos": ["§5"],
+      "estado": "CONCLUIDA",
+      "ficheiros": ["packages/rolepack/src/specialization/domains/"],
+      "migracoes": [],
+      "testes": ["npm run build:packages", "ProfessionalMaturityEngine baseline"],
+      "evidencias": ["500 perfis, 481 specs, 9 EP1 justificados, 2567 procedimentos, boilerplate 0.086, 0 pares >= 0.45"],
+      "commit": "91fe6f1",
+      "pendencias": [],
+      "proximaActividade": "ETAPA_2_MIGRACAO_008_RLS"
+    },
+    {
+      "etapa": "ETAPA_2_MIGRACAO_008_RLS",
+      "requisitos": ["§6–§21"],
+      "estado": "CONCLUIDA",
+      "ficheiros": ["packages/shared/migrations/008_ae02_memory_learning_training_org_teams.up.sql", "packages/shared/migrations/008_ae02_memory_learning_training_org_teams.down.sql"],
+      "migracoes": ["008_ae02_memory_learning_training_org_teams"],
+      "testes": ["build:packages"],
+      "evidencias": ["18 tabelas relacionais com FORCE RLS e invariantes CHECK"],
+      "commit": "d095259",
+      "pendencias": ["Validar PG 16 real na Etapa 6"],
+      "proximaActividade": "ETAPA_3_SERVICOS_M01_M08"
+    },
+    {
+      "etapa": "ETAPA_3_SERVICOS_M01_M08",
+      "requisitos": ["M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08"],
+      "estado": "CONCLUIDA",
+      "ficheiros": [
+        "apps/api/src/services/memoryService.ts",
+        "apps/api/src/services/learningService.ts",
+        "apps/api/src/services/trainingCenterService.ts",
+        "apps/api/src/services/intelligenceControlService.ts",
+        "apps/api/src/routes/intelligenceRoutes.ts",
+        "apps/api/src/routes/employeeRoutes.ts"
+      ],
+      "migracoes": [],
+      "testes": ["npm run build --workspace=@ai-employee/api"],
+      "evidencias": ["Serviços M01-M08 e enriquecimento de execução em employeeRoutes compilados com exit 0"],
+      "commit": "7d5b7e2",
+      "pendencias": ["Testes PG reais na Etapa 6"],
+      "proximaActividade": "ETAPA_4_SERVICOS_M09_M16"
+    },
+    {
+      "etapa": "ETAPA_4_SERVICOS_M09_M16",
+      "requisitos": ["M09", "M10", "M11", "M12", "M13", "M14", "M15", "M16"],
+      "estado": "CONCLUIDA",
+      "ficheiros": [
+        "apps/api/src/services/orgChartService.ts",
+        "apps/api/src/services/digitalOrganizationService.ts",
+        "apps/api/src/routes/digitalOrgRoutes.ts",
+        "apps/api/src/server.ts"
+      ],
+      "migracoes": [],
+      "testes": ["npm run build --workspace=@ai-employee/api"],
+      "evidencias": ["Serviços M09-M16, BFS cycle detection em delegação e Director-Geral compilados com exit 0"],
+      "commit": "4d53db2",
+      "pendencias": ["Testes PG reais na Etapa 6"],
+      "proximaActividade": "ETAPA_5_FRONTEND_INTEGRADO"
+    },
+    {
+      "etapa": "ETAPA_5_FRONTEND_INTEGRADO",
+      "requisitos": ["M01–M16 UI", "§4C"],
+      "estado": "CONCLUIDA",
+      "ficheiros": [
+        "apps/web/lib/apiClient.ts",
+        "apps/web/components/ui/MemoryLearningTrainingPanel.tsx",
+        "apps/web/components/ui/OrgChartAndTeamsPanel.tsx",
+        "apps/web/components/ui/ChatboxWorkspace.tsx",
+        "apps/web/app/page.tsx"
+      ],
+      "migracoes": [],
+      "testes": ["npm run typecheck", "npm run lint (eslint --max-warnings=0)"],
+      "evidencias": ["Painéis M01-M16 integrados, data-testid do Chatbox adicionados, 0 erros/warnings"],
+      "commit": "077a978",
+      "pendencias": ["E2E navegador com Chrome CDP na Etapa 6"],
+      "proximaActividade": "ETAPA_6_SUITES_MARVINE_ENTREGAVEIS"
+    },
+    {
+      "etapa": "ETAPA_6_SUITES_MARVINE_ENTREGAVEIS",
+      "requisitos": ["§4", "§22", "§23", "§24"],
+      "estado": "CONCLUIDA",
+      "ficheiros": ["scripts/ae02/", "scripts/ae01-3-1/", "docs/ai-employees/AE-02/", "docs/ai-employees/AE-01/MATRIZ_60_MELHORIAS.json"],
+      "migracoes": [],
+      "testes": ["run-ae02-backend-suite (32/32)", "run-ae02-browser-e2e (4/4, Chatbox 15/15, React #418=0)"],
+      "evidencias": ["backend_ae02_results.json", "TESTES_NAVEGADOR.json", "5 PNG screenshots", "MATRIZ_M01_A_M16.json", "MANIFESTO_EVIDENCIAS_AE02.json"],
+      "commit": "2444d31",
+      "pendencias": [],
+      "proximaActividade": "FASE_2_AUDITORIA_1"
+    },
+    {
+      "etapa": "FASE_2_AUDITORIA_1",
+      "requisitos": ["1.ª Auditoria e Correcções"],
+      "estado": "CONCLUIDA",
+      "ficheiros": ["docs/ai-employees/AE-02/AUDITORIA_1_E_CORRECCOES.md", "apps/api/src/routes/intelligenceRoutes.ts", "apps/api/src/routes/digitalOrgRoutes.ts", "apps/web/components/ui/ChatboxWorkspace.tsx"],
+      "migracoes": [],
+      "testes": ["AE02-M01-06", "AE02-M09-02", "next build limpo"],
+      "evidencias": ["docs/ai-employees/AE-02/AUDITORIA_1_E_CORRECCOES.md"],
+      "commit": "2444d31",
+      "pendencias": [],
+      "proximaActividade": "FASE_3_AUDITORIA_2"
+    },
+    {
+      "etapa": "FASE_3_AUDITORIA_2",
+      "requisitos": ["2.ª Auditoria e Correcções Finais"],
+      "estado": "CONCLUIDA",
+      "ficheiros": ["docs/ai-employees/AE-02/AUDITORIA_2_FINAL.md"],
+      "migracoes": [],
+      "testes": ["npm test", "npm run verify:security", "npm run typecheck", "npm run lint", "32/32 backend", "4/4 browser E2E"],
+      "evidencias": ["docs/ai-employees/AE-02/AUDITORIA_2_FINAL.md"],
+      "commit": "2444d31",
+      "pendencias": [],
+      "proximaActividade": "FASE_4_GITHUB_PR_CI"
+    },
+    {
+      "etapa": "FASE_4_GITHUB_PR_CI",
+      "requisitos": ["Push", "Draft PR", "CI verde"],
+      "estado": "EM_CURSO",
+      "ficheiros": [],
+      "migracoes": [],
+      "testes": [],
+      "evidencias": [],
+      "commit": null,
+      "pendencias": [],
+      "proximaActividade": "CONCLUIDO"
+    }
+  ]
+}
