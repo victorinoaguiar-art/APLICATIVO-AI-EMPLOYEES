@@ -42,11 +42,13 @@ export function createBusinessIntelligenceRouter(): Router {
   router.get('/api/v1/bi/proactive', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    return res.json(await listProactiveEventsAndRules(tenantId));
+    try { return res.json(await listProactiveEventsAndRules(tenantId)); }
+    catch (err) { return res.status(503).json({ error: err instanceof Error ? err.message : 'PROACTIVE_LIST_ERROR' }); }
   });
   router.post('/api/v1/bi/proactive/rules', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    if (!isApproverOrAdmin(getAuthenticatedRoles(req))) return res.status(403).json({ error: 'FORBIDDEN: Apenas APPROVER/ADMIN criam regras proactivas.' });
     try { return res.status(201).json({ rule: await createProactiveRule({ tenantId, ...req.body }) }); }
     catch (err) { return res.status(400).json({ error: err instanceof Error ? err.message : 'RULE_ERROR' }); }
   });
@@ -69,7 +71,8 @@ export function createBusinessIntelligenceRouter(): Router {
   router.get('/api/v1/bi/waste', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    return res.json({ items: await listWasteOpportunities(tenantId) });
+    try { return res.json({ items: await listWasteOpportunities(tenantId) }); }
+    catch (err) { return res.status(503).json({ error: err instanceof Error ? err.message : 'WASTE_LIST_ERROR' }); }
   });
   router.post('/api/v1/bi/waste', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
@@ -82,7 +85,8 @@ export function createBusinessIntelligenceRouter(): Router {
   router.get('/api/v1/bi/treasury', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    return res.json({ forecasts: await listTreasuryForecasts(tenantId) });
+    try { return res.json({ forecasts: await listTreasuryForecasts(tenantId) }); }
+    catch (err) { return res.status(503).json({ error: err instanceof Error ? err.message : 'TREASURY_LIST_ERROR' }); }
   });
   router.post('/api/v1/bi/treasury', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
@@ -95,7 +99,8 @@ export function createBusinessIntelligenceRouter(): Router {
   router.get('/api/v1/bi/anomalies', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    return res.json({ anomalies: await listAnomalies(tenantId) });
+    try { return res.json({ anomalies: await listAnomalies(tenantId) }); }
+    catch (err) { return res.status(503).json({ error: err instanceof Error ? err.message : 'ANOMALY_LIST_ERROR' }); }
   });
   router.post('/api/v1/bi/anomalies', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
@@ -115,7 +120,8 @@ export function createBusinessIntelligenceRouter(): Router {
   router.get('/api/v1/bi/opportunities', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    return res.json({ opportunities: await listOpportunities(tenantId) });
+    try { return res.json({ opportunities: await listOpportunities(tenantId) }); }
+    catch (err) { return res.status(503).json({ error: err instanceof Error ? err.message : 'OPP_LIST_ERROR' }); }
   });
   router.post('/api/v1/bi/opportunities', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
@@ -128,7 +134,8 @@ export function createBusinessIntelligenceRouter(): Router {
   router.get('/api/v1/bi/simulations', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    return res.json({ simulations: await listDecisionSimulations(tenantId) });
+    try { return res.json({ simulations: await listDecisionSimulations(tenantId) }); }
+    catch (err) { return res.status(503).json({ error: err instanceof Error ? err.message : 'SIM_LIST_ERROR' }); }
   });
   router.post('/api/v1/bi/simulations', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
@@ -141,7 +148,8 @@ export function createBusinessIntelligenceRouter(): Router {
   router.get('/api/v1/bi/daily-reports', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    return res.json({ reports: await listDailyAdminReports(tenantId) });
+    try { return res.json({ reports: await listDailyAdminReports(tenantId) }); }
+    catch (err) { return res.status(503).json({ error: err instanceof Error ? err.message : 'DAILY_LIST_ERROR' }); }
   });
   router.post('/api/v1/bi/daily-reports/generate', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
@@ -154,7 +162,8 @@ export function createBusinessIntelligenceRouter(): Router {
   router.get('/api/v1/performance/snapshots', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    return res.json({ snapshots: await listPerformanceSnapshots(tenantId, req.query.roleKey ? String(req.query.roleKey) : undefined) });
+    try { return res.json({ snapshots: await listPerformanceSnapshots(tenantId, req.query.roleKey ? String(req.query.roleKey) : undefined) }); }
+    catch (err) { return res.status(503).json({ error: err instanceof Error ? err.message : 'PERF_LIST_ERROR' }); }
   });
   router.post('/api/v1/performance/snapshots', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
@@ -165,7 +174,8 @@ export function createBusinessIntelligenceRouter(): Router {
   router.get('/api/v1/performance/improvement-plans', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    return res.json({ plans: await listImprovementPlans(tenantId, req.query.roleKey ? String(req.query.roleKey) : undefined) });
+    try { return res.json({ plans: await listImprovementPlans(tenantId, req.query.roleKey ? String(req.query.roleKey) : undefined) }); }
+    catch (err) { return res.status(503).json({ error: err instanceof Error ? err.message : 'PLAN_LIST_ERROR' }); }
   });
   router.post('/api/v1/performance/improvement-plans', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);

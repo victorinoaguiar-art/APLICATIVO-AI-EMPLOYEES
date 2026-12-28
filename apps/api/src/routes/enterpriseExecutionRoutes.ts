@@ -127,6 +127,7 @@ export function createEnterpriseExecutionRouter(): Router {
   router.post('/api/v1/enterprise/processes/:id/cancel', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    if (!isApproverOrAdmin(getAuthenticatedRoles(req))) return res.status(403).json({ error: 'FORBIDDEN: Apenas APPROVER/ADMIN podem cancelar processos.' });
     try {
       return res.json({ cancelled: true, process: await cancelWorkProcess(tenantId, req.params.id, getActor(req), String(req.body?.reason || 'Cancelado')) });
     } catch (err) {
@@ -170,8 +171,12 @@ export function createEnterpriseExecutionRouter(): Router {
   router.get('/api/v1/enterprise/emails', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    const emails = await listSmartEmails(tenantId, req.query.category ? String(req.query.category) : undefined);
-    return res.json({ count: emails.length, emails });
+    try {
+      const emails = await listSmartEmails(tenantId, req.query.category ? String(req.query.category) : undefined);
+      return res.json({ count: emails.length, emails });
+    } catch (err) {
+      return res.status(503).json({ error: err instanceof Error ? err.message : 'EMAIL_LIST_ERROR' });
+    }
   });
   router.post('/api/v1/enterprise/emails/ingest', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
@@ -197,8 +202,12 @@ export function createEnterpriseExecutionRouter(): Router {
   router.get('/api/v1/enterprise/whatsapp', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    const threads = await listWhatsAppThreads(tenantId);
-    return res.json({ count: threads.length, adapterMode: process.env.WHATSAPP_CLOUD_TOKEN ? 'CONFIGURED_NOT_LIVE' : 'TEST_ADAPTER', threads });
+    try {
+      const threads = await listWhatsAppThreads(tenantId);
+      return res.json({ count: threads.length, adapterMode: process.env.WHATSAPP_CLOUD_TOKEN ? 'CONFIGURED_NOT_LIVE' : 'TEST_ADAPTER', threads });
+    } catch (err) {
+      return res.status(503).json({ error: err instanceof Error ? err.message : 'WHATSAPP_LIST_ERROR' });
+    }
   });
   router.post('/api/v1/enterprise/whatsapp/message', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
@@ -215,7 +224,11 @@ export function createEnterpriseExecutionRouter(): Router {
   router.get('/api/v1/enterprise/excel', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    return res.json({ templates: EXCEL_TEMPLATES_11, workbooks: await listWorkbooks(tenantId) });
+    try {
+      return res.json({ templates: EXCEL_TEMPLATES_11, workbooks: await listWorkbooks(tenantId) });
+    } catch (err) {
+      return res.status(503).json({ error: err instanceof Error ? err.message : 'EXCEL_LIST_ERROR' });
+    }
   });
   router.post('/api/v1/enterprise/excel', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
@@ -231,8 +244,12 @@ export function createEnterpriseExecutionRouter(): Router {
   router.get('/api/v1/enterprise/documents', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    const documents = await listEnterpriseDocuments(tenantId, req.query.folder ? String(req.query.folder) : undefined);
-    return res.json({ count: documents.length, documents });
+    try {
+      const documents = await listEnterpriseDocuments(tenantId, req.query.folder ? String(req.query.folder) : undefined);
+      return res.json({ count: documents.length, documents });
+    } catch (err) {
+      return res.status(503).json({ error: err instanceof Error ? err.message : 'DOC_LIST_ERROR' });
+    }
   });
   router.post('/api/v1/enterprise/documents/batch', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
@@ -248,8 +265,12 @@ export function createEnterpriseExecutionRouter(): Router {
   router.get('/api/v1/enterprise/forms', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    const forms = await listForms(tenantId);
-    return res.json({ count: forms.length, forms });
+    try {
+      const forms = await listForms(tenantId);
+      return res.json({ count: forms.length, forms });
+    } catch (err) {
+      return res.status(503).json({ error: err instanceof Error ? err.message : 'FORM_LIST_ERROR' });
+    }
   });
   router.post('/api/v1/enterprise/forms', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
@@ -275,7 +296,11 @@ export function createEnterpriseExecutionRouter(): Router {
   router.get('/api/v1/enterprise/portals', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    return res.json({ portals: await listPortalMonitors(tenantId) });
+    try {
+      return res.json({ portals: await listPortalMonitors(tenantId) });
+    } catch (err) {
+      return res.status(503).json({ error: err instanceof Error ? err.message : 'PORTAL_LIST_ERROR' });
+    }
   });
   router.post('/api/v1/enterprise/portals', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
@@ -292,7 +317,11 @@ export function createEnterpriseExecutionRouter(): Router {
   router.get('/api/v1/enterprise/sandboxes', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    return res.json({ sandboxes: await listSimulationSandboxes(tenantId) });
+    try {
+      return res.json({ sandboxes: await listSimulationSandboxes(tenantId) });
+    } catch (err) {
+      return res.status(503).json({ error: err instanceof Error ? err.message : 'SANDBOX_LIST_ERROR' });
+    }
   });
   router.post('/api/v1/enterprise/sandboxes', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
@@ -318,7 +347,11 @@ export function createEnterpriseExecutionRouter(): Router {
   router.get('/api/v1/enterprise/reversals', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
-    return res.json({ reversals: await listOperationReversals(tenantId) });
+    try {
+      return res.json({ reversals: await listOperationReversals(tenantId) });
+    } catch (err) {
+      return res.status(503).json({ error: err instanceof Error ? err.message : 'REVERSAL_LIST_ERROR' });
+    }
   });
   router.post('/api/v1/enterprise/reversals', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
