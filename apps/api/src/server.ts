@@ -35,6 +35,8 @@ import { createDocumentRouter } from './routes/documentRoutes.js';
 import { createProfessionalCompetencyRouter } from './routes/professionalCompetencyRoutes.js';
 import { createIntelligenceRouter } from './routes/intelligenceRoutes.js';
 import { createDigitalOrgRouter } from './routes/digitalOrgRoutes.js';
+import { createEnterpriseExecutionRouter } from './routes/enterpriseExecutionRoutes.js';
+import { createBusinessIntelligenceRouter } from './routes/businessIntelligenceRoutes.js';
 import { startRoutineScheduler } from './services/routineSchedulerService.js';
 import { getDeliveryChannelsStatus } from './services/taskDeliveryService.js';
 import { getMultimodalChannelsStatus } from './services/multimodalIntakeService.js';
@@ -500,6 +502,8 @@ app.use(createDataAdminRouter());
 app.use(createProfessionalCompetencyRouter());
 app.use(createIntelligenceRouter());
 app.use(createDigitalOrgRouter());
+app.use(createEnterpriseExecutionRouter());
+app.use(createBusinessIntelligenceRouter());
 app.use(createLegacyEnginesRouter());
 
 const PORT = process.env.PORT || 4000;
