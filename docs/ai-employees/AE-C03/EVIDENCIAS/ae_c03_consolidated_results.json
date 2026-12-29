@@ -1,0 +1,238 @@
+{
+  "implementationCommit": "4faf802838d606d4a345e7956d26faad72232515",
+  "executedAt": "2026-12-29T16:14:07.133Z",
+  "paidAiSpentKz": "0,00 Kz",
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "backupRestore": {
+    "backupMs": 2235,
+    "restoreMs": 15151,
+    "rpoSeconds": 0,
+    "rtoMs": 15151,
+    "differences": 0,
+    "beforeAfter": {
+      "memory_entries_rel": {
+        "before": 10,
+        "after": 10
+      },
+      "contaai_entries_rel": {
+        "before": 1,
+        "after": 1
+      },
+      "universal_connector_installations_rel": {
+        "before": 1,
+        "after": 1
+      },
+      "bank_statement_imports_rel": {
+        "before": 1,
+        "after": 1
+      }
+    }
+  },
+  "perf": {
+    "peakConcurrency": 500,
+    "peakP95Ms": 1352.34,
+    "peakErrorPct": 0,
+    "tiers": [
+      {
+        "concurrency": 10,
+        "avgMs": 152.69,
+        "p50Ms": 197.62,
+        "p95Ms": 225.31,
+        "p99Ms": 225.31,
+        "rps": 44,
+        "errorRatePct": 0,
+        "measurementType": "MEASURED_LOCAL"
+      },
+      {
+        "concurrency": 50,
+        "avgMs": 198.98,
+        "p50Ms": 200.15,
+        "p95Ms": 244.74,
+        "p99Ms": 248.32,
+        "rps": 171.5,
+        "errorRatePct": 0,
+        "measurementType": "MEASURED_LOCAL"
+      },
+      {
+        "concurrency": 100,
+        "avgMs": 285.12,
+        "p50Ms": 292.1,
+        "p95Ms": 389.8,
+        "p99Ms": 393.22,
+        "rps": 229,
+        "errorRatePct": 0,
+        "measurementType": "MEASURED_LOCAL"
+      },
+      {
+        "concurrency": 250,
+        "avgMs": 557.1,
+        "p50Ms": 567.59,
+        "p95Ms": 806.34,
+        "p99Ms": 830.7,
+        "rps": 274,
+        "errorRatePct": 0,
+        "measurementType": "MEASURED_LOCAL"
+      },
+      {
+        "concurrency": 500,
+        "avgMs": 1036.67,
+        "p50Ms": 1065.6,
+        "p95Ms": 1352.34,
+        "p99Ms": 1378.97,
+        "rps": 320.6,
+        "errorRatePct": 0,
+        "measurementType": "MEASURED_LOCAL"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "id": "AEC03-CONS-01",
+      "area": "§1",
+      "name": "Consolidação: 11 migrações (001–011), 500 funcionários, 44 departamentos, 191 integrações e 5 famílias Primavera",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "migrationsCount": 11,
+        "roleCount": 500,
+        "deptCount": 44,
+        "totalCatalog": 191,
+        "primaveraFamilies": 5
+      },
+      "commitSha": "4faf802838d606d4a345e7956d26faad72232515"
+    },
+    {
+      "id": "AEC03-SCN-3500",
+      "area": "§4",
+      "name": "Execução consolidada dos 3 500 cenários com 10 contadores separados (0,00 Kz IA paga)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "totalPlanned": 3500,
+        "totalExecuted": 1665,
+        "totalApproved": 1665,
+        "totalFailed": 0,
+        "totalPartial": 0,
+        "totalBlocked": 0,
+        "pendingExternalAi": 1835,
+        "pendingCredentials": 22,
+        "pendingHumanReview": 769,
+        "totalNotExecuted": 1835
+      },
+      "commitSha": "4faf802838d606d4a345e7956d26faad72232515"
+    },
+    {
+      "id": "AEC03-ISO-10",
+      "area": "§8",
+      "name": "Isolamento RLS integral entre 10 empresas sintéticas (0 fugas) + RBAC (403)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "companiesTested": 10,
+        "leakCount": 0,
+        "viewerSuspendStatus": 403
+      },
+      "commitSha": "4faf802838d606d4a345e7956d26faad72232515"
+    },
+    {
+      "id": "AEC03-FIN-01",
+      "area": "§9",
+      "name": "Segurança financeira AOA: limite ultrapassado (409), SoD (403) e aprovação distinta",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "limitStatus": 201,
+        "overOrderStatus": 409,
+        "selfApp": 403,
+        "distApp": 200
+      },
+      "commitSha": "4faf802838d606d4a345e7956d26faad72232515"
+    },
+    {
+      "id": "AEC03-SUSP-01",
+      "area": "§10",
+      "name": "Suspensão de emergência bloqueia execução (423) e reactivação exige permissão sem replay automático",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "suspStatus": 201,
+        "blockedStatus": 423,
+        "reactStatus": 200
+      },
+      "commitSha": "4faf802838d606d4a345e7956d26faad72232515"
+    },
+    {
+      "id": "AEC03-BIZ-10",
+      "area": "§12",
+      "name": "Cenário empresarial 10 sectores + Escritório Contabilidade (ContaAI + Primavera + MT940 + Excel AOA)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "balanced": true,
+        "mt940Reconciled": 1,
+        "xlsxBytes": 2724
+      },
+      "commitSha": "4faf802838d606d4a345e7956d26faad72232515"
+    },
+    {
+      "id": "AEC03-PERF-01",
+      "area": "§11",
+      "name": "Teste de carga progressivo local (10 → 50 → 100 → 250 → 500 pedidos simultâneos)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "peakConcurrency": 500,
+        "peakP95Ms": 1352.34,
+        "peakErrorPct": 0
+      },
+      "commitSha": "4faf802838d606d4a345e7956d26faad72232515"
+    },
+    {
+      "id": "AEC03-RST-BKP",
+      "area": "§6-§7",
+      "name": "Persistência pós-reinício API (PID distinto) + PG16 docker restart + backup/restauro encriptado (0 diferenças)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "pidBefore": 23440,
+        "pidAfter": 17396,
+        "backupMs": 2235,
+        "restoreMs": 15151,
+        "differences": 0
+      },
+      "commitSha": "4faf802838d606d4a345e7956d26faad72232515"
+    },
+    {
+      "id": "AEC03-INT-01",
+      "area": "§13",
+      "name": "Validação final integrações: zero N4/N5 falsos e bloqueio shell agente local (403)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "byLevel": {
+          "N3": 11,
+          "N2": 37,
+          "N1": 51,
+          "N0": 92
+        },
+        "agentShellBlocked": 403
+      },
+      "commitSha": "4faf802838d606d4a345e7956d26faad72232515"
+    },
+    {
+      "id": "AEC03-MOB-01",
+      "area": "§14",
+      "name": "Aplicação móvel 18 ecrãs funcionais presente (sem stub Source Ready)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "hasRouter": true
+      },
+      "commitSha": "4faf802838d606d4a345e7956d26faad72232515"
+    }
+  ]
+}

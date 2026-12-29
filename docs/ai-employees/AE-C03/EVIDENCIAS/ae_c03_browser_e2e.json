@@ -1,0 +1,55 @@
+{
+  "implementationCommit": "4faf802838d606d4a345e7956d26faad72232515",
+  "executedAt": "2026-12-29T16:15:11.764Z",
+  "apiRestartProof": {
+    "pid1": 26128,
+    "pid2": 23484,
+    "distinctPid": true
+  },
+  "viewports": [
+    {
+      "name": "1920x1080",
+      "noOverflow": true
+    },
+    {
+      "name": "1366x768",
+      "noOverflow": true
+    },
+    {
+      "name": "768x1024",
+      "noOverflow": true
+    },
+    {
+      "name": "390x844",
+      "noOverflow": true
+    },
+    {
+      "name": "360x800",
+      "noOverflow": true
+    }
+  ],
+  "react418Errors": [],
+  "consoleErrorsCount": 0,
+  "checks": [
+    {
+      "id": "AEC03-UI-01",
+      "name": "Dados reais Centro Universal (Conectores 12 + Catálogo 191 + ContaAI)",
+      "passed": true
+    },
+    {
+      "id": "AEC03-UI-02",
+      "name": "5 viewports responsivos sem overflow horizontal (360–1920)",
+      "passed": true
+    },
+    {
+      "id": "AEC03-UI-03",
+      "name": "Logout + login + reinício real API (PID distinto) mantém 20 pacotes sectoriais",
+      "passed": true
+    },
+    {
+      "id": "AEC03-UI-04",
+      "name": "Zero erros React #418 e consola limpa",
+      "passed": true
+    }
+  ]
+}
