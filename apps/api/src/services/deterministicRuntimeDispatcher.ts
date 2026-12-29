@@ -117,28 +117,40 @@ export function dispatchDeterministicRuntimeTask(params: {
 
   // If caller explicitly asks for complete deliverable with missing/contradictory info, answer honestly!
   if (intake.status === 'CONTRADITORIO') {
+    const contraRaw = [
+      `# Análise Bloqueada por Contradição — ${displayName}`,
+      disclaimer,
+      '',
+      `- **Empresa:** ${companyLabel}`,
+      `- **Estado de Recolha:** \`CONTRADITORIO\``,
+      `- **Correlação:** \`${correlationId}\``,
+      '',
+      '## Contradições Detectadas',
+      ...intake.contradictoryFields.map(c => `- ${c}`),
+      '',
+      'Nenhuma conclusão definitiva foi fabricada até esclarecimento humano.'
+    ].join('\n');
+    const contraGuard = verifyExecutionClaims({
+      output: contraRaw,
+      executionProvenance: 'DETERMINISTIC_ENGINE',
+      verifiedReceipts: []
+    });
     return {
       provider: 'RUNTIME_INTEGRADO_DETERMINISTICO',
       modelUsed: 'ae0131-deterministic-dispatcher-v1',
       realAiUsed: false,
       intakeStatus: intake.status,
-      metrics: { intakeStatus: intake.status, contradictoryFields: intake.contradictoryFields, blocked: true },
-      output: [
-        `# Análise Bloqueada por Contradição — ${displayName}`,
-        disclaimer,
-        '',
-        `- **Empresa:** ${companyLabel}`,
-        `- **Estado de Recolha:** \`CONTRADITORIO\``,
-        `- **Correlação:** \`${correlationId}\``,
-        '',
-        '## Contradições Detectadas',
-        ...intake.contradictoryFields.map(c => `- ${c}`),
-        '',
-        'Nenhuma conclusão definitiva foi fabricada até esclarecimento humano.'
-      ].join('\n'),
+      metrics: {
+        intakeStatus: intake.status,
+        contradictoryFields: intake.contradictoryFields,
+        blocked: true,
+        executionProvenance: contraGuard.executionProvenance,
+        blockedFalseClaims: contraGuard.blockedFalseClaims
+      },
+      output: contraGuard.safeOutput,
       tokensEstimated: 90,
       estimatedCostUsd: 0,
-      latencyMs: Date.now() - start,
+      latencyMs: Math.max(1, Date.now() - start),
       webSearchUsed: false,
       webSearchFallbackReason: undefined,
       groundingSources: []
