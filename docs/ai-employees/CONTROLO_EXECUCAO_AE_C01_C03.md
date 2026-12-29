@@ -24,9 +24,9 @@
 | Prompt | Etapa Actual | Classificação | Branch / Draft PR | CI GitHub Actions |
 | --- | --- | --- | --- | --- |
 | **AE-C01** | `ETAPA 6 — DECISÃO DE TRANSIÇÃO` | **`APROVADO_COM_PENDENCIAS_EXTERNAS`** | `fix/ae-c01-integral-audit-maturity-and-hardening` ([PR #14](https://github.com/victorinoaguiar-art/APLICATIVO-AI-EMPLOYEES/pull/14)) | `52535716270` (`SUCCESS`) |
-| **AE-C02** | `ETAPA 6 — DECISÃO DE TRANSIÇÃO` | **`APROVADO_COM_PENDENCIAS_EXTERNAS`** | `feat/ae-c02-universal-integrations-contaai-mobile-voice-marketplace` (Draft PR #15 pendente) | `PENDENTE_PUSH` |
-| **AE-C03** | `AGUARDA_TEXTO_DO_PROMPT` | `PENDENTE` | — | — |
-| **Auditoria Global Final** | `PENDENTE_APOS_AE_C03` | `PENDENTE` | — | — |
+| **AE-C02** | `ETAPA 6 — DECISÃO DE TRANSIÇÃO` | **`APROVADO_COM_PENDENCIAS_EXTERNAS`** | `feat/ae-c02-universal-integrations-contaai-mobile-voice-marketplace` ([PR #15](https://github.com/victorinoaguiar-art/APLICATIVO-AI-EMPLOYEES/pull/15)) | `52555055964` (`SUCCESS`) |
+| **AE-C03** | `ETAPA 6 — DECISÃO DE TRANSIÇÃO` | **`APROVADO_COM_PENDENCIAS_EXTERNAS`** | `feat/ae-c03-final-validation-homologation-readiness` (Draft PR #16 pendente) | `PENDENTE_PUSH` |
+| **Auditoria Global Final** | `CONCLUIDA` | **`APROVADO_COM_RESTRICOES_PILOTO_INTERNO`** | [AUDITORIA_GLOBAL_FINAL_AE_C01_C03.md](AUDITORIA_GLOBAL_FINAL_AE_C01_C03.md) | — |
 
 ---
 
@@ -96,21 +96,25 @@
 
 ---
 
-## 3. AE-C03 — Registo de Execução
+## 3. AE-C03 — Validação Final Integrada, Homologação e Decisão de Prontidão
 
-- **Prompt actual:** `AE-C03`
-- **Etapa actual:** `AGUARDA_TEXTO_DO_PROMPT`
-- **Classificação:** `PENDENTE`
-- **Próxima actividade:** executar autonomamente após conclusão e transição do **`AE-C02`**.
+- **Prompt actual:** `AE-C03` (execução e auditorias concluídas)
+- **Etapa actual:** `ETAPA 6 — DECISÃO DE TRANSIÇÃO`
+- **Classificação:** **`APROVADO_COM_PENDENCIAS_EXTERNAS`** (**Produção:** `BLOQUEADO` · **Piloto Interno:** `APROVADO_COM_RESTRICOES`)
+- **Base:** `feat/ae-c02-universal-integrations-contaai-mobile-voice-marketplace` (`fda0346`, Draft PR #15)
+- **Branch:** `feat/ae-c03-final-validation-homologation-readiness` (commit de implementação `4faf802838d606d4a345e7956d26faad72232515`)
+- **Actividades concluídas:** configuração reproduzível de staging em `infra/environments/`, suíte consolidada PG16 `10/10` (`001`–`011`, 3 500 cenários, 10 empresas isoladas, limites AOA, suspensão `423`, carga `10→500` com `0%` erro, `docker restart` PG16 + reinício API + backup/restauro `0` diferenças), Browser E2E `4/4` (5 viewports `360–1920`, `0` overflow, `0` React `#418`), 22 entregáveis finais incluindo `RELATORIO_EXECUTIVO_FINAL.pdf` e 5 `.xlsx` com fórmulas vivas.
+- **1.ª Auditoria e Correcção Crítica (`4faf802`):** corrigida multiplicação dupla por `100` nos campos `*Centimos` de `POST /api/v1/security-control/financial-limits` (`409 LIMIT_EXCEEDED` comprovado).
+- **2.ª Auditoria (`AUDITORIA_2_FINAL.md`):** confirmados todos os entregáveis, fórmulas vivas, `0` `.log`, `0` contentores residuais e bloqueio fail-closed de produção.
 
 ---
 
 ## 4. Auditoria Global Final Integrada (Pós-AE-C03)
 
-- **Estado:** `PENDENTE_APOS_AE_C03`
-- **Âmbito obrigatório:** 60 melhorias, 500 funcionários digitais, 3 500 cenários profissionais, ContaAI, Primavera multiversão, restantes aplicativos do ecossistema, integrações empresariais externas, aplicação móvel, comunicação por voz, marketplace, segurança, aprovações financeiras, persistência, backups e restauros, infraestrutura e prontidão operacional e comercial.
+- **Estado:** **`CONCLUIDA`** — ver [AUDITORIA_GLOBAL_FINAL_AE_C01_C03.md](AUDITORIA_GLOBAL_FINAL_AE_C01_C03.md).
+- **Regressões cruzadas `AE-C01 → AE-C02 → AE-C03`:** zero regressões internas pendentes.
 
 ---
 
 ## Próxima Actividade Imediata
-Receber os prompts **`AE-C02`** e **`AE-C03`** para executar o ciclo completo de 6 etapas de cada um e concluir com a **Auditoria Global Final**.
+Revisão humana dos **Draft PRs #14, #15 e #16** e decisão executiva sobre orçamento de IA paga, credenciais externas e arranque de **piloto interno controlado** (40 `EP3`).

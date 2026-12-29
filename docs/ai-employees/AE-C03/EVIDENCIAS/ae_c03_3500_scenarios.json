@@ -1,0 +1,18 @@
+{
+  "runId": "aec03_scn_d0337765cbde",
+  "implementationCommit": "4faf802838d606d4a345e7956d26faad72232515",
+  "executedAt": "2026-12-29T16:13:18.919Z",
+  "paidAiSpentKz": "0,00 Kz",
+  "counters": {
+    "totalPlanned": 3500,
+    "totalExecuted": 1665,
+    "totalApproved": 1665,
+    "totalFailed": 0,
+    "totalPartial": 0,
+    "totalBlocked": 0,
+    "pendingExternalAi": 1835,
+    "pendingCredentials": 22,
+    "pendingHumanReview": 769,
+    "totalNotExecuted": 1835
+  }
+}
