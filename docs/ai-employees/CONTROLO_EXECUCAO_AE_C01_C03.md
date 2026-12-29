@@ -1,0 +1,109 @@
+# Controlo de Execução, Auditoria e Qualidade — AE-C01, AE-C02 e AE-C03
+
+- **Repositório:** `victorinoaguiar-art/APLICATIVO-AI-EMPLOYEES`
+- **Idioma / Moeda / Fuso:** Português de Portugal (`pt-PT`) · `AOA` · `Africa/Luanda`
+- **Orçamento gasto em IA externa paga:** **0,00 Kz**
+- **Regras de governação activas:** sem reinício de trabalhos validados, sem merge automático, todos os PRs em rascunho, sem deploy em produção, sem movimentações financeiras ou comunicações externas reais.
+- **Última actualização:** 2026-12-29
+
+---
+
+## Ciclo Obrigatório por Prompt (6 Etapas)
+
+1. **ETAPA 1 — Auditoria Prévia do Prompt:** análise integral de requisitos, omissões, dependências, confronto com o código real e critérios de aceitação.
+2. **ETAPA 2 — Execução Integral:** implementação efectiva, preservação das funcionalidades existentes, testes e evidências.
+3. **ETAPA 3 — Primeira Auditoria da Execução:** auditoria independente sobre código, UI, backend, APIs, BD, segurança, regras de negócio, testes e evidências.
+4. **ETAPA 4 — Correcções Obrigatórias:** resolução efectiva de todas as falhas internas encontradas e revalidação de regressão.
+5. **ETAPA 5 — Segunda Auditoria:** nova auditoria independente confirmando correcções, autenticidade das evidências, persistência e ausência de regressões.
+6. **ETAPA 6 — Decisão de Transição:** classificação formal em `APROVADO`, `APROVADO_COM_PENDENCIAS_EXTERNAS`, `PARCIALMENTE_CONCLUIDO` ou `BLOQUEADO`.
+
+---
+
+## Estado Global da Sequência
+
+| Prompt | Etapa Actual | Classificação | Branch / Draft PR | CI GitHub Actions |
+| --- | --- | --- | --- | --- |
+| **AE-C01** | `ETAPA 6 — DECISÃO DE TRANSIÇÃO` | **`APROVADO_COM_PENDENCIAS_EXTERNAS`** | `fix/ae-c01-integral-audit-maturity-and-hardening` ([PR #14](https://github.com/victorinoaguiar-art/APLICATIVO-AI-EMPLOYEES/pull/14)) | `52535716270` (`SUCCESS`) |
+| **AE-C02** | `AGUARDA_TEXTO_DO_PROMPT` | `PENDENTE` | — | — |
+| **AE-C03** | `AGUARDA_TEXTO_DO_PROMPT` | `PENDENTE` | — | — |
+| **Auditoria Global Final** | `PENDENTE_APOS_AE_C03` | `PENDENTE` | — | — |
+
+---
+
+## 1. AE-C01 — Auditoria Integral, Maturidade e Endurecimento
+
+- **Prompt actual:** `AE-C01` (execução e auditorias concluídas)
+- **Etapa actual:** `ETAPA 6 — DECISÃO DE TRANSIÇÃO`
+- **Classificação:** **`APROVADO_COM_PENDENCIAS_EXTERNAS`**
+- **Base:** `feat/ae-04-integrations-commercial-product-readiness` (`2ed231c`, PR #13)
+- **Branch / Draft PR:** `fix/ae-c01-integral-audit-maturity-and-hardening` / **Draft PR #14**
+
+### 1.1. Requisitos Cobertos e Actividades Concluídas
+- **60 melhorias (`M01`–`M60`):** reavaliadas individualmente contra o código e testes (`VALIDADO_LOCALMENTE: 48`, `PARCIAL: 12`, `NAO_IMPLEMENTADO: 0`).
+- **500 funcionários digitais:** preservados todos os identificadores; os 9 antigos `EP1` (`document_creator`, `business_writer`, `contract_creator`, `legal_document_employee`, `tax_document_employee`, `hr_document_employee`, `document_formatter`, `pdf_employee`, `word_employee`) foram materialmente especializados com 5 procedimentos distintos cada (`500/500 DIFERENCIACAO_COMPROVADA`, `0` sobreposições ≥ `0.45`, boilerplate médio `0.085`).
+- **Maturidade `EP1`–`EP5` (via `ProfessionalMaturityEngine`):**
+  - Antes (`AE-04`): `EP0: 0 · EP1: 9 · EP2: 476 · EP3: 15 · EP4: 0 · EP5: 0`.
+  - Depois (`AE-C01`): **`EP0: 0 · EP1: 0 · EP2: 460 · EP3: 40 · EP4: 0 · EP5: 0`**.
+  - As 40 funções `EP3` comprovaram execução runtime real (3 tarefas × 2 dossiers distintos + 1 caso `AGUARDA_INFORMACAO`). `EP4`/`EP5` permanecem em `0` por exigirem IA real paga e revisão humana OCPCA/OAA/RH.
+- **Regras jurisdicionais de Angola (`knowledgeCatalog.ts`):** +7 regras versionadas (`25` regras AO) e bloqueio fail-closed (`getJurisdictionRules`, `canMakeDefinitiveDecisionWithRule`).
+- **Guardião anti-declaração falsa (`executionClaimGuard.ts`):** activo na emissão determinística, bloqueando afirmações de acções externas sem recibo verificável.
+- **Segregação de funções e fluxo de 9 etapas (`digitalOrganizationService.ts`):** bloqueio `403` por papel e por utilizador + `POST /api/v1/digital-org/workflows/invoice-to-archive`.
+- **Exportação documental (`documentExportService.ts`):** expandido para `PDF`, `DOCX`, `XLSX`, `PPTX`, `CSV` (UTF-8 BOM) e `JSON` canónico com SHA-256 (`15/15` validados fisicamente).
+
+### 1.2. Primeira Auditoria (`AUDITORIA_1_E_CORRECCOES.md`) e Correcções Efectuadas
+1. **Bug real de código — guardião ignorado no retorno `CONTRADITORIO` (`6234427`):** `deterministicRuntimeDispatcher.ts` devolvia cedo em `CONTRADITORIO` sem chamar `verifyExecutionClaims`, fazendo falhar 12 cenários contraditórios de `Tax & Compliance`. Corrigido e revalidado (`1 665/1 665`).
+2. **Bug real de código — `roleKey` inexistente no fluxo de 9 etapas (`16de458`):** `digitalOrganizationService.ts` referenciava `admin_assistant`. Substituído por `letter_employee` e revalidado (`AEC01-SOD-01` **PASS**).
+3. **Alinhamento da suíte PG16 (`run-ae-c01-verification-suite.mjs`):** payload válido em `POST /api/v1/memory`, tabela real `memory_entries_rel` no restauro, aprovação humana distinta (`alfaApprover2` via `/decide`) para as 7 funções `AP.HUMAN_REQUIRED/R4`, e esquemas reais `*Kz` de `DOSSIER_ALFA`/`DOSSIER_BETA` (`40/40` funções aprovadas).
+4. **Inspecção visual das 3 capturas (`Chrome CDP`):** `API LIGADA`, dados reais (`Conectores (12)`, `Pacotes sectoriais disponíveis: 20`), zero `HTTP 404`, zero React `#418`, zero erros de consola.
+
+### 1.3. Segunda Auditoria (`AUDITORIA_2_FINAL.md`)
+- Confirmada a resolução efectiva das falhas anteriores e ausência de regressões.
+- Confirmadas fórmulas vivas no XML de `MATRIZ_MATURIDADE_EP1_EP5.xlsx` (`<f>SUM(B2:B7)</f>`, `<f>SUM(C2:C7)</f>`, `<f>SUM(D2:D7)</f>`).
+- Confirmada autenticidade das evidências: `0` ficheiros `.log`, `0` contentores Docker residuais, `MANIFESTO_SHA256.json` com **38 ficheiros**.
+- Confirmada separação honesta entre execução local determinística (`0,00 Kz`) e pendências externas.
+
+### 1.4. Testes Efectuados e Resultados
+- **3 500 cenários (execução fresca `aec01_scn_eed917c73a58`):** `1 665/1 665` determinísticos aprovados (`0` falhas), `500/500` funcionários (7 cenários cada), `1 835` pendentes de orçamento IA real paga.
+- **Suíte PG16 (`ae_app_runtime`):** `8/8 PASSED` (`JUR-01`, `CLM-01`, `SOD-01`, `MEM-01`, `EP3-01`, `RST-01`, `DOC-01`, `BKP-01`).
+- **15 documentos físicos (`EVIDENCIAS/documentos/`):** `15/15 OK`.
+- **Browser E2E (`apps/web` + API `ae_app_runtime`):** `4/4 PASSED`, F5 + logout/login + reinício real da API (`PID 34428 → 13648`), `0` React `#418`, `0` erros de consola.
+- **GitHub Actions CI (`52535716270`):** `Clean Checkout Local Verification (22.x)` (`1m46s` ✓) e `Deterministic Build, Typecheck, Test & Audit (22.x)` (`3m44s` ✓).
+
+### 1.5. Commits e Evidências Principais
+- **Commits:** `0a92b70`, `26deaa3`, `6234427`, `16de458` (implementação verificada `16de45839013872b89c1c710f765541512eb150a`), `e2eb690` (entregáveis, auditorias e manifesto).
+- **Pasta de evidências:** `docs/ai-employees/AE-C01/` (incluindo `RELATORIO_EXECUTIVO.md`, `AUDITORIA_1_E_CORRECCOES.md`, `AUDITORIA_2_FINAL.md`, `AUDITORIA_60_MELHORIAS.{xlsx,json}`, `MATRIZ_500_FUNCIONARIOS.{xlsx,json}`, `MATRIZ_COMPETENCIAS_PROFISSIONAIS.xlsx`, `MATRIZ_MATURIDADE_EP1_EP5.xlsx`, `RESULTADOS_3500_CENARIOS.{xlsx,json}`, `ANALISE_CUSTOS_IA_AOA.xlsx`, `INVENTARIO_FUNCIONALIDADES_SIMULADAS.md`, `RELATORIO_CORRECCOES.md`, `RELATORIO_TESTES.md`, `PENDENCIAS_EXTERNAS.md`, `PROGRESSO_EXECUCAO_AE_C01.json` e `EVIDENCIAS/MANIFESTO_SHA256.json`).
+
+### 1.6. Pendências Externas Registadas
+- Orçamento autorizado para executar os **1 835 cenários** que requerem IA externa paga (estimativa em `ANALISE_CUSTOS_IA_AOA.xlsx`).
+- Revisão humana por especialistas angolanos (OCPCA / OAA / RH) para progressão `EP3 → EP4/EP5`.
+- Credenciais oficiais / APIs externas dos 12 módulos classificados como `PARCIAL` (`M18`, `M19`, `M23`, `M49`–`M54`, `M57`–`M59`).
+
+---
+
+## 2. AE-C02 — Registo de Execução
+
+- **Prompt actual:** `AE-C02`
+- **Etapa actual:** `AGUARDA_TEXTO_DO_PROMPT`
+- **Classificação:** `PENDENTE`
+- **Próxima actividade:** assim que o texto do prompt **`AE-C02`** for fornecido, iniciar imediatamente a **ETAPA 1 — Auditoria Prévia**, seguindo autonomamente até à **ETAPA 6 — Decisão de Transição**.
+
+---
+
+## 3. AE-C03 — Registo de Execução
+
+- **Prompt actual:** `AE-C03`
+- **Etapa actual:** `AGUARDA_TEXTO_DO_PROMPT`
+- **Classificação:** `PENDENTE`
+- **Próxima actividade:** executar autonomamente após conclusão e transição do **`AE-C02`**.
+
+---
+
+## 4. Auditoria Global Final Integrada (Pós-AE-C03)
+
+- **Estado:** `PENDENTE_APOS_AE_C03`
+- **Âmbito obrigatório:** 60 melhorias, 500 funcionários digitais, 3 500 cenários profissionais, ContaAI, Primavera multiversão, restantes aplicativos do ecossistema, integrações empresariais externas, aplicação móvel, comunicação por voz, marketplace, segurança, aprovações financeiras, persistência, backups e restauros, infraestrutura e prontidão operacional e comercial.
+
+---
+
+## Próxima Actividade Imediata
+Receber os prompts **`AE-C02`** e **`AE-C03`** para executar o ciclo completo de 6 etapas de cada um e concluir com a **Auditoria Global Final**.
