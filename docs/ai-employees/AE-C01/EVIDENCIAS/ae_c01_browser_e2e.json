@@ -1,0 +1,33 @@
+{
+  "implementationCommit": "16de45839013872b89c1c710f765541512eb150a",
+  "executedAt": "2026-12-29T13:51:53.878Z",
+  "apiRestartProof": {
+    "pid1": 34428,
+    "pid2": 13648,
+    "distinctPid": true
+  },
+  "react418Errors": [],
+  "consoleErrorsCount": 0,
+  "checks": [
+    {
+      "id": "AEC01-UI-01",
+      "name": "Integration Hub carrega 12 conectores reais (sem HTTP 404)",
+      "passed": true
+    },
+    {
+      "id": "AEC01-UI-02",
+      "name": "F5 preserva sessão e carrega 20 pacotes sectoriais reais",
+      "passed": true
+    },
+    {
+      "id": "AEC01-UI-03",
+      "name": "Logout + novo login + reinício real da API (PID distinto) mantém dados",
+      "passed": true
+    },
+    {
+      "id": "AEC01-UI-04",
+      "name": "Zero erros React #418 / consola",
+      "passed": true
+    }
+  ]
+}

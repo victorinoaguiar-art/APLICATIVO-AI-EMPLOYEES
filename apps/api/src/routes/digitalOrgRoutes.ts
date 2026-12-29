@@ -9,6 +9,7 @@ import {
   createAndRunAgentMeeting,
   listAgentMeetings,
   executeIndependentReview,
+  executeInvoiceToArchive9StepWorkflow,
   listIndependentReviews,
   detectAndRecordConflict,
   listConflicts,
@@ -236,6 +237,25 @@ export function createDigitalOrgRouter(): Router {
     }
   });
 
+  router.post('/api/v1/digital-org/workflows/invoice-to-archive', async (req, res) => {
+    const tenantId = getAuthenticatedTenantId(req);
+    if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    try {
+      const result = await executeInvoiceToArchive9StepWorkflow({
+        tenantId,
+        invoiceRef: String(req.body?.invoiceRef || 'FT-2026-001'),
+        amountCentimos: Number(req.body?.amountCentimos || 0),
+        supplierName: String(req.body?.supplierName || 'Fornecedor Exemplo'),
+        actorId: getActor(req),
+        humanApproverId: req.body?.humanApproverId ? String(req.body.humanApproverId) : undefined
+      });
+      return res.status(201).json(result);
+    } catch (err) {
+      const sc = (err as { statusCode?: number })?.statusCode || 400;
+      return res.status(sc).json({ error: err instanceof Error ? err.message : 'WORKFLOW_ERROR' });
+    }
+  });
+
   // === M14 — Revisão Independente ===
   router.get('/api/v1/digital-org/reviews', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
@@ -258,6 +278,8 @@ export function createDigitalOrgRouter(): Router {
         taskId: req.body?.taskId || null,
         preparerRoleKey: String(req.body?.preparerRoleKey || ''),
         reviewerRoleKey: String(req.body?.reviewerRoleKey || ''),
+        preparerUserId: req.body?.preparerUserId ? String(req.body.preparerUserId) : null,
+        reviewerUserId: req.body?.reviewerUserId ? String(req.body.reviewerUserId) : null,
         riskLevel: req.body?.riskLevel,
         cycleNumber: req.body?.cycleNumber,
         maxCycles: req.body?.maxCycles,
@@ -269,7 +291,8 @@ export function createDigitalOrgRouter(): Router {
       });
       return res.status(201).json({ saved: true, review });
     } catch (err) {
-      return res.status(409).json({ error: err instanceof Error ? err.message : 'REV_CREATE_ERROR' });
+      const sc = (err as { statusCode?: number })?.statusCode || 409;
+      return res.status(sc).json({ error: err instanceof Error ? err.message : 'REV_CREATE_ERROR' });
     }
   });
 

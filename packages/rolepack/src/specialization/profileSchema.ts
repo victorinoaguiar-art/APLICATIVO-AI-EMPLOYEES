@@ -52,6 +52,8 @@ export interface KnowledgeRuleRef {
   validationStatus: KnowledgeValidationStatus;
   validatedBy: string | null;
   version: string;
+  needsReview?: boolean;
+  changeHistory?: Array<{ version: string; date: string; note: string }>;
 }
 
 export interface ProfessionalProcedure {

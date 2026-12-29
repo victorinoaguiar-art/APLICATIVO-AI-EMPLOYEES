@@ -1,0 +1,39 @@
+{
+  "prompt": "AE-C01",
+  "branch": "fix/ae-c01-integral-audit-maturity-and-hardening",
+  "baseBranch": "feat/ae-04-integrations-commercial-product-readiness",
+  "baseCommit": "2ed231c",
+  "implementationCommit": "16de45839013872b89c1c710f765541512eb150a",
+  "startedAt": "2026-12-29T13:15:00Z",
+  "updatedAt": "2026-12-29T13:55:00Z",
+  "paidAiBudgetKz": "0,00 Kz",
+  "beforeSnapshot": {
+    "maturityByEp": { "EP0": 0, "EP1": 9, "EP2": 476, "EP3": 15, "EP4": 0, "EP5": 0 },
+    "matriz60Summary": { "VALIDADO_LOCALMENTE": 48, "PARCIAL": 12, "NAO_IMPLEMENTADO": 0 },
+    "scenarios3500": { "deterministicEligible": 1665, "requiresRealAi": 1835, "requiresHumanReview": 1100, "requiresExternalInfo": 22 }
+  },
+  "afterSnapshot": {
+    "maturityByEp": { "EP0": 0, "EP1": 0, "EP2": 460, "EP3": 40, "EP4": 0, "EP5": 0 },
+    "matriz60Summary": { "VALIDADO_LOCALMENTE": 48, "PARCIAL": 12, "NAO_IMPLEMENTADO": 0 },
+    "scenarios3500": {
+      "runId": "aec01_scn_eed917c73a58",
+      "total": 3500,
+      "employeesCovered": 500,
+      "deterministicFreshExecuted": 1665,
+      "deterministicApproved": 1665,
+      "deterministicFailed": 0,
+      "pendingRealAiBudget": 1835
+    },
+    "pg16VerificationSuite": { "passed": 8, "total": 8, "physicalDocsValidated": "15/15" },
+    "browserE2E": { "passed": 4, "total": 4, "react418Errors": 0, "consoleErrors": 0, "apiRestartPids": [34428, 13648] }
+  },
+  "stages": [
+    { "id": "S1", "name": "Branch base e snapshot inicial", "status": "DONE" },
+    { "id": "S2", "name": "Especialização real dos 9 EP1 + regras jurisdicionais Angola", "status": "DONE", "commit": "0a92b70" },
+    { "id": "S3", "name": "Guardião anti-declaração falsa, expansão EP3, segregação e PPTX/CSV/JSON", "status": "DONE", "commit": "26deaa3" },
+    { "id": "S4", "name": "Executor 3500 cenários, suíte PG16, 15 documentos e browser E2E", "status": "DONE", "commit": "16de458" },
+    { "id": "S5", "name": "1.ª auditoria independente e correcções", "status": "DONE", "commits": ["6234427", "16de458"] },
+    { "id": "S6", "name": "2.ª auditoria independente, inspecção visual e entregáveis", "status": "DONE" },
+    { "id": "S7", "name": "Push, Draft PR #14 e CI GitHub Actions verde", "status": "READY_FOR_PUSH_AND_CI" }
+  ]
+}

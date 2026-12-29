@@ -9,7 +9,7 @@ import {
   renderPngBarChartBuffer
 } from './chartBuilderService.js';
 
-export type ExportFormat = 'pdf' | 'xlsx' | 'docx' | 'txt';
+export type ExportFormat = 'pdf' | 'xlsx' | 'docx' | 'pptx' | 'csv' | 'json' | 'txt';
 
 export interface CompanyBrandingConfig {
   companyName: string;
@@ -1355,6 +1355,149 @@ function buildTxtBuffer(
   return Buffer.from(lines.join('\n'), 'utf8');
 }
 
+// ======================== PPTX / CSV / JSON BUILDERS (AE-C01 §11) ========================
+
+function buildPptxBuffer(task: ExportableTaskInput, branding: CompanyBrandingConfig, contentSha256: string): Buffer {
+  const blocks = parseMarkdownBlocks(task.output || '');
+  const title = task.title || task.displayName || task.id;
+  const bullets: string[] = [];
+  for (const b of blocks) {
+    if (b.type === 'heading' || b.type === 'bullet' || b.type === 'paragraph') {
+      const clean = b.text.replace(/\s+/g, ' ').trim();
+      if (clean) bullets.push(clean.slice(0, 140));
+    } else if (b.type === 'table') {
+      bullets.push(`${b.headers.join(' | ')} (${b.rows.length} linha(s))`);
+    }
+  }
+  const chunked: string[][] = [];
+  for (let i = 0; i < Math.max(1, bullets.length); i += 5) {
+    chunked.push(bullets.slice(i, i + 5));
+  }
+  const slidesCount = Math.min(8, Math.max(1, chunked.length));
+
+  const slideXml = (idx: number, items: string[]) => {
+    const bodyTexts = items.map((line, li) =>
+      `<a:p><a:r><a:rPr lang="pt-PT" sz="1600"/><a:t>${escapeXml(`${li + 1}. ${line}`)}</a:t></a:r></a:p>`
+    ).join('');
+    return (
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+      'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">' +
+      '<p:cSld><p:spTree>' +
+      '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>' +
+      '<p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>' +
+      '<p:sp><p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>' +
+      '<p:spPr><a:xfrm><a:off x="457200" y="274638"/><a:ext cx="8229600" cy="900000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>' +
+      `<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="pt-PT" sz="2400" b="1"/><a:t>${escapeXml(`${title} (${idx}/${slidesCount})`)}</a:t></a:r></a:p></p:txBody></p:sp>` +
+      '<p:sp><p:nvSpPr><p:cNvPr id="3" name="Content"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>' +
+      '<p:spPr><a:xfrm><a:off x="457200" y="1350000"/><a:ext cx="8229600" cy="4500000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>' +
+      `<p:txBody><a:bodyPr/><a:lstStyle/>${bodyTexts || '<a:p><a:r><a:t>Sem conteúdo adicional.</a:t></a:r></a:p>'}` +
+      `<a:p><a:r><a:rPr lang="pt-PT" sz="1000"/><a:t>${escapeXml(`${branding.companyName} | ${contentSha256}`)}</a:t></a:r></a:p>` +
+      '</p:txBody></p:sp>' +
+      '</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>'
+    );
+  };
+
+  const entries: Array<{ name: string; data: Buffer | string }> = [];
+  const sldIds: string[] = [];
+  const sldRels: string[] = [];
+  const overrides: string[] = [];
+
+  for (let i = 1; i <= slidesCount; i++) {
+    entries.push({ name: `ppt/slides/slide${i}.xml`, data: slideXml(i, chunked[i - 1] || []) });
+    sldIds.push(`<p:sldId id="${255 + i}" r:id="rId${i}"/>`);
+    sldRels.push(`<Relationship Id="rId${i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${i}.xml"/>`);
+    overrides.push(`<Override PartName="/ppt/slides/slide${i}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`);
+  }
+
+  entries.push(
+    {
+      name: '[Content_Types].xml',
+      data:
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+        '<Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>' +
+        overrides.join('') +
+        '</Types>'
+    },
+    {
+      name: '_rels/.rels',
+      data:
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>' +
+        '</Relationships>'
+    },
+    {
+      name: 'ppt/presentation.xml',
+      data:
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+        'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">' +
+        `<p:sldIdLst>${sldIds.join('')}</p:sldIdLst>` +
+        '<p:sldSz cx="9144000" cy="6858000" type="screen4x3"/>' +
+        '<p:notesSz cx="6858000" cy="9144000"/>' +
+        '</p:presentation>'
+    },
+    {
+      name: 'ppt/_rels/presentation.xml.rels',
+      data:
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        sldRels.join('') +
+        '</Relationships>'
+    }
+  );
+
+  return buildZipArchive(entries);
+}
+
+function buildCsvBuffer(task: ExportableTaskInput, branding: CompanyBrandingConfig): Buffer {
+  const esc = (v: string) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const blocks = parseMarkdownBlocks(task.output || '');
+  const lines: string[] = [];
+  const tableBlock = blocks.find(b => b.type === 'table');
+  if (tableBlock && tableBlock.type === 'table') {
+    lines.push(tableBlock.headers.map(esc).join(';'));
+    for (const row of tableBlock.rows) {
+      lines.push(row.map(esc).join(';'));
+    }
+  } else {
+    lines.push(['Tipo', 'Conteudo', 'Empresa', 'Moeda'].map(esc).join(';'));
+    for (const b of blocks) {
+      if (b.type === 'heading' || b.type === 'bullet' || b.type === 'paragraph') {
+        lines.push([b.type, b.text, branding.companyName, 'AOA'].map(esc).join(';'));
+      }
+    }
+  }
+  return Buffer.from('\uFEFF' + lines.join('\r\n'), 'utf8');
+}
+
+function buildJsonBuffer(task: ExportableTaskInput, branding: CompanyBrandingConfig, contentSha256: string): Buffer {
+  const payload = {
+    schemaVersion: '1.0.0',
+    id: task.id,
+    title: task.title || task.id,
+    roleKey: task.roleKey || null,
+    displayName: task.displayName || null,
+    department: task.department || null,
+    company: branding.companyName,
+    country: branding.country || 'Angola',
+    currency: 'AOA',
+    timezone: 'Africa/Luanda',
+    completedAt: task.completedAt || new Date().toISOString(),
+    contentSha256,
+    traceability: task.traceability || null,
+    blocks: parseMarkdownBlocks(task.output || ''),
+    rawMarkdown: task.output || ''
+  };
+  return Buffer.from(JSON.stringify(payload, null, 2), 'utf8');
+}
+
 // ======================== PUBLIC DISPATCHER ========================
 
 export function exportTaskDocument(
@@ -1366,6 +1509,9 @@ export function exportTaskDocument(
   const format: ExportFormat =
     fmt === 'xlsx' || fmt === 'excel' ? 'xlsx' :
     fmt === 'docx' || fmt === 'word' ? 'docx' :
+    fmt === 'pptx' || fmt === 'ppt' || fmt === 'powerpoint' ? 'pptx' :
+    fmt === 'csv' ? 'csv' :
+    fmt === 'json' ? 'json' :
     fmt === 'txt' || fmt === 'text' ? 'txt' : 'pdf';
 
   const contentSha256 = `sha256:${createHash('sha256').update(String(task.output || ''), 'utf8').digest('hex')}`;
@@ -1387,6 +1533,18 @@ export function exportTaskDocument(
     buffer = buildXlsxBuffer(task, branding, contentSha256);
     mimeType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
     fileName = `${slug}.xlsx`;
+  } else if (format === 'pptx') {
+    buffer = buildPptxBuffer(task, branding, contentSha256);
+    mimeType = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
+    fileName = `${slug}.pptx`;
+  } else if (format === 'csv') {
+    buffer = buildCsvBuffer(task, branding);
+    mimeType = 'text/csv; charset=utf-8';
+    fileName = `${slug}.csv`;
+  } else if (format === 'json') {
+    buffer = buildJsonBuffer(task, branding, contentSha256);
+    mimeType = 'application/json; charset=utf-8';
+    fileName = `${slug}.json`;
   } else {
     buffer = buildTxtBuffer(task, branding, contentSha256);
     mimeType = 'text/plain; charset=utf-8';

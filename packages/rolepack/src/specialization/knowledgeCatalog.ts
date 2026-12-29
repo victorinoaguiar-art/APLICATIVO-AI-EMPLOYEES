@@ -330,8 +330,188 @@ export const PROFESSIONAL_KNOWLEDGE_CATALOG: KnowledgeRuleRef[] = [
     validationStatus: 'CONFIRMADA',
     validatedBy: 'AE-01.3',
     version: '1.0.0'
+  },
+  // === Regras Jurisdicionais Adicionais de Angola (AE-C01 §6) ===
+  {
+    id: 'KR-AO-II-001',
+    description: 'Imposto Industrial (Angola) — apuramento de matéria colectável, regime geral vs simplificado e liquidação anual sujeita a validação contabilística/fiscal.',
+    source: 'Código do Imposto Industrial (Angola — Lei n.º 19/14 e alterações vigentes)',
+    documentRef: 'Lei n.º 19/14',
+    country: 'AO',
+    jurisdiction: 'Angola',
+    sector: null,
+    department: 'Tax & Compliance',
+    roleKey: 'corporate_tax',
+    publishedAt: '2014-10-22',
+    effectiveDate: '2015-01-01',
+    expiresAt: null,
+    ruleType: 'REGRA_LEGAL_CONFIRMADA',
+    validationStatus: 'EXIGE_VALIDACAO_HUMANA',
+    validatedBy: 'Confirmar taxa geral e alterações anuais do OGE antes de decisão definitiva',
+    version: '1.1.0',
+    needsReview: true,
+    changeHistory: [{ version: '1.1.0', date: '2026-12-29', note: 'Registo versionado AE-C01 com gate obrigatório de revisão humana.' }]
+  },
+  {
+    id: 'KR-AO-IS-001',
+    description: 'Imposto do Selo (Angola) — incidência sobre contratos, recibos, operações financeiras e actos sujeitos à tabela anexa vigente.',
+    source: 'Código do Imposto do Selo (Angola)',
+    documentRef: 'Tabela Geral do Imposto do Selo',
+    country: 'AO',
+    jurisdiction: 'Angola',
+    sector: null,
+    department: 'Tax & Compliance',
+    roleKey: null,
+    publishedAt: null,
+    effectiveDate: null,
+    expiresAt: null,
+    ruleType: 'REGRA_LEGAL_CONFIRMADA',
+    validationStatus: 'EXIGE_VALIDACAO_HUMANA',
+    validatedBy: 'Confirmar verbas e taxas aplicáveis na AGT',
+    version: '1.0.0',
+    needsReview: true,
+    changeHistory: [{ version: '1.0.0', date: '2026-12-29', note: 'Incluído no catálogo jurisdicional AO (AE-C01).' }]
+  },
+  {
+    id: 'KR-AO-RET-001',
+    description: 'Retenções na fonte sobre prestações de serviços e rendimentos sujeitos em Angola — percentagens exactas e exclusões devem ser confirmadas no diploma/OGE vigente.',
+    source: 'Código do Imposto Industrial / IRT (Angola)',
+    documentRef: null,
+    country: 'AO',
+    jurisdiction: 'Angola',
+    sector: null,
+    department: 'Tax & Compliance',
+    roleKey: null,
+    publishedAt: null,
+    effectiveDate: null,
+    expiresAt: null,
+    ruleType: 'POR_CONFIRMAR',
+    validationStatus: 'POR_CONFIRMAR',
+    validatedBy: null,
+    version: '1.0.0',
+    needsReview: true,
+    changeHistory: [{ version: '1.0.0', date: '2026-12-29', note: 'Bloqueio de decisão definitiva até confirmação oficial.' }]
+  },
+  {
+    id: 'KR-AO-REGIMES-001',
+    description: 'Enquadramento nos regimes tributários do IVA (Geral, Simplificado e Exclusão) conforme volume de negócios e critérios AGT vigentes.',
+    source: 'CIVA Angola (Lei n.º 7/19 e alterações)',
+    documentRef: 'CIVA AO — Regimes',
+    country: 'AO',
+    jurisdiction: 'Angola',
+    sector: null,
+    department: 'Tax & Compliance',
+    roleKey: 'vat',
+    publishedAt: null,
+    effectiveDate: null,
+    expiresAt: null,
+    ruleType: 'REGRA_LEGAL_CONFIRMADA',
+    validationStatus: 'EXIGE_VALIDACAO_HUMANA',
+    validatedBy: 'Confirmar limiares monetários do OGE em vigor',
+    version: '1.0.0',
+    needsReview: true,
+    changeHistory: [{ version: '1.0.0', date: '2026-12-29', note: 'Registo versionado AE-C01.' }]
+  },
+  {
+    id: 'KR-AO-FACT-ELEC-001',
+    description: 'Requisitos de facturação electrónica e utilização obrigatória de software certificado pela AGT com numeração sequencial e hash.',
+    source: 'Regime Jurídico das Facturas e Documentos Equivalentes (Angola)',
+    documentRef: 'AGT — Software Certificado',
+    country: 'AO',
+    jurisdiction: 'Angola',
+    sector: null,
+    department: 'Tax & Compliance',
+    roleKey: null,
+    publishedAt: null,
+    effectiveDate: null,
+    expiresAt: null,
+    ruleType: 'REGRA_LEGAL_CONFIRMADA',
+    validationStatus: 'EXIGE_VALIDACAO_HUMANA',
+    validatedBy: 'Nunca emitir documentos fiscais definitivos fora de ERP certificado',
+    version: '1.0.0',
+    needsReview: true,
+    changeHistory: [{ version: '1.0.0', date: '2026-12-29', note: 'Alinhado ao bloqueio 403 CERTIFIED_ERP_REQUIRED (M53).' }]
+  },
+  {
+    id: 'KR-AO-CAL-FISCAL-001',
+    description: 'Calendário fiscal angolano — obrigações mensais (IVA, IRT, INSS, retenções) e anuais (Imposto Industrial, relatórios) ajustadas a dias úteis e fuso Africa/Luanda.',
+    source: 'Calendário Fiscal AGT / INSS (Angola)',
+    documentRef: 'AGT-CAL-AO',
+    country: 'AO',
+    jurisdiction: 'Angola',
+    sector: null,
+    department: 'Tax & Compliance',
+    roleKey: null,
+    publishedAt: null,
+    effectiveDate: null,
+    expiresAt: null,
+    ruleType: 'REGRA_LEGAL_CONFIRMADA',
+    validationStatus: 'EXIGE_VALIDACAO_HUMANA',
+    validatedBy: 'Confirmar prorrogações e feriados oficiais em Angola',
+    version: '1.0.0',
+    needsReview: true,
+    changeHistory: [{ version: '1.0.0', date: '2026-12-29', note: 'Registo versionado AE-C01.' }]
+  },
+  {
+    id: 'KR-AO-SUBSIDIOS-001',
+    description: 'Férias anuais, subsídio de férias e subsídio de Natal em Angola — sujeitos às regras de proporcionalidade e incidência fiscal/INSS vigentes na LGT.',
+    source: 'Lei n.º 12/23 (LGT Angola)',
+    documentRef: 'LGT AO — Subsídios',
+    country: 'AO',
+    jurisdiction: 'Angola',
+    sector: null,
+    department: 'HR',
+    roleKey: 'payroll_tax',
+    publishedAt: '2023-12-27',
+    effectiveDate: '2024-03-26',
+    expiresAt: null,
+    ruleType: 'REGRA_LEGAL_CONFIRMADA',
+    validationStatus: 'EXIGE_VALIDACAO_HUMANA',
+    validatedBy: 'Confirmar políticas internas e incidências de IRT/INSS com RH/contabilista',
+    version: '1.0.0',
+    needsReview: true,
+    changeHistory: [{ version: '1.0.0', date: '2026-12-29', note: 'Registo versionado AE-C01.' }]
   }
 ];
+
+export function getJurisdictionRules(countryCode: string): KnowledgeRuleRef[] {
+  const cc = String(countryCode || 'AO').toUpperCase();
+  return PROFESSIONAL_KNOWLEDGE_CATALOG.filter(r => r.country.toUpperCase() === cc);
+}
+
+export function canMakeDefinitiveDecisionWithRule(ruleId: string): {
+  allowed: boolean;
+  reason: string;
+  rule: KnowledgeRuleRef | null;
+} {
+  const rule = PROFESSIONAL_KNOWLEDGE_CATALOG.find(r => r.id === ruleId) || null;
+  if (!rule) {
+    return {
+      allowed: false,
+      reason: `REGRA_DESCONHECIDA: A regra '${ruleId}' não existe no catálogo jurisdicional versionado.`,
+      rule: null
+    };
+  }
+  if (rule.validationStatus === 'POR_CONFIRMAR' || rule.validationStatus === 'EXPIRADA' || rule.validationStatus === 'REVOGADA') {
+    return {
+      allowed: false,
+      reason: `DECISAO_DEFINITIVA_BLOQUEADA: A regra '${ruleId}' encontra-se em estado '${rule.validationStatus}' e requer fonte oficial confirmada.`,
+      rule
+    };
+  }
+  if (rule.validationStatus === 'EXIGE_VALIDACAO_HUMANA') {
+    return {
+      allowed: false,
+      reason: `EXIGE_VALIDACAO_HUMANA: A regra '${ruleId}' exige revisão de profissional habilitado antes de decisão definitiva.`,
+      rule
+    };
+  }
+  return {
+    allowed: true,
+    reason: `Regra '${ruleId}' confirmada (${rule.version}).`,
+    rule
+  };
+}
 
 export function getKnowledgeRuleIdsForDepartment(department: string): string[] {
   const ids = new Set<string>(['KR-STD-SEC-001']);
