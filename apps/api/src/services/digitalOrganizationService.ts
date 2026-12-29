@@ -389,8 +389,8 @@ export async function executeInvoiceToArchive9StepWorkflow(params: {
   const steps: Array<{ step: number; roleKey: string; label: string; status: string; delegationId?: string; reviewId?: string }> = [];
 
   const chain: Array<{ from: string; to: string; label: string }> = [
-    { from: 'ceo_assistant', to: 'admin_assistant', label: '1-2. Recepção de factura → Assistente Administrativo' },
-    { from: 'admin_assistant', to: 'document_creator', label: '3. Classificador Documental' },
+    { from: 'ceo_assistant', to: 'letter_employee', label: '1-2. Recepção de factura → Assistente Administrativo' },
+    { from: 'letter_employee', to: 'document_creator', label: '3. Classificador Documental' },
     { from: 'document_creator', to: 'accounting_assistant', label: '4. Contabilista' },
     { from: 'accounting_assistant', to: 'tax_review', label: '5. Responsável Fiscal' },
     { from: 'tax_review', to: 'cash_flow', label: '6. Tesoureiro' },
