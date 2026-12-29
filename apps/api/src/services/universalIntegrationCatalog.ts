@@ -316,7 +316,7 @@ const BASE_CATALOG: UniversalProductCatalogEntry[] = [
 
   // ================= 6. PORTAIS PÚBLICOS ANGOLA (10) =================
   mk('portal_agt', 'AGT — Administração Geral Tributária', 'Governo de Angola / AGT', 'PUBLIC_PORTALS_AO', 'P1', ['SAF-T / FE'], ['SAF-T', 'XML', 'JSON', 'ASSISTED_UI'], 'N2', 'Credenciais oficiais e autorização do contribuinte.'),
-  mk('portal_contribuinte', 'Portal do Contribuinte', 'AGT', 'PUBLIC_PORTALS_AO', 'P1', ['Web'], ['XML', 'PDF' as SupportedProtocol, 'ASSISTED_UI'].filter(x => x !== ('PDF' as SupportedProtocol)), 'N1', 'Autenticação pessoal/MFA do contribuinte (nunca contornar).'),
+  mk('portal_contribuinte', 'Portal do Contribuinte', 'AGT', 'PUBLIC_PORTALS_AO', 'P1', ['Web'], ['XML', 'ASSISTED_UI'], 'N1', 'Autenticação pessoal/MFA do contribuinte (nunca contornar).'),
   mk('portal_inss', 'INSS — Instituto Nacional de Segurança Social', 'INSS Angola', 'PUBLIC_PORTALS_AO', 'P1', ['Web / Folha'], ['CSV', 'Excel', 'ASSISTED_UI'], 'N1', 'Submissão exige validação humana autenticada.'),
   mk('portal_gue', 'Guiché Único da Empresa (GUE)', 'GUE Angola', 'PUBLIC_PORTALS_AO', 'P2', ['Web'], ['ASSISTED_UI'], 'N0', 'Sem API pública documentada.'),
   mk('portal_sepe', 'SEPE — Serviços Públicos Electrónicos', 'Governo de Angola', 'PUBLIC_PORTALS_AO', 'P2', ['Web'], ['ASSISTED_UI'], 'N0', 'Sem API pública documentada.'),
