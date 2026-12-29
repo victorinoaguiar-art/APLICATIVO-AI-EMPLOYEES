@@ -185,6 +185,9 @@ ALTER TABLE voice_sessions_rel DROP CONSTRAINT IF EXISTS voice_sessions_rel_stat
 ALTER TABLE voice_sessions_rel ADD CONSTRAINT voice_sessions_rel_status_check
   CHECK (status IN ('TRANSCRIBED','AWAITING_VISUAL_CONFIRMATION','CONFIRMED','EXECUTED_TEST','INTERRUPTED','CANCELLED'));
 
+ALTER TABLE marketplace_reviews_rel ADD COLUMN IF NOT EXISTS review_type TEXT NOT NULL DEFAULT 'RATING';
+ALTER TABLE marketplace_reviews_rel ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'OPEN';
+
 INSERT INTO schema_migrations (version, description)
 VALUES ('011_ae_c02_universal_integrations', 'AE-C02 Universal Integration Hub, ContaAI P0, Secure Local Agent, Marketplace Extensions')
 ON CONFLICT (version) DO NOTHING;
