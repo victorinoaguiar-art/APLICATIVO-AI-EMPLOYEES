@@ -878,6 +878,17 @@ export function createSecurityControlRouter(): Router {
     if (!isAdmin(getAuthenticatedRoles(req))) return res.status(403).json({ error: 'FORBIDDEN: Apenas ADMIN pode alterar limites financeiros.' });
     const b = req.body || {};
     const { limits } = getSecurityControlServices();
+    const parseOpt = (centimosVal: unknown, kzVal: unknown): bigint | null => {
+      if (centimosVal !== undefined && centimosVal !== null && centimosVal !== '') {
+        const digits = String(centimosVal).trim();
+        if (!/^\d+$/.test(digits)) throw new Error(`INVALID_CENTIMOS: '${digits}' deve ser inteiro positivo em cêntimos.`);
+        return BigInt(digits);
+      }
+      if (kzVal !== undefined && kzVal !== null && kzVal !== '') {
+        return parseAmountToCentimos(kzVal as string | number | bigint);
+      }
+      return null;
+    };
     try {
       const saved = await limits!.upsertPolicy({
         id: b.id,
@@ -886,11 +897,11 @@ export function createSecurityControlRouter(): Router {
         scopeId: String(b.scopeId || tenantId),
         operationType: b.operationType ?? null,
         currency: b.currency || 'AOA',
-        unitLimitCentimos: b.unitLimitCentimos ?? b.unitLimit,
-        dailyLimitCentimos: b.dailyLimitCentimos ?? b.dailyLimit,
-        weeklyLimitCentimos: b.weeklyLimitCentimos ?? b.weeklyLimit,
-        monthlyLimitCentimos: b.monthlyLimitCentimos ?? b.monthlyLimit,
-        requireApprovalAboveCentimos: b.requireApprovalAboveCentimos ?? b.requireApprovalAbove,
+        unitLimitCentimos: parseOpt(b.unitLimitCentimos, b.unitLimit),
+        dailyLimitCentimos: parseOpt(b.dailyLimitCentimos, b.dailyLimit),
+        weeklyLimitCentimos: parseOpt(b.weeklyLimitCentimos, b.weeklyLimit),
+        monthlyLimitCentimos: parseOpt(b.monthlyLimitCentimos, b.monthlyLimit),
+        requireApprovalAboveCentimos: parseOpt(b.requireApprovalAboveCentimos, b.requireApprovalAbove),
         validFrom: b.validFrom ?? null,
         validUntil: b.validUntil ?? null,
         ownerId: b.ownerId ?? auth.user_id,
