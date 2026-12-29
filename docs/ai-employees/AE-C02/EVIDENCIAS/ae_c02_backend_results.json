@@ -1,0 +1,188 @@
+{
+  "implementationCommit": "e35531b49ab37c31cdafdd493f622ea1448cc7c3",
+  "executedAt": "2026-12-29T15:21:40.630Z",
+  "paidAiSpentKz": "0,00 Kz",
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "catalogSummary": {
+    "totalCatalog": 191,
+    "byCategory": {
+      "ECOSYSTEM_OWN": 14,
+      "ERP_ACCOUNTING": 50,
+      "FINANCE_BI_OCR": 23,
+      "DATABASES": 9,
+      "BANKING_PAYMENTS": 19,
+      "PUBLIC_PORTALS_AO": 10,
+      "HR_PAYROLL": 14,
+      "PRODUCTIVITY_CLOUD": 19,
+      "COMMS_CRM_PM_ECOM_AUTO": 33
+    },
+    "byLevel": {
+      "N3": 11,
+      "N2": 37,
+      "N1": 51,
+      "N0": 92
+    }
+  },
+  "primaveraFamiliesCount": 5,
+  "tests": [
+    {
+      "id": "AEC02-CAT-01",
+      "area": "§2-§3",
+      "name": "Catálogo universal (>=135 produtos), pesquisa, instalação, teste, suspensão e zero N4/N5 falsos",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "totalCatalog": 191,
+        "byCategory": {
+          "ECOSYSTEM_OWN": 14,
+          "ERP_ACCOUNTING": 50,
+          "FINANCE_BI_OCR": 23,
+          "DATABASES": 9,
+          "BANKING_PAYMENTS": 19,
+          "PUBLIC_PORTALS_AO": 10,
+          "HR_PAYROLL": 14,
+          "PRODUCTIVITY_CLOUD": 19,
+          "COMMS_CRM_PM_ECOM_AUTO": 33
+        },
+        "byLevel": {
+          "N3": 11,
+          "N2": 37,
+          "N1": 51,
+          "N0": 92
+        }
+      },
+      "commitSha": "e35531b49ab37c31cdafdd493f622ea1448cc7c3"
+    },
+    {
+      "id": "AEC02-CAI-01",
+      "area": "§5",
+      "name": "ContaAI P0: PGC, bloqueio desequilibrado (400), dedup SHA-256, SoD (403), aprovação humana, Balancete/Balanço/DR e isolamento RLS",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "accounts": 12,
+        "unbal": 400,
+        "dup": true,
+        "selfApp": 403,
+        "netIncome": "150000000",
+        "betaEntries": 0
+      },
+      "commitSha": "e35531b49ab37c31cdafdd493f622ea1448cc7c3"
+    },
+    {
+      "id": "AEC02-PRI-01",
+      "area": "§6",
+      "name": "Primavera multiversão (V6–V10 + Cegid Cloud) descoberta e bloqueio escrita proprietária (403)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "families": 5,
+        "v6": "LEGACY_V6_V8_FILE_AGENT",
+        "v10Api": true,
+        "badWrite": 403
+      },
+      "commitSha": "e35531b49ab37c31cdafdd493f622ea1448cc7c3"
+    },
+    {
+      "id": "AEC02-AGT-01",
+      "area": "§9",
+      "name": "Agente local seguro: bloqueia shell/ops não autorizadas (403), cifra payload AES-256-GCM, idempotência e revogação",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "agtBad": 403,
+        "alg": "AES-256-GCM",
+        "dup": true,
+        "afterRev": 403
+      },
+      "commitSha": "e35531b49ab37c31cdafdd493f622ea1448cc7c3"
+    },
+    {
+      "id": "AEC02-BNK-01",
+      "area": "§10",
+      "name": "Parsers bancários CSV, MT940 e CAMT.053 reconciliam movimentos e recusam credenciais pessoais (400)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "csvMovs": 1,
+        "mt940Movs": 2,
+        "camtMovs": 1,
+        "pwdBlocked": 400
+      },
+      "commitSha": "e35531b49ab37c31cdafdd493f622ea1448cc7c3"
+    },
+    {
+      "id": "AEC02-E2E-12",
+      "area": "§20",
+      "name": "Fluxo integrado de 12 etapas (recepção → ContaAI → aprovação humana → banco → Excel AOA)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "entryStatus": "POSTED_TEST_ENV",
+        "bankReconciled": 1,
+        "xlsxBytes": 2776
+      },
+      "commitSha": "e35531b49ab37c31cdafdd493f622ea1448cc7c3"
+    },
+    {
+      "id": "AEC02-VOX-01",
+      "area": "§15",
+      "name": "Voz M57: catálogo PT-AO/PT-PT, bloqueio visual 428 para pagamento, confirmação e interrupção",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "voices": 3,
+        "sensStatus": 428,
+        "interrupted": true
+      },
+      "commitSha": "e35531b49ab37c31cdafdd493f622ea1448cc7c3"
+    },
+    {
+      "id": "AEC02-MKT-01",
+      "area": "§17",
+      "name": "Marketplace M59: publicar, sandbox try, checkout teste, bloqueio ferramenta externa (403) e avaliação",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "sandbox": true,
+        "badToolBlocked": 403,
+        "realCharge": false,
+        "reviewStatus": 201,
+        "reviewRating": 5
+      },
+      "commitSha": "e35531b49ab37c31cdafdd493f622ea1448cc7c3"
+    },
+    {
+      "id": "AEC02-RES-01",
+      "area": "§18-§20",
+      "name": "Resiliência: revogação de credencial, conflito 409, reinício real PID distinto e backup/restauro PG16 preservam ContaAI",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "pidBefore": 31924,
+        "pidAfter": 26348,
+        "conflictStatus": 409,
+        "restoredContaAiEntries": 1
+      },
+      "commitSha": "e35531b49ab37c31cdafdd493f622ea1448cc7c3"
+    },
+    {
+      "id": "AEC02-REG-01",
+      "area": "§1",
+      "name": "Regressões M55 (entrevista), M56 (personalizados), M60 (20 pacotes) e AE-C01 (guardião)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "m55": 201,
+        "m56": 201,
+        "sectorPackages": 20,
+        "claimBlocked": true
+      },
+      "commitSha": "e35531b49ab37c31cdafdd493f622ea1448cc7c3"
+    }
+  ]
+}
