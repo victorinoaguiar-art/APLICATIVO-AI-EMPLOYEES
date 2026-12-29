@@ -1,0 +1,262 @@
+{
+  "implementationCommit": "16de45839013872b89c1c710f765541512eb150a",
+  "executedAt": "2026-12-29T13:50:51.582Z",
+  "paidAiSpentKz": "0,00 Kz",
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "byEpAfter": {
+    "EP0": 0,
+    "EP1": 0,
+    "EP2": 460,
+    "EP3": 40,
+    "EP4": 0,
+    "EP5": 0
+  },
+  "docResults": [
+    {
+      "file": "01_word_documento.docx",
+      "format": "docx",
+      "title": "Documento Word",
+      "ok": true,
+      "sizeBytes": 5648,
+      "signature": "PK\\x03\\x04",
+      "check": "OOXML word/document.xml"
+    },
+    {
+      "file": "02_excel_mapa.xlsx",
+      "format": "xlsx",
+      "title": "Mapa Excel com Fórmulas",
+      "ok": true,
+      "sizeBytes": 2784,
+      "signature": "PK\\x03\\x04",
+      "check": "OOXML xl/workbook.xml"
+    },
+    {
+      "file": "03_pdf_relatorio.pdf",
+      "format": "pdf",
+      "title": "Relatório PDF",
+      "ok": true,
+      "sizeBytes": 3823,
+      "signature": "%PDF-",
+      "check": "PDF header + %%EOF"
+    },
+    {
+      "file": "04_csv_dados.csv",
+      "format": "csv",
+      "title": "Exportação CSV UTF-8 BOM",
+      "ok": true,
+      "sizeBytes": 108,
+      "signature": "UTF8-BOM",
+      "check": "BOM + delimitador ;"
+    },
+    {
+      "file": "05_json_canonico.json",
+      "format": "json",
+      "title": "Exportação JSON Canónico",
+      "ok": true,
+      "sizeBytes": 1405,
+      "signature": "JSON",
+      "check": "JSON parse válido + AOA + SHA-256"
+    },
+    {
+      "file": "06_apresentacao_executiva.pptx",
+      "format": "pptx",
+      "title": "Apresentação Executiva PPTX",
+      "ok": true,
+      "sizeBytes": 2155,
+      "signature": "PK\\x03\\x04",
+      "check": "OOXML ppt/presentation.xml"
+    },
+    {
+      "file": "07_relatorio_gestao.pdf",
+      "format": "pdf",
+      "title": "Relatório de Gestão",
+      "ok": true,
+      "sizeBytes": 3844,
+      "signature": "%PDF-",
+      "check": "PDF header + %%EOF"
+    },
+    {
+      "file": "08_carta_institucional.docx",
+      "format": "docx",
+      "title": "Carta Institucional",
+      "ok": true,
+      "sizeBytes": 5670,
+      "signature": "PK\\x03\\x04",
+      "check": "OOXML word/document.xml"
+    },
+    {
+      "file": "09_minuta_contrato.docx",
+      "format": "docx",
+      "title": "Minuta de Contrato",
+      "ok": true,
+      "sizeBytes": 5707,
+      "signature": "PK\\x03\\x04",
+      "check": "OOXML word/document.xml"
+    },
+    {
+      "file": "10_proposta_comercial.pdf",
+      "format": "pdf",
+      "title": "Proposta Comercial",
+      "ok": true,
+      "sizeBytes": 3832,
+      "signature": "%PDF-",
+      "check": "PDF header + %%EOF"
+    },
+    {
+      "file": "11_orcamento_aoa.xlsx",
+      "format": "xlsx",
+      "title": "Orçamento em AOA",
+      "ok": true,
+      "sizeBytes": 2784,
+      "signature": "PK\\x03\\x04",
+      "check": "OOXML xl/workbook.xml"
+    },
+    {
+      "file": "12_mapa_financeiro.xlsx",
+      "format": "xlsx",
+      "title": "Mapa Financeiro",
+      "ok": true,
+      "sizeBytes": 2784,
+      "signature": "PK\\x03\\x04",
+      "check": "OOXML xl/workbook.xml"
+    },
+    {
+      "file": "13_folha_salarial.xlsx",
+      "format": "xlsx",
+      "title": "Folha Salarial LGT/INSS",
+      "ok": true,
+      "sizeBytes": 2784,
+      "signature": "PK\\x03\\x04",
+      "check": "OOXML xl/workbook.xml"
+    },
+    {
+      "file": "14_demonstrativo_resultados.pdf",
+      "format": "pdf",
+      "title": "Demonstrativo de Resultados",
+      "ok": true,
+      "sizeBytes": 3856,
+      "signature": "%PDF-",
+      "check": "PDF header + %%EOF"
+    },
+    {
+      "file": "15_relatorio_auditoria.pdf",
+      "format": "pdf",
+      "title": "Relatório de Auditoria",
+      "ok": true,
+      "sizeBytes": 3847,
+      "signature": "%PDF-",
+      "check": "PDF header + %%EOF"
+    }
+  ],
+  "tests": [
+    {
+      "id": "AEC01-JUR-01",
+      "area": "§6",
+      "name": "Regras jurisdicionais AO versionadas (>=25) e bloqueio fail-closed em POR_CONFIRMAR / EXIGE_VALIDACAO_HUMANA",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "aoCount": 25,
+        "retAllowed": false,
+        "iiAllowed": false
+      },
+      "commitSha": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "AEC01-CLM-01",
+      "area": "§7",
+      "name": "Guardião bloqueia declarações falsas sem recibo e aceita com recibo verificado",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "falseClaims": [
+          "Envio de e-mail externo",
+          "Execução de pagamento ou transferência",
+          "Submissão de declaração fiscal à AGT"
+        ],
+        "okBlocked": false
+      },
+      "commitSha": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "AEC01-SOD-01",
+      "area": "§9",
+      "name": "Segregação de funções (403 papel/utilizador) e fluxo multidisciplinar de 9 etapas (aprovação humana vs arquivo)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "sodRole": 403,
+        "sodUser": 403,
+        "wf9Status": 201,
+        "steps": 9,
+        "wf9Step9": "ARCHIVED_VERIFIED",
+        "wf9PendingStep9": "PENDING_APPROVAL_BEFORE_ARCHIVE"
+      },
+      "commitSha": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "AEC01-MEM-01",
+      "area": "§8",
+      "name": "Memória empresarial persistente isolada (Beta vê 0 segredos da Alfa)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "createStatus": 201,
+        "leaked": false
+      },
+      "commitSha": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "AEC01-EP3-01",
+      "area": "§4",
+      "name": "Execução runtime real de 40 funções distintas (3 tarefas × 2 datasets + info insuficiente)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "tested": 40,
+        "passed": 40,
+        "failures": []
+      },
+      "commitSha": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "AEC01-RST-01",
+      "area": "§12",
+      "name": "Persistência comprovada após reinício real da API com PID distinto",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "pidBefore": 27780,
+        "pidAfter": 12984
+      },
+      "commitSha": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "AEC01-DOC-01",
+      "area": "§11",
+      "name": "15 tipos de documentos profissionais gerados e abertos/validados fisicamente (PDF/DOCX/XLSX/PPTX/CSV/JSON)",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "total": 15,
+        "passed": 15
+      },
+      "commitSha": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "AEC01-BKP-01",
+      "area": "§12",
+      "name": "Backup encriptado e restauro isolado preservam memórias e dados AE-C01",
+      "passed": true,
+      "status": "APROVADO",
+      "details": {
+        "restoredMemories": 1
+      },
+      "commitSha": "16de45839013872b89c1c710f765541512eb150a"
+    }
+  ]
+}

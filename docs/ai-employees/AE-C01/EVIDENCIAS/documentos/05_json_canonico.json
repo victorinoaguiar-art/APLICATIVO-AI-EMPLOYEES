@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "05_json_canonico.json",
+  "title": "Exportação JSON Canónico",
+  "roleKey": "report_employee",
+  "displayName": "AE-C01 Validador",
+  "department": "Qualidade",
+  "company": "Empresa Teste AE-C01 Lda",
+  "country": "Angola",
+  "currency": "AOA",
+  "timezone": "Africa/Luanda",
+  "completedAt": "2026-12-29T13:50:27.791Z",
+  "contentSha256": "sha256:48bdda71859e2990ccfb61fca138ea07b21646346f05376880d9bbcd0f9c15dd",
+  "traceability": null,
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Relatório Técnico — Angola"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Rubrica",
+        "Valor AOA"
+      ],
+      "rows": [
+        [
+          "Receita",
+          "1 500 000,00 Kz"
+        ],
+        [
+          "Custos",
+          "650 000,00 Kz"
+        ],
+        [
+          "Resultado",
+          "850 000,00 Kz"
+        ]
+      ]
+    },
+    {
+      "type": "bullet",
+      "text": "Conformidade PT-PT e fuso Africa/Luanda."
+    },
+    {
+      "type": "bullet",
+      "text": "Valores verificados em ambiente sintético."
+    }
+  ],
+  "rawMarkdown": "# Relatório Técnico — Angola\n\n| Rubrica | Valor AOA |\n| --- | --- |\n| Receita | 1 500 000,00 Kz |\n| Custos | 650 000,00 Kz |\n| Resultado | 850 000,00 Kz |\n\n- Conformidade PT-PT e fuso Africa/Luanda.\n- Valores verificados em ambiente sintético."
+}

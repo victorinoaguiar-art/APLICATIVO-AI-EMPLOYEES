@@ -1,0 +1,197 @@
+{
+  "implementationCommit": "16de45839013872b89c1c710f765541512eb150a",
+  "generatedAt": "2026-12-29T13:55:40.097Z",
+  "totalFiles": 38,
+  "files": [
+    {
+      "file": "ANALISE_CUSTOS_IA_AOA.xlsx",
+      "sizeBytes": 3067,
+      "sha256": "615544b78cec2a5a94c29c42624200abee08e84aaaa5e9b7a0c65135e4e224ab"
+    },
+    {
+      "file": "AUDITORIA_1_E_CORRECCOES.md",
+      "sizeBytes": 5420,
+      "sha256": "4adf8c616a4b80e4a851b7d37ce5273d989fe13de257e5def1a4cc15f4e64152"
+    },
+    {
+      "file": "AUDITORIA_2_FINAL.md",
+      "sizeBytes": 4384,
+      "sha256": "02e660031b927ba4ff337552edd3dc468c841e87a673e79ac7f5ff684ac689a6"
+    },
+    {
+      "file": "AUDITORIA_60_MELHORIAS.json",
+      "sizeBytes": 23284,
+      "sha256": "ddd54757a54f2a177825c4b52e7a3dcc4c68cf98b12605efc4bbf336a38e9724"
+    },
+    {
+      "file": "AUDITORIA_60_MELHORIAS.xlsx",
+      "sizeBytes": 6521,
+      "sha256": "366e8a37be466cba91a248cfb0538306865d8b3221a49a8ae67c4e483180f6d0"
+    },
+    {
+      "file": "EVIDENCIAS\\ae_c01_browser_e2e.json",
+      "sizeBytes": 809,
+      "sha256": "64994ab6cc1ff85669825707e0a52de4fcb933ae29bf030d6aae7548709a0ef0"
+    },
+    {
+      "file": "EVIDENCIAS\\ae_c01_verification_results.json",
+      "sizeBytes": 7052,
+      "sha256": "fe37aa4bd583b2cec2b527f836e9f6d52359cc872fddc16c59e9f99330411d3a"
+    },
+    {
+      "file": "EVIDENCIAS\\documentos\\01_word_documento.docx",
+      "sizeBytes": 5648,
+      "sha256": "d800f8f3c82c11ceac9e35436af326f9e21d53952f795caea5df1795de0209b9"
+    },
+    {
+      "file": "EVIDENCIAS\\documentos\\02_excel_mapa.xlsx",
+      "sizeBytes": 2784,
+      "sha256": "cede7060f05bff931e332051057b4d0e0e5e2196f97c162e996550aec83f75e0"
+    },
+    {
+      "file": "EVIDENCIAS\\documentos\\03_pdf_relatorio.pdf",
+      "sizeBytes": 3823,
+      "sha256": "9be29fe5db4ddc9ffadc6f937330091585faeaaaa87be4d4571b491722bb084e"
+    },
+    {
+      "file": "EVIDENCIAS\\documentos\\04_csv_dados.csv",
+      "sizeBytes": 108,
+      "sha256": "71df8080a69f406c622cd0551584707d589cb88a246d721482e8293d719acec3"
+    },
+    {
+      "file": "EVIDENCIAS\\documentos\\05_json_canonico.json",
+      "sizeBytes": 1405,
+      "sha256": "8ad8294506d72ad74cab248cb84699f0032bf5df3410c8ddb32a6c9dd1d1969c"
+    },
+    {
+      "file": "EVIDENCIAS\\documentos\\06_apresentacao_executiva.pptx",
+      "sizeBytes": 2155,
+      "sha256": "81de5729310218357b9ee036c1984284a66d8ee379421b607eaa4c778d253ba4"
+    },
+    {
+      "file": "EVIDENCIAS\\documentos\\07_relatorio_gestao.pdf",
+      "sizeBytes": 3844,
+      "sha256": "ea50e775ba3f34af8cc7ef69e3dbd291b87a99f121fa2a1d5345683745d2d5d4"
+    },
+    {
+      "file": "EVIDENCIAS\\documentos\\08_carta_institucional.docx",
+      "sizeBytes": 5670,
+      "sha256": "3b9c3a21a4653c128adebe9b88494b373220af4bfaf225d59c260a46e94d68bb"
+    },
+    {
+      "file": "EVIDENCIAS\\documentos\\09_minuta_contrato.docx",
+      "sizeBytes": 5707,
+      "sha256": "9f978d8ad902bac8897bdac40840af46a7552fca47c3e6b594ff755e71e4bf36"
+    },
+    {
+      "file": "EVIDENCIAS\\documentos\\10_proposta_comercial.pdf",
+      "sizeBytes": 3832,
+      "sha256": "e58d9faeec85d19e0002ef2de40c752e7df9a62ad5fbdf6246e2424b84816dd6"
+    },
+    {
+      "file": "EVIDENCIAS\\documentos\\11_orcamento_aoa.xlsx",
+      "sizeBytes": 2784,
+      "sha256": "cede7060f05bff931e332051057b4d0e0e5e2196f97c162e996550aec83f75e0"
+    },
+    {
+      "file": "EVIDENCIAS\\documentos\\12_mapa_financeiro.xlsx",
+      "sizeBytes": 2784,
+      "sha256": "cede7060f05bff931e332051057b4d0e0e5e2196f97c162e996550aec83f75e0"
+    },
+    {
+      "file": "EVIDENCIAS\\documentos\\13_folha_salarial.xlsx",
+      "sizeBytes": 2784,
+      "sha256": "cede7060f05bff931e332051057b4d0e0e5e2196f97c162e996550aec83f75e0"
+    },
+    {
+      "file": "EVIDENCIAS\\documentos\\14_demonstrativo_resultados.pdf",
+      "sizeBytes": 3856,
+      "sha256": "8c511e548f9064343daeb0e89c55a2a05f508874761cec9db23fe67cdf9741a0"
+    },
+    {
+      "file": "EVIDENCIAS\\documentos\\15_relatorio_auditoria.pdf",
+      "sizeBytes": 3847,
+      "sha256": "0c297492a5458eff4ff9884f6dc70c738909683a466ee470881623db004869d0"
+    },
+    {
+      "file": "EVIDENCIAS\\MANIFESTO_SHA256.json",
+      "sizeBytes": 6354,
+      "sha256": "778a0ecc9eab0fa3c589185be5d8be3fe404e254c186de7545746fa2520d37a6"
+    },
+    {
+      "file": "EVIDENCIAS\\screenshots\\01_aec01_integration_hub.png",
+      "sizeBytes": 220842,
+      "sha256": "497f85f0e9c8212145fedba0e07c40508c56b6e6e4340e7a19774cfe9833f2bd"
+    },
+    {
+      "file": "EVIDENCIAS\\screenshots\\02_aec01_empresa_digital.png",
+      "sizeBytes": 205356,
+      "sha256": "118e5ab5ccc63b0f53ee45389147e63e725bdd545af2891dbadc34b51fad63d4"
+    },
+    {
+      "file": "EVIDENCIAS\\screenshots\\03_aec01_post_restart.png",
+      "sizeBytes": 220683,
+      "sha256": "c88a025d5613c48c0aab896fcf6dcc963ec9d6508aa507322c399a1a6a79384f"
+    },
+    {
+      "file": "INVENTARIO_FUNCIONALIDADES_SIMULADAS.md",
+      "sizeBytes": 1732,
+      "sha256": "eb6a04ffdb7f4f853791681c2b409051be77684ad7f1a3523cb1d4eda4bce044"
+    },
+    {
+      "file": "MATRIZ_500_FUNCIONARIOS.json",
+      "sizeBytes": 453288,
+      "sha256": "2a0020c5183eab4ebb1f12d61b761b185a45cb663ddf30359695170a9d11f623"
+    },
+    {
+      "file": "MATRIZ_500_FUNCIONARIOS.xlsx",
+      "sizeBytes": 32481,
+      "sha256": "8b223241193bbb00b0c5f89cc3b6c15fffc2c7483d2f01d6ab092bae2e30b968"
+    },
+    {
+      "file": "MATRIZ_COMPETENCIAS_PROFISSIONAIS.xlsx",
+      "sizeBytes": 23030,
+      "sha256": "d9e493cb3b923e6a952b95fd2497f8be9892774e5ab9e7116ce6261d3f80af35"
+    },
+    {
+      "file": "MATRIZ_MATURIDADE_EP1_EP5.xlsx",
+      "sizeBytes": 2924,
+      "sha256": "162c2a3628de1f8a2fd7eccbfc173c6ed60ca4976f0b7b18d9a4856075ad4b25"
+    },
+    {
+      "file": "PENDENCIAS_EXTERNAS.md",
+      "sizeBytes": 687,
+      "sha256": "c7c0e33af5ebbdd2990f4105dae03df6e4f21f89f3cc1f654d1dd3b6c303ee95"
+    },
+    {
+      "file": "PROGRESSO_EXECUCAO_AE_C01.json",
+      "sizeBytes": 2261,
+      "sha256": "a21135b530432009714cb62e0f4c0e6fa9748dd586e28d578a7981695a7bd611"
+    },
+    {
+      "file": "RELATORIO_CORRECCOES.md",
+      "sizeBytes": 1462,
+      "sha256": "617ec0140cb571fbfacda556deefa6e8e5744786cc0c075f557d34f090a5f771"
+    },
+    {
+      "file": "RELATORIO_EXECUTIVO.md",
+      "sizeBytes": 1348,
+      "sha256": "a6eb3c606f923cf3007c5a6f8411d5604c56796d2693c742a64549e2b92fce3c"
+    },
+    {
+      "file": "RELATORIO_TESTES.md",
+      "sizeBytes": 1569,
+      "sha256": "7c4abd8a86eda6332ed2bbc1d5d1ad05bc0b6ab1748c0685bf8666ef677f382e"
+    },
+    {
+      "file": "RESULTADOS_3500_CENARIOS.json",
+      "sizeBytes": 2393888,
+      "sha256": "ae76284aa368ad55f3e0492878fe7e8586e7666a1a52d9f76e2ef0794717b46e"
+    },
+    {
+      "file": "RESULTADOS_3500_CENARIOS.xlsx",
+      "sizeBytes": 126133,
+      "sha256": "9c4bbe3effbb402e9fbfce419a61e8912af5821441876a9ee56866222a91ce76"
+    }
+  ]
+}

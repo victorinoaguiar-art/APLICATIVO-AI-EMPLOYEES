@@ -1,0 +1,612 @@
+{
+  "implementationCommit": "16de45839013872b89c1c710f765541512eb150a",
+  "evaluatedAt": "2026-12-29T13:53:14.601Z",
+  "total": 60,
+  "summary": {
+    "VALIDADO_LOCALMENTE": 48,
+    "PARCIAL": 12
+  },
+  "externalDependencyItemsCount": 12,
+  "requisitos": [
+    {
+      "id": "M01",
+      "nome": "Memória profissional permanente",
+      "grupo": "A",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Embeddings semânticos externos desligados por orçamento (alternativa lexical local validada).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M02",
+      "nome": "Aprendizagem através de correcções aprovadas",
+      "grupo": "A",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M03",
+      "nome": "Formação personalizada com documentos e conteúdos",
+      "grupo": "A",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M04",
+      "nome": "Avaliação de competências profissionais",
+      "grupo": "A",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M05",
+      "nome": "Especialização progressiva",
+      "grupo": "A",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M06",
+      "nome": "Identificação de limitações e informação insuficiente",
+      "grupo": "A",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M07",
+      "nome": "Fundamentação das respostas e identificação das fontes",
+      "grupo": "A",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M08",
+      "nome": "Personalidade e comunicação configuráveis",
+      "grupo": "A",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M09",
+      "nome": "Organograma interactivo",
+      "grupo": "B",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M10",
+      "nome": "Director-geral digital",
+      "grupo": "B",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M11",
+      "nome": "Delegação automática de tarefas",
+      "grupo": "B",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M12",
+      "nome": "Equipas multidisciplinares",
+      "grupo": "B",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M13",
+      "nome": "Reuniões e colaboração entre agentes",
+      "grupo": "B",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M14",
+      "nome": "Revisão independente entre funcionários",
+      "grupo": "B",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M15",
+      "nome": "Gestão de conflitos entre conclusões",
+      "grupo": "B",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M16",
+      "nome": "Substituição e redistribuição automática de tarefas",
+      "grupo": "B",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M17",
+      "nome": "Operação de aplicações empresariais autorizadas",
+      "grupo": "C",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M18",
+      "nome": "Gestão inteligente de e-mails",
+      "grupo": "C",
+      "estadoAnterior": "PARCIAL",
+      "estadoAeC01": "PARCIAL",
+      "dependenciaExterna": "SIM",
+      "nota": "Requer conta SMTP/IMAP real autorizada (adaptador de teste validado localmente).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M19",
+      "nome": "Atendimento através do WhatsApp oficial",
+      "grupo": "C",
+      "estadoAnterior": "PARCIAL",
+      "estadoAeC01": "PARCIAL",
+      "dependenciaExterna": "SIM",
+      "nota": "Requer credenciais Meta WhatsApp Business Cloud API em produção.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M20",
+      "nome": "Operação avançada de Excel",
+      "grupo": "C",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M21",
+      "nome": "Gestão documental automática",
+      "grupo": "C",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M22",
+      "nome": "Preenchimento de formulários",
+      "grupo": "C",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M23",
+      "nome": "Monitorização de portais autorizados",
+      "grupo": "C",
+      "estadoAnterior": "PARCIAL",
+      "estadoAeC01": "PARCIAL",
+      "dependenciaExterna": "SIM",
+      "nota": "Requer APIs oficiais de portais externos (sem scraping nem submissões reais).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M24",
+      "nome": "Retoma de tarefas interrompidas sem duplicações",
+      "grupo": "C",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M25",
+      "nome": "Funcionários proactivos",
+      "grupo": "D",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M26",
+      "nome": "Diagnóstico empresarial periódico",
+      "grupo": "D",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M27",
+      "nome": "Detecção de desperdícios",
+      "grupo": "D",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M28",
+      "nome": "Previsão de tesouraria",
+      "grupo": "D",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M29",
+      "nome": "Detecção de anomalias",
+      "grupo": "D",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M30",
+      "nome": "Identificação de oportunidades de negócio",
+      "grupo": "D",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M31",
+      "nome": "Simulação de decisões",
+      "grupo": "D",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M32",
+      "nome": "Relatório diário do administrador",
+      "grupo": "D",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M33",
+      "nome": "Avaliação individual de desempenho",
+      "grupo": "E",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M34",
+      "nome": "Medição de produtividade",
+      "grupo": "E",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M35",
+      "nome": "Taxa de erros e retrabalho",
+      "grupo": "E",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M36",
+      "nome": "Custo individual por funcionário",
+      "grupo": "E",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M37",
+      "nome": "Retorno do investimento",
+      "grupo": "E",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M38",
+      "nome": "Gestão da carga de trabalho",
+      "grupo": "E",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M39",
+      "nome": "Histórico profissional",
+      "grupo": "E",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M40",
+      "nome": "Plano individual de melhoria",
+      "grupo": "E",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M41",
+      "nome": "Níveis de autonomia configuráveis",
+      "grupo": "F",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M42",
+      "nome": "Limites financeiros e operacionais",
+      "grupo": "F",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M43",
+      "nome": "Aprovação por excepção",
+      "grupo": "F",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M44",
+      "nome": "Auditoria completa das operações",
+      "grupo": "F",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M45",
+      "nome": "Botão de emergência",
+      "grupo": "F",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M46",
+      "nome": "Ambiente de simulação",
+      "grupo": "F",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M47",
+      "nome": "Reversão e compensação de operações",
+      "grupo": "F",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M48",
+      "nome": "Protecção de dados empresariais",
+      "grupo": "F",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Homologação em produção com credenciais/clientes reais pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M49",
+      "nome": "Microsoft 365",
+      "grupo": "G",
+      "estadoAnterior": "PARCIAL",
+      "estadoAeC01": "PARCIAL",
+      "dependenciaExterna": "SIM",
+      "nota": "Requer app Microsoft Entra ID e consentimento OAuth 2.0 real.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M50",
+      "nome": "Google Workspace",
+      "grupo": "G",
+      "estadoAnterior": "PARCIAL",
+      "estadoAeC01": "PARCIAL",
+      "dependenciaExterna": "SIM",
+      "nota": "Requer projecto Google Cloud verificado e credenciais OAuth 2.0 reais.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M51",
+      "nome": "Primavera e outros ERP",
+      "grupo": "G",
+      "estadoAnterior": "PARCIAL",
+      "estadoAeC01": "PARCIAL",
+      "dependenciaExterna": "SIM",
+      "nota": "Requer licença SDK/WebAPI Primavera ou agente local autorizado.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M52",
+      "nome": "Marvine Suite Fiscal",
+      "grupo": "G",
+      "estadoAnterior": "PARCIAL",
+      "estadoAeC01": "PARCIAL",
+      "dependenciaExterna": "SIM",
+      "nota": "Requer documentação/API oficial Marvine Suite Fiscal.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M53",
+      "nome": "KwanzaControl ERP",
+      "grupo": "G",
+      "estadoAnterior": "PARCIAL",
+      "estadoAeC01": "PARCIAL",
+      "dependenciaExterna": "SIM",
+      "nota": "Requer endpoints oficiais versionados KwanzaControl ERP.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M54",
+      "nome": "Bancos e meios de pagamento",
+      "grupo": "G",
+      "estadoAnterior": "PARCIAL",
+      "estadoAeC01": "PARCIAL",
+      "dependenciaExterna": "SIM",
+      "nota": "Sem APIs bancárias públicas/liquidação real (adaptador CSV/OFX e teste validados).",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M55",
+      "nome": "Contratação através de entrevista",
+      "grupo": "H",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Fluxo completo de entrevista contextualizada (marcada não certificada), tarefa experimental, avaliação, contratação, suspensão, substituição e encerramento em PostgreSQL.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M56",
+      "nome": "Criação de funcionários personalizados",
+      "grupo": "H",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Construtor de funcionários personalizados com 5 origens, bloqueio de escalação (403), AP.HUMAN_REQUIRED automático, versionamento e rollback.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M57",
+      "nome": "Comunicação por voz",
+      "grupo": "H",
+      "estadoAnterior": "PARCIAL",
+      "estadoAeC01": "PARCIAL",
+      "dependenciaExterna": "SIM",
+      "nota": "Requer fornecedor STT/TTS externo autorizado.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M58",
+      "nome": "Aplicação móvel",
+      "grupo": "H",
+      "estadoAnterior": "PARCIAL",
+      "estadoAeC01": "PARCIAL",
+      "dependenciaExterna": "SIM",
+      "nota": "PWA e código-fonte mobile/ prontos; builds nativos Android/iOS e lojas pendentes.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M59",
+      "nome": "Mercado de profissionais digitais",
+      "grupo": "H",
+      "estadoAnterior": "PARCIAL",
+      "estadoAeC01": "PARCIAL",
+      "dependenciaExterna": "SIM",
+      "nota": "Marketplace funcional localmente; checkout comercial live pendente.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    },
+    {
+      "id": "M60",
+      "nome": "Configuração empresarial inteligente",
+      "grupo": "H",
+      "estadoAnterior": "VALIDADO_LOCALMENTE",
+      "estadoAeC01": "VALIDADO_LOCALMENTE",
+      "dependenciaExterna": "NAO",
+      "nota": "Assistente Criar a Minha Empresa Digital, 20 pacotes sectoriais angolanos, 3 configurações (Essencial/Profissional/Empresarial) e zero contratação paga automática.",
+      "commit": "16de45839013872b89c1c710f765541512eb150a"
+    }
+  ]
+}

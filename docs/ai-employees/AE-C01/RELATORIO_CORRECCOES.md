@@ -1,0 +1,8 @@
+# Relatório de Correcções Implementadas — AE-C01
+
+1. **Especialização real dos 9 `EP1` (`batch02_hrLegalAdminStrategy.ts`):** reescrita integral de `document_creator`, `business_writer`, `contract_creator`, `legal_document_employee`, `tax_document_employee`, `hr_document_employee`, `document_formatter`, `pdf_employee` e `word_employee` — todos alcançaram `DIFERENCIACAO_COMPROVADA` (Jaccard max `0.235–0.345`, `0` pares ≥ `0.45`).
+2. **Regras jurisdicionais configuráveis de Angola (`knowledgeCatalog.ts`):** +7 regras versionadas (`KR-AO-II-001`, `KR-AO-IS-001`, `KR-AO-RET-001`, `KR-AO-REGIMES-001`, `KR-AO-FACT-ELEC-001`, `KR-AO-CAL-FISCAL-001`, `KR-AO-SUBSIDIOS-001`) + funções fail-closed `getJurisdictionRules` e `canMakeDefinitiveDecisionWithRule`.
+3. **Guardião anti-declaração falsa (`executionClaimGuard.ts`):** detecta e bloqueia afirmações de execução externa sem recibo verificável.
+4. **Expansão real de `EP3` (`deterministicRuntimeDispatcher.ts`):** +25 funções adicionais encaminhadas pelos motores determinísticos reais — total `EP3 = 40`.
+5. **Segregação de funções reforçada e fluxo 9 etapas (`digitalOrganizationService.ts`):** bloqueio `403` para auto-revisão por papel OU utilizador + endpoint `/api/v1/digital-org/workflows/invoice-to-archive`.
+6. **Exportação documental completa (`documentExportService.ts`):** adicionados `pptx` (OOXML válido), `csv` (UTF-8 BOM) e `json` canónico com SHA-256.
