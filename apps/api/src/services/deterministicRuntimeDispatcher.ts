@@ -30,6 +30,7 @@ import {
   runGeneralDirectorConsolidationEngine
 } from './deterministicProfessionEngines.js';
 import { evaluateTaskInformationIntake } from './informationIntakeEngine.js';
+import { verifyExecutionClaims } from './executionClaimGuard.js';
 
 export interface DeterministicDispatchResult {
   provider: 'RUNTIME_INTEGRADO_DETERMINISTICO';
@@ -147,8 +148,23 @@ export function dispatchDeterministicRuntimeTask(params: {
   let metrics: Record<string, unknown> = { intakeStatus: intake.status, roleKey };
   let bodyLines: string[] = [];
 
+  // AE-C01 §4: Domain-engine dispatch routing for real multi-role runtime coverage (never hardcoded outputs!)
+  const ROLE_ENGINE_FAMILY: Record<string, string> = {
+    bank_reconciliation: 'accounting_assistant', closing: 'accounting_assistant', journal_preparation: 'accounting_assistant',
+    accounts_receivable: 'collections', credit_control: 'collections',
+    vat: 'tax_review', corporate_tax: 'tax_review',
+    cash_flow: 'financial_analysis', budget: 'financial_analysis', cost_control: 'financial_analysis', management_reporting: 'financial_analysis',
+    replenishment: 'inventory', stockout_prevention: 'inventory', stock_reconciliation: 'inventory',
+    quote_comparison: 'procurement', rfq: 'procurement', supplier_evaluation: 'procurement',
+    sales_forecast: 'pipeline_manager', quotation: 'pipeline_manager', customer_retention: 'pipeline_manager',
+    segregation_of_duties: 'internal_audit', control_testing: 'internal_audit', transaction_testing: 'internal_audit',
+    quantity_surveying: 'project_manager', construction_cost: 'project_manager', safety_inspection: 'project_manager',
+    kpi_manager: 'decision_support_employee', business_planning_employee: 'decision_support_employee'
+  };
+  const effectiveRoleKey = ROLE_ENGINE_FAMILY[roleKey] || roleKey;
+
   if (dossier) {
-    if (roleKey === 'accounting_assistant' && Array.isArray(dossier.accountingDocs)) {
+    if (effectiveRoleKey === 'accounting_assistant' && Array.isArray(dossier.accountingDocs)) {
       const batch = runAccountingBatchEngine(
         dossier.accountingDocs as Parameters<typeof runAccountingBatchEngine>[0],
         {
@@ -189,7 +205,7 @@ export function dispatchDeterministicRuntimeTask(params: {
         '## Elementos em Falta',
         ...(batch.missingElements.length ? batch.missingElements.map(m => `- ${m}`) : ['- Nenhum registado.'])
       ];
-    } else if (roleKey === 'tax_review' && dossier.tax) {
+    } else if (effectiveRoleKey === 'tax_review' && dossier.tax) {
       const tax = runTaxReviewEngine(dossier.tax as Parameters<typeof runTaxReviewEngine>[0]);
       metrics = { intakeStatus: intake.status, ...tax };
       bodyLines = [
@@ -200,7 +216,7 @@ export function dispatchDeterministicRuntimeTask(params: {
         ...tax.pendingConfirmations.map(p => `  - Pendente: ${p}`),
         ...tax.identifiedRisks.map(r => `  - Risco: ${r}`)
       ];
-    } else if (roleKey === 'internal_audit' && Array.isArray(dossier.auditItems)) {
+    } else if (effectiveRoleKey === 'internal_audit' && Array.isArray(dossier.auditItems)) {
       const audit = runAuditSampleEngine({ items: dossier.auditItems as Parameters<typeof runAuditSampleEngine>[0]['items'] });
       metrics = { intakeStatus: intake.status, ...audit };
       bodyLines = [
@@ -209,7 +225,7 @@ export function dispatchDeterministicRuntimeTask(params: {
         `- **Conflitos SoD:** ${audit.sodConflictsCount}`,
         ...audit.findings.map(f => `  - [${f.severity}] ${f.id}: ${f.type} (${f.amountKz})`)
       ];
-    } else if (roleKey === 'financial_analysis' && dossier.financials) {
+    } else if (effectiveRoleKey === 'financial_analysis' && dossier.financials) {
       const fin = runFinancialAnalysisEngine(dossier.financials as Parameters<typeof runFinancialAnalysisEngine>[0]);
       metrics = {
         intakeStatus: intake.status,
@@ -235,7 +251,7 @@ export function dispatchDeterministicRuntimeTask(params: {
         '',
         `**Recomendação:** ${fin.investmentRecommendation}`
       ];
-    } else if (roleKey === 'payroll_tax' && dossier.payrollBatch) {
+    } else if (effectiveRoleKey === 'payroll_tax' && dossier.payrollBatch) {
       const pay = runPayrollBatchEngine(dossier.payrollBatch as Parameters<typeof runPayrollBatchEngine>[0]);
       metrics = {
         intakeStatus: intake.status,
@@ -257,7 +273,7 @@ export function dispatchDeterministicRuntimeTask(params: {
         `- **Reconciliação folha vs recibos:** dif. ${pay.sheetEqualsPayslipsDiffCentimos} cêntimos`,
         `- **Estado IRT:** \`${pay.irtStatus}\``
       ];
-    } else if (roleKey === 'hr_employee' && dossier.hr) {
+    } else if (effectiveRoleKey === 'hr_employee' && dossier.hr) {
       const hr = runHrBatchEngine(dossier.hr as Parameters<typeof runHrBatchEngine>[0]);
       metrics = { intakeStatus: intake.status, ...hr };
       bodyLines = [
@@ -265,7 +281,7 @@ export function dispatchDeterministicRuntimeTask(params: {
         `- **Assiduidade:** ${hr.attendancePct}%`,
         `- **Alertas:** ${hr.alerts.length ? hr.alerts.join(' · ') : 'Nenhum'}`
       ];
-    } else if (roleKey === 'letter_employee' && dossier.admin) {
+    } else if (effectiveRoleKey === 'letter_employee' && dossier.admin) {
       const adm = runAdminCorrespondenceEngine(dossier.admin as Parameters<typeof runAdminCorrespondenceEngine>[0]);
       metrics = { intakeStatus: intake.status, ...adm };
       bodyLines = [
@@ -273,14 +289,14 @@ export function dispatchDeterministicRuntimeTask(params: {
         `- **Inconsistências detectadas:** ${adm.issuesTotal}`,
         `- **Pendências administrativas:** ${adm.pendingActionsCount}`
       ];
-    } else if (roleKey === 'ceo_assistant' && dossier.executive) {
+    } else if (effectiveRoleKey === 'ceo_assistant' && dossier.executive) {
       const exec = runExecutiveSecretaryEngine(dossier.executive as Parameters<typeof runExecutiveSecretaryEngine>[0]);
       metrics = { intakeStatus: intake.status, ...exec };
       bodyLines = [
         `- **Pontos de agenda:** ${exec.agendaItemsCount} (${exec.highPriorityCount} alta prioridade)`,
         `- **Decisões em aberto:** ${exec.openDecisionsCount} (${exec.blockedDecisionsCount} bloqueadas)`
       ];
-    } else if (roleKey === 'pipeline_manager' && dossier.commercial) {
+    } else if (effectiveRoleKey === 'pipeline_manager' && dossier.commercial) {
       const com = runCommercialMarginEngine(dossier.commercial as Parameters<typeof runCommercialMarginEngine>[0]);
       metrics = { intakeStatus: intake.status, ...com };
       bodyLines = [
@@ -288,7 +304,7 @@ export function dispatchDeterministicRuntimeTask(params: {
         `- **Margem sobre venda:** ${com.marginPctOnSale}% (aprovação desconto: ${com.requiresDiscountApproval ? 'SIM' : 'NÃO'})`,
         `- **Valor total contrato s/ IVA:** ${com.totalContractExVatKz}`
       ];
-    } else if (roleKey === 'collections' && dossier.collections) {
+    } else if (effectiveRoleKey === 'collections' && dossier.collections) {
       const col = runCollectionsAgingEngine(dossier.collections as Parameters<typeof runCollectionsAgingEngine>[0]);
       metrics = {
         intakeStatus: intake.status,
@@ -307,7 +323,7 @@ export function dispatchDeterministicRuntimeTask(params: {
         `- **Estratégia:** \`${col.collectionStrategy}\``,
         ...col.recommendedActions.map(a => `  - ${a}`)
       ];
-    } else if (roleKey === 'procurement' && Array.isArray(dossier.procurementQuotes)) {
+    } else if (effectiveRoleKey === 'procurement' && Array.isArray(dossier.procurementQuotes)) {
       const prc = runProcurementComparisonEngine(dossier.procurementQuotes as Parameters<typeof runProcurementComparisonEngine>[0]);
       metrics = { intakeStatus: intake.status, ...prc };
       bodyLines = [
@@ -316,7 +332,7 @@ export function dispatchDeterministicRuntimeTask(params: {
         `- **Recomendado conforme:** ${prc.recommendedCompliantSupplier}`,
         `- **Não conformes:** ${prc.nonCompliantSuppliers.join(', ') || 'Nenhum'}`
       ];
-    } else if (roleKey === 'inventory' && dossier.inventory) {
+    } else if (effectiveRoleKey === 'inventory' && dossier.inventory) {
       const inv = runInventoryStockEngine(dossier.inventory as Parameters<typeof runInventoryStockEngine>[0]);
       metrics = { intakeStatus: intake.status, ...inv };
       bodyLines = [
@@ -325,7 +341,7 @@ export function dispatchDeterministicRuntimeTask(params: {
         `- **Divergência física:** ${inv.physicalDivergenceUnits ?? 'N/A'}`,
         `- **Alertas:** ${inv.alerts.join(' · ') || 'Nenhum'}`
       ];
-    } else if (roleKey === 'legal_assistant' && dossier.legal) {
+    } else if (effectiveRoleKey === 'legal_assistant' && dossier.legal) {
       const leg = runLegalContractReviewEngine(dossier.legal as Parameters<typeof runLegalContractReviewEngine>[0]);
       metrics = { intakeStatus: intake.status, ...leg };
       bodyLines = [
@@ -333,7 +349,7 @@ export function dispatchDeterministicRuntimeTask(params: {
         `- **Achados contratuais:** ${leg.findingsCount}`,
         ...leg.findings.map(f => `  - [${f.severity}] ${f.contractId} (${f.counterparty}): ${f.issue}`)
       ];
-    } else if (roleKey === 'project_manager' && dossier.project) {
+    } else if (effectiveRoleKey === 'project_manager' && dossier.project) {
       const prj = runProjectEvmEngine(dossier.project as Parameters<typeof runProjectEvmEngine>[0]);
       metrics = { intakeStatus: intake.status, ...prj };
       bodyLines = [
@@ -341,7 +357,7 @@ export function dispatchDeterministicRuntimeTask(params: {
         `- **SV / CV:** ${prj.scheduleVarianceKz} / ${prj.costVarianceKz}`,
         `- **EAC:** ${prj.estimateAtCompletionKz || 'N/A'}`
       ];
-    } else if (roleKey === 'decision_support_employee') {
+    } else if (effectiveRoleKey === 'decision_support_employee') {
       const fin = dossier.financials ? runFinancialAnalysisEngine(dossier.financials as Parameters<typeof runFinancialAnalysisEngine>[0]) : undefined;
       const col = dossier.collections ? runCollectionsAgingEngine(dossier.collections as Parameters<typeof runCollectionsAgingEngine>[0]) : undefined;
       const inv = dossier.inventory ? runInventoryStockEngine(dossier.inventory as Parameters<typeof runInventoryStockEngine>[0]) : undefined;
@@ -383,20 +399,27 @@ export function dispatchDeterministicRuntimeTask(params: {
     ];
   }
 
+  const rawOutput = [
+    `# ${displayName} — ${companyLabel}`,
+    disclaimer,
+    '',
+    `- **Período:** ${periodLabel} · **Correlação:** \`${correlationId}\` · **Contexto anterior:** ${historyMessagesUsed} msg(s)`,
+    '',
+    ...bodyLines
+  ].join('\n');
+  const guard = verifyExecutionClaims({
+    output: rawOutput,
+    executionProvenance: 'DETERMINISTIC_ENGINE',
+    verifiedReceipts: []
+  });
+
   return {
     provider: 'RUNTIME_INTEGRADO_DETERMINISTICO',
     modelUsed: 'ae0131-deterministic-dispatcher-v1',
     realAiUsed: false,
     intakeStatus: String(metrics.intakeStatus || intake.status),
-    metrics,
-    output: [
-      `# ${displayName} — ${companyLabel}`,
-      disclaimer,
-      '',
-      `- **Período:** ${periodLabel} · **Correlação:** \`${correlationId}\` · **Contexto anterior:** ${historyMessagesUsed} msg(s)`,
-      '',
-      ...bodyLines
-    ].join('\n'),
+    metrics: { ...metrics, executionProvenance: guard.executionProvenance, blockedFalseClaims: guard.blockedFalseClaims },
+    output: guard.safeOutput,
     tokensEstimated: 150,
     estimatedCostUsd: 0,
     latencyMs: Math.max(1, Date.now() - start),
