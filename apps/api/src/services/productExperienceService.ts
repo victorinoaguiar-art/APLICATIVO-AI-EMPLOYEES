@@ -446,3 +446,111 @@ export async function listMarketplaceListings(tenantId: string) {
   );
   return res.rows;
 }
+
+// === AE-C02 M57 — Catálogo de Vozes, Custo AOA & Interrupção ===
+export const VOICE_CATALOG_AO = [
+  { voiceId: 'pt-ao-executivo-neutro', label: 'Executivo PT-AO (Local / Teste)', locale: 'pt-AO', providerMode: 'LOCAL_WEB_SPEECH', costPerMinCentimos: 0 },
+  { voiceId: 'pt-pt-executiva-clara', label: 'Executiva PT-PT (Web Speech)', locale: 'pt-PT', providerMode: 'LOCAL_WEB_SPEECH', costPerMinCentimos: 0 },
+  { voiceId: 'ext-cloud-neural-pt', label: 'Voz Neural Externa (Requer Fornecedor)', locale: 'pt-PT', providerMode: 'TEST_ADAPTER', costPerMinCentimos: 2500 }
+];
+
+export async function interruptVoiceSession(params: { tenantId: string; sessionId: string; actor: string }) {
+  const pool = getPool();
+  const res = await pool.query(
+    `UPDATE voice_sessions_rel SET playback_state = 'INTERRUPTED', status = CASE WHEN status = 'AWAITING_VISUAL_CONFIRMATION' THEN status ELSE 'INTERRUPTED' END
+     WHERE tenant_id = $1 AND id = $2 RETURNING *`,
+    [params.tenantId, params.sessionId]
+  );
+  if (!res.rows.length) throw Object.assign(new Error('VOICE_SESSION_NOT_FOUND'), { statusCode: 404 });
+  return { interrupted: true, by: params.actor, session: res.rows[0] };
+}
+
+// === AE-C02 M59 — Pesquisa, Trial Sandbox, Checkout de Teste com Sandbox de Ferramentas e Avaliações ===
+export async function searchMarketplaceListings(tenantId: string, filter: { q?: string; category?: string; status?: string }) {
+  const pool = getPool();
+  const where: string[] = [`(tenant_id = $1 OR status = 'PUBLICADO')`];
+  const vals: unknown[] = [tenantId];
+  if (filter.category) { vals.push(filter.category); where.push(`LOWER(category) = LOWER($${vals.length})`); }
+  if (filter.status) { vals.push(filter.status.toUpperCase()); where.push(`status = $${vals.length}`); }
+  if (filter.q) { vals.push(`%${filter.q}%`); where.push(`(title ILIKE $${vals.length} OR summary ILIKE $${vals.length})`); }
+  const res = await pool.query(
+    `SELECT * FROM marketplace_listings_rel WHERE ${where.join(' AND ')} ORDER BY updated_at DESC LIMIT 100`,
+    vals
+  );
+  return res.rows;
+}
+
+export async function tryMarketplaceListing(params: { tenantId: string; listingId: string; userId: string; prompt: string }) {
+  const pool = getPool();
+  const lst = await pool.query(
+    `SELECT * FROM marketplace_listings_rel WHERE id = $1 AND (tenant_id = $2 OR status = 'PUBLICADO')`,
+    [params.listingId, params.tenantId]
+  );
+  if (!lst.rows.length) throw Object.assign(new Error('LISTING_NOT_FOUND'), { statusCode: 404 });
+  const l = lst.rows[0];
+  return {
+    sandboxMode: true,
+    listingId: l.id,
+    title: l.title,
+    declaredTools: l.declared_tools_json || [],
+    sampleOutput: `[DEMO SANDBOX] ${l.title}: pedido recebido ("${params.prompt.slice(0, 120)}"). Sem acesso a dados privados nem cobrança real.`,
+    realDataAccessed: false
+  };
+}
+
+export async function checkoutTestMarketplaceListing(params: {
+  tenantId: string;
+  listingId: string;
+  buyerUserId: string;
+  requestedTools?: string[];
+}) {
+  const pool = getPool();
+  const lst = await pool.query(
+    `SELECT * FROM marketplace_listings_rel WHERE id = $1 AND status = 'PUBLICADO'`,
+    [params.listingId]
+  );
+  if (!lst.rows.length) throw Object.assign(new Error('PUBLISHED_LISTING_NOT_FOUND'), { statusCode: 404 });
+  const listing = lst.rows[0];
+  const declared: string[] = Array.isArray(listing.declared_tools_json) ? listing.declared_tools_json.map(String) : [];
+  const requested = (params.requestedTools || []).map(String);
+  const unauthorized = requested.filter(t => !declared.includes(t));
+  if (unauthorized.length > 0) {
+    throw Object.assign(
+      new Error(`THIRD_PARTY_SANDBOX_VIOLATION: Ferramentas não autorizadas fora do manifesto (${unauthorized.join(', ')}).`),
+      { statusCode: 403 }
+    );
+  }
+  const checkoutRef = `CHK-TEST-${randomUUID().slice(0, 8).toUpperCase()}`;
+  const licId = `mlic_${randomUUID().slice(0, 12)}`;
+  const res = await pool.query(
+    `INSERT INTO marketplace_licenses_rel
+      (id, tenant_id, listing_id, buyer_user_id, license_mode, granted_tools_json, monthly_price_centimos, checkout_ref, reconciled, status)
+     VALUES ($1,$2,$3,$4,'TEST_CHECKOUT',$5::jsonb,$6,$7,TRUE,'ACTIVE') RETURNING *`,
+    [licId, params.tenantId, listing.id, params.buyerUserId, JSON.stringify(declared), String(listing.monthly_price_centimos || 0), checkoutRef]
+  );
+  return { license: res.rows[0], realChargeExecuted: false, checkoutRef };
+}
+
+export async function addMarketplaceReview(params: {
+  tenantId: string;
+  listingId: string;
+  reviewerUserId: string;
+  rating: number;
+  reviewType?: 'RATING' | 'COMPLAINT';
+  comment: string;
+}) {
+  const r = Math.max(1, Math.min(5, Math.round(Number(params.rating || 5))));
+  const pool = getPool();
+  const id = `mrev_${randomUUID().slice(0, 12)}`;
+  const res = await pool.query(
+    `INSERT INTO marketplace_reviews_rel (id, tenant_id, listing_id, reviewer_user_id, rating, review_type, comment, status)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,'OPEN') RETURNING *`,
+    [id, params.tenantId, params.listingId, params.reviewerUserId, r, params.reviewType || 'RATING', params.comment]
+  );
+  return res.rows[0];
+}
+
+export async function listMarketplaceReviews(listingId: string) {
+  const pool = getPool();
+  return (await pool.query(`SELECT * FROM marketplace_reviews_rel WHERE listing_id = $1 ORDER BY created_at DESC LIMIT 50`, [listingId])).rows;
+}

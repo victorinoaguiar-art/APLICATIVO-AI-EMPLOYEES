@@ -5,7 +5,7 @@
   "description": "Aplicação móvel multiplataforma React Native / Expo (Android & iOS) — código-fonte pronto; build nativo e publicação em lojas pendentes de SDK/contas.",
   "main": "App.tsx",
   "scripts": {
-    "test": "node --test tests/offlineSyncQueue.test.mjs"
+    "test": "node --test tests/offlineSyncQueue.test.mjs tests/mobileAppNavigation.test.mjs"
   },
   "dependencies": {
     "expo": "~52.0.0",

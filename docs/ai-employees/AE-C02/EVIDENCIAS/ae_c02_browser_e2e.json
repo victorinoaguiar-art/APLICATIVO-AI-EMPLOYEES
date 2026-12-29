@@ -1,0 +1,33 @@
+{
+  "implementationCommit": "e35531b49ab37c31cdafdd493f622ea1448cc7c3",
+  "executedAt": "2026-12-29T15:29:29.101Z",
+  "apiRestartProof": {
+    "pid1": 16692,
+    "pid2": 6244,
+    "distinctPid": true
+  },
+  "react418Errors": [],
+  "consoleErrorsCount": 0,
+  "checks": [
+    {
+      "id": "AEC02-UI-01",
+      "name": "Centro Universal renderiza Conectores (12) e Catálogo Universal (135+) sem HTTP 404",
+      "passed": true
+    },
+    {
+      "id": "AEC02-UI-02",
+      "name": "Tab ContaAI P0 carrega PGC (12 contas) e balancete real",
+      "passed": true
+    },
+    {
+      "id": "AEC02-UI-03",
+      "name": "Tab Primavera Multiversão exibe V6–V10 e Cegid Cloud",
+      "passed": true
+    },
+    {
+      "id": "AEC02-UI-04",
+      "name": "Reinício real API (PID distinto) + Voz M57 + zero React #418",
+      "passed": true
+    }
+  ]
+}

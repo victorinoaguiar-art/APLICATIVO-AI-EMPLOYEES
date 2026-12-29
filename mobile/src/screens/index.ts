@@ -1,20 +1,48 @@
-export const MOBILE_SCREENS_18 = [
-  { id: 'login', title: 'Início de Sessão', offlineAllowed: false },
-  { id: 'company_select', title: 'Selecção de Empresa', offlineAllowed: true },
-  { id: 'dashboard', title: 'Dashboard', offlineAllowed: true },
-  { id: 'catalog', title: 'Catálogo (500 Funcionários)', offlineAllowed: true },
-  { id: 'hiring', title: 'Contratação', offlineAllowed: false },
-  { id: 'chat', title: 'Chat', offlineAllowed: true },
-  { id: 'voice', title: 'Voz (Confirmação Visual)', offlineAllowed: false },
-  { id: 'document_upload', title: 'Upload de Documentos', offlineAllowed: true },
-  { id: 'camera', title: 'Câmara', offlineAllowed: true },
-  { id: 'document_scan', title: 'Digitalização de Documentos', offlineAllowed: true },
-  { id: 'approvals', title: 'Aprovações (Online Apenas)', offlineAllowed: false },
-  { id: 'alerts', title: 'Alertas', offlineAllowed: true },
-  { id: 'pending_tasks', title: 'Trabalhos Pendentes', offlineAllowed: true },
-  { id: 'downloads', title: 'Download', offlineAllowed: true },
-  { id: 'reports', title: 'Consulta de Relatórios', offlineAllowed: true },
-  { id: 'emergency_suspend', title: 'Suspensão de Emergência (Online Apenas)', offlineAllowed: false },
-  { id: 'settings', title: 'Configurações', offlineAllowed: true },
-  { id: 'history', title: 'Histórico', offlineAllowed: true }
+export type MobileScreenId =
+  | 'login'
+  | 'company_select'
+  | 'dashboard'
+  | 'catalog'
+  | 'employee_profile'
+  | 'hiring'
+  | 'chat'
+  | 'voice'
+  | 'tasks'
+  | 'departments'
+  | 'documents'
+  | 'approvals'
+  | 'notifications'
+  | 'integrations'
+  | 'indicators'
+  | 'training'
+  | 'subscription'
+  | 'settings_security';
+
+export interface MobileScreenDefinition {
+  id: MobileScreenId;
+  title: string;
+  section: string;
+  offlineAllowed: boolean;
+  requiresAuth: boolean;
+}
+
+export const MOBILE_SCREENS_18: readonly MobileScreenDefinition[] = [
+  { id: 'login', title: 'Login', section: 'Acesso', offlineAllowed: false, requiresAuth: false },
+  { id: 'company_select', title: 'Selecção de Empresa', section: 'Acesso', offlineAllowed: true, requiresAuth: true },
+  { id: 'dashboard', title: 'Dashboard', section: 'Principal', offlineAllowed: true, requiresAuth: true },
+  { id: 'catalog', title: 'Catálogo de Funcionários', section: 'Equipa', offlineAllowed: true, requiresAuth: true },
+  { id: 'employee_profile', title: 'Perfil Profissional', section: 'Equipa', offlineAllowed: true, requiresAuth: true },
+  { id: 'hiring', title: 'Contratação', section: 'Equipa', offlineAllowed: false, requiresAuth: true },
+  { id: 'chat', title: 'Conversação', section: 'Trabalho', offlineAllowed: true, requiresAuth: true },
+  { id: 'voice', title: 'Comunicação por Voz', section: 'Trabalho', offlineAllowed: false, requiresAuth: true },
+  { id: 'tasks', title: 'Tarefas', section: 'Trabalho', offlineAllowed: true, requiresAuth: true },
+  { id: 'departments', title: 'Departamentos', section: 'Organização', offlineAllowed: true, requiresAuth: true },
+  { id: 'documents', title: 'Documentos', section: 'Organização', offlineAllowed: true, requiresAuth: true },
+  { id: 'approvals', title: 'Aprovações', section: 'Segurança', offlineAllowed: false, requiresAuth: true },
+  { id: 'notifications', title: 'Notificações', section: 'Principal', offlineAllowed: true, requiresAuth: true },
+  { id: 'integrations', title: 'Integrações', section: 'Organização', offlineAllowed: false, requiresAuth: true },
+  { id: 'indicators', title: 'Indicadores', section: 'Gestão', offlineAllowed: true, requiresAuth: true },
+  { id: 'training', title: 'Formação', section: 'Equipa', offlineAllowed: true, requiresAuth: true },
+  { id: 'subscription', title: 'Subscrição', section: 'Gestão', offlineAllowed: false, requiresAuth: true },
+  { id: 'settings_security', title: 'Configurações e Segurança', section: 'Segurança', offlineAllowed: true, requiresAuth: true }
 ] as const;

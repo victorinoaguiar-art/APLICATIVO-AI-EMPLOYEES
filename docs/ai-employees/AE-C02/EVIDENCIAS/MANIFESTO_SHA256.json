@@ -1,0 +1,137 @@
+{
+  "implementationCommit": "e35531b49ab37c31cdafdd493f622ea1448cc7c3",
+  "generatedAt": "2026-12-29T15:32:34.777Z",
+  "totalFiles": 26,
+  "files": [
+    {
+      "file": "AUDITORIA_1_E_CORRECCOES.md",
+      "sizeBytes": 3471,
+      "sha256": "ed524067350c03bd4cf0cc16be30375f8515b257b9a077772a0422ff5a4c425a"
+    },
+    {
+      "file": "AUDITORIA_2_FINAL.md",
+      "sizeBytes": 3704,
+      "sha256": "482c0f8c4b4fab9c82423a85ba70a2cff7cf1ba1f1d0eee71ba33b4de9bb3211"
+    },
+    {
+      "file": "AUDITORIA_PREVIA_AE_C02.md",
+      "sizeBytes": 4564,
+      "sha256": "bd852a479674dea4c8e62a5c3858263b7bc4580684dfb3f2cfced87090593c9a"
+    },
+    {
+      "file": "CATALOGO_UNIVERSAL_INTEGRACOES.xlsx",
+      "sizeBytes": 16650,
+      "sha256": "6aa519f09ac2a3a496ec976df8edfb1c8321392c5de829328fda4b022fe56fea"
+    },
+    {
+      "file": "CREDENCIAIS_E_DEPENDENCIAS_NECESSARIAS.md",
+      "sizeBytes": 788,
+      "sha256": "9601b94baab0837b2220304e9dd9754941ae602d34ec55b98819d4b497cfa83a"
+    },
+    {
+      "file": "EVIDENCIAS\\ae_c02_backend_results.json",
+      "sizeBytes": 5415,
+      "sha256": "b7eedba3809eb376139e5faf18aac126fef14911312185062913701b48247cdc"
+    },
+    {
+      "file": "EVIDENCIAS\\ae_c02_browser_e2e.json",
+      "sizeBytes": 845,
+      "sha256": "e8d96f0a8d43b5baa32f5147bff31c8528aaa1441052274ce4387ddbaed46c0f"
+    },
+    {
+      "file": "EVIDENCIAS\\fluxo_integrado_12_etapas.xlsx",
+      "sizeBytes": 2776,
+      "sha256": "a8ee8e49ae2e270b0a8a3bc80e39f78b99606f4e07abcfb3dbfc901b6a7a409a"
+    },
+    {
+      "file": "EVIDENCIAS\\MANIFESTO_SHA256.json",
+      "sizeBytes": 4116,
+      "sha256": "fba75901da1e7a825f5f6276226fa2a2c080df2cd93d80b3028a15eb0e0d1e70"
+    },
+    {
+      "file": "EVIDENCIAS\\screenshots\\01_aec02_catalogo_universal.png",
+      "sizeBytes": 181511,
+      "sha256": "ddcbc867b92b23d9bbb89281dd7efedd9117a36d11675c809686a6ffbbdaeaa1"
+    },
+    {
+      "file": "EVIDENCIAS\\screenshots\\02_aec02_contaai_p0.png",
+      "sizeBytes": 184402,
+      "sha256": "628f208b348d32440b72500861c3506a0eddb9506eafbb55ebb15724d76b0de5"
+    },
+    {
+      "file": "EVIDENCIAS\\screenshots\\03_aec02_primavera_multiversao.png",
+      "sizeBytes": 192148,
+      "sha256": "7240cdd55ac5f6a852315c607ca4d0164c92728e343e3a1d0fd071e2cfe130b0"
+    },
+    {
+      "file": "EVIDENCIAS\\screenshots\\04_aec02_voz_post_restart.png",
+      "sizeBytes": 170721,
+      "sha256": "284acff5d1e2ea1f586b83b4d1ade5a8efa5127b5db9bd87e94224c9c3be4df6"
+    },
+    {
+      "file": "INTEGRACAO_CONTAAI.md",
+      "sizeBytes": 864,
+      "sha256": "f9fb9339054a4131e350119f9e227beb5b0630f2e7e44843103e34b79ef987cc"
+    },
+    {
+      "file": "INTEGRACOES_ECOSSISTEMA.md",
+      "sizeBytes": 1363,
+      "sha256": "a5dcc2175c10218a31d687f63ea8f6f2744c3ec05b69ae2d290b48384df4cf8d"
+    },
+    {
+      "file": "MANUAL_CONFIGURACAO_CONECTORES.md",
+      "sizeBytes": 673,
+      "sha256": "48989c14e9d2a7d0d82b432d581c9b27ccdb3e09fccac28283f0e7e6414f00b3"
+    },
+    {
+      "file": "MATRIZ_CONECTORES_N0_N5.json",
+      "sizeBytes": 76530,
+      "sha256": "3382b2a93a9f6261e6c5e2637ea8851ce7553c95a5ce84d2f30d49878807c1f9"
+    },
+    {
+      "file": "MATRIZ_CONECTORES_N0_N5.xlsx",
+      "sizeBytes": 10519,
+      "sha256": "2841f88c8ea51e9caff6e6d9b61a04fb560d5c246794545a1d5d69b21e26fd67"
+    },
+    {
+      "file": "MATRIZ_INTEGRACOES_BANCARIAS.xlsx",
+      "sizeBytes": 4036,
+      "sha256": "e5a2eeb6950b677d79cf78ea35e3f371ab115e392582808ba23ee785c1d3bc84"
+    },
+    {
+      "file": "MATRIZ_PORTAIS_ANGOLA.xlsx",
+      "sizeBytes": 3720,
+      "sha256": "46fecc6f4b4435867a0db57debfa239bb0d43dc3ac6ded98a63ee2ba38dad6e2"
+    },
+    {
+      "file": "MATRIZ_PRIMAVERA_MULTIVERSAO.xlsx",
+      "sizeBytes": 3488,
+      "sha256": "033970d2b450aa31155d7b4f9f484d38dfd2417033bb9e1c6498ab74cc79340c"
+    },
+    {
+      "file": "RELATORIO_APLICACAO_MOVEL.md",
+      "sizeBytes": 934,
+      "sha256": "2c15d607512ed6a5f0dbc33f58acff646b70e6059db5b1f0e75e88980739cb25"
+    },
+    {
+      "file": "RELATORIO_EXECUTIVO.md",
+      "sizeBytes": 1155,
+      "sha256": "d12d288ee15225e5305e8b516a6c45b7f57fbef1bf2b19b1591bcd68642026a6"
+    },
+    {
+      "file": "RELATORIO_MARKETPLACE.md",
+      "sizeBytes": 536,
+      "sha256": "e642ca50276f2fdc91ab6b8630e1ff6c76bd02fe77715a01e1e8852443dc24ab"
+    },
+    {
+      "file": "RELATORIO_TESTES.md",
+      "sizeBytes": 1766,
+      "sha256": "44722f2dcca1c67b83f50f6b6a1b1c7d52f079a7b06d82a471ab9b33c82cb223"
+    },
+    {
+      "file": "RELATORIO_VOZ.md",
+      "sizeBytes": 525,
+      "sha256": "9d5923770ebef44855a0d90497f39bb066f9528197bfc7a826314891713cc054"
+    }
+  ]
+}

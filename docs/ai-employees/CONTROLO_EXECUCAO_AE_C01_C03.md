@@ -24,7 +24,7 @@
 | Prompt | Etapa Actual | Classificação | Branch / Draft PR | CI GitHub Actions |
 | --- | --- | --- | --- | --- |
 | **AE-C01** | `ETAPA 6 — DECISÃO DE TRANSIÇÃO` | **`APROVADO_COM_PENDENCIAS_EXTERNAS`** | `fix/ae-c01-integral-audit-maturity-and-hardening` ([PR #14](https://github.com/victorinoaguiar-art/APLICATIVO-AI-EMPLOYEES/pull/14)) | `52535716270` (`SUCCESS`) |
-| **AE-C02** | `AGUARDA_TEXTO_DO_PROMPT` | `PENDENTE` | — | — |
+| **AE-C02** | `ETAPA 6 — DECISÃO DE TRANSIÇÃO` | **`APROVADO_COM_PENDENCIAS_EXTERNAS`** | `feat/ae-c02-universal-integrations-contaai-mobile-voice-marketplace` (Draft PR #15 pendente) | `PENDENTE_PUSH` |
 | **AE-C03** | `AGUARDA_TEXTO_DO_PROMPT` | `PENDENTE` | — | — |
 | **Auditoria Global Final** | `PENDENTE_APOS_AE_C03` | `PENDENTE` | — | — |
 
@@ -80,12 +80,19 @@
 
 ---
 
-## 2. AE-C02 — Registo de Execução
+## 2. AE-C02 — Centro Universal de Integrações, ContaAI P0, Primavera Multiversão, Voz, Móvel e Marketplace
 
-- **Prompt actual:** `AE-C02`
-- **Etapa actual:** `AGUARDA_TEXTO_DO_PROMPT`
-- **Classificação:** `PENDENTE`
-- **Próxima actividade:** assim que o texto do prompt **`AE-C02`** for fornecido, iniciar imediatamente a **ETAPA 1 — Auditoria Prévia**, seguindo autonomamente até à **ETAPA 6 — Decisão de Transição**.
+- **Prompt actual:** `AE-C02` (execução e auditorias concluídas)
+- **Etapa actual:** `ETAPA 6 — DECISÃO DE TRANSIÇÃO`
+- **Classificação:** **`APROVADO_COM_PENDENCIAS_EXTERNAS`**
+- **Base:** `fix/ae-c01-integral-audit-maturity-and-hardening` (`fa2a0ca`, Draft PR #14)
+- **Branch:** `feat/ae-c02-universal-integrations-contaai-mobile-voice-marketplace` (commit de implementação `e35531b49ab37c31cdafdd493f622ea1448cc7c3`)
+- **Actividades concluídas:** migração PG16 `011` (RLS + grants mínimos), catálogo universal extensível (**191 produtos**, `N0:92 · N1:51 · N2:37 · N3:11 · N4:0 · N5:0`), **ContaAI P0** (`BigInt`, PGC, dedup SHA-256, SoD `403`, relatórios AOA), **Primavera Multiversão** (`V6/V7`, `V8`, `V9`, `V10`, `Cegid Cloud`), **Agente Local Seguro** (AES-256-GCM, hash SHA-256, sem shell `403`), parsers **`CSV/OFX/MT940/CAMT.053`**, **Voz M57** (`428` visual + `interrupt`), **App Móvel 18 ecrãs funcionais** (`mobile/App.tsx`), **Marketplace M59** (sandbox `try`, checkout teste, avaliações, guard `403`), fluxo integrado 12 etapas com Excel vivo (`SUM`).
+- **1.ª Auditoria (`AUDITORIA_1_E_CORRECCOES.md`) e Correcções:** tipagem `portal_contribuinte` (`795a941`), extensão CHECK `010` em `011` para `MT940`/`CAMT.053`/`INTERRUPTED` (`6185ba2`), colunas `review_type`/`status` em `marketplace_reviews_rel` (`e35531b`), `waitForText` no E2E + inspecção visual das 4 capturas.
+- **2.ª Auditoria (`AUDITORIA_2_FINAL.md`):** fórmulas vivas confirmadas (`SUM(B2:B7)` e `SUM(B2:B3)`), `0` `.log`, `0` contentores residuais, `0` falsos `N4/N5`.
+- **Testes:** `build:packages` OK · `lint --max-warnings=0` OK · `build:web` OK · `mobile/` `4/4` · PG16 `10/10` · Browser E2E `4/4` (PID `16692 → 6244`, `0` React `#418`).
+- **Pendências externas:** repositórios/APIs ContaAI e ecossistema próprio, licenças SDK/WebAPI Primavera, OAuth M365/Google, contratos bancários/EMIS/Meta/STT-TTS, builds nativos/lojas Android/iOS, checkout comercial real e orçamento IA paga.
+- **Evidências:** `docs/ai-employees/AE-C02/` + `EVIDENCIAS/MANIFESTO_SHA256.json`.
 
 ---
 

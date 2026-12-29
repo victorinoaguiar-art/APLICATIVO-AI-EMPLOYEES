@@ -11,12 +11,19 @@ import {
   createVoiceSession,
   confirmVoiceSessionVisual,
   listVoiceSessions,
+  interruptVoiceSession,
+  VOICE_CATALOG_AO,
   enqueueMobileOfflineAction,
   registerMarketplaceCreator,
   createMarketplaceListing,
   transitionMarketplaceListing,
   recordMarketplaceSettlement,
-  listMarketplaceListings
+  listMarketplaceListings,
+  searchMarketplaceListings,
+  tryMarketplaceListing,
+  checkoutTestMarketplaceListing,
+  addMarketplaceReview,
+  listMarketplaceReviews
 } from '../services/productExperienceService.js';
 import {
   TWENTY_SECTOR_PACKAGES,
@@ -220,6 +227,20 @@ export function createCommercialProductRouter(): Router {
     }
   });
 
+  router.get('/api/v1/product/voice/catalog', (_req, res) => {
+    return res.json({ voices: VOICE_CATALOG_AO, note: 'Não afirma reconhecimento de sotaques específicos sem testes efectivos.' });
+  });
+
+  router.post('/api/v1/product/voice/sessions/:id/interrupt', async (req, res) => {
+    const tenantId = getAuthenticatedTenantId(req);
+    if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    try {
+      return res.json(await interruptVoiceSession({ tenantId, sessionId: req.params.id, actor: getActor(req) }));
+    } catch (err) {
+      return res.status(errStatus(err)).json({ error: err instanceof Error ? err.message : 'VOICE_INTERRUPT_ERROR' });
+    }
+  });
+
   router.post('/api/v1/product/voice/sessions/:id/confirm-visual', async (req, res) => {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
@@ -276,10 +297,75 @@ export function createCommercialProductRouter(): Router {
     const tenantId = getAuthenticatedTenantId(req);
     if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
     try {
-      const listings = await listMarketplaceListings(tenantId);
+      const hasFilter = Boolean(req.query.q || req.query.category || req.query.status);
+      const listings = hasFilter
+        ? await searchMarketplaceListings(tenantId, {
+            q: req.query.q ? String(req.query.q) : undefined,
+            category: req.query.category ? String(req.query.category) : undefined,
+            status: req.query.status ? String(req.query.status) : undefined
+          })
+        : await listMarketplaceListings(tenantId);
       return res.json({ count: listings.length, listings });
     } catch (err) {
       return res.status(503).json({ error: err instanceof Error ? err.message : 'MARKETPLACE_LIST_ERROR' });
+    }
+  });
+
+  router.post('/api/v1/marketplace/listings/:id/try', async (req, res) => {
+    const tenantId = getAuthenticatedTenantId(req);
+    if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    try {
+      return res.json(await tryMarketplaceListing({
+        tenantId,
+        listingId: req.params.id,
+        userId: getActor(req),
+        prompt: String(req.body?.prompt || 'Demonstração inicial')
+      }));
+    } catch (err) {
+      return res.status(errStatus(err)).json({ error: err instanceof Error ? err.message : 'TRY_ERROR' });
+    }
+  });
+
+  router.post('/api/v1/marketplace/listings/:id/checkout-test', async (req, res) => {
+    const tenantId = getAuthenticatedTenantId(req);
+    if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    try {
+      const result = await checkoutTestMarketplaceListing({
+        tenantId,
+        listingId: req.params.id,
+        buyerUserId: getActor(req),
+        requestedTools: Array.isArray(req.body?.requestedTools) ? req.body.requestedTools : []
+      });
+      return res.status(201).json(result);
+    } catch (err) {
+      return res.status(errStatus(err)).json({ error: err instanceof Error ? err.message : 'CHECKOUT_ERROR' });
+    }
+  });
+
+  router.get('/api/v1/marketplace/listings/:id/reviews', async (req, res) => {
+    try {
+      const reviews = await listMarketplaceReviews(req.params.id);
+      return res.json({ count: reviews.length, reviews });
+    } catch (err) {
+      return res.status(503).json({ error: err instanceof Error ? err.message : 'REVIEWS_LIST_ERROR' });
+    }
+  });
+
+  router.post('/api/v1/marketplace/listings/:id/reviews', async (req, res) => {
+    const tenantId = getAuthenticatedTenantId(req);
+    if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    try {
+      const review = await addMarketplaceReview({
+        tenantId,
+        listingId: req.params.id,
+        reviewerUserId: getActor(req),
+        rating: Number(req.body?.rating || 5),
+        reviewType: req.body?.reviewType === 'COMPLAINT' ? 'COMPLAINT' : 'RATING',
+        comment: String(req.body?.comment || '')
+      });
+      return res.status(201).json(review);
+    } catch (err) {
+      return res.status(errStatus(err)).json({ error: err instanceof Error ? err.message : 'REVIEW_CREATE_ERROR' });
     }
   });
 

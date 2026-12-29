@@ -1,0 +1,3387 @@
+{
+  "implementationCommit": "e35531b49ab37c31cdafdd493f622ea1448cc7c3",
+  "generatedAt": "2026-12-29T15:30:00.966Z",
+  "totalProducts": 191,
+  "byCategory": {
+    "ECOSYSTEM_OWN": 14,
+    "ERP_ACCOUNTING": 50,
+    "FINANCE_BI_OCR": 23,
+    "DATABASES": 9,
+    "BANKING_PAYMENTS": 19,
+    "PUBLIC_PORTALS_AO": 10,
+    "HR_PAYROLL": 14,
+    "PRODUCTIVITY_CLOUD": 19,
+    "COMMS_CRM_PM_ECOM_AUTO": 33
+  },
+  "byValidationLevel": {
+    "N0": 92,
+    "N1": 51,
+    "N2": 37,
+    "N3": 11,
+    "N4": 0,
+    "N5": 0
+  },
+  "products": [
+    {
+      "productKey": "contaai",
+      "name": "ContaAI (Integração Prioritária P0)",
+      "vendor": "Ecossistema Proprietário",
+      "category": "ECOSYSTEM_OWN",
+      "priority": "P0",
+      "versions": [
+        "1.0",
+        "API v1 (contrato)"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "CSV",
+        "Excel",
+        "SAF-T",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N3",
+      "externalDependency": "Acesso ao repositório/API externa ContaAI para validação N4."
+    },
+    {
+      "productKey": "marvine_fiscal",
+      "name": "Marvine Suite Fiscal",
+      "vendor": "Marvine Angola",
+      "category": "ECOSYSTEM_OWN",
+      "priority": "P0",
+      "versions": [
+        "API v1 (contrato)"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "SAF-T",
+        "CSV"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Acesso à API oficial e credenciais de sandbox Marvine Suite Fiscal."
+    },
+    {
+      "productKey": "kwanzacontrol_erp",
+      "name": "KwanzaControl ERP",
+      "vendor": "KwanzaControl",
+      "category": "ECOSYSTEM_OWN",
+      "priority": "P0",
+      "versions": [
+        "API v1 (contrato)"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "CSV",
+        "Excel"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Endpoints oficiais versionados KwanzaControl ERP."
+    },
+    {
+      "productKey": "fincore_360",
+      "name": "FinCore 360",
+      "vendor": "Ecossistema Proprietário",
+      "category": "ECOSYSTEM_OWN",
+      "priority": "P0",
+      "versions": [
+        "0.1 (contrato)"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "CSV"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Contrato OpenAPI oficial FinCore 360."
+    },
+    {
+      "productKey": "finlar_360",
+      "name": "FinLar 360",
+      "vendor": "Ecossistema Proprietário",
+      "category": "ECOSYSTEM_OWN",
+      "priority": "P1",
+      "versions": [
+        "0.1 (contrato)"
+      ],
+      "protocols": [
+        "REST",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Acesso ao repositório/API FinLar 360."
+    },
+    {
+      "productKey": "finanprime",
+      "name": "Finanprime",
+      "vendor": "Ecossistema Proprietário",
+      "category": "ECOSYSTEM_OWN",
+      "priority": "P1",
+      "versions": [
+        "0.1 (contrato)"
+      ],
+      "protocols": [
+        "REST",
+        "JSON"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Contrato OpenAPI oficial Finanprime."
+    },
+    {
+      "productKey": "gestao_custos_app",
+      "name": "Aplicativo de Gestão de Custos",
+      "vendor": "Ecossistema Proprietário",
+      "category": "ECOSYSTEM_OWN",
+      "priority": "P1",
+      "versions": [
+        "0.1 (contrato)"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "Excel",
+        "CSV"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Acesso à API/esquema de dados do Aplicativo de Gestão de Custos."
+    },
+    {
+      "productKey": "marvine_platform",
+      "name": "Marvine Platform",
+      "vendor": "Marvine Angola",
+      "category": "ECOSYSTEM_OWN",
+      "priority": "P1",
+      "versions": [
+        "0.1 (contrato)"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "Webhook"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Acesso autorizado à Marvine Platform."
+    },
+    {
+      "productKey": "bella360",
+      "name": "Bella360",
+      "vendor": "Ecossistema Proprietário",
+      "category": "ECOSYSTEM_OWN",
+      "priority": "P1",
+      "versions": [
+        "0.1 (contrato)"
+      ],
+      "protocols": [
+        "REST",
+        "JSON"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Contrato OpenAPI oficial Bella360."
+    },
+    {
+      "productKey": "mercadopro_360",
+      "name": "MercadoPro 360",
+      "vendor": "Ecossistema Proprietário",
+      "category": "ECOSYSTEM_OWN",
+      "priority": "P1",
+      "versions": [
+        "0.1 (contrato)"
+      ],
+      "protocols": [
+        "REST",
+        "JSON"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Contrato OpenAPI oficial MercadoPro 360."
+    },
+    {
+      "productKey": "socialflow",
+      "name": "Socialflow",
+      "vendor": "Ecossistema Proprietário",
+      "category": "ECOSYSTEM_OWN",
+      "priority": "P1",
+      "versions": [
+        "0.1 (contrato)"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Acesso à API/repositório Socialflow."
+    },
+    {
+      "productKey": "obras_publicas_tracker",
+      "name": "Obras Públicas Tracker",
+      "vendor": "Ecossistema Proprietário",
+      "category": "ECOSYSTEM_OWN",
+      "priority": "P1",
+      "versions": [
+        "0.1 (contrato)"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "Excel"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Acesso à API Obras Públicas Tracker."
+    },
+    {
+      "productKey": "nexus_platform",
+      "name": "Nexus Platform",
+      "vendor": "Ecossistema Proprietário",
+      "category": "ECOSYSTEM_OWN",
+      "priority": "P1",
+      "versions": [
+        "0.1 (contrato)"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Acesso à API Nexus Platform."
+    },
+    {
+      "productKey": "processador_salarios_eco",
+      "name": "Processador de Salários (Ecossistema)",
+      "vendor": "Ecossistema Proprietário",
+      "category": "ECOSYSTEM_OWN",
+      "priority": "P1",
+      "versions": [
+        "0.1 (contrato)"
+      ],
+      "protocols": [
+        "REST",
+        "Excel",
+        "CSV",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Acesso à API do Processador de Salários."
+    },
+    {
+      "productKey": "cegid_primavera_v6",
+      "name": "Cegid Primavera V6",
+      "vendor": "Cegid Primavera",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P0",
+      "versions": [
+        "V6.x"
+      ],
+      "protocols": [
+        "CSV",
+        "Excel",
+        "XML",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Instância local V6 + autorização."
+    },
+    {
+      "productKey": "cegid_primavera_v7",
+      "name": "Cegid Primavera V7",
+      "vendor": "Cegid Primavera",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P0",
+      "versions": [
+        "V7.0",
+        "V7.5"
+      ],
+      "protocols": [
+        "CSV",
+        "Excel",
+        "XML",
+        "SAF-T",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Instância local V7 + autorização."
+    },
+    {
+      "productKey": "cegid_primavera_v8",
+      "name": "Cegid Primavera V8",
+      "vendor": "Cegid Primavera",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P0",
+      "versions": [
+        "V8.0",
+        "V8.15"
+      ],
+      "protocols": [
+        "SDK",
+        "CSV",
+        "Excel",
+        "XML",
+        "SAF-T",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Licença SDK legado ou agente local V8."
+    },
+    {
+      "productKey": "cegid_primavera_v9",
+      "name": "Cegid Primavera V9",
+      "vendor": "Cegid Primavera",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P0",
+      "versions": [
+        "V9.0",
+        "V9.15",
+        "V9.25"
+      ],
+      "protocols": [
+        "SDK",
+        "CSV",
+        "Excel",
+        "XML",
+        "SAF-T",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Licença SDK V9 ou agente local."
+    },
+    {
+      "productKey": "cegid_primavera_v10",
+      "name": "Cegid Primavera V10",
+      "vendor": "Cegid Primavera",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P0",
+      "versions": [
+        "V10.0",
+        "V10.00.10+"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "SDK",
+        "CSV",
+        "Excel",
+        "XML",
+        "SAF-T",
+        "JSON",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N3",
+      "externalDependency": "Licença WebAPI/SDK oficial para validação N4."
+    },
+    {
+      "productKey": "cegid_primavera_cloud",
+      "name": "Cegid Primavera Cloud",
+      "vendor": "Cegid Primavera",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P0",
+      "versions": [
+        "Cloud SaaS"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON",
+        "CSV",
+        "SAF-T"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Tenant sandbox oficial Cegid Cloud."
+    },
+    {
+      "productKey": "primavera_express",
+      "name": "Primavera Express",
+      "vendor": "Cegid Primavera",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Express"
+      ],
+      "protocols": [
+        "CSV",
+        "Excel",
+        "SAF-T",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Exportação SAF-T/CSV ou agente local."
+    },
+    {
+      "productKey": "cegid_phc",
+      "name": "Cegid PHC CS / FX",
+      "vendor": "Cegid PHC",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "CS v2024",
+        "FX Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "CSV",
+        "Excel",
+        "SAF-T",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Licença PHC WebService/API."
+    },
+    {
+      "productKey": "eticadata",
+      "name": "Eticadata ERP",
+      "vendor": "Eticadata",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "V19",
+        "V20+"
+      ],
+      "protocols": [
+        "REST",
+        "SDK",
+        "CSV",
+        "SAF-T",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Licença SDK/API Eticadata."
+    },
+    {
+      "productKey": "sage_50",
+      "name": "Sage 50",
+      "vendor": "Sage",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "50c / Desktop"
+      ],
+      "protocols": [
+        "REST",
+        "CSV",
+        "Excel",
+        "SAF-T",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "API/SDK Sage 50."
+    },
+    {
+      "productKey": "sage_100",
+      "name": "Sage 100",
+      "vendor": "Sage",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "100c"
+      ],
+      "protocols": [
+        "REST",
+        "CSV",
+        "Excel",
+        "SAF-T",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "WebAPI/SDK Sage 100."
+    },
+    {
+      "productKey": "sage_200",
+      "name": "Sage 200",
+      "vendor": "Sage",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "200c / Standard"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "CSV",
+        "Excel",
+        "SAF-T"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Credenciais OAuth Sage 200."
+    },
+    {
+      "productKey": "sage_x3",
+      "name": "Sage X3",
+      "vendor": "Sage",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "V12"
+      ],
+      "protocols": [
+        "REST",
+        "GraphQL",
+        "SOAP",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Endpoint Sage X3 + licença."
+    },
+    {
+      "productKey": "sage_intacct",
+      "name": "Sage Intacct",
+      "vendor": "Sage",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "XML",
+        "JSON",
+        "OAuth2"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Web Services credentials Sage Intacct."
+    },
+    {
+      "productKey": "sage_pastel",
+      "name": "Sage Pastel",
+      "vendor": "Sage",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Partner",
+        "Xpress"
+      ],
+      "protocols": [
+        "SDK",
+        "CSV",
+        "Excel",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "SDK/agente local Sage Pastel."
+    },
+    {
+      "productKey": "sap_b1",
+      "name": "SAP Business One",
+      "vendor": "SAP",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "9.3",
+        "10.0"
+      ],
+      "protocols": [
+        "REST",
+        "ODBC",
+        "JSON",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Service Layer REST + licença SAP B1."
+    },
+    {
+      "productKey": "sap_ecc",
+      "name": "SAP ECC",
+      "vendor": "SAP",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "6.0"
+      ],
+      "protocols": [
+        "SOAP",
+        "REST",
+        "CSV",
+        "XML"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "RFC/OData Gateway autorizado."
+    },
+    {
+      "productKey": "sap_s4hana",
+      "name": "SAP S/4HANA",
+      "vendor": "SAP",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud",
+        "On-Prem"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON",
+        "SOAP"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "OData APIs e tenant sandbox SAP."
+    },
+    {
+      "productKey": "ms_d365_finance",
+      "name": "Microsoft Dynamics 365 Finance",
+      "vendor": "Microsoft",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "App Entra ID + licença D365 Finance."
+    },
+    {
+      "productKey": "ms_business_central",
+      "name": "Microsoft Dynamics 365 Business Central",
+      "vendor": "Microsoft",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud",
+        "On-Prem"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Tenant sandbox Business Central."
+    },
+    {
+      "productKey": "ms_dynamics_nav",
+      "name": "Microsoft Dynamics NAV",
+      "vendor": "Microsoft",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "2016–2018"
+      ],
+      "protocols": [
+        "SOAP",
+        "REST",
+        "CSV",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Web Services NAV."
+    },
+    {
+      "productKey": "ms_dynamics_ax",
+      "name": "Microsoft Dynamics AX",
+      "vendor": "Microsoft",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "2012 R3"
+      ],
+      "protocols": [
+        "SOAP",
+        "CSV",
+        "XML",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "AIF/OData AX."
+    },
+    {
+      "productKey": "oracle_netsuite",
+      "name": "Oracle NetSuite",
+      "vendor": "Oracle",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "SOAP",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Token-based auth / sandbox NetSuite."
+    },
+    {
+      "productKey": "oracle_fusion_erp",
+      "name": "Oracle Fusion Cloud ERP",
+      "vendor": "Oracle",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "SOAP",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Credenciais REST Oracle Cloud."
+    },
+    {
+      "productKey": "oracle_ebs",
+      "name": "Oracle E-Business Suite",
+      "vendor": "Oracle",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "12.2"
+      ],
+      "protocols": [
+        "REST",
+        "SOAP",
+        "XML",
+        "JDBC"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Gateway ISG autorizado."
+    },
+    {
+      "productKey": "quickbooks",
+      "name": "QuickBooks Online",
+      "vendor": "Intuit",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "App Intuit Developer OAuth 2.0."
+    },
+    {
+      "productKey": "xero",
+      "name": "Xero",
+      "vendor": "Xero",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "App Xero OAuth 2.0."
+    },
+    {
+      "productKey": "freshbooks",
+      "name": "FreshBooks",
+      "vendor": "FreshBooks",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "OAuth 2.0 FreshBooks."
+    },
+    {
+      "productKey": "wave",
+      "name": "Wave Accounting",
+      "vendor": "Wave",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "GraphQL",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "GraphQL token Wave."
+    },
+    {
+      "productKey": "zoho_books",
+      "name": "Zoho Books",
+      "vendor": "Zoho",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "OAuth 2.0 Zoho Books."
+    },
+    {
+      "productKey": "tallyprime",
+      "name": "TallyPrime",
+      "vendor": "Tally Solutions",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "4.x",
+        "5.x"
+      ],
+      "protocols": [
+        "XML",
+        "CSV",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Agente local HTTP/XML Tally."
+    },
+    {
+      "productKey": "odoo",
+      "name": "Odoo ERP",
+      "vendor": "Odoo",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "16",
+        "17",
+        "18"
+      ],
+      "protocols": [
+        "REST",
+        "XML",
+        "JSON",
+        "CSV"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "API key JSON-RPC/REST Odoo."
+    },
+    {
+      "productKey": "erpnext",
+      "name": "ERPNext",
+      "vendor": "Frappe",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "14",
+        "15"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "API key/secret ERPNext."
+    },
+    {
+      "productKey": "dolibarr",
+      "name": "Dolibarr",
+      "vendor": "Dolibarr",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "19",
+        "20"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "CSV"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "DOLAPIKEY Dolibarr."
+    },
+    {
+      "productKey": "tryton",
+      "name": "Tryton",
+      "vendor": "Tryton",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "7.x"
+      ],
+      "protocols": [
+        "JSON",
+        "CSV"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Credenciais RPC Tryton."
+    },
+    {
+      "productKey": "idempiere",
+      "name": "iDempiere",
+      "vendor": "iDempiere",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "protocols": [
+        "REST",
+        "SOAP",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API REST iDempiere."
+    },
+    {
+      "productKey": "infor",
+      "name": "Infor CloudSuite",
+      "vendor": "Infor",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "ION API Infor."
+    },
+    {
+      "productKey": "epicor",
+      "name": "Epicor Kinetic",
+      "vendor": "Epicor",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud",
+        "On-Prem"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API key Epicor Kinetic."
+    },
+    {
+      "productKey": "acumatica",
+      "name": "Acumatica",
+      "vendor": "Acumatica",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "2024 R1+"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "OAuth 2.0 Acumatica."
+    },
+    {
+      "productKey": "ifs",
+      "name": "IFS Cloud",
+      "vendor": "IFS",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "OData/OAuth2 IFS."
+    },
+    {
+      "productKey": "moloni",
+      "name": "Moloni",
+      "vendor": "Moloni",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "SAF-T",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "App OAuth2 Moloni."
+    },
+    {
+      "productKey": "invoicexpress",
+      "name": "InvoiceXpress",
+      "vendor": "InvoiceXpress",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "SAF-T"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "API key InvoiceXpress."
+    },
+    {
+      "productKey": "vendus",
+      "name": "Vendus",
+      "vendor": "Vendus",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "SAF-T"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API key Vendus."
+    },
+    {
+      "productKey": "jasmin",
+      "name": "Jasmin (Cegid)",
+      "vendor": "Cegid Primavera",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON",
+        "SAF-T"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Client ID/Secret Jasmin."
+    },
+    {
+      "productKey": "totvs",
+      "name": "TOTVS Protheus",
+      "vendor": "TOTVS",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "12.x"
+      ],
+      "protocols": [
+        "REST",
+        "SOAP",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API REST TOTVS."
+    },
+    {
+      "productKey": "omie",
+      "name": "Omie ERP",
+      "vendor": "Omie",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "Webhook"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "App Key/Secret Omie."
+    },
+    {
+      "productKey": "conta_azul",
+      "name": "Conta Azul",
+      "vendor": "Conta Azul",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "OAuth2 Conta Azul."
+    },
+    {
+      "productKey": "bling",
+      "name": "Bling ERP",
+      "vendor": "Bling",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "API v3"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "OAuth2 Bling v3."
+    },
+    {
+      "productKey": "alterdata",
+      "name": "Alterdata",
+      "vendor": "Alterdata",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P2",
+      "versions": [
+        "Cloud",
+        "Desktop"
+      ],
+      "protocols": [
+        "REST",
+        "CSV",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API/exportação Alterdata."
+    },
+    {
+      "productKey": "facturafacil_agt",
+      "name": "Software Certificado AGT (Referência SAF-T AO)",
+      "vendor": "Ecossistema AGT",
+      "category": "ERP_ACCOUNTING",
+      "priority": "P1",
+      "versions": [
+        "SAF-T AO 1.01_01"
+      ],
+      "protocols": [
+        "SAF-T",
+        "XML",
+        "CSV"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Lista oficial actualizada AGT e ficheiro SAF-T (AO) do cliente."
+    },
+    {
+      "productKey": "ms_excel",
+      "name": "Microsoft Excel",
+      "vendor": "Microsoft",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P0",
+      "versions": [
+        "365",
+        "2019–2024"
+      ],
+      "protocols": [
+        "Excel",
+        "CSV",
+        "OAuth2",
+        "REST"
+      ],
+      "validationLevel": "N3",
+      "externalDependency": "OAuth Graph para OneDrive/SharePoint (local OOXML já validado)."
+    },
+    {
+      "productKey": "google_sheets",
+      "name": "Google Sheets",
+      "vendor": "Google",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P1",
+      "versions": [
+        "API v4"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Excel",
+        "CSV"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "OAuth 2.0 Google Cloud."
+    },
+    {
+      "productKey": "libreoffice_calc",
+      "name": "LibreOffice Calc",
+      "vendor": "The Document Foundation",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P1",
+      "versions": [
+        "7.x",
+        "24.x"
+      ],
+      "protocols": [
+        "Excel",
+        "CSV",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Conversão/agente local LibreOffice."
+    },
+    {
+      "productKey": "power_bi",
+      "name": "Power BI",
+      "vendor": "Microsoft",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P1",
+      "versions": [
+        "Cloud",
+        "Desktop"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Workspace Power BI + Entra ID."
+    },
+    {
+      "productKey": "tableau",
+      "name": "Tableau",
+      "vendor": "Salesforce",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P2",
+      "versions": [
+        "Cloud",
+        "Server"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "CSV"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "PAT Tableau."
+    },
+    {
+      "productKey": "looker_studio",
+      "name": "Looker Studio",
+      "vendor": "Google",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "CSV"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Conector Google Cloud."
+    },
+    {
+      "productKey": "qlik_sense",
+      "name": "Qlik Sense",
+      "vendor": "Qlik",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P2",
+      "versions": [
+        "Cloud",
+        "Enterprise"
+      ],
+      "protocols": [
+        "REST",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API Key Qlik."
+    },
+    {
+      "productKey": "anaplan",
+      "name": "Anaplan",
+      "vendor": "Anaplan",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P3",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "CSV"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "OAuth Anaplan."
+    },
+    {
+      "productKey": "workday_adaptive",
+      "name": "Workday Adaptive Planning",
+      "vendor": "Workday",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P3",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "XML",
+        "CSV"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API Workday Adaptive."
+    },
+    {
+      "productKey": "oracle_epm",
+      "name": "Oracle EPM",
+      "vendor": "Oracle",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P3",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "CSV"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API Oracle EPM."
+    },
+    {
+      "productKey": "planful",
+      "name": "Planful",
+      "vendor": "Planful",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P3",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "CSV"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API Planful."
+    },
+    {
+      "productKey": "sap_concur",
+      "name": "SAP Concur",
+      "vendor": "SAP",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "OAuth Concur."
+    },
+    {
+      "productKey": "expensify",
+      "name": "Expensify",
+      "vendor": "Expensify",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "CSV",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API Expensify."
+    },
+    {
+      "productKey": "zoho_expense",
+      "name": "Zoho Expense",
+      "vendor": "Zoho",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "OAuth Zoho Expense."
+    },
+    {
+      "productKey": "pleo",
+      "name": "Pleo",
+      "vendor": "Pleo",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P3",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API Pleo."
+    },
+    {
+      "productKey": "kyriba",
+      "name": "Kyriba",
+      "vendor": "Kyriba",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P3",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "MT940",
+        "CAMT.053"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Credenciais Kyriba."
+    },
+    {
+      "productKey": "sap_treasury",
+      "name": "SAP Treasury",
+      "vendor": "SAP",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P3",
+      "versions": [
+        "S/4HANA"
+      ],
+      "protocols": [
+        "REST",
+        "MT940",
+        "CAMT.053"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Gateway SAP Treasury."
+    },
+    {
+      "productKey": "caseware",
+      "name": "Caseware Working Papers / Cloud",
+      "vendor": "Caseware",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P2",
+      "versions": [
+        "Cloud",
+        "Desktop"
+      ],
+      "protocols": [
+        "CSV",
+        "Excel",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Exportação/API Caseware."
+    },
+    {
+      "productKey": "idea_audit",
+      "name": "Caseware IDEA",
+      "vendor": "Caseware",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P2",
+      "versions": [
+        "12.x"
+      ],
+      "protocols": [
+        "CSV",
+        "Excel",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Exportação estruturada IDEA."
+    },
+    {
+      "productKey": "acl_analytics",
+      "name": "Diligent ACL Analytics",
+      "vendor": "Diligent",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P2",
+      "versions": [
+        "Desktop",
+        "Cloud"
+      ],
+      "protocols": [
+        "CSV",
+        "Excel",
+        "REST"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Exportação/API ACL."
+    },
+    {
+      "productKey": "dext",
+      "name": "Dext Prepare",
+      "vendor": "Dext",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "OCR",
+        "CSV",
+        "REST"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API/exportação Dext."
+    },
+    {
+      "productKey": "hubdoc",
+      "name": "Hubdoc",
+      "vendor": "Xero",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "OCR",
+        "CSV",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Integração Xero/Hubdoc."
+    },
+    {
+      "productKey": "abbyy",
+      "name": "ABBYY FlexiCapture / Vantage",
+      "vendor": "ABBYY",
+      "category": "FINANCE_BI_OCR",
+      "priority": "P2",
+      "versions": [
+        "Cloud",
+        "On-Prem"
+      ],
+      "protocols": [
+        "OCR",
+        "REST",
+        "JSON",
+        "XML"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API ABBYY."
+    },
+    {
+      "productKey": "postgresql",
+      "name": "PostgreSQL",
+      "vendor": "PostgreSQL Global",
+      "category": "DATABASES",
+      "priority": "P0",
+      "versions": [
+        "14",
+        "15",
+        "16",
+        "17"
+      ],
+      "protocols": [
+        "ODBC",
+        "JDBC",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N3",
+      "externalDependency": "Credencial read-only externa quando ligado a BD de cliente."
+    },
+    {
+      "productKey": "sql_server",
+      "name": "Microsoft SQL Server",
+      "vendor": "Microsoft",
+      "category": "DATABASES",
+      "priority": "P1",
+      "versions": [
+        "2017–2022"
+      ],
+      "protocols": [
+        "ODBC",
+        "JDBC",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Credencial read-only + agente local."
+    },
+    {
+      "productKey": "mysql",
+      "name": "MySQL",
+      "vendor": "Oracle",
+      "category": "DATABASES",
+      "priority": "P2",
+      "versions": [
+        "8.0",
+        "8.4"
+      ],
+      "protocols": [
+        "ODBC",
+        "JDBC",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Credencial read-only."
+    },
+    {
+      "productKey": "mariadb",
+      "name": "MariaDB",
+      "vendor": "MariaDB Foundation",
+      "category": "DATABASES",
+      "priority": "P2",
+      "versions": [
+        "10.11",
+        "11.x"
+      ],
+      "protocols": [
+        "ODBC",
+        "JDBC",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Credencial read-only."
+    },
+    {
+      "productKey": "oracle_db",
+      "name": "Oracle Database",
+      "vendor": "Oracle",
+      "category": "DATABASES",
+      "priority": "P2",
+      "versions": [
+        "19c",
+        "23ai"
+      ],
+      "protocols": [
+        "ODBC",
+        "JDBC",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Instant Client + vista read-only."
+    },
+    {
+      "productKey": "sqlite",
+      "name": "SQLite",
+      "vendor": "SQLite Consortium",
+      "category": "DATABASES",
+      "priority": "P2",
+      "versions": [
+        "3.x"
+      ],
+      "protocols": [
+        "LOCAL_AGENT",
+        "CSV"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Apenas leitura via agente local autorizado."
+    },
+    {
+      "productKey": "firebird",
+      "name": "Firebird",
+      "vendor": "Firebird Project",
+      "category": "DATABASES",
+      "priority": "P2",
+      "versions": [
+        "3.0",
+        "4.0",
+        "5.0"
+      ],
+      "protocols": [
+        "ODBC",
+        "JDBC",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Driver ODBC/agente local read-only."
+    },
+    {
+      "productKey": "supabase",
+      "name": "Supabase",
+      "vendor": "Supabase",
+      "category": "DATABASES",
+      "priority": "P2",
+      "versions": [
+        "Cloud / Self-hosted"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "ODBC",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Project URL + chave com RLS estrito."
+    },
+    {
+      "productKey": "firebase_firestore",
+      "name": "Firebase / Firestore",
+      "vendor": "Google",
+      "category": "DATABASES",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Service account com privilégio mínimo."
+    },
+    {
+      "productKey": "bank_bai",
+      "name": "BAI — Banco Angolano de Investimentos",
+      "vendor": "BAI",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P0",
+      "versions": [
+        "Extractos / Corporate"
+      ],
+      "protocols": [
+        "CSV",
+        "OFX",
+        "MT940",
+        "CAMT.053",
+        "Excel"
+      ],
+      "validationLevel": "N3",
+      "externalDependency": "API corporativa privada (sem API pública assumida; importadores validados localmente)."
+    },
+    {
+      "productKey": "bank_bfa",
+      "name": "BFA — Banco de Fomento Angola",
+      "vendor": "BFA",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P0",
+      "versions": [
+        "Extractos / Corporate"
+      ],
+      "protocols": [
+        "CSV",
+        "OFX",
+        "MT940",
+        "CAMT.053",
+        "Excel"
+      ],
+      "validationLevel": "N3",
+      "externalDependency": "API corporativa privada."
+    },
+    {
+      "productKey": "bank_bic",
+      "name": "Banco BIC",
+      "vendor": "Banco BIC",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P1",
+      "versions": [
+        "Extractos"
+      ],
+      "protocols": [
+        "CSV",
+        "OFX",
+        "MT940",
+        "Excel"
+      ],
+      "validationLevel": "N3",
+      "externalDependency": "API corporativa privada."
+    },
+    {
+      "productKey": "bank_atlantico",
+      "name": "Banco Millennium Atlântico",
+      "vendor": "Atlântico",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P1",
+      "versions": [
+        "Extractos"
+      ],
+      "protocols": [
+        "CSV",
+        "OFX",
+        "MT940",
+        "CAMT.053",
+        "Excel"
+      ],
+      "validationLevel": "N3",
+      "externalDependency": "API corporativa privada."
+    },
+    {
+      "productKey": "bank_sol",
+      "name": "Banco Sol",
+      "vendor": "Banco Sol",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P2",
+      "versions": [
+        "Extractos"
+      ],
+      "protocols": [
+        "CSV",
+        "OFX",
+        "Excel"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "API corporativa privada."
+    },
+    {
+      "productKey": "bank_economico",
+      "name": "Banco Económico",
+      "vendor": "Banco Económico",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P2",
+      "versions": [
+        "Extractos"
+      ],
+      "protocols": [
+        "CSV",
+        "OFX",
+        "Excel"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "API corporativa privada."
+    },
+    {
+      "productKey": "bank_keve",
+      "name": "Banco Keve",
+      "vendor": "Banco Keve",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P2",
+      "versions": [
+        "Extractos"
+      ],
+      "protocols": [
+        "CSV",
+        "OFX",
+        "Excel"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "API corporativa privada."
+    },
+    {
+      "productKey": "bank_yetu",
+      "name": "Banco Yetu",
+      "vendor": "Banco Yetu",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P2",
+      "versions": [
+        "Extractos"
+      ],
+      "protocols": [
+        "CSV",
+        "OFX",
+        "Excel"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "API corporativa privada."
+    },
+    {
+      "productKey": "bank_bcga",
+      "name": "Banco Caixa Geral Angola",
+      "vendor": "BCGA",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P2",
+      "versions": [
+        "Extractos"
+      ],
+      "protocols": [
+        "CSV",
+        "OFX",
+        "MT940",
+        "Excel"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "API corporativa privada."
+    },
+    {
+      "productKey": "bank_standard_ao",
+      "name": "Standard Bank Angola",
+      "vendor": "Standard Bank",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P1",
+      "versions": [
+        "Corporate / Host-to-Host"
+      ],
+      "protocols": [
+        "CSV",
+        "OFX",
+        "MT940",
+        "CAMT.053",
+        "SFTP"
+      ],
+      "validationLevel": "N3",
+      "externalDependency": "Contrato Host-to-Host / SFTP oficial."
+    },
+    {
+      "productKey": "emis",
+      "name": "EMIS (Rede Multicaixa)",
+      "vendor": "EMIS",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P1",
+      "versions": [
+        "Referências / TPA"
+      ],
+      "protocols": [
+        "CSV",
+        "XML",
+        "REST"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Credenciação oficial EMIS / banco adquirente."
+    },
+    {
+      "productKey": "multicaixa_express",
+      "name": "Multicaixa Express",
+      "vendor": "EMIS",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P1",
+      "versions": [
+        "Referências / Webhooks"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Contrato comercial EMIS/GPO."
+    },
+    {
+      "productKey": "stripe",
+      "name": "Stripe",
+      "vendor": "Stripe",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P2",
+      "versions": [
+        "API v2024"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Conta Stripe e chaves sandbox."
+    },
+    {
+      "productKey": "paypal",
+      "name": "PayPal",
+      "vendor": "PayPal",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P2",
+      "versions": [
+        "REST v2"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Client ID/Secret sandbox PayPal."
+    },
+    {
+      "productKey": "wise",
+      "name": "Wise Business",
+      "vendor": "Wise",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P2",
+      "versions": [
+        "v3"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Token Wise Business."
+    },
+    {
+      "productKey": "payoneer",
+      "name": "Payoneer",
+      "vendor": "Payoneer",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P2",
+      "versions": [
+        "API"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Contrato Payoneer API."
+    },
+    {
+      "productKey": "revolut_business",
+      "name": "Revolut Business",
+      "vendor": "Revolut",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P2",
+      "versions": [
+        "v1"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Certificado API Revolut Business."
+    },
+    {
+      "productKey": "flutterwave",
+      "name": "Flutterwave",
+      "vendor": "Flutterwave",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P2",
+      "versions": [
+        "v3"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Chave sandbox Flutterwave."
+    },
+    {
+      "productKey": "paystack",
+      "name": "Paystack",
+      "vendor": "Paystack",
+      "category": "BANKING_PAYMENTS",
+      "priority": "P2",
+      "versions": [
+        "v1"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Chave sandbox Paystack."
+    },
+    {
+      "productKey": "portal_agt",
+      "name": "AGT — Administração Geral Tributária",
+      "vendor": "Governo de Angola / AGT",
+      "category": "PUBLIC_PORTALS_AO",
+      "priority": "P1",
+      "versions": [
+        "SAF-T / FE"
+      ],
+      "protocols": [
+        "SAF-T",
+        "XML",
+        "JSON",
+        "ASSISTED_UI"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Credenciais oficiais e autorização do contribuinte."
+    },
+    {
+      "productKey": "portal_contribuinte",
+      "name": "Portal do Contribuinte",
+      "vendor": "AGT",
+      "category": "PUBLIC_PORTALS_AO",
+      "priority": "P1",
+      "versions": [
+        "Web"
+      ],
+      "protocols": [
+        "XML",
+        "ASSISTED_UI"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Autenticação pessoal/MFA do contribuinte (nunca contornar)."
+    },
+    {
+      "productKey": "portal_inss",
+      "name": "INSS — Instituto Nacional de Segurança Social",
+      "vendor": "INSS Angola",
+      "category": "PUBLIC_PORTALS_AO",
+      "priority": "P1",
+      "versions": [
+        "Web / Folha"
+      ],
+      "protocols": [
+        "CSV",
+        "Excel",
+        "ASSISTED_UI"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Submissão exige validação humana autenticada."
+    },
+    {
+      "productKey": "portal_gue",
+      "name": "Guiché Único da Empresa (GUE)",
+      "vendor": "GUE Angola",
+      "category": "PUBLIC_PORTALS_AO",
+      "priority": "P2",
+      "versions": [
+        "Web"
+      ],
+      "protocols": [
+        "ASSISTED_UI"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Sem API pública documentada."
+    },
+    {
+      "productKey": "portal_sepe",
+      "name": "SEPE — Serviços Públicos Electrónicos",
+      "vendor": "Governo de Angola",
+      "category": "PUBLIC_PORTALS_AO",
+      "priority": "P2",
+      "versions": [
+        "Web"
+      ],
+      "protocols": [
+        "ASSISTED_UI"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Sem API pública documentada."
+    },
+    {
+      "productKey": "portal_bna",
+      "name": "BNA — Banco Nacional de Angola",
+      "vendor": "BNA",
+      "category": "PUBLIC_PORTALS_AO",
+      "priority": "P1",
+      "versions": [
+        "Câmbios / Normativos"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "CSV"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Consulta pública de taxas e avisos."
+    },
+    {
+      "productKey": "portal_ine",
+      "name": "INE — Instituto Nacional de Estatística",
+      "vendor": "INE Angola",
+      "category": "PUBLIC_PORTALS_AO",
+      "priority": "P2",
+      "versions": [
+        "Dados abertos"
+      ],
+      "protocols": [
+        "CSV",
+        "Excel",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Exportações públicas."
+    },
+    {
+      "productKey": "portal_contratacao_publica",
+      "name": "Portal da Contratação Pública (SNCP)",
+      "vendor": "SNCP Angola",
+      "category": "PUBLIC_PORTALS_AO",
+      "priority": "P2",
+      "versions": [
+        "Web"
+      ],
+      "protocols": [
+        "CSV",
+        "ASSISTED_UI"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Consulta controlada e concursos."
+    },
+    {
+      "productKey": "portal_sigfe",
+      "name": "SIGFE",
+      "vendor": "MINFIN Angola",
+      "category": "PUBLIC_PORTALS_AO",
+      "priority": "P3",
+      "versions": [
+        "Restrito"
+      ],
+      "protocols": [
+        "ASSISTED_UI"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Apenas mediante autorização legal expressa."
+    },
+    {
+      "productKey": "portal_imprensa_nacional",
+      "name": "Imprensa Nacional / Diário da República",
+      "vendor": "Governo de Angola",
+      "category": "PUBLIC_PORTALS_AO",
+      "priority": "P2",
+      "versions": [
+        "Publicações"
+      ],
+      "protocols": [
+        "JSON",
+        "CSV"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Indexação pública de legislação."
+    },
+    {
+      "productKey": "primavera_rh",
+      "name": "Primavera Recursos Humanos",
+      "vendor": "Cegid Primavera",
+      "category": "HR_PAYROLL",
+      "priority": "P1",
+      "versions": [
+        "V9",
+        "V10",
+        "Cloud"
+      ],
+      "protocols": [
+        "SDK",
+        "REST",
+        "CSV",
+        "Excel",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Licença Primavera RH."
+    },
+    {
+      "productKey": "phc_rh",
+      "name": "PHC Recursos Humanos",
+      "vendor": "Cegid PHC",
+      "category": "HR_PAYROLL",
+      "priority": "P2",
+      "versions": [
+        "CS / FX"
+      ],
+      "protocols": [
+        "REST",
+        "CSV",
+        "Excel"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API PHC RH."
+    },
+    {
+      "productKey": "sage_payroll",
+      "name": "Sage Payroll",
+      "vendor": "Sage",
+      "category": "HR_PAYROLL",
+      "priority": "P2",
+      "versions": [
+        "50 / 100 / Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "CSV",
+        "Excel"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API/exportação Sage Payroll."
+    },
+    {
+      "productKey": "sap_successfactors",
+      "name": "SAP SuccessFactors",
+      "vendor": "SAP",
+      "category": "HR_PAYROLL",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "OData SuccessFactors."
+    },
+    {
+      "productKey": "workday_hcm",
+      "name": "Workday HCM",
+      "vendor": "Workday",
+      "category": "HR_PAYROLL",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "SOAP",
+        "OAuth2"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API Workday HCM."
+    },
+    {
+      "productKey": "factorial",
+      "name": "Factorial HR",
+      "vendor": "Factorial",
+      "category": "HR_PAYROLL",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Token Factorial."
+    },
+    {
+      "productKey": "bamboohr",
+      "name": "BambooHR",
+      "vendor": "BambooHR",
+      "category": "HR_PAYROLL",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "Webhook"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API key BambooHR."
+    },
+    {
+      "productKey": "zoho_people",
+      "name": "Zoho People",
+      "vendor": "Zoho",
+      "category": "HR_PAYROLL",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "OAuth Zoho People."
+    },
+    {
+      "productKey": "personio",
+      "name": "Personio",
+      "vendor": "Personio",
+      "category": "HR_PAYROLL",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API Personio."
+    },
+    {
+      "productKey": "deel",
+      "name": "Deel",
+      "vendor": "Deel",
+      "category": "HR_PAYROLL",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Token Deel."
+    },
+    {
+      "productKey": "adp",
+      "name": "ADP Payroll",
+      "vendor": "ADP",
+      "category": "HR_PAYROLL",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Contrato API ADP."
+    },
+    {
+      "productKey": "odoo_hr",
+      "name": "Odoo Recursos Humanos",
+      "vendor": "Odoo",
+      "category": "HR_PAYROLL",
+      "priority": "P2",
+      "versions": [
+        "16–18"
+      ],
+      "protocols": [
+        "REST",
+        "JSON",
+        "CSV"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "API Odoo HR."
+    },
+    {
+      "productKey": "salarios_locais_ao",
+      "name": "Aplicativos Locais de Salários (AO)",
+      "vendor": "Multi-fornecedor",
+      "category": "HR_PAYROLL",
+      "priority": "P1",
+      "versions": [
+        "CSV / Excel"
+      ],
+      "protocols": [
+        "CSV",
+        "Excel",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Layout oficial INSS/IRT do cliente."
+    },
+    {
+      "productKey": "biometricos_assiduidade",
+      "name": "Sistemas Biométricos / Assiduidade",
+      "vendor": "Multi-fornecedor",
+      "category": "HR_PAYROLL",
+      "priority": "P2",
+      "versions": [
+        "ZKTeco / CSV"
+      ],
+      "protocols": [
+        "CSV",
+        "Excel",
+        "LOCAL_AGENT"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Exportação/agente local autorizado."
+    },
+    {
+      "productKey": "m365_graph",
+      "name": "Microsoft 365 (Suite)",
+      "vendor": "Microsoft",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P1",
+      "versions": [
+        "Graph v1.0"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "OIDC",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "App Entra ID e consentimento OAuth 2.0."
+    },
+    {
+      "productKey": "ms_graph_api",
+      "name": "Microsoft Graph API",
+      "vendor": "Microsoft",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P1",
+      "versions": [
+        "v1.0",
+        "beta"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "App Entra ID."
+    },
+    {
+      "productKey": "ms_outlook",
+      "name": "Microsoft Outlook",
+      "vendor": "Microsoft",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P0",
+      "versions": [
+        "Graph / M365"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "SMTP",
+        "IMAP"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "OAuth 2.0 Microsoft."
+    },
+    {
+      "productKey": "ms_excel_online",
+      "name": "Microsoft Excel Online",
+      "vendor": "Microsoft",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P0",
+      "versions": [
+        "Graph Workbook"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Excel"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "OAuth 2.0 Microsoft."
+    },
+    {
+      "productKey": "ms_word",
+      "name": "Microsoft Word",
+      "vendor": "Microsoft",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P1",
+      "versions": [
+        "DOCX / Graph"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Excel"
+      ],
+      "validationLevel": "N3",
+      "externalDependency": "OOXML DOCX local validado; Graph pendente de OAuth."
+    },
+    {
+      "productKey": "ms_powerpoint",
+      "name": "Microsoft PowerPoint",
+      "vendor": "Microsoft",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P1",
+      "versions": [
+        "PPTX / Graph"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2"
+      ],
+      "validationLevel": "N3",
+      "externalDependency": "OOXML PPTX local validado; Graph pendente de OAuth."
+    },
+    {
+      "productKey": "ms_onedrive",
+      "name": "Microsoft OneDrive",
+      "vendor": "Microsoft",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P1",
+      "versions": [
+        "Graph"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "OAuth 2.0 Microsoft."
+    },
+    {
+      "productKey": "ms_sharepoint",
+      "name": "Microsoft SharePoint",
+      "vendor": "Microsoft",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P1",
+      "versions": [
+        "Graph"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Sites.Selected OAuth 2.0."
+    },
+    {
+      "productKey": "ms_teams",
+      "name": "Microsoft Teams",
+      "vendor": "Microsoft",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P1",
+      "versions": [
+        "Graph"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "OAuth 2.0 Microsoft Teams."
+    },
+    {
+      "productKey": "google_workspace",
+      "name": "Google Workspace (Suite)",
+      "vendor": "Google",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P1",
+      "versions": [
+        "v1–v4"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "OIDC",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Projecto Google Cloud verificado + OAuth 2.0."
+    },
+    {
+      "productKey": "gmail",
+      "name": "Gmail",
+      "vendor": "Google",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P0",
+      "versions": [
+        "v1"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "SMTP",
+        "IMAP"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "OAuth 2.0 Google."
+    },
+    {
+      "productKey": "google_drive",
+      "name": "Google Drive",
+      "vendor": "Google",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P1",
+      "versions": [
+        "v3"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "OAuth 2.0 Google."
+    },
+    {
+      "productKey": "google_docs",
+      "name": "Google Docs",
+      "vendor": "Google",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P1",
+      "versions": [
+        "v1"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "OAuth 2.0 Google."
+    },
+    {
+      "productKey": "google_sheets_online",
+      "name": "Google Sheets Online",
+      "vendor": "Google",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P1",
+      "versions": [
+        "v4"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "OAuth 2.0 Google."
+    },
+    {
+      "productKey": "google_calendar",
+      "name": "Google Calendar",
+      "vendor": "Google",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P1",
+      "versions": [
+        "v3"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "OAuth 2.0 Google."
+    },
+    {
+      "productKey": "google_meet",
+      "name": "Google Meet",
+      "vendor": "Google",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P2",
+      "versions": [
+        "REST v2"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "OAuth 2.0 Google Meet."
+    },
+    {
+      "productKey": "dropbox",
+      "name": "Dropbox",
+      "vendor": "Dropbox",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P2",
+      "versions": [
+        "API v2"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "App OAuth 2.0 Dropbox."
+    },
+    {
+      "productKey": "box",
+      "name": "Box",
+      "vendor": "Box",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P2",
+      "versions": [
+        "v2.0"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "App OAuth 2.0 Box."
+    },
+    {
+      "productKey": "libreoffice_suite",
+      "name": "LibreOffice",
+      "vendor": "TDF",
+      "category": "PRODUCTIVITY_CLOUD",
+      "priority": "P2",
+      "versions": [
+        "24.x"
+      ],
+      "protocols": [
+        "LOCAL_AGENT",
+        "CSV",
+        "Excel"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Instalação/agente local."
+    },
+    {
+      "productKey": "whatsapp_business",
+      "name": "WhatsApp Business Platform",
+      "vendor": "Meta",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P1",
+      "versions": [
+        "Cloud API v21"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Credenciais oficiais Meta Cloud API."
+    },
+    {
+      "productKey": "telegram",
+      "name": "Telegram Bot / Business",
+      "vendor": "Telegram",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "Bot API"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Bot Token autorizado."
+    },
+    {
+      "productKey": "ms_exchange",
+      "name": "Microsoft Exchange",
+      "vendor": "Microsoft",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P1",
+      "versions": [
+        "EWS / Graph"
+      ],
+      "protocols": [
+        "SOAP",
+        "REST",
+        "OAuth2"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "Credenciais tenant Exchange."
+    },
+    {
+      "productKey": "smtp_generic",
+      "name": "SMTP (Correio de Saída)",
+      "vendor": "RFC 5321",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P0",
+      "versions": [
+        "TLS/STARTTLS"
+      ],
+      "protocols": [
+        "SMTP"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Host/credenciais SMTP autorizadas."
+    },
+    {
+      "productKey": "imap_generic",
+      "name": "IMAP (Correio de Entrada)",
+      "vendor": "RFC 3501",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P0",
+      "versions": [
+        "IMAPS"
+      ],
+      "protocols": [
+        "IMAP"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Host/credenciais IMAP autorizadas."
+    },
+    {
+      "productKey": "slack",
+      "name": "Slack",
+      "vendor": "Salesforce",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "Web API"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Slack App OAuth."
+    },
+    {
+      "productKey": "zoom",
+      "name": "Zoom",
+      "vendor": "Zoom",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "v2"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Server-to-Server OAuth Zoom."
+    },
+    {
+      "productKey": "salesforce",
+      "name": "Salesforce CRM",
+      "vendor": "Salesforce",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "REST v60"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Connected App OAuth Salesforce."
+    },
+    {
+      "productKey": "hubspot",
+      "name": "HubSpot CRM",
+      "vendor": "HubSpot",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "v3"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Private App / OAuth HubSpot."
+    },
+    {
+      "productKey": "zoho_crm",
+      "name": "Zoho CRM",
+      "vendor": "Zoho",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "v6"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "OAuth Zoho CRM."
+    },
+    {
+      "productKey": "pipedrive",
+      "name": "Pipedrive",
+      "vendor": "Pipedrive",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "v1/v2"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API token Pipedrive."
+    },
+    {
+      "productKey": "bitrix24",
+      "name": "Bitrix24",
+      "vendor": "Bitrix",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "REST"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Webhook/OAuth Bitrix24."
+    },
+    {
+      "productKey": "trello",
+      "name": "Trello",
+      "vendor": "Atlassian",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "v1"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API Key/Token Trello."
+    },
+    {
+      "productKey": "asana",
+      "name": "Asana",
+      "vendor": "Asana",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "v1.0"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "PAT/OAuth Asana."
+    },
+    {
+      "productKey": "clickup",
+      "name": "ClickUp",
+      "vendor": "ClickUp",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "v2"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "OAuth ClickUp."
+    },
+    {
+      "productKey": "monday",
+      "name": "Monday.com",
+      "vendor": "monday.com",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "GraphQL v2"
+      ],
+      "protocols": [
+        "GraphQL",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API Token Monday."
+    },
+    {
+      "productKey": "jira",
+      "name": "Jira",
+      "vendor": "Atlassian",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "Cloud v3"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API Token/OAuth Jira."
+    },
+    {
+      "productKey": "notion",
+      "name": "Notion",
+      "vendor": "Notion",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "2022-06-28"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Internal Integration Token Notion."
+    },
+    {
+      "productKey": "shopify",
+      "name": "Shopify",
+      "vendor": "Shopify",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "Admin API"
+      ],
+      "protocols": [
+        "REST",
+        "GraphQL",
+        "OAuth2",
+        "Webhook"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "App OAuth Shopify."
+    },
+    {
+      "productKey": "woocommerce",
+      "name": "WooCommerce",
+      "vendor": "Automattic",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "REST v3"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Consumer Key/Secret WooCommerce."
+    },
+    {
+      "productKey": "magento",
+      "name": "Adobe Commerce / Magento",
+      "vendor": "Adobe",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "2.4"
+      ],
+      "protocols": [
+        "REST",
+        "GraphQL",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Integration Token Magento."
+    },
+    {
+      "productKey": "prestashop",
+      "name": "PrestaShop",
+      "vendor": "PrestaShop",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "8.x"
+      ],
+      "protocols": [
+        "REST",
+        "XML",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Webservice Key PrestaShop."
+    },
+    {
+      "productKey": "docusign",
+      "name": "DocuSign",
+      "vendor": "DocuSign",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "eSign v2.1"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "OAuth JWT DocuSign."
+    },
+    {
+      "productKey": "adobe_sign",
+      "name": "Adobe Acrobat Sign",
+      "vendor": "Adobe",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "v6"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "OAuth Adobe Sign."
+    },
+    {
+      "productKey": "dropbox_sign",
+      "name": "Dropbox Sign",
+      "vendor": "Dropbox",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "v3"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API key Dropbox Sign."
+    },
+    {
+      "productKey": "power_automate",
+      "name": "Microsoft Power Automate",
+      "vendor": "Microsoft",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "OAuth2"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "HTTP Trigger/Connector Power Automate."
+    },
+    {
+      "productKey": "make_com",
+      "name": "Make",
+      "vendor": "Make",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Custom App/Webhook Make."
+    },
+    {
+      "productKey": "zapier",
+      "name": "Zapier",
+      "vendor": "Zapier",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "REST Hook/API Zapier."
+    },
+    {
+      "productKey": "n8n",
+      "name": "n8n",
+      "vendor": "n8n",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P2",
+      "versions": [
+        "Self-hosted / Cloud"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "MCP",
+        "JSON"
+      ],
+      "validationLevel": "N1",
+      "externalDependency": "URL/API key instância n8n."
+    },
+    {
+      "productKey": "zendesk",
+      "name": "Zendesk",
+      "vendor": "Zendesk",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P3",
+      "versions": [
+        "v2"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Token/OAuth Zendesk."
+    },
+    {
+      "productKey": "intercom",
+      "name": "Intercom",
+      "vendor": "Intercom",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P3",
+      "versions": [
+        "v2.11"
+      ],
+      "protocols": [
+        "REST",
+        "OAuth2",
+        "Webhook"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "Access Token Intercom."
+    },
+    {
+      "productKey": "freshdesk",
+      "name": "Freshdesk",
+      "vendor": "Freshworks",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P3",
+      "versions": [
+        "v2"
+      ],
+      "protocols": [
+        "REST",
+        "Webhook",
+        "JSON"
+      ],
+      "validationLevel": "N0",
+      "externalDependency": "API Key Freshdesk."
+    },
+    {
+      "productKey": "mcp_generic",
+      "name": "Servidor MCP (Model Context Protocol)",
+      "vendor": "Open Standard",
+      "category": "COMMS_CRM_PM_ECOM_AUTO",
+      "priority": "P1",
+      "versions": [
+        "MCP 2025"
+      ],
+      "protocols": [
+        "MCP",
+        "JSON",
+        "REST"
+      ],
+      "validationLevel": "N2",
+      "externalDependency": "Endpoint MCP explicitamente autorizado pelo tenant."
+    }
+  ]
+}
