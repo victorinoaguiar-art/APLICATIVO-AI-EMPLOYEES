@@ -311,6 +311,20 @@ export async function storeEncryptedConnectorCredential(params: {
   };
 }
 
+export async function revokeConnectorCredential(params: { tenantId: string; connectorKey: string; actor: string }) {
+  const pool = getPool();
+  const upd = await pool.query(
+    `UPDATE integration_credentials_vault_rel SET status = 'REVOKED', ciphertext_b64 = '', iv_b64 = '', auth_tag_b64 = '', updated_at = NOW()
+     WHERE tenant_id = $1 AND connector_key = $2 RETURNING id, connector_key, status`,
+    [params.tenantId, params.connectorKey]
+  );
+  await pool.query(
+    `UPDATE integration_connectors_rel SET status = 'PENDING_CREDENTIALS', updated_at = NOW() WHERE tenant_id = $1 AND connector_key = $2`,
+    [params.tenantId, params.connectorKey]
+  );
+  return { revoked: true, by: params.actor, connectorKey: params.connectorKey, vaultUpdated: upd.rows.length > 0 };
+}
+
 export async function toggleConnectorOperation(params: {
   tenantId: string;
   connectorKey: string;
@@ -533,7 +547,7 @@ export async function importBankStatement(params: {
   tenantId: string;
   bankCode: string;
   accountLabel: string;
-  sourceFormat: 'CSV' | 'EXCEL' | 'OFX' | 'MANUAL';
+  sourceFormat: 'CSV' | 'EXCEL' | 'OFX' | 'MT940' | 'CAMT.053' | 'MANUAL';
   fileName: string;
   rawContent: string;
   documentRefs?: string[];
@@ -567,6 +581,47 @@ export async function importBankStatement(params: {
         ref: fit
       });
     }
+  } else if (params.sourceFormat === 'MT940') {
+    const lines = params.rawContent.split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i].trim();
+      if (!l.startsWith(':61:')) continue;
+      // SWIFT MT940 :61:YYMMDD[MMDD](C|D)amount[Nxxxref]
+      const m = l.match(/^:61:(\d{2})(\d{2})(\d{2})(?:\d{4})?(RC|RD|C|D)([\d,]+)([A-Z0-9]*)/);
+      if (!m) continue;
+      const year = `20${m[1]}`;
+      const date = `${year}-${m[2]}-${m[3]}`;
+      const isCredit = m[4] === 'C' || m[4] === 'RD';
+      const amtCent = Math.round(Number(m[5].replace(',', '.')) * 100);
+      const nextLine = (lines[i + 1] || '').trim();
+      const memo = nextLine.startsWith(':86:') ? nextLine.slice(4).trim() : (m[6] || 'Movimento MT940');
+      const ref = (memo.match(/\b(FT[-\s]?\w+|REF[-\s]?\w+)\b/i) || [])[1] || m[6] || `MT940-${i}`;
+      parsed.push({
+        date,
+        description: memo,
+        amountCentimos: Math.abs(amtCent),
+        direction: isCredit ? 'CREDIT' : 'DEBIT',
+        ref
+      });
+    }
+  } else if (params.sourceFormat === 'CAMT.053') {
+    // ISO 20022 CAMT.053 <Ntry> parser
+    const entries = params.rawContent.split(/<Ntry\b[^>]*>/i).slice(1);
+    entries.forEach((ent, idx) => {
+      const amtStr = (ent.match(/<Amt[^>]*>([\d.,]+)<\/Amt>/i) || [])[1] || '0';
+      const dir = ((ent.match(/<CdtDbtInd>([A-Z]+)<\/CdtDbtInd>/i) || [])[1] || 'CRDT').toUpperCase();
+      const dt = (ent.match(/<BookgDt>\s*<Dt>(\d{4}-\d{2}-\d{2})<\/Dt>/i) || [])[1] || (ent.match(/<Dt>(\d{4}-\d{2}-\d{2})<\/Dt>/i) || [])[1] || '2026-12-01';
+      const ustrd = ((ent.match(/<Ustrd>([^<]+)<\/Ustrd>/i) || [])[1] || `Movimento CAMT.053 #${idx + 1}`).trim();
+      const ref = ((ent.match(/<EndToEndId>([^<]+)<\/EndToEndId>/i) || [])[1] || `CAMT-${idx + 1}`).trim();
+      const amtCent = Math.round(Number(amtStr.replace(',', '.')) * 100);
+      parsed.push({
+        date: dt,
+        description: ustrd,
+        amountCentimos: Math.abs(amtCent),
+        direction: dir === 'DBIT' ? 'DEBIT' : 'CREDIT',
+        ref
+      });
+    });
   } else {
     const lines = params.rawContent.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
     for (let i = 0; i < lines.length; i++) {

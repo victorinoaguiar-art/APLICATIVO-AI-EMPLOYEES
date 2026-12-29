@@ -3,6 +3,7 @@ import { getAuthenticatedRoles, getAuthenticatedTenantId } from '../middleware/r
 import {
   ensureAndListConnectors,
   storeEncryptedConnectorCredential,
+  revokeConnectorCredential,
   toggleConnectorOperation,
   runConnectorSyncJob,
   upsertVersionedExternalResource,
@@ -64,6 +65,19 @@ export function createIntegrationHubRouter(): Router {
       return res.status(201).json(result);
     } catch (err) {
       return res.status(errStatus(err)).json({ error: err instanceof Error ? err.message : 'VAULT_ERROR' });
+    }
+  });
+
+  router.delete('/api/v1/integrations/connectors/:connectorKey/credentials', async (req, res) => {
+    const tenantId = getAuthenticatedTenantId(req);
+    if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    if (!isApproverOrAdmin(getAuthenticatedRoles(req))) {
+      return res.status(403).json({ error: 'FORBIDDEN: Apenas ADMIN/APPROVER pode revogar credenciais.' });
+    }
+    try {
+      return res.json(await revokeConnectorCredential({ tenantId, connectorKey: req.params.connectorKey, actor: getActor(req) }));
+    } catch (err) {
+      return res.status(errStatus(err)).json({ error: err instanceof Error ? err.message : 'VAULT_REVOKE_ERROR' });
     }
   });
 

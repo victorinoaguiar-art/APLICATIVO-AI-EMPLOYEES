@@ -2314,5 +2314,61 @@ export const apiClient = {
     if (params?.monthlyChurnPct !== undefined) qs.set('monthlyChurnPct', String(params.monthlyChurnPct));
     const suffix = qs.toString() ? `?${qs.toString()}` : '';
     return fetchJson<Record<string, unknown>>(`/api/v1/commerce/metrics${suffix}`);
-  }
+  },
+
+  // === AE-C02: Centro Universal de Integrações, ContaAI (P0), Primavera Multiversão, Agente Local & Marketplace ===
+  getUniversalCatalog: (params?: { q?: string; vendor?: string; category?: string; priority?: string; validationLevel?: string }) => {
+    const qs = new URLSearchParams();
+    if (params?.q) qs.set('q', params.q);
+    if (params?.vendor) qs.set('vendor', params.vendor);
+    if (params?.category) qs.set('category', params.category);
+    if (params?.priority) qs.set('priority', params.priority);
+    if (params?.validationLevel) qs.set('validationLevel', params.validationLevel);
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return fetchJson<{ totalCatalog: number; matchedCount: number; byCategory: Record<string, number>; byLevel: Record<string, number>; items: Array<Record<string, unknown>> }>(`/api/v1/universal-integrations/catalog${suffix}`);
+  },
+  installUniversalConnector: (productKey: string, payload?: { selectedVersion?: string; environment?: string }) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/universal-integrations/${encodeURIComponent(productKey)}/install`, { method: 'POST', body: JSON.stringify(payload || {}) }),
+  testUniversalConnector: (productKey: string) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/universal-integrations/${encodeURIComponent(productKey)}/test`, { method: 'POST', body: JSON.stringify({}) }),
+  setUniversalConnectorState: (productKey: string, action: 'SUSPEND' | 'RESUME' | 'DISABLE' | 'REVOKE') =>
+    fetchJson<Record<string, unknown>>(`/api/v1/universal-integrations/${encodeURIComponent(productKey)}/state`, { method: 'POST', body: JSON.stringify({ action }) }),
+  listContaAiAccounts: () =>
+    fetchJson<{ count: number; accounts: Array<Record<string, unknown>> }>('/api/v1/contaai/accounts'),
+  listContaAiEntries: () =>
+    fetchJson<{ count: number; entries: Array<Record<string, unknown>> }>('/api/v1/contaai/entries'),
+  proposeContaAiEntry: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/contaai/entries', { method: 'POST', body: JSON.stringify(payload) }),
+  approveContaAiEntry: (id: string) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/contaai/entries/${encodeURIComponent(id)}/approve`, { method: 'POST', body: JSON.stringify({}) }),
+  getContaAiReports: (period?: string) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/contaai/reports${period ? `?period=${encodeURIComponent(period)}` : ''}`),
+  listPrimaveraFamilies: () =>
+    fetchJson<{ count: number; families: Array<Record<string, unknown>> }>('/api/v1/primavera/families'),
+  discoverPrimavera: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/primavera/discover', { method: 'POST', body: JSON.stringify(payload) }),
+  listLocalAgents: () =>
+    fetchJson<{ count: number; agents: Array<Record<string, unknown>> }>('/api/v1/local-agents'),
+  registerLocalAgent: (payload: Record<string, unknown>) =>
+    fetchJson<Record<string, unknown>>('/api/v1/local-agents', { method: 'POST', body: JSON.stringify(payload) }),
+  setLocalAgentStatus: (id: string, status: 'ACTIVE' | 'SUSPENDED' | 'REVOKED') =>
+    fetchJson<Record<string, unknown>>(`/api/v1/local-agents/${encodeURIComponent(id)}/status`, { method: 'POST', body: JSON.stringify({ status }) }),
+  getVoiceCatalog: () =>
+    fetchJson<{ voices: Array<Record<string, unknown>> }>('/api/v1/product/voice/catalog'),
+  interruptVoiceSession: (id: string) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/product/voice/sessions/${encodeURIComponent(id)}/interrupt`, { method: 'POST', body: JSON.stringify({}) }),
+  searchMarketplaceListings: (params?: { q?: string; category?: string; status?: string }) => {
+    const qs = new URLSearchParams();
+    if (params?.q) qs.set('q', params.q);
+    if (params?.category) qs.set('category', params.category);
+    if (params?.status) qs.set('status', params.status);
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return fetchJson<{ count: number; listings: Array<Record<string, unknown>> }>(`/api/v1/marketplace/listings${suffix}`);
+  },
+  tryMarketplaceListing: (id: string, prompt: string) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/marketplace/listings/${encodeURIComponent(id)}/try`, { method: 'POST', body: JSON.stringify({ prompt }) }),
+  checkoutTestMarketplaceListing: (id: string, requestedTools?: string[]) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/marketplace/listings/${encodeURIComponent(id)}/checkout-test`, { method: 'POST', body: JSON.stringify({ requestedTools: requestedTools || [] }) }),
+  addMarketplaceReview: (id: string, payload: { rating: number; reviewType?: 'RATING' | 'COMPLAINT'; comment: string }) =>
+    fetchJson<Record<string, unknown>>(`/api/v1/marketplace/listings/${encodeURIComponent(id)}/reviews`, { method: 'POST', body: JSON.stringify(payload) })
 };
