@@ -176,6 +176,15 @@ BEGIN
   END IF;
 END $$;
 
+-- Extend AE-04 CHECK constraints cleanly for AE-C02 MT940/CAMT.053 banking formats and voice interruption state
+ALTER TABLE bank_statement_imports_rel DROP CONSTRAINT IF EXISTS bank_statement_imports_rel_source_format_check;
+ALTER TABLE bank_statement_imports_rel ADD CONSTRAINT bank_statement_imports_rel_source_format_check
+  CHECK (source_format IN ('CSV','EXCEL','OFX','MT940','CAMT.053','MANUAL'));
+
+ALTER TABLE voice_sessions_rel DROP CONSTRAINT IF EXISTS voice_sessions_rel_status_check;
+ALTER TABLE voice_sessions_rel ADD CONSTRAINT voice_sessions_rel_status_check
+  CHECK (status IN ('TRANSCRIBED','AWAITING_VISUAL_CONFIRMATION','CONFIRMED','EXECUTED_TEST','INTERRUPTED','CANCELLED'));
+
 INSERT INTO schema_migrations (version, description)
 VALUES ('011_ae_c02_universal_integrations', 'AE-C02 Universal Integration Hub, ContaAI P0, Secure Local Agent, Marketplace Extensions')
 ON CONFLICT (version) DO NOTHING;
