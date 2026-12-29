@@ -24,8 +24,8 @@
 | Prompt | Etapa Actual | Classificação | Branch / Draft PR | CI GitHub Actions |
 | --- | --- | --- | --- | --- |
 | **AE-C01** | `ETAPA 6 — DECISÃO DE TRANSIÇÃO` | **`APROVADO_COM_PENDENCIAS_EXTERNAS`** | `fix/ae-c01-integral-audit-maturity-and-hardening` ([PR #14](https://github.com/victorinoaguiar-art/APLICATIVO-AI-EMPLOYEES/pull/14)) | `52535716270` (`SUCCESS`) |
-| **AE-C02** | `ETAPA 6 — DECISÃO DE TRANSIÇÃO` | **`APROVADO_COM_PENDENCIAS_EXTERNAS`** | `feat/ae-c02-universal-integrations-contaai-mobile-voice-marketplace` (Draft PR #15 pendente) | `PENDENTE_PUSH` |
-| **AE-C03** | `AGUARDA_TEXTO_DO_PROMPT` | `PENDENTE` | — | — |
+| **AE-C02** | `ETAPA 6 — DECISÃO DE TRANSIÇÃO` | **`APROVADO_COM_PENDENCIAS_EXTERNAS`** | `feat/ae-c02-universal-integrations-contaai-mobile-voice-marketplace` ([PR #15](https://github.com/victorinoaguiar-art/APLICATIVO-AI-EMPLOYEES/pull/15)) | `52555055964` (`SUCCESS`) |
+| **AE-C03** | `ETAPA 2 — EXECUÇÃO INTEGRAL` | `EM_EXECUCAO` | `feat/ae-c03-final-validation-homologation-readiness` | `PENDENTE` |
 | **Auditoria Global Final** | `PENDENTE_APOS_AE_C03` | `PENDENTE` | — | — |
 
 ---

@@ -1,0 +1,113 @@
+# Isolated Staging Environment (AE-C03 §5) — Never touches production!
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ai_employees_staging}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in staging.env}
+      TZ: Africa/Luanda
+    command:
+      - postgres
+      - -c
+      - wal_level=replica
+      - -c
+      - archive_mode=on
+      - -c
+      - archive_command=test ! -f /wal_archive/%f && cp %p /wal_archive/%f
+    volumes:
+      - staging_pg_data:/var/lib/postgresql/data
+      - staging_wal_archive:/wal_archive
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-ai_employees_staging}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - staging_internal
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - staging_redis_data:/data
+    networks:
+      - staging_internal
+
+  api:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      TZ: Africa/Luanda
+      DATABASE_RUNTIME_URL: postgres://ae_app_runtime:${AE_APP_RUNTIME_PASSWORD:?Set AE_APP_RUNTIME_PASSWORD}@postgres:5432/${POSTGRES_DB:-ai_employees_staging}
+      DATABASE_URL: postgres://ae_app_runtime:${AE_APP_RUNTIME_PASSWORD}@postgres:5432/${POSTGRES_DB:-ai_employees_staging}
+      REDIS_URL: redis://redis:6379
+      SKIP_AUTO_MIGRATIONS: "true"
+      USE_SQLITE_AUTH_FALLBACK: "false"
+      ALLOW_TEST_TOKEN_ISSUER: "false"
+      AUTH_SECRET: ${AUTH_SECRET:?Set AUTH_SECRET}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      INTEGRATION_VAULT_KEY: ${INTEGRATION_VAULT_KEY:?Set INTEGRATION_VAULT_KEY}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:?Set CORS_ALLOWED_ORIGINS}
+      DOCUMENT_STORAGE_DIR: /data/documents
+      BACKUP_ROOT_DIR: /data/backups
+    volumes:
+      - staging_documents:/data/documents
+      - staging_backups:/data/backups
+    networks:
+      - staging_internal
+
+  web:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?Set NEXT_PUBLIC_API_URL}
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    networks:
+      - staging_internal
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - api
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile.staging:/etc/caddy/Caddyfile:ro
+      - staging_caddy_data:/data
+      - staging_caddy_config:/config
+    networks:
+      - staging_internal
+
+volumes:
+  staging_pg_data:
+  staging_wal_archive:
+  staging_redis_data:
+  staging_documents:
+  staging_backups:
+  staging_caddy_data:
+  staging_caddy_config:
+
+networks:
+  staging_internal:
+    driver: bridge
