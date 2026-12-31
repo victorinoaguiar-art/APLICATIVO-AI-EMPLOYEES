@@ -138,6 +138,70 @@ export async function checkEmergencyBlock(params: {
   }
 }
 
+const FUNDS_MOVEMENT_OPERATION_TYPES = new Set([
+  'payment_order',
+  'payment',
+  'bank_transfer',
+  'bank_payment_order_test',
+  'funds_transfer'
+]);
+
+function isFundsMovementOperation(operationType: string | null | undefined): boolean {
+  if (!operationType) return false;
+  return FUNDS_MOVEMENT_OPERATION_TYPES.has(String(operationType).trim().toLowerCase());
+}
+
+async function verifyDualApprovalForFundsMovement(
+  pool: NonNullable<ReturnType<DatabaseDriver['getPgPool']>>,
+  tenantId: string,
+  approval: {
+    id: string;
+    operationType: string;
+    status: string;
+    approvalMode: string;
+    requiredApprovals: number;
+    currentApprovals: number;
+    requestedBy: string;
+  }
+): Promise<{
+  ok: boolean;
+  reason?: string;
+  independentApproverCount: number;
+  distinctApprovers: string[];
+}> {
+  if (!isFundsMovementOperation(approval.operationType)) {
+    return { ok: true, independentApproverCount: Number(approval.currentApprovals || 0), distinctApprovers: [] };
+  }
+
+  const dualConfigured =
+    String(approval.approvalMode || '').toUpperCase() === 'DUAL' || Number(approval.requiredApprovals || 0) >= 2;
+
+  const decRes = await pool.query(
+    `SELECT DISTINCT approver_id
+     FROM approval_decisions
+     WHERE approval_id = $1
+       AND tenant_id = $2
+       AND decision = 'APPROVED'
+       AND is_independent = true
+       AND approver_id <> $3`,
+    [approval.id, tenantId, approval.requestedBy]
+  );
+  const distinctApprovers = decRes.rows.map((r: Record<string, unknown>) => String(r.approver_id));
+  const independentApproverCount = distinctApprovers.length;
+  const hasTwoApprovals = Number(approval.currentApprovals || 0) >= 2 && independentApproverCount >= 2;
+
+  if (!dualConfigured || approval.status === 'PARTIALLY_APPROVED' || approval.status !== 'APPROVED' || !hasTwoApprovals) {
+    return {
+      ok: false,
+      independentApproverCount,
+      distinctApprovers,
+      reason: `SECOND_APPROVAL_REQUIRED_FOR_FUNDS_MOVEMENT: Movimentação de fundos ('${approval.operationType}') exige approvalMode='DUAL' ou requiredApprovals>=2 e currentApprovals>=2 com 2 decisores independentes distintos. Estado actual: status=${approval.status}, approvalMode=${approval.approvalMode}, requiredApprovals=${approval.requiredApprovals}, currentApprovals=${approval.currentApprovals}, independentApprovers=${independentApproverCount}.`
+    };
+  }
+
+  return { ok: true, independentApproverCount, distinctApprovers };
+}
+
 export function createSecurityControlRouter(): Router {
   const router = Router();
   const registry = RolePackRegistry.getInstance();
@@ -458,13 +522,47 @@ export function createSecurityControlRouter(): Router {
         note: body.note
       });
 
-      // AE-01.2.1: Automatically resume & execute approved payment orders ONCE via safe test adapter
+      // AE-01.2.1 & AE-C05 §2.4: Automatically resume & execute approved payment orders ONCE via safe test adapter,
+      // strictly enforcing independent dual approval for any funds movement operation.
       const shouldAutoExecute =
         updated.status === 'APPROVED' &&
         body.skipAutoExecute !== true &&
-        (updated.operationType === 'payment_order' || Boolean((updated.payload as any)?.autoExecuteOnApproval));
+        (isFundsMovementOperation(updated.operationType) || Boolean((updated.payload as any)?.autoExecuteOnApproval));
 
       if (shouldAutoExecute) {
+        const { pool: dualPool } = getSecurityControlServices();
+        if (dualPool && isFundsMovementOperation(updated.operationType)) {
+          const dualCheck = await verifyDualApprovalForFundsMovement(dualPool, tenantId, updated);
+          if (!dualCheck.ok) {
+            await logPolicyAudit(tenantId, {
+              decisionId: `pdec_${safeUUID()}`,
+              userId: auth.user_id,
+              roleKey: updated.roleKey,
+              department: updated.department,
+              operation: updated.operationType,
+              riskLevel: updated.riskLevel,
+              autonomyLevel: updated.autonomyLevel || 'L3',
+              amountCentimos: updated.amountCentimos,
+              currency: updated.currency,
+              policyApplied: 'POL_DUAL_APPROVAL_FUNDS_MOVEMENT',
+              policyVersion: '1.0.0-ae-c05',
+              outcome: 'DENY',
+              allowed: false,
+              reason: dualCheck.reason,
+              approvalReference: updated.id,
+              decidedAt: new Date().toISOString()
+            });
+            return res.status(403).json({
+              error: dualCheck.reason,
+              code: 'SECOND_APPROVAL_REQUIRED_FOR_FUNDS_MOVEMENT',
+              fundsMovementBlocked: true,
+              autoExecuted: false,
+              independentApproverCount: dualCheck.independentApproverCount,
+              approval: updated
+            });
+          }
+        }
+
         const susp = await checkEmergencyBlock({
           tenantId,
           roleKey: updated.roleKey,
@@ -591,6 +689,15 @@ export function createSecurityControlRouter(): Router {
         }
       }
 
+      if (updated.status === 'PARTIALLY_APPROVED' && isFundsMovementOperation(updated.operationType)) {
+        return res.json({
+          ...updated,
+          autoExecuted: false,
+          fundsMovementBlocked: true,
+          awaitingSecondApproval: true
+        });
+      }
+
       return res.json(updated);
     } catch (err: any) {
       const msg = err?.message || 'Erro ao decidir aprovação.';
@@ -669,6 +776,38 @@ export function createSecurityControlRouter(): Router {
           });
         }
         return res.status(200).json({ replayed: true, execution: row });
+      }
+    }
+
+    // 0b. AE-C05 §2.4: Enforce dual independent approval for funds movement operations
+    if (pool && isFundsMovementOperation(appr.operationType)) {
+      const dualCheck = await verifyDualApprovalForFundsMovement(pool, tenantId, appr);
+      if (!dualCheck.ok) {
+        await logPolicyAudit(tenantId, {
+          decisionId: `pdec_${safeUUID()}`,
+          userId: auth.user_id,
+          roleKey: appr.roleKey,
+          department: appr.department,
+          operation: appr.operationType,
+          riskLevel: appr.riskLevel,
+          autonomyLevel: appr.autonomyLevel || 'L3',
+          amountCentimos: appr.amountCentimos,
+          currency: appr.currency,
+          policyApplied: 'POL_DUAL_APPROVAL_FUNDS_MOVEMENT',
+          policyVersion: '1.0.0-ae-c05',
+          outcome: 'DENY',
+          allowed: false,
+          reason: dualCheck.reason,
+          approvalReference: appr.id,
+          decidedAt: new Date().toISOString()
+        });
+        return res.status(403).json({
+          error: dualCheck.reason,
+          code: 'SECOND_APPROVAL_REQUIRED_FOR_FUNDS_MOVEMENT',
+          fundsMovementBlocked: true,
+          independentApproverCount: dualCheck.independentApproverCount,
+          status: appr.status
+        });
       }
     }
 

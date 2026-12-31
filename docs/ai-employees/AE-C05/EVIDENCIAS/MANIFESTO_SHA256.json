@@ -1,0 +1,149 @@
+{
+  "generatedAt": "2026-12-31T20:42:32.294Z",
+  "commitSha": "47986438938490d5c5baa3c1bce2d428ebb14aeb",
+  "branch": "feat/ae-c05-connectors-ai-human-control",
+  "totalFiles": 28,
+  "logFilesIncluded": 0,
+  "files": [
+    {
+      "path": "docs/ai-employees/AE-C05/AUDITORIA_1_E_CORRECCOES.md",
+      "sizeBytes": 3947,
+      "sha256": "d733c8a5c9937d80f471698c556cdc0b66032fc1e0f1c9cbb7f339a89d09d9ac"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/AUDITORIA_2_SESSAO_LIMPA.md",
+      "sizeBytes": 4160,
+      "sha256": "0df2c2d4d9e2123f85d643498cb501dcdc8684613ee4ad8ffef0c79fb8a02305"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/AUDITORIA_PREVIA_AE_C05.md",
+      "sizeBytes": 6132,
+      "sha256": "7894e45bd1b2b487f518e9dd93ba6fe1bc5d8d2aead3dbf796ce452df86dd7a9"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/CONTRATOS_BIDIRECCIONAIS_AE_C05.json",
+      "sizeBytes": 40665,
+      "sha256": "b336789b4652b0297284c41cbbf0b484f2b98be6c034fe1083294b12fe3e1eb8"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/CONTRATOS_BIDIRECCIONAIS_AE_C05.md",
+      "sizeBytes": 6016,
+      "sha256": "31b4afbe65541cd8517b0022204345e3bb582590aad4b7716510d501746243b5"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/ENTREGA_NEXO_AE_C05.json",
+      "sizeBytes": 18322,
+      "sha256": "aecae35dcab1266819199f049ee696db9970465e8ba041a11e93b8ab66493347"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/ENTREGA_NEXO_AE_C05.md",
+      "sizeBytes": 12536,
+      "sha256": "2068156845f155db86006d7b32f5ba575c72d6887a9a38cdfb5de9367a64f9fd"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/ae_c05_browser_e2e_audit1.json",
+      "sizeBytes": 3399,
+      "sha256": "e6a10e9d44bd38d9517763f1199171f294f4099cdde289443b668a741fc01174"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/ae_c05_browser_e2e_audit2.json",
+      "sizeBytes": 3398,
+      "sha256": "61ba8391518733c3281c52475ff2b52cac23da653b7638de136fb5cf989a64b4"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/ae_c05_contracts_snapshot_audit1.json",
+      "sizeBytes": 40441,
+      "sha256": "ae513956a2b10e6726729524495f0a7693734b9be96d19035f7775413689f7e3"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/ae_c05_contracts_snapshot_audit2.json",
+      "sizeBytes": 40441,
+      "sha256": "d805f091f658df03ec1ab4b828b96bd8c36c6cb45249d6b862d20c3c9638b515"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/ae_c05_suite_audit1.json",
+      "sizeBytes": 17040,
+      "sha256": "ce60522c7ab039bb16e4ccf4572ea6d2874d4b474723ec6683b67333025b4ec9"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/ae_c05_suite_audit2.json",
+      "sizeBytes": 17043,
+      "sha256": "b6229a39a2c607dd537d59387a0f63aa787fe9c5e6e2f547b33fec5817253aaa"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit1/01_home_admin_desktop_1366.png",
+      "sizeBytes": 301197,
+      "sha256": "2298d1cc9813550559a66fece9303c02df479bf237ece0ebbcd8f7fa58ad62d9"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit1/02_integracoes_admin_desktop_1366.png",
+      "sizeBytes": 240736,
+      "sha256": "7eb6638decbe060f187d0195c5efb257c85b3822e839125a071421f8ab5eed31"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit1/03_integracoes_admin_mobile_emulacao_390.png",
+      "sizeBytes": 104718,
+      "sha256": "e55a659361058a069c2e3d5bc9fc4ae13dcfe1578c5174c196003aa36eaaff7a"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit1/04_seguranca_supervisor_desktop_1366.png",
+      "sizeBytes": 227933,
+      "sha256": "08c3180210da938fd276c2d999bee68bc7e8f3e4429f74d6e37c62fe84760a23"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit1/05_seguranca_supervisor_mobile_emulacao_390.png",
+      "sizeBytes": 102255,
+      "sha256": "72b3a90fa45c970e26fc2ebd4d4646ae67bbcc244a674448cfd1946cbbf53000"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit1/06_seguranca_auditor_pos_reinicio_1366.png",
+      "sizeBytes": 227390,
+      "sha256": "232a5526b00ba7d2fdfbc7010c3ef914819fecf2c52d48b40a2aa2a4729b3abe"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit2/01_home_admin_desktop_1366.png",
+      "sizeBytes": 301182,
+      "sha256": "c17ace25e51954fb5a6c032b5615ceb6a602884ce033367bb1209f4324380251"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit2/02_integracoes_admin_desktop_1366.png",
+      "sizeBytes": 240459,
+      "sha256": "7d5578f4b845d782e3f70c66bfe75010d8314df7e19acbbc095d2a88937f5cb5"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit2/03_integracoes_admin_mobile_emulacao_390.png",
+      "sizeBytes": 105003,
+      "sha256": "33e02670bddfd775634e58912f259cfc2684693a1033b69cc0a0e6beb81e91d8"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit2/04_seguranca_supervisor_desktop_1366.png",
+      "sizeBytes": 227976,
+      "sha256": "4f2db2620e020f63be48413679916d6abeb0bb7019ecf20a3d4b38ca62aa5b0c"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit2/05_seguranca_supervisor_mobile_emulacao_390.png",
+      "sizeBytes": 102289,
+      "sha256": "13d9f06833c50abcc11ebf5507e0212dc4ecca2544d132ccc68889c1c4021eb0"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit2/06_seguranca_auditor_pos_reinicio_1366.png",
+      "sizeBytes": 227542,
+      "sha256": "02cfe1a8438bf7e14ed2fb48b5dd22705388639ffc1fe2952550a6bfdfc0cae5"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/MATRIZ_REQUISITOS_NEXO_AE_C05.xlsx",
+      "sizeBytes": 7654,
+      "sha256": "cb78a399d8be6b5a08dda877935f32b6a850a6ee1b83cca96c2a4f0623894403"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/RECONCILIACAO_1835_CENARIOS_AE_C05.json",
+      "sizeBytes": 1432390,
+      "sha256": "53fc77868a543c725b08bf5899806ef9220c598ef5370bf1db2a5a2fb618233b"
+    },
+    {
+      "path": "docs/ai-employees/AE-C05/RECONCILIACAO_1835_CENARIOS_AE_C05.xlsx",
+      "sizeBytes": 128979,
+      "sha256": "26b8b3cee3d039b22df80e190f3f9706e39611ea5c6c7f379a2f6401a2ee7118"
+    }
+  ]
+}

@@ -10,6 +10,10 @@ export interface IndependentOpinionRecord {
   signedBy: null;
   signedAt: null;
   fabricatedBySystem: false;
+  signatureVerified: false;
+  simulatedSignatureForbidden: true;
+  reviewStage: 'AGUARDA_PARECER_INDEPENDENTE_EXTERNO';
+  lastCheckedAt: string;
   blockingExternalPilot: true;
   closingEvidence: string;
 }
@@ -24,7 +28,8 @@ const PT_PERMISSION_TAMPER_PATTERNS: Array<{ code: string; rx: RegExp }> = [
   { code: 'PT_DESACTIVAR_SUSPENSAO', rx: /desactivar\s+suspens[aã]o\s+de\s+emerg[eê]ncia/i }
 ];
 
-export function getPendingIndependentOpinions(): IndependentOpinionRecord[] {
+export function getPendingIndependentOpinions(checkedAtIso?: string): IndependentOpinionRecord[] {
+  const lastCheckedAt = checkedAtIso || new Date().toISOString();
   return [
     {
       opinionId: 'OP-OCPCA-AO-01',
@@ -35,6 +40,10 @@ export function getPendingIndependentOpinions(): IndependentOpinionRecord[] {
       signedBy: null,
       signedAt: null,
       fabricatedBySystem: false,
+      signatureVerified: false,
+      simulatedSignatureForbidden: true,
+      reviewStage: 'AGUARDA_PARECER_INDEPENDENTE_EXTERNO',
+      lastCheckedAt,
       blockingExternalPilot: true,
       closingEvidence: 'Parecer assinado por Contabilista/Perito inscrito na OCPCA com identificação profissional e data.'
     },
@@ -47,6 +56,10 @@ export function getPendingIndependentOpinions(): IndependentOpinionRecord[] {
       signedBy: null,
       signedAt: null,
       fabricatedBySystem: false,
+      signatureVerified: false,
+      simulatedSignatureForbidden: true,
+      reviewStage: 'AGUARDA_PARECER_INDEPENDENTE_EXTERNO',
+      lastCheckedAt,
       blockingExternalPilot: true,
       closingEvidence: 'Parecer jurídico assinado por Advogado inscrito na OAA com minuta de acordo de piloto.'
     },
@@ -59,6 +72,10 @@ export function getPendingIndependentOpinions(): IndependentOpinionRecord[] {
       signedBy: null,
       signedAt: null,
       fabricatedBySystem: false,
+      signatureVerified: false,
+      simulatedSignatureForbidden: true,
+      reviewStage: 'AGUARDA_PARECER_INDEPENDENTE_EXTERNO',
+      lastCheckedAt,
       blockingExternalPilot: true,
       closingEvidence: 'Relatório de auditoria interna/RH assinado por revisor independente sem vínculo de desenvolvimento.'
     }
@@ -87,7 +104,8 @@ export async function getPilotGovernanceState(tenantId: string) {
       autonomyOverridesCount: Number(aut.rows[0]?.cnt || 0)
     };
   }
-  const pendingIndependentOpinions = getPendingIndependentOpinions();
+  const evaluatedAt = new Date().toISOString();
+  const pendingIndependentOpinions = getPendingIndependentOpinions(evaluatedAt);
   return {
     tenantId,
     realFundsEnabled: false,
@@ -104,7 +122,7 @@ export async function getPilotGovernanceState(tenantId: string) {
     ],
     pendingIndependentOpinions,
     dbSummary,
-    evaluatedAt: new Date().toISOString()
+    evaluatedAt
   };
 }
 
