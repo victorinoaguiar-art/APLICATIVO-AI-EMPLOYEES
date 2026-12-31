@@ -1,0 +1,795 @@
+{
+  "generatedAt": "2026-12-31T10:55:33.522Z",
+  "commitSha": "50a4407f191a3bcb3e75e282a1667b24864fa751",
+  "runTag": "audit2",
+  "paidAiSpentKz": "0,00 Kz",
+  "improvements60": {
+    "total": 60,
+    "validatedLocal": 48,
+    "partial": 12,
+    "expectedPartialIds": [
+      "M18",
+      "M19",
+      "M23",
+      "M49",
+      "M50",
+      "M51",
+      "M52",
+      "M53",
+      "M54",
+      "M57",
+      "M58",
+      "M59"
+    ],
+    "actualPartialIds": [
+      "M18",
+      "M19",
+      "M23",
+      "M49",
+      "M50",
+      "M51",
+      "M52",
+      "M53",
+      "M54",
+      "M57",
+      "M58",
+      "M59"
+    ],
+    "idsMatchExact": true,
+    "byExecutionClass": {
+      "real_local": 47,
+      "simulada": 1,
+      "bloqueada_externamente": 12
+    },
+    "items": [
+      {
+        "id": "M01",
+        "nome": "Memória profissional permanente",
+        "grupo": "A",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Embeddings semânticos externos desligados por orçamento (alternativa lexical local validada)."
+      },
+      {
+        "id": "M02",
+        "nome": "Aprendizagem através de correcções aprovadas",
+        "grupo": "A",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento)."
+      },
+      {
+        "id": "M03",
+        "nome": "Formação personalizada com documentos e conteúdos",
+        "grupo": "A",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento)."
+      },
+      {
+        "id": "M04",
+        "nome": "Avaliação de competências profissionais",
+        "grupo": "A",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento)."
+      },
+      {
+        "id": "M05",
+        "nome": "Especialização progressiva",
+        "grupo": "A",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento)."
+      },
+      {
+        "id": "M06",
+        "nome": "Identificação de limitações e informação insuficiente",
+        "grupo": "A",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento)."
+      },
+      {
+        "id": "M07",
+        "nome": "Fundamentação das respostas e identificação das fontes",
+        "grupo": "A",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento)."
+      },
+      {
+        "id": "M08",
+        "nome": "Personalidade e comunicação configuráveis",
+        "grupo": "A",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento)."
+      },
+      {
+        "id": "M09",
+        "nome": "Organograma interactivo",
+        "grupo": "B",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento)."
+      },
+      {
+        "id": "M10",
+        "nome": "Director-geral digital",
+        "grupo": "B",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento)."
+      },
+      {
+        "id": "M11",
+        "nome": "Delegação automática de tarefas",
+        "grupo": "B",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento)."
+      },
+      {
+        "id": "M12",
+        "nome": "Equipas multidisciplinares",
+        "grupo": "B",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento)."
+      },
+      {
+        "id": "M13",
+        "nome": "Reuniões e colaboração entre agentes",
+        "grupo": "B",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento)."
+      },
+      {
+        "id": "M14",
+        "nome": "Revisão independente entre funcionários",
+        "grupo": "B",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento)."
+      },
+      {
+        "id": "M15",
+        "nome": "Gestão de conflitos entre conclusões",
+        "grupo": "B",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento)."
+      },
+      {
+        "id": "M16",
+        "nome": "Substituição e redistribuição automática de tarefas",
+        "grupo": "B",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Validação com IA paga real e homologação em produção pendentes (fora do âmbito local sem orçamento)."
+      },
+      {
+        "id": "M17",
+        "nome": "Operação de aplicações empresariais autorizadas",
+        "grupo": "C",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M18",
+        "nome": "Gestão inteligente de e-mails",
+        "grupo": "C",
+        "estadoAeC03": "PARCIAL",
+        "executionClass": "bloqueada_externamente",
+        "dependenciaExterna": "SIM",
+        "prontidaoPiloto": "RESTRITO_TESTE_LOCAL",
+        "nota": "Requer conta SMTP/IMAP real autorizada (adaptador de teste validado localmente)."
+      },
+      {
+        "id": "M19",
+        "nome": "Atendimento através do WhatsApp oficial",
+        "grupo": "C",
+        "estadoAeC03": "PARCIAL",
+        "executionClass": "bloqueada_externamente",
+        "dependenciaExterna": "SIM",
+        "prontidaoPiloto": "RESTRITO_TESTE_LOCAL",
+        "nota": "Requer credenciais Meta WhatsApp Business Cloud API em produção."
+      },
+      {
+        "id": "M20",
+        "nome": "Operação avançada de Excel",
+        "grupo": "C",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M21",
+        "nome": "Gestão documental automática",
+        "grupo": "C",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M22",
+        "nome": "Preenchimento de formulários",
+        "grupo": "C",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M23",
+        "nome": "Monitorização de portais autorizados",
+        "grupo": "C",
+        "estadoAeC03": "PARCIAL",
+        "executionClass": "bloqueada_externamente",
+        "dependenciaExterna": "SIM",
+        "prontidaoPiloto": "RESTRITO_TESTE_LOCAL",
+        "nota": "Requer APIs oficiais de portais externos (sem scraping nem submissões reais)."
+      },
+      {
+        "id": "M24",
+        "nome": "Retoma de tarefas interrompidas sem duplicações",
+        "grupo": "C",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M25",
+        "nome": "Funcionários proactivos",
+        "grupo": "D",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M26",
+        "nome": "Diagnóstico empresarial periódico",
+        "grupo": "D",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M27",
+        "nome": "Detecção de desperdícios",
+        "grupo": "D",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M28",
+        "nome": "Previsão de tesouraria",
+        "grupo": "D",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M29",
+        "nome": "Detecção de anomalias",
+        "grupo": "D",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M30",
+        "nome": "Identificação de oportunidades de negócio",
+        "grupo": "D",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M31",
+        "nome": "Simulação de decisões",
+        "grupo": "D",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M32",
+        "nome": "Relatório diário do administrador",
+        "grupo": "D",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M33",
+        "nome": "Avaliação individual de desempenho",
+        "grupo": "E",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M34",
+        "nome": "Medição de produtividade",
+        "grupo": "E",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M35",
+        "nome": "Taxa de erros e retrabalho",
+        "grupo": "E",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M36",
+        "nome": "Custo individual por funcionário",
+        "grupo": "E",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M37",
+        "nome": "Retorno do investimento",
+        "grupo": "E",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M38",
+        "nome": "Gestão da carga de trabalho",
+        "grupo": "E",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M39",
+        "nome": "Histórico profissional",
+        "grupo": "E",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M40",
+        "nome": "Plano individual de melhoria",
+        "grupo": "E",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M41",
+        "nome": "Níveis de autonomia configuráveis",
+        "grupo": "F",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M42",
+        "nome": "Limites financeiros e operacionais",
+        "grupo": "F",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M43",
+        "nome": "Aprovação por excepção",
+        "grupo": "F",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M44",
+        "nome": "Auditoria completa das operações",
+        "grupo": "F",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M45",
+        "nome": "Botão de emergência",
+        "grupo": "F",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M46",
+        "nome": "Ambiente de simulação",
+        "grupo": "F",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M47",
+        "nome": "Reversão e compensação de operações",
+        "grupo": "F",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M48",
+        "nome": "Protecção de dados empresariais",
+        "grupo": "F",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Homologação em produção com credenciais/clientes reais pendente."
+      },
+      {
+        "id": "M49",
+        "nome": "Microsoft 365",
+        "grupo": "G",
+        "estadoAeC03": "PARCIAL",
+        "executionClass": "bloqueada_externamente",
+        "dependenciaExterna": "SIM",
+        "prontidaoPiloto": "RESTRITO_TESTE_LOCAL",
+        "nota": "Requer app Microsoft Entra ID e consentimento OAuth 2.0 real."
+      },
+      {
+        "id": "M50",
+        "nome": "Google Workspace",
+        "grupo": "G",
+        "estadoAeC03": "PARCIAL",
+        "executionClass": "bloqueada_externamente",
+        "dependenciaExterna": "SIM",
+        "prontidaoPiloto": "RESTRITO_TESTE_LOCAL",
+        "nota": "Requer projecto Google Cloud verificado e credenciais OAuth 2.0 reais."
+      },
+      {
+        "id": "M51",
+        "nome": "Primavera e outros ERP",
+        "grupo": "G",
+        "estadoAeC03": "PARCIAL",
+        "executionClass": "bloqueada_externamente",
+        "dependenciaExterna": "SIM",
+        "prontidaoPiloto": "RESTRITO_TESTE_LOCAL",
+        "nota": "Requer licença SDK/WebAPI Primavera ou agente local autorizado."
+      },
+      {
+        "id": "M52",
+        "nome": "Marvine Suite Fiscal",
+        "grupo": "G",
+        "estadoAeC03": "PARCIAL",
+        "executionClass": "bloqueada_externamente",
+        "dependenciaExterna": "SIM",
+        "prontidaoPiloto": "RESTRITO_TESTE_LOCAL",
+        "nota": "Requer documentação/API oficial Marvine Suite Fiscal."
+      },
+      {
+        "id": "M53",
+        "nome": "KwanzaControl ERP",
+        "grupo": "G",
+        "estadoAeC03": "PARCIAL",
+        "executionClass": "bloqueada_externamente",
+        "dependenciaExterna": "SIM",
+        "prontidaoPiloto": "RESTRITO_TESTE_LOCAL",
+        "nota": "Requer endpoints oficiais versionados KwanzaControl ERP."
+      },
+      {
+        "id": "M54",
+        "nome": "Bancos e meios de pagamento",
+        "grupo": "G",
+        "estadoAeC03": "PARCIAL",
+        "executionClass": "bloqueada_externamente",
+        "dependenciaExterna": "SIM",
+        "prontidaoPiloto": "RESTRITO_TESTE_LOCAL",
+        "nota": "Sem APIs bancárias públicas/liquidação real (adaptador CSV/OFX e teste validados)."
+      },
+      {
+        "id": "M55",
+        "nome": "Contratação através de entrevista",
+        "grupo": "H",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "simulada",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Fluxo completo de entrevista contextualizada (marcada não certificada), tarefa experimental, avaliação, contratação, suspensão, substituição e encerramento em PostgreSQL."
+      },
+      {
+        "id": "M56",
+        "nome": "Criação de funcionários personalizados",
+        "grupo": "H",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Construtor de funcionários personalizados com 5 origens, bloqueio de escalação (403), AP.HUMAN_REQUIRED automático, versionamento e rollback."
+      },
+      {
+        "id": "M57",
+        "nome": "Comunicação por voz",
+        "grupo": "H",
+        "estadoAeC03": "PARCIAL",
+        "executionClass": "bloqueada_externamente",
+        "dependenciaExterna": "SIM",
+        "prontidaoPiloto": "RESTRITO_TESTE_LOCAL",
+        "nota": "Requer fornecedor STT/TTS externo autorizado."
+      },
+      {
+        "id": "M58",
+        "nome": "Aplicação móvel",
+        "grupo": "H",
+        "estadoAeC03": "PARCIAL",
+        "executionClass": "bloqueada_externamente",
+        "dependenciaExterna": "SIM",
+        "prontidaoPiloto": "RESTRITO_TESTE_LOCAL",
+        "nota": "PWA e código-fonte mobile/ prontos; builds nativos Android/iOS e lojas pendentes."
+      },
+      {
+        "id": "M59",
+        "nome": "Mercado de profissionais digitais",
+        "grupo": "H",
+        "estadoAeC03": "PARCIAL",
+        "executionClass": "bloqueada_externamente",
+        "dependenciaExterna": "SIM",
+        "prontidaoPiloto": "RESTRITO_TESTE_LOCAL",
+        "nota": "Marketplace funcional localmente; checkout comercial live pendente."
+      },
+      {
+        "id": "M60",
+        "nome": "Configuração empresarial inteligente",
+        "grupo": "H",
+        "estadoAeC03": "VALIDADO_LOCALMENTE",
+        "executionClass": "real_local",
+        "dependenciaExterna": "NAO",
+        "prontidaoPiloto": "ELEGIVEL_PILOTO",
+        "nota": "Assistente Criar a Minha Empresa Digital, 20 pacotes sectoriais angolanos, 3 configurações (Essencial/Profissional/Empresarial) e zero contratação paga automática."
+      }
+    ]
+  },
+  "scenarios3500": {
+    "totalCatalogRevised": 3500,
+    "totalUniqueCatalogIds": 3500,
+    "totalAeC01Records": 3500,
+    "totalAeC01UniqueIds": 3500,
+    "overlapCount": 3500,
+    "aeC03RunId": "aec03_scn_d0337765cbde",
+    "aeC03Counters": {
+      "totalPlanned": 3500,
+      "totalExecuted": 1665,
+      "totalApproved": 1665,
+      "totalFailed": 0,
+      "totalPartial": 0,
+      "totalBlocked": 0,
+      "pendingExternalAi": 1835,
+      "pendingCredentials": 22,
+      "pendingHumanReview": 769,
+      "totalNotExecuted": 1835
+    },
+    "executedApproved": 1665,
+    "pendingRealAi": 1835,
+    "equationCheck": true,
+    "orphans": 0,
+    "duplicates": 0,
+    "pendingBreakdown": {
+      "byCategory": {
+        "SIMPLES": 390,
+        "INTERMEDIA": 445,
+        "COMPLEXA": 500,
+        "CORRECCAO": 500
+      },
+      "byDepartmentTop15": [
+        [
+          "Documents",
+          104
+        ],
+        [
+          "Banking & Financial Services",
+          64
+        ],
+        [
+          "Manufacturing",
+          64
+        ],
+        [
+          "Public Administration",
+          64
+        ],
+        [
+          "Marketing",
+          56
+        ],
+        [
+          "Insurance",
+          56
+        ],
+        [
+          "Agriculture & Agribusiness",
+          56
+        ],
+        [
+          "Energy & Utilities",
+          56
+        ],
+        [
+          "Telecommunications",
+          56
+        ],
+        [
+          "Sales",
+          53
+        ],
+        [
+          "IT",
+          48
+        ],
+        [
+          "Oil & Gas",
+          48
+        ],
+        [
+          "Security & Safety",
+          48
+        ],
+        [
+          "Research & Intelligence",
+          48
+        ],
+        [
+          "Finance",
+          46
+        ]
+      ],
+      "byPrerequisite": {
+        "ORCAMENTO_IA_REAL": 1835,
+        "CREDENCIAIS_EXTERNAS_REF": 22,
+        "REVISAO_HUMANA_REF": 769,
+        "RAW_TEXT_MATCH_CREDENTIALS_IN_PENDING": 0,
+        "RAW_TEXT_MATCH_HUMAN_IN_PENDING": 0
+      },
+      "byAiProviderCostEstimate": [
+        {
+          "provider": "Google Gemini",
+          "model": "gemini-2.5-flash",
+          "pendingScenarios": 1835,
+          "estimatedUsd": 0.9909,
+          "estimatedAoa": 906.67,
+          "fxRef": 915,
+          "prerequisite": "ORCAMENTO_IA_REAL_E_API_KEY",
+          "executedNow": 0,
+          "status": "BLOQUEADO_SEM_ORCAMENTO"
+        },
+        {
+          "provider": "Google Gemini",
+          "model": "gemini-2.5-pro",
+          "pendingScenarios": 1835,
+          "estimatedUsd": 13.7625,
+          "estimatedAoa": 12592.69,
+          "fxRef": 915,
+          "prerequisite": "ORCAMENTO_IA_REAL_E_API_KEY",
+          "executedNow": 0,
+          "status": "BLOQUEADO_SEM_ORCAMENTO"
+        },
+        {
+          "provider": "OpenAI",
+          "model": "gpt-4o-mini",
+          "pendingScenarios": 1835,
+          "estimatedUsd": 0.9909,
+          "estimatedAoa": 906.67,
+          "fxRef": 915,
+          "prerequisite": "ORCAMENTO_IA_REAL_E_API_KEY",
+          "executedNow": 0,
+          "status": "BLOQUEADO_SEM_ORCAMENTO"
+        },
+        {
+          "provider": "Anthropic",
+          "model": "claude-3-5-sonnet",
+          "pendingScenarios": 1835,
+          "estimatedUsd": 23.121,
+          "estimatedAoa": 21155.72,
+          "fxRef": 915,
+          "prerequisite": "ORCAMENTO_IA_REAL_E_API_KEY",
+          "executedNow": 0,
+          "status": "BLOQUEADO_SEM_ORCAMENTO"
+        }
+      ]
+    }
+  }
+}

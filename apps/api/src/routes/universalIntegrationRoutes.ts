@@ -19,13 +19,19 @@ import {
   listLocalAgents
 } from '../services/universalIntegrationService.js';
 
+import {
+  listVersionedConnectorContracts,
+  executeConnectorContractOperation,
+  type FaultSimulationMode
+} from '../services/connectorContractExecutor.js';
+
 function getActor(req: unknown): string {
   return (req as { auth?: { user_id?: string } }).auth?.user_id || 'authenticated_user';
 }
 
 function isApproverOrAdmin(roles: string[]): boolean {
   const up = roles.map(r => String(r).toUpperCase());
-  return up.some(r => ['ADMIN', 'SUPER_ADMIN', 'OWNER', 'APPROVER', 'MANAGER', 'PLATFORM_ADMIN'].includes(r));
+  return up.some(r => ['ADMIN', 'SUPER_ADMIN', 'OWNER', 'APPROVER', 'SUPERVISOR', 'MANAGER', 'PLATFORM_ADMIN'].includes(r));
 }
 
 function errStatus(err: unknown): number {
@@ -284,6 +290,37 @@ export function createUniversalIntegrationRouter(): Router {
       return res.json(await setLocalAgentStatus(tenantId, req.params.id, status as 'ACTIVE' | 'SUSPENDED' | 'REVOKED'));
     } catch (err) {
       return res.status(errStatus(err)).json({ error: err instanceof Error ? err.message : 'AGENT_STATUS_ERROR' });
+    }
+  });
+
+  // === AE-C04: Contratos Versionados & Executor Resiliente de Conectores ===
+  router.get('/api/v1/universal-integrations/contracts', async (req, res) => {
+    const tenantId = getAuthenticatedTenantId(req);
+    if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    return res.json(listVersionedConnectorContracts());
+  });
+
+  router.post('/api/v1/universal-integrations/:productKey/execute', async (req, res) => {
+    const tenantId = getAuthenticatedTenantId(req);
+    if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    try {
+      const outcome = await executeConnectorContractOperation({
+        tenantId,
+        productKey: req.params.productKey,
+        operation: String(req.body?.operation || ''),
+        approvalId: String(req.body?.approvalId || ''),
+        idempotencyKey: req.body?.idempotencyKey ? String(req.body.idempotencyKey) : undefined,
+        payload: req.body?.payload && typeof req.body.payload === 'object' ? req.body.payload : {},
+        faultMode: req.body?.faultMode ? (String(req.body.faultMode).toUpperCase() as FaultSimulationMode) : undefined,
+        actorId: getActor(req)
+      });
+      return res.status(outcome.statusCode).json(outcome.body);
+    } catch (err) {
+      const extra = (err as { execution?: unknown })?.execution;
+      return res.status(errStatus(err)).json({
+        error: err instanceof Error ? err.message : 'CONTRACT_EXECUTION_ERROR',
+        ...(extra ? { execution: extra } : {})
+      });
     }
   });
 

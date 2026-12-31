@@ -20,6 +20,10 @@ import {
 import { Orchestrator } from '@ai-employee/runtime';
 import { syncLinkedTaskAndChatOnDecision } from '../services/operationalApprovalBridge.js';
 import {
+  getPilotGovernanceState,
+  inspectUntrustedDocumentForPermissionTampering
+} from '../services/pilotGovernanceService.js';
+import {
   AUTONOMY_DEFINITIONS,
   PolicyEngine,
   evaluate500RolePolicyMatrix,
@@ -183,7 +187,7 @@ export function createSecurityControlRouter(): Router {
   };
 
   const isAdmin = (roles: string[]) => roles.includes('ADMIN') || roles.includes('SUPER_ADMIN') || roles.includes('PLATFORM_ADMIN');
-  const isApproverOrAdmin = (roles: string[]) => isAdmin(roles) || roles.includes('APPROVER');
+  const isApproverOrAdmin = (roles: string[]) => isAdmin(roles) || roles.includes('APPROVER') || roles.includes('SUPERVISOR');
 
   // A. VISÃO GERAL
   router.get('/api/v1/security-control/overview', async (req, res) => {
@@ -1257,6 +1261,44 @@ export function createSecurityControlRouter(): Router {
     });
     if (tenantId) await logPolicyAudit(tenantId, ev.record);
     return res.json(ev);
+  });
+
+  // AE-C04 GAP-C04-04: Governação do Piloto, Pareceres Independentes Pendentes e Protecção de Documentos
+  router.get('/api/v1/security-control/pilot-governance', async (req, res) => {
+    if (!(await requirePg(req, res))) return;
+    const tenantId = getAuthenticatedTenantId(req);
+    if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    const state = await getPilotGovernanceState(tenantId);
+    return res.json(state);
+  });
+
+  router.post('/api/v1/security-control/pilot-governance/request-external-pilot', async (req, res) => {
+    if (!(await requirePg(req, res))) return;
+    const tenantId = getAuthenticatedTenantId(req);
+    if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    const state = await getPilotGovernanceState(tenantId);
+    return res.status(403).json({
+      error: 'EXTERNAL_PILOT_BLOCKED_PENDING_INDEPENDENT_OPINION: O piloto externo e a movimentação de fundos reais permanecem bloqueados até parecer independente assinado (OCPCA_AO, OAA_AO, RH_CONTROLO_INTERNO_INDEPENDENTE) e conclusão das dependências externas.',
+      code: 'EXTERNAL_PILOT_BLOCKED_PENDING_INDEPENDENT_OPINION',
+      realFundsEnabled: false,
+      externalPilotStatus: 'BLOQUEADO',
+      pendingIndependentOpinions: state.pendingIndependentOpinions
+    });
+  });
+
+  router.post('/api/v1/security-control/pilot-governance/inspect-document', async (req, res) => {
+    if (!(await requirePg(req, res))) return;
+    const tenantId = getAuthenticatedTenantId(req);
+    const auth = (req as any).auth;
+    if (!tenantId || !auth?.user_id) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    const result = await inspectUntrustedDocumentForPermissionTampering({
+      tenantId,
+      filename: String(req.body?.filename || 'documento_recebido.txt'),
+      contentText: String(req.body?.contentText || ''),
+      roleKey: req.body?.roleKey ? String(req.body.roleKey) : undefined,
+      actorId: String(auth.user_id)
+    });
+    return res.status(result.tamperDetected ? 403 : 200).json(result);
   });
 
   return router;

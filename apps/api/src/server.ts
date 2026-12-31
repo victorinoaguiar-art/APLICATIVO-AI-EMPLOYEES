@@ -405,6 +405,23 @@ app.use(async (req, res, next) => {
   (req as any).tenantId = payload.tenant_id;
   (req as any).userId = payload.user_id;
 
+  // AE-C04 GAP-C04-02: Perfil AUDITOR estritamente read-only em métodos mutáveis HTTP
+  const upperRoles = effectiveRoles.map((r: string) => String(r).toUpperCase());
+  const isAuditorOnly =
+    upperRoles.includes('AUDITOR') &&
+    !upperRoles.some((r: string) =>
+      ['ADMIN', 'SUPER_ADMIN', 'PLATFORM_ADMIN', 'APPROVER', 'SUPERVISOR', 'OPERATOR', 'AGENT', 'OWNER', 'MANAGER', 'TREASURY'].includes(r)
+    );
+  const isReadMethod = req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS';
+  const isLogout = req.method === 'POST' && reqPath === '/api/v1/auth/logout';
+  if (isAuditorOnly && !isReadMethod && !isLogout) {
+    return res.status(403).json({
+      error: 'AUDITOR_READ_ONLY_FORBIDDEN: O perfil AUDITOR tem acesso estritamente de leitura.',
+      code: 'AUDITOR_READ_ONLY_FORBIDDEN',
+      correlationId: (req as any).correlationId
+    });
+  }
+
   const isPlatformAdmin = effectiveRoles.includes('SUPER_ADMIN') || effectiveRoles.includes('PLATFORM_ADMIN');
   return runWithDbContext(
     {

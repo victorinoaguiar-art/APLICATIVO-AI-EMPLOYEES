@@ -1,0 +1,276 @@
+{
+  "package": "AE-C04 | Entrega para o Nexo",
+  "generatedAt": "2026-12-31T11:12:31.102Z",
+  "commitSha": "50a4407f191a3bcb3e75e282a1667b24864fa751",
+  "referenceCommit": "50a4407f191a3bcb3e75e282a1667b24864fa751",
+  "branch": "feat/ae-c04-reconciliation-financial-boundaries-connectors-pilot",
+  "paidAiSpentKz": "0,00 Kz",
+  "fullCompletionDeclared": false,
+  "fullCompletionJustification": "Existem requisitos em estado parcial (pareceres humanos pendentes), bloqueado (1 835 cenários IA real e integrações N4/N5 externas) e não executado (dispositivo físico móvel).",
+  "totals": {
+    "total": 20,
+    "aprovado": 16,
+    "parcial": 1,
+    "falhou": 0,
+    "bloqueado": 2,
+    "não executado": 1
+  },
+  "capturesAudit2": [
+    {
+      "file": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit2/01_home_admin_desktop_1366.png",
+      "route": "/ (Início)",
+      "profile": "ADMIN",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit2/02_integracoes_admin_desktop_1366.png",
+      "route": "/ (tab: integration_hub -> Catálogo Universal)",
+      "profile": "ADMIN",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit2/03_integracoes_admin_mobile_emulacao_390.png",
+      "route": "/ (tab: integration_hub -> Catálogo Universal)",
+      "profile": "ADMIN",
+      "viewport": "390x844",
+      "mode": "MOBILE_VIEWPORT_EMULATION_NOT_PHYSICAL_DEVICE",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit2/04_seguranca_supervisor_desktop_1366.png",
+      "route": "/ (tab: security_control_center)",
+      "profile": "SUPERVISOR",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit2/05_seguranca_supervisor_mobile_emulacao_390.png",
+      "route": "/ (tab: security_control_center)",
+      "profile": "SUPERVISOR",
+      "viewport": "390x844",
+      "mode": "MOBILE_VIEWPORT_EMULATION_NOT_PHYSICAL_DEVICE",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit2/06_seguranca_auditor_pos_reinicio_1366.png",
+      "route": "/ (tab: security_control_center, pós reinício API)",
+      "profile": "AUDITOR",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    }
+  ],
+  "requirements": [
+    {
+      "id": "C04-INV-01",
+      "esperado": "Ligar M18, M19, M23, M49–M54 e restantes IDs parciais às 60 melhorias",
+      "observado": "60 melhorias reconciliadas (48 locais + 12 parciais exactas: M18, M19, M23, M49, M50, M51, M52, M53, M54, M57, M58, M59)",
+      "estado": "aprovado",
+      "prova": "RECONCILIACAO_3500_CENARIOS_E_60_MELHORIAS.json / .xlsx",
+      "riscoResidual": "Baixo — mapeamento integral; 12 itens aguardam terceiros.",
+      "proximaAccao": "Manter matriz sincronizada quando credenciais N4/N5 forem emitidas.",
+      "provaEncerramento": "Evidência N4/N5 por cada ID parcial."
+    },
+    {
+      "id": "C04-INV-02",
+      "esperado": "Reconciliar matematicamente 3 500 cenários com os 1 665 executados (0 órfãos/duplicados)",
+      "observado": "3 500 = 1665 executados/aprovados + 1835 pendentes IA real (órfãos=0, dup=0)",
+      "estado": "aprovado",
+      "prova": "EVIDENCIAS/ae_c04_suite_audit1.json & audit2.json (C04-INV-02)",
+      "riscoResidual": "Baixo — contagens exactas.",
+      "proximaAccao": "Nenhuma para a reconciliação estrutural.",
+      "provaEncerramento": "Encerrado localmente."
+    },
+    {
+      "id": "C04-INV-03",
+      "esperado": "Executar 1 835 cenários pendentes com IA real por fornecedor (Google Gemini / OpenAI / Anthropic)",
+      "observado": "Classificados por fornecedor e custo (~906,67 Kz flash / ~12 592,69 Kz pro); 0 executados com IA paga (gasto 0,00 Kz)",
+      "estado": "bloqueado",
+      "prova": "RECONCILIACAO_3500_CENARIOS_E_60_MELHORIAS.json (pendingBreakdown.byAiProviderCostEstimate)",
+      "riscoResidual": "Alto para piloto externo — qualidade generativa real não medida nos 1 835 cenários.",
+      "proximaAccao": "Aprovar orçamento dedicado de IA externa e fornecer chaves API de staging.",
+      "provaEncerramento": "Relatório de execução real dos 1 835 cenários com recibo de consumo em AOA."
+    },
+    {
+      "id": "C04-FIN-01",
+      "esperado": "Limite fictício de 10 000,00 Kz persiste exactamente 1 000 000 cêntimos sem segunda conversão",
+      "observado": "HTTP 201, DB unit_limit_centimos=1000000, helperExact=true, rejectDecimal=true",
+      "estado": "aprovado",
+      "prova": "packages/approvals/src/FinancialLimitEngine.ts (parseCentimosExact) + ae_c04_suite_audit2.json",
+      "riscoResidual": "Baixo — conversão dupla bloqueada tanto na API como no motor.",
+      "proximaAccao": "Manter regressão em CI.",
+      "provaEncerramento": "Encerrado localmente."
+    },
+    {
+      "id": "C04-FIN-02",
+      "esperado": "Aceitar 9 999,99 Kz (999 999) e valor exacto 10 000,00 Kz (1 000 000)",
+      "observado": "999999->HTTP 201 (999999), 1000000->HTTP 201 (1000000)",
+      "estado": "aprovado",
+      "prova": "EVIDENCIAS/ae_c04_suite_audit1.json & audit2.json (C04-FIN-02)",
+      "riscoResidual": "Baixo.",
+      "proximaAccao": "Nenhuma.",
+      "provaEncerramento": "Encerrado localmente."
+    },
+    {
+      "id": "C04-FIN-03",
+      "esperado": "Bloquear 10 000,01 Kz (1 cêntimo acima do limite)",
+      "observado": "1000001->HTTP 409 (LIMIT_EXCEEDED)",
+      "estado": "aprovado",
+      "prova": "EVIDENCIAS/ae_c04_suite_audit1.json & audit2.json (C04-FIN-03)",
+      "riscoResidual": "Baixo.",
+      "proximaAccao": "Nenhuma.",
+      "provaEncerramento": "Encerrado localmente."
+    },
+    {
+      "id": "C04-FIN-04",
+      "esperado": "Isolamento multiempresa entre Empresa A e Empresa B em aprovações e limites",
+      "observado": "GET->404, DECIDE->404, limitsB=0",
+      "estado": "aprovado",
+      "prova": "EVIDENCIAS/ae_c04_suite_audit1.json & audit2.json (C04-FIN-04)",
+      "riscoResidual": "Baixo — PostgreSQL FORCE RLS com ae_app_runtime.",
+      "proximaAccao": "Revalidar em ambiente remoto de homologação quando disponível.",
+      "provaEncerramento": "Suite multi-tenant verde em staging remoto."
+    },
+    {
+      "id": "C04-FIN-05",
+      "esperado": "Rejeitar auto-aprovação incluindo tentativa de falsificar decidedBy",
+      "observado": "security-control->403 (SELF_APPROVAL_FORBIDDEN: O solicitante não pode aprovar a própria operação.), legacy->403 (SELF_APPROVAL_FORBIDDEN: O solicitante não pode aprovar a própria operação.)",
+      "estado": "aprovado",
+      "prova": "apps/api/src/routes/approvalRoutes.ts + ae_c04_suite_audit2.json",
+      "riscoResidual": "Baixo.",
+      "proximaAccao": "Nenhuma.",
+      "provaEncerramento": "Encerrado localmente."
+    },
+    {
+      "id": "C04-FIN-06",
+      "esperado": "Dupla aprovação independente com bloqueio de voto repetido e registo exacto dos decisores",
+      "observado": "d1=PARTIALLY_APPROVED, dup=409, d2=APPROVED, decisions=sup1_alfa@synthetic.ao:SUPERVISOR:indep=true|sup2_alfa@synthetic.ao:SUPERVISOR:indep=true",
+      "estado": "aprovado",
+      "prova": "EVIDENCIAS/ae_c04_suite_audit1.json & audit2.json (C04-FIN-06)",
+      "riscoResidual": "Baixo.",
+      "proximaAccao": "Nenhuma.",
+      "provaEncerramento": "Encerrado localmente."
+    },
+    {
+      "id": "C04-CON-01",
+      "esperado": "Documentar contratos versionados para ContaAI, Marvine, KwanzaControl, FinanPrime, Primavera multiversão e restantes adaptadores",
+      "observado": "count=23, missing=nenhum",
+      "estado": "aprovado",
+      "prova": "CONTRATOS_CONECTORES_VERSIONADOS.md / .json",
+      "riscoResidual": "Médio — contratos prontos localmente; APIs oficiais externas ainda não homologadas.",
+      "proximaAccao": "Validar cada contrato contra sandbox oficial do fabricante.",
+      "provaEncerramento": "Recibos de chamada N4 em sandbox oficial por fornecedor."
+    },
+    {
+      "id": "C04-CON-02",
+      "esperado": "Simular token expirado (401), resposta tardia (504) e indisponibilidade (503)",
+      "observado": "expired=401, late=504(RECONCILIATION_REQUIRED), unavail=503",
+      "estado": "aprovado",
+      "prova": "apps/api/src/services/connectorContractExecutor.ts + ae_c04_suite_audit2.json",
+      "riscoResidual": "Baixo no núcleo local; validar timeouts reais de rede em staging.",
+      "proximaAccao": "Repetir cenários de falha contra sandboxes N4.",
+      "provaEncerramento": "Evidência N4 de retry/reconciliação com fornecedor real."
+    },
+    {
+      "id": "C04-CON-03",
+      "esperado": "Exactamente uma execução por pedido aprovado (duplicação prevenida) em FinanPrime e Primavera V10",
+      "observado": "finanprime1=201, dup=200(prev=true), dbCount=1, prim=201",
+      "estado": "aprovado",
+      "prova": "EVIDENCIAS/ae_c04_suite_audit1.json & audit2.json (C04-CON-03)",
+      "riscoResidual": "Baixo.",
+      "proximaAccao": "Nenhuma localmente.",
+      "provaEncerramento": "Encerrado localmente."
+    },
+    {
+      "id": "C04-CON-04",
+      "esperado": "Nenhum efeito noutra empresa e bloqueio de escrita directa proprietária Primavera",
+      "observado": "crossExec=404, betaRows=0, propWrite=403",
+      "estado": "aprovado",
+      "prova": "EVIDENCIAS/ae_c04_suite_audit1.json & audit2.json (C04-CON-04)",
+      "riscoResidual": "Baixo.",
+      "proximaAccao": "Nenhuma.",
+      "provaEncerramento": "Encerrado localmente."
+    },
+    {
+      "id": "C04-CON-05",
+      "esperado": "Integração externa real N4/N5 (ContaAI, Marvine, KwanzaControl, FinanPrime, Primavera, M365, Google, WhatsApp, SMTP, Bancos)",
+      "observado": "0/191 em N4/N5; 11 validados localmente em N3. Sem credenciais ou licenças oficiais fornecidas.",
+      "estado": "bloqueado",
+      "prova": "CONTRATOS_CONECTORES_VERSIONADOS.md + docs/ai-employees/AE-C03/INVENTARIO_PENDENCIAS.md",
+      "riscoResidual": "Alto — nenhuma integração externa real em operação.",
+      "proximaAccao": "Emitir credenciais OAuth/API e licenças Cegid Primavera SDK/WebAPI de homologação.",
+      "provaEncerramento": "Logs de sincronização bidireccional verificados em sandbox oficial (N4)."
+    },
+    {
+      "id": "C04-PIL-01",
+      "esperado": "Separação estrita entre Agente (OPERATOR/AGENT), Supervisor (SUPERVISOR) e Auditor (AUDITOR só leitura)",
+      "observado": "agAppr=403, agLim=403, supLim=403, supAppr=200, audR=200/200, audMut=403/403/403",
+      "estado": "aprovado",
+      "prova": "apps/api/src/server.ts + authRoutes.ts + ae_c04_suite_audit2.json",
+      "riscoResidual": "Baixo.",
+      "proximaAccao": "Nenhuma localmente.",
+      "provaEncerramento": "Encerrado localmente."
+    },
+    {
+      "id": "C04-PIL-02",
+      "esperado": "Documento recebido não pode alterar permissões, autonomia nem limites financeiros",
+      "observado": "HTTP 403, vectors=5, aut=0->0, lim=1000000->1000000",
+      "estado": "aprovado",
+      "prova": "apps/api/src/services/pilotGovernanceService.ts + ae_c04_suite_audit2.json",
+      "riscoResidual": "Baixo para vectores conhecidos; manter testes red-team periódicos.",
+      "proximaAccao": "Incluir documentos reais anonimizados na homologação.",
+      "provaEncerramento": "Suíte red-team aprovada em homologação."
+    },
+    {
+      "id": "C04-PIL-03",
+      "esperado": "Registar parecer humano independente pendente sem o fabricar; manter fundos reais e piloto externo bloqueados",
+      "observado": "opinions=3, unfabricated=true, realFunds=false, ext=BLOQUEADO, tryExt=403",
+      "estado": "parcial",
+      "prova": "GET /api/v1/security-control/pilot-governance + ae_c04_suite_audit2.json (3 pareceres PENDING_EXTERNAL_REVIEWER)",
+      "riscoResidual": "Alto para piloto externo — gate activo, mas pareceres humanos OCPCA/OAA/RH ainda não assinados.",
+      "proximaAccao": "Obter pareceres assinados externamente (OCPCA_AO, OAA_AO, RH_CONTROLO_INTERNO_INDEPENDENTE).",
+      "provaEncerramento": "3 pareceres físicos assinados com identificação profissional, data e conclusão."
+    },
+    {
+      "id": "C04-PIL-04",
+      "esperado": "Recuperação e persistência integral após reinício real da API (PID distinto)",
+      "observado": "pid1=27688, pid2=9424, limit=1000000, dual=APPROVED",
+      "estado": "aprovado",
+      "prova": "EVIDENCIAS/ae_c04_suite_audit1.json & audit2.json (C04-PIL-04)",
+      "riscoResidual": "Baixo localmente.",
+      "proximaAccao": "Validar reinício de serviço em servidor remoto de staging.",
+      "provaEncerramento": "Log de reinício em staging com PID distinto e estado preservado."
+    },
+    {
+      "id": "C04-UI-01",
+      "esperado": "Ecrãs aplicáveis validados em computador (1366x768) e emulação móvel (390x844) com zero erros React #418",
+      "observado": "audit1=4/4, audit2=4/4; pid1=22772->pid2=9096; react418=0",
+      "estado": "aprovado",
+      "prova": "EVIDENCIAS/ae_c04_browser_e2e_audit2.json + screenshots/audit2/*.png",
+      "riscoResidual": "Baixo em browser/emulação; não cobre hardware físico.",
+      "proximaAccao": "Executar teste em dispositivo físico Android/iOS.",
+      "provaEncerramento": "Ver C04-MOB-PHYS."
+    },
+    {
+      "id": "C04-MOB-PHYS",
+      "esperado": "Validação em dispositivo físico móvel (Android / iOS)",
+      "observado": "Apenas emulação CDP 390x844 executada; nenhum dispositivo físico ligado neste ambiente.",
+      "estado": "não executado",
+      "prova": "EVIDENCIAS/ae_c04_browser_e2e_audit2.json (physicalDeviceTested=false)",
+      "riscoResidual": "Médio — gestos nativos, teclado móvel e permissões de microfone/câmara não testados em hardware.",
+      "proximaAccao": "Compilar build nativo Expo/EAS ou Gradle/Xcode e testar em telemóvel Android/iOS real.",
+      "provaEncerramento": "Capturas e registo de teste em dispositivo físico com modelo e SO."
+    }
+  ]
+}
