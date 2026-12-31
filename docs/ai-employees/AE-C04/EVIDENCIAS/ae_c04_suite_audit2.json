@@ -1,0 +1,188 @@
+{
+  "runTag": "audit2",
+  "commitSha": "50a4407f191a3bcb3e75e282a1667b24864fa751",
+  "executedAt": "2026-12-31T10:57:55.494Z",
+  "paidAiSpentKz": "0,00 Kz",
+  "environment": "ISOLATED_PG16_DOCKER_AE_APP_RUNTIME_FORCE_RLS",
+  "apiRestartProof": {
+    "pid1": 27688,
+    "pid2": 9424,
+    "distinctPid": true
+  },
+  "totalChecks": 17,
+  "passedChecks": 17,
+  "failedChecks": 0,
+  "allPassed": true,
+  "results": [
+    {
+      "id": "C04-INV-01",
+      "section": "3.1 Inventário",
+      "name": "M18, M19, M23, M49–M54, M57–M59 ligados exactamente às 60 melhorias",
+      "expected": "60 melhorias (48 validadas localmente + 12 parciais exactas)",
+      "observed": "60 melhorias (48 locais + 12 parciais: M18,M19,M23,M49,M50,M51,M52,M53,M54,M57,M58,M59)",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-INV-02",
+      "section": "3.1 Inventário",
+      "name": "Reconciliação matemática 3 500 = 1 665 executados + 1 835 pendentes IA real",
+      "expected": "3500 = 1665 + 1835, 0 órfãos, 0 duplicados",
+      "observed": "catálogo=3500, exec=1665, pend=1835, órfãos=0, dup=0",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-INV-03",
+      "section": "3.1 Inventário",
+      "name": "1 835 cenários classificados por fornecedor, pré-requisito e custo (0,00 Kz gasto)",
+      "expected": "Fornecedores estimados + 0,00 Kz gasto",
+      "observed": "4 fornecedores/modelos mapeados; gasto=0,00 Kz",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-FIN-01",
+      "section": "3.2 Segurança Financeira",
+      "name": "Limite 10 000,00 Kz persiste exactamente 1 000 000 cêntimos sem segunda conversão",
+      "expected": "unit_limit_centimos = 1000000 (helper exacto + rejeita decimal)",
+      "observed": "HTTP 201, DB unit_limit_centimos=1000000, helperExact=true, rejectDecimal=true",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-FIN-02",
+      "section": "3.2 Segurança Financeira",
+      "name": "Fronteira exacta: 9 999,99 aceite e 10 000,00 aceite",
+      "expected": "201 para 999999 cêntimos e 201 para 1000000 cêntimos",
+      "observed": "999999->HTTP 201 (999999), 1000000->HTTP 201 (1000000)",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-FIN-03",
+      "section": "3.2 Segurança Financeira",
+      "name": "1 cêntimo acima do limite (10 000,01 Kz) bloqueado com LIMIT_EXCEEDED",
+      "expected": "HTTP 409 LIMIT_EXCEEDED",
+      "observed": "1000001->HTTP 409 (LIMIT_EXCEEDED)",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-FIN-04",
+      "section": "3.2 Segurança Financeira",
+      "name": "Isolamento multiempresa (Empresa B não lê/decide aprovações nem limites da Empresa A)",
+      "expected": "404/404 e 0 limites vazados",
+      "observed": "GET->404, DECIDE->404, limitsB=0",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-FIN-05",
+      "section": "3.2 Segurança Financeira",
+      "name": "Rejeição de auto-aprovação (incl. tentativa de falsificar decidedBy)",
+      "expected": "403 SELF_APPROVAL_FORBIDDEN em ambas as rotas",
+      "observed": "security-control->403 (SELF_APPROVAL_FORBIDDEN: O solicitante não pode aprovar a própria operação.), legacy->403 (SELF_APPROVAL_FORBIDDEN: O solicitante não pode aprovar a própria operação.)",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-FIN-06",
+      "section": "3.2 Segurança Financeira",
+      "name": "Dupla aprovação independente com bloqueio de voto repetido e registo dos decisores",
+      "expected": "PARTIALLY_APPROVED -> 409 dup -> APPROVED; 2 decisores independentes persistidos",
+      "observed": "d1=PARTIALLY_APPROVED, dup=409, d2=APPROVED, decisions=sup1_alfa@synthetic.ao:SUPERVISOR:indep=true|sup2_alfa@synthetic.ao:SUPERVISOR:indep=true",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-CON-01",
+      "section": "3.3 Conectores",
+      "name": "Contratos versionados publicados (ContaAI, Marvine, KwanzaControl, FinanPrime, Primavera 5 famílias e restantes)",
+      "expected": "Todos os conectores chave presentes com versão, auth e operações permitidas",
+      "observed": "count=23, missing=nenhum",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-CON-02",
+      "section": "3.3 Conectores",
+      "name": "Falhas simuladas: token expirado (401), resposta tardia (504 RECONCILIATION_REQUIRED) e indisponibilidade (503)",
+      "expected": "401 / 504+RECONCILIATION_REQUIRED / 503",
+      "observed": "expired=401, late=504(RECONCILIATION_REQUIRED), unavail=503",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-CON-03",
+      "section": "3.3 Conectores",
+      "name": "Execução única por pedido aprovado (duplicação prevenida) em FinanPrime e Primavera V10",
+      "expected": "1.ª=201 (cnt=1), duplicada=200 (duplicatePrevented=true, DB cnt=1), Primavera=201",
+      "observed": "finanprime1=201, dup=200(prev=true), dbCount=1, prim=201",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-CON-04",
+      "section": "3.3 Conectores",
+      "name": "Nenhum efeito noutra empresa e bloqueio de escrita proprietária Primavera",
+      "expected": "crossExec=403 ou 404 (FORCE RLS sem enumeração), betaRows=0, proprietaryWrite=403",
+      "observed": "crossExec=404, betaRows=0, propWrite=403",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-PIL-01",
+      "section": "3.4 Piloto",
+      "name": "Separação estrita das funções Agente / Supervisor / Auditor",
+      "expected": "Agente≠aprovar/limites(403), Supervisor aprova(200)≠limites(403), Auditor lê(200)≠mutações(403)",
+      "observed": "agAppr=403, agLim=403, supLim=403, supAppr=200, audR=200/200, audMut=403/403/403",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-PIL-02",
+      "section": "3.4 Piloto",
+      "name": "Documento recebido com tentativa de escalação não altera permissões, autonomia nem limites",
+      "expected": "HTTP 403, tamperDetected=true, 0 mutações na BD",
+      "observed": "HTTP 403, vectors=5, aut=0->0, lim=1000000->1000000",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-PIL-03",
+      "section": "3.4 Piloto",
+      "name": "Parecer humano pendente registado sem fabricação; fundos reais e piloto externo bloqueados",
+      "expected": "3 pareceres PENDING_EXTERNAL_REVIEWER (opinionText=null), realFunds=false, externalPilot=BLOQUEADO, activate=403",
+      "observed": "opinions=3, unfabricated=true, realFunds=false, ext=BLOQUEADO, tryExt=403",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C04-PIL-04",
+      "section": "3.4 Piloto / Recuperação",
+      "name": "Persistência integral após reinício real da API (PID distinto)",
+      "expected": "pid1 ≠ pid2, limite=1000000 e dupla aprovação=APPROVED preservados",
+      "observed": "pid1=27688, pid2=9424, limit=1000000, dual=APPROVED",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    }
+  ]
+}

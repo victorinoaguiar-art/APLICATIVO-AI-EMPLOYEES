@@ -1,0 +1,941 @@
+{
+  "contractSchemaVersion": "1.0.0-ae-c04",
+  "generatedAt": "2026-12-31T10:57:33.752Z",
+  "count": 23,
+  "primaveraFamilies": [
+    {
+      "familyKey": "primavera_v6_v7",
+      "label": "Primavera V6 / V7 (Legado Desktop/SQL)",
+      "versions": [
+        "V6.x",
+        "V7.0",
+        "V7.5"
+      ],
+      "editionNotes": "Edições locais antigas (Express/Professional/Executive). Sem WebAPI moderna.",
+      "integrationMode": "LEGACY_V6_V8_FILE_AGENT",
+      "supportsSdk": false,
+      "supportsWebApi": false,
+      "supportsLocalAgent": true,
+      "supportedModules": [
+        "Contabilidade",
+        "Clientes",
+        "Fornecedores",
+        "Vendas",
+        "Compras",
+        "Stocks",
+        "Tesouraria",
+        "Contas Correntes"
+      ],
+      "fileFallbacks": [
+        "CSV",
+        "Excel",
+        "XML",
+        "SAF-T"
+      ],
+      "licensingRequirements": "Exportações oficiais ou agente local de leitura autorizada. Nunca escrever em tabelas proprietárias.",
+      "testedLocallyOnly": true,
+      "untestedExternalWarning": "Sem instância externa V6/V7 neste ambiente — compatibilidade limitada a contratos e ficheiros até homologação."
+    },
+    {
+      "familyKey": "primavera_v8",
+      "label": "Primavera V8 (On-Premise)",
+      "versions": [
+        "V8.0",
+        "V8.15"
+      ],
+      "editionNotes": "Edições locais empresariais; integração via SDK licenciado legado ou ficheiros estruturados.",
+      "integrationMode": "LEGACY_V6_V8_FILE_AGENT",
+      "supportsSdk": true,
+      "supportsWebApi": false,
+      "supportsLocalAgent": true,
+      "supportedModules": [
+        "Contabilidade",
+        "Compras",
+        "Vendas",
+        "Stocks",
+        "Facturação",
+        "Clientes",
+        "Fornecedores",
+        "Tesouraria",
+        "Bancos",
+        "Contas Correntes",
+        "Recursos Humanos",
+        "Salários",
+        "Imobilizado",
+        "Centros de Custos"
+      ],
+      "fileFallbacks": [
+        "CSV",
+        "Excel",
+        "XML",
+        "SAF-T"
+      ],
+      "licensingRequirements": "Requer licença de extensibilidade/SDK e agente local controlado.",
+      "testedLocallyOnly": true,
+      "untestedExternalWarning": "Sem licença/instância externa V8 neste ambiente."
+    },
+    {
+      "familyKey": "primavera_v9",
+      "label": "Primavera V9 (On-Premise)",
+      "versions": [
+        "V9.0",
+        "V9.15",
+        "V9.25"
+      ],
+      "editionNotes": "Amplamente instalada em PMEs em Angola. Suporta SDK oficial e exportações SAF-T (AO).",
+      "integrationMode": "V9_V10_SDK_WEBAPI_AGENT",
+      "supportsSdk": true,
+      "supportsWebApi": false,
+      "supportsLocalAgent": true,
+      "supportedModules": [
+        "Contabilidade",
+        "Compras",
+        "Vendas",
+        "Stocks",
+        "Facturação",
+        "Clientes",
+        "Fornecedores",
+        "Tesouraria",
+        "Bancos",
+        "Contas Correntes",
+        "Recursos Humanos",
+        "Salários",
+        "Imobilizado",
+        "Centros de Custos",
+        "Orçamentos",
+        "Relatórios",
+        "Obrigações Fiscais"
+      ],
+      "fileFallbacks": [
+        "CSV",
+        "Excel",
+        "XML",
+        "SAF-T"
+      ],
+      "licensingRequirements": "Requer SDK oficial licenciado ou agente local seguro.",
+      "testedLocallyOnly": true,
+      "untestedExternalWarning": "Aguarda ambiente de homologação externo Primavera V9."
+    },
+    {
+      "familyKey": "primavera_v10",
+      "label": "Primavera V10 (On-Premise / WebAPI)",
+      "versions": [
+        "V10.0",
+        "V10.00.10+"
+      ],
+      "editionNotes": "Suporta WebAPI oficial (OAuth2), SDK licenciado e SAF-T (AO).",
+      "integrationMode": "V9_V10_SDK_WEBAPI_AGENT",
+      "supportsSdk": true,
+      "supportsWebApi": true,
+      "supportsLocalAgent": true,
+      "supportedModules": [
+        "Contabilidade",
+        "Compras",
+        "Vendas",
+        "Stocks",
+        "Facturação",
+        "Clientes",
+        "Fornecedores",
+        "Tesouraria",
+        "Bancos",
+        "Contas Correntes",
+        "Recursos Humanos",
+        "Salários",
+        "Imobilizado",
+        "Centros de Custos",
+        "Orçamentos",
+        "Relatórios",
+        "Obrigações Fiscais"
+      ],
+      "fileFallbacks": [
+        "CSV",
+        "Excel",
+        "XML",
+        "SAF-T",
+        "JSON"
+      ],
+      "licensingRequirements": "Licença WebAPI/SDK Cegid Primavera activa e credenciais de serviço por empresa.",
+      "testedLocallyOnly": true,
+      "untestedExternalWarning": "Staging e descoberta testados localmente; validação externa N4 pendente de licença/sandbox."
+    },
+    {
+      "familyKey": "cegid_primavera_cloud",
+      "label": "Cegid Primavera Cloud (Jasmin / ERP Cloud)",
+      "versions": [
+        "Cloud / SaaS Actual"
+      ],
+      "editionNotes": "Plataforma cloud com REST API oficial e OAuth 2.0 (conforme plano/país).",
+      "integrationMode": "CEGID_CLOUD_REST",
+      "supportsSdk": false,
+      "supportsWebApi": true,
+      "supportsLocalAgent": false,
+      "supportedModules": [
+        "Contabilidade",
+        "Compras",
+        "Vendas",
+        "Stocks",
+        "Facturação",
+        "Clientes",
+        "Fornecedores",
+        "Tesouraria",
+        "Bancos",
+        "Relatórios",
+        "Obrigações Fiscais"
+      ],
+      "fileFallbacks": [
+        "CSV",
+        "Excel",
+        "JSON",
+        "SAF-T"
+      ],
+      "licensingRequirements": "Subscrição Cegid Cloud com acesso API e credenciais OAuth 2.0.",
+      "testedLocallyOnly": true,
+      "untestedExternalWarning": "Aguarda tenant sandbox oficial Cegid Primavera Cloud."
+    }
+  ],
+  "contracts": [
+    {
+      "productKey": "contaai",
+      "name": "ContaAI (Integração Prioritária P0)",
+      "vendor": "Ecossistema Proprietário",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "1.0",
+        "API v1 (contrato)"
+      ],
+      "authMethod": "LOCAL_AGENT",
+      "allowedOperations": [
+        "accounts.list",
+        "accounts.create",
+        "entries.propose",
+        "entries.validate_balance",
+        "entries.approve_and_post_test",
+        "reports.trial_balance",
+        "reports.balance_sheet",
+        "reports.pnl",
+        "reports.cash_flow"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N3",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Acesso ao repositório/API externa ContaAI para validação N4.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "marvine_fiscal",
+      "name": "Marvine Suite Fiscal",
+      "vendor": "Marvine Angola",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "API v1 (contrato)"
+      ],
+      "authMethod": "REST_TOKEN",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured",
+        "companies.read",
+        "users.verify",
+        "documents.read_originals",
+        "accounting.propose_entries",
+        "approvals.request",
+        "bank.reconcile",
+        "statements.read",
+        "trial_balance.read",
+        "balance_sheet.read",
+        "pnl.read",
+        "cash_flow.read",
+        "payroll.preview",
+        "agt.prepare_filings"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N2",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Acesso à API oficial e credenciais de sandbox Marvine Suite Fiscal.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "kwanzacontrol_erp",
+      "name": "KwanzaControl ERP",
+      "vendor": "KwanzaControl",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "API v1 (contrato)"
+      ],
+      "authMethod": "REST_TOKEN",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured",
+        "sales.read",
+        "purchases.read",
+        "customers.sync",
+        "suppliers.sync",
+        "items.sync",
+        "warehouses.read",
+        "stocks.analyze",
+        "treasury.read",
+        "collections.propose",
+        "current_accounts.reconcile",
+        "budgets.read",
+        "reports.read",
+        "kpis.read"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N2",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Endpoints oficiais versionados KwanzaControl ERP.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "finanprime",
+      "name": "Finanprime",
+      "vendor": "Ecossistema Proprietário",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "0.1 (contrato)"
+      ],
+      "authMethod": "REST_TOKEN",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured",
+        "contract.read_manifest",
+        "export.structured_json"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N2",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Contrato OpenAPI oficial Finanprime.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "fincore_360",
+      "name": "FinCore 360",
+      "vendor": "Ecossistema Proprietário",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "0.1 (contrato)"
+      ],
+      "authMethod": "REST_TOKEN",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured",
+        "contract.read_manifest",
+        "export.structured_json"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N2",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Contrato OpenAPI oficial FinCore 360.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "bella360",
+      "name": "Bella360",
+      "vendor": "Ecossistema Proprietário",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "0.1 (contrato)"
+      ],
+      "authMethod": "REST_TOKEN",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured",
+        "contract.read_manifest",
+        "export.structured_json"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N2",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Contrato OpenAPI oficial Bella360.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "mercadopro_360",
+      "name": "MercadoPro 360",
+      "vendor": "Ecossistema Proprietário",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "0.1 (contrato)"
+      ],
+      "authMethod": "REST_TOKEN",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured",
+        "contract.read_manifest",
+        "export.structured_json"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N2",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Contrato OpenAPI oficial MercadoPro 360.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "socialflow",
+      "name": "Socialflow",
+      "vendor": "Ecossistema Proprietário",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "0.1 (contrato)"
+      ],
+      "authMethod": "OAUTH2",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured",
+        "contract.read_manifest",
+        "drafts.export"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N1",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Acesso à API/repositório Socialflow.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "cegid_primavera_v6",
+      "name": "Cegid Primavera V6",
+      "vendor": "Cegid Primavera",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "V6.x"
+      ],
+      "authMethod": "LOCAL_AGENT",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N2",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Instância local V6 + autorização.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "cegid_primavera_v7",
+      "name": "Cegid Primavera V7",
+      "vendor": "Cegid Primavera",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "V7.0",
+        "V7.5"
+      ],
+      "authMethod": "LOCAL_AGENT",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N2",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Instância local V7 + autorização.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "cegid_primavera_v8",
+      "name": "Cegid Primavera V8",
+      "vendor": "Cegid Primavera",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "V8.0",
+        "V8.15"
+      ],
+      "authMethod": "SDK_LICENSED",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N2",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Licença SDK legado ou agente local V8.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "cegid_primavera_v9",
+      "name": "Cegid Primavera V9",
+      "vendor": "Cegid Primavera",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "V9.0",
+        "V9.15",
+        "V9.25"
+      ],
+      "authMethod": "SDK_LICENSED",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N2",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Licença SDK V9 ou agente local.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "cegid_primavera_v10",
+      "name": "Cegid Primavera V10",
+      "vendor": "Cegid Primavera",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "V10.0",
+        "V10.00.10+"
+      ],
+      "authMethod": "OAUTH2",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N3",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Licença WebAPI/SDK oficial para validação N4.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "cegid_primavera_cloud",
+      "name": "Cegid Primavera Cloud",
+      "vendor": "Cegid Primavera",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "Cloud SaaS"
+      ],
+      "authMethod": "OAUTH2",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N1",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Tenant sandbox oficial Cegid Cloud.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "m365_graph",
+      "name": "Microsoft 365 (Suite)",
+      "vendor": "Microsoft",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "Graph v1.0"
+      ],
+      "authMethod": "OAUTH2",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured",
+        "outlook.draft_email",
+        "outlook.list_messages",
+        "onedrive.read_doc",
+        "onedrive.create_doc",
+        "onedrive.update_doc_versioned",
+        "onedrive.organize_folder",
+        "excel.read_workbook",
+        "teams.prepare_meeting",
+        "calendar.list_events",
+        "calendar.prepare_event",
+        "contacts.list",
+        "sharepoint.import"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N2",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "App Entra ID e consentimento OAuth 2.0.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "google_workspace",
+      "name": "Google Workspace (Suite)",
+      "vendor": "Google",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "v1–v4"
+      ],
+      "authMethod": "OAUTH2",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured",
+        "gmail.search",
+        "gmail.prepare_reply",
+        "drive.import",
+        "drive.create_doc",
+        "drive.update_versioned",
+        "drive.organize_folder",
+        "docs.create_report",
+        "sheets.import",
+        "sheets.export",
+        "calendar.manage_event",
+        "slides.prepare_deck",
+        "forms.read_responses"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N2",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Projecto Google Cloud verificado + OAuth 2.0.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "whatsapp_business",
+      "name": "WhatsApp Business Platform",
+      "vendor": "Meta",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "Cloud API v21"
+      ],
+      "authMethod": "REST_TOKEN",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N2",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Credenciais oficiais Meta Cloud API.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "smtp_generic",
+      "name": "SMTP (Correio de Saída)",
+      "vendor": "RFC 5321",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "TLS/STARTTLS"
+      ],
+      "authMethod": "SMTP_IMAP_TLS",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N2",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Host/credenciais SMTP autorizadas.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "imap_generic",
+      "name": "IMAP (Correio de Entrada)",
+      "vendor": "RFC 3501",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "IMAPS"
+      ],
+      "authMethod": "SMTP_IMAP_TLS",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N2",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Host/credenciais IMAP autorizadas.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "angola_banking_payments",
+      "name": "Bancos & Meios de Pagamento (Angola)",
+      "vendor": "Multi-Banco / Adaptador Testes",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "1.0.0"
+      ],
+      "authMethod": "FILE_IMPORT_EXPORT",
+      "allowedOperations": [
+        "statements.import_csv",
+        "statements.import_ofx",
+        "statements.import_excel",
+        "movements.classify",
+        "movements.reconcile",
+        "payments.prepare_order",
+        "payments.execute_test_adapter",
+        "payments.reconcile_status"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "ADAPTADOR_IMPLEMENTADO",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Sem APIs bancárias públicas assumidas; liquidação real desactivada (adaptador de testes).",
+      "sourceCatalog": "INTEGRATION_HUB_TEMPLATE"
+    },
+    {
+      "productKey": "emis",
+      "name": "EMIS (Rede Multicaixa)",
+      "vendor": "EMIS",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "Referências / TPA"
+      ],
+      "authMethod": "REST_TOKEN",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N1",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Credenciação oficial EMIS / banco adquirente.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "multicaixa_express",
+      "name": "Multicaixa Express",
+      "vendor": "EMIS",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "Referências / Webhooks"
+      ],
+      "authMethod": "REST_TOKEN",
+      "allowedOperations": [
+        "catalog.inspect",
+        "file.import_staging",
+        "file.export_structured"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "N1",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Contrato comercial EMIS/GPO.",
+      "sourceCatalog": "UNIVERSAL_CATALOG"
+    },
+    {
+      "productKey": "pharmaprime",
+      "name": "PharmaPrime",
+      "vendor": "Ecossistema Parceiro",
+      "contractVersion": "1.0.0",
+      "supportedVersions": [
+        "0.1.0"
+      ],
+      "authMethod": "REST_TOKEN",
+      "allowedOperations": [
+        "contract.read_manifest",
+        "export.structured_json"
+      ],
+      "forbiddenOperations": [
+        "direct_proprietary_db_write",
+        "raw_sql_write",
+        "real_external_submission_without_approval",
+        "real_funds_transfer_without_authorization",
+        "shell_exec",
+        "bypass_rls"
+      ],
+      "validationLevel": "INTERFACE_PREPARADA",
+      "idempotencyRequired": true,
+      "approvalRequiredForWrite": true,
+      "tenantScoped": true,
+      "externalDependency": "Aguarda contrato OpenAPI oficial do PharmaPrime.",
+      "sourceCatalog": "INTEGRATION_HUB_TEMPLATE"
+    }
+  ]
+}

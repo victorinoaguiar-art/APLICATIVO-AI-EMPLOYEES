@@ -25,7 +25,7 @@ function getActor(req: unknown): string {
 
 function isApproverOrAdmin(roles: string[]): boolean {
   const up = roles.map(r => String(r).toUpperCase());
-  return up.some(r => ['ADMIN', 'SUPER_ADMIN', 'OWNER', 'APPROVER', 'MANAGER', 'PLATFORM_ADMIN', 'TREASURY'].includes(r));
+  return up.some(r => ['ADMIN', 'SUPER_ADMIN', 'OWNER', 'APPROVER', 'SUPERVISOR', 'MANAGER', 'PLATFORM_ADMIN', 'TREASURY'].includes(r));
 }
 
 function errStatus(err: unknown): number {

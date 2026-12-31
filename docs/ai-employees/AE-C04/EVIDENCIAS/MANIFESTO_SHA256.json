@@ -1,0 +1,138 @@
+{
+  "generatedAt": "2026-12-31T11:12:31.464Z",
+  "commitSha": "50a4407f191a3bcb3e75e282a1667b24864fa751",
+  "totalFiles": 26,
+  "logFilesIncluded": 0,
+  "files": [
+    {
+      "path": "docs/ai-employees/AE-C04/AUDITORIA_1_E_CORRECCOES.md",
+      "sizeBytes": 5462,
+      "sha256": "21eac178b19229732ee9e832f2cc0469894f6e92493cd1f5c61540606d7e9bfb"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/AUDITORIA_2_SESSAO_LIMPA.md",
+      "sizeBytes": 3255,
+      "sha256": "9850e1ed2861d5bc9c578d10e9b3b5e409ab33f8f9bac9d00e5155974a34e60d"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/AUDITORIA_PREVIA_AE_C04.md",
+      "sizeBytes": 5430,
+      "sha256": "f0408d98e0170508977bbfa4a6dd67bd37c316c901e10cabff695f8ac6de57e5"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/CONTRATOS_CONECTORES_VERSIONADOS.json",
+      "sizeBytes": 28365,
+      "sha256": "5c4c628c53c2616b66590dadfa975c38d6d2e6709cca8e77425bf30b61d2eb24"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/CONTRATOS_CONECTORES_VERSIONADOS.md",
+      "sizeBytes": 6507,
+      "sha256": "803af67ff046b068157bf7211d44b26c94ffe97806da7aec24bb2d7f5f9aa32d"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/ENTREGA_NEXO_AE_C04.json",
+      "sizeBytes": 14451,
+      "sha256": "9f362641b0d59bc03ee5d230141fe0bdb72f2db51ed79466894bcbb2ae901f52"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/ENTREGA_NEXO_AE_C04.md",
+      "sizeBytes": 10665,
+      "sha256": "87841b02e3338018895af4cead7405718983bdb780218cd3cdd1839cf6870214"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/ae_c04_browser_e2e_audit1.json",
+      "sizeBytes": 3229,
+      "sha256": "a075381127911ba6c15c6bfa82eef0bd6df27049590c40cbbcdef533e1884475"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/ae_c04_browser_e2e_audit2.json",
+      "sizeBytes": 3228,
+      "sha256": "5e4a295f745930a93eda827acc1731eb9d287c288f9a46cdd1da1e23ac2d3c9e"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/ae_c04_suite_audit1.json",
+      "sizeBytes": 7550,
+      "sha256": "20276639d33fc51255a01708c4f93a5c9fc754d340d607d2df1426b8c884b9d8"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/ae_c04_suite_audit2.json",
+      "sizeBytes": 7588,
+      "sha256": "2d49ad72f9f040414d5080814657bba3a2d0cbf4ef81c1d985341a817cf46a28"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit1/01_home_admin_desktop_1366.png",
+      "sizeBytes": 298937,
+      "sha256": "9da561d639ef31f8d678c5f7c03158cf1dc9fdedb65329e3cc073281cfb94413"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit1/02_integracoes_admin_desktop_1366.png",
+      "sizeBytes": 240078,
+      "sha256": "1abcab16d7c9c60a1c5e76a53a770715150f39f5b5fd36f8ca198131ae7766d2"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit1/03_integracoes_admin_mobile_emulacao_390.png",
+      "sizeBytes": 104752,
+      "sha256": "5ad3c029f74c244fe143adf7c063ca2fb927bfc2af905a209436a3bb83c7c31d"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit1/04_seguranca_supervisor_desktop_1366.png",
+      "sizeBytes": 227633,
+      "sha256": "4b98ad75826936c6c9016a24359f57dc92fb2e1626e16012d45dbafac20ef5fc"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit1/05_seguranca_supervisor_mobile_emulacao_390.png",
+      "sizeBytes": 102037,
+      "sha256": "008a4a910c216df073ad9f8e42fe669ac960ff2fbe07bc7745b4ea67c50f35c4"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit1/06_seguranca_auditor_pos_reinicio_1366.png",
+      "sizeBytes": 227279,
+      "sha256": "1aa3bce47d90f39e71e869e4d84aee161ccea904a63ae63632fc77e31d359076"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit2/01_home_admin_desktop_1366.png",
+      "sizeBytes": 300843,
+      "sha256": "3ac27fe1292e0134d3f42426b30447375e36ffd041b30163cc48253b2f7afded"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit2/02_integracoes_admin_desktop_1366.png",
+      "sizeBytes": 240077,
+      "sha256": "5713b586ae20016d0212490ff5b1ad2677700e851eef4e01c2ab2cf89862c994"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit2/03_integracoes_admin_mobile_emulacao_390.png",
+      "sizeBytes": 104717,
+      "sha256": "61a76bbf8bfebdb9eecb0925d54a5830b9c8d1dd1ee461a6d03963233a31354c"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit2/04_seguranca_supervisor_desktop_1366.png",
+      "sizeBytes": 227635,
+      "sha256": "0fc5ea6b81dcbabef1a3058ded5a3da4ed41e25c95821060af0b514dc5a19330"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit2/05_seguranca_supervisor_mobile_emulacao_390.png",
+      "sizeBytes": 102091,
+      "sha256": "0e6ce8a83b4481de69245c65d9af318caff5d00f9476826f38aba10e2f228694"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/EVIDENCIAS/screenshots/audit2/06_seguranca_auditor_pos_reinicio_1366.png",
+      "sizeBytes": 227089,
+      "sha256": "59f8cc68f521cfe3cf2bf35e50651d2df1f5fc4686e6abc354b507388495d42e"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/MATRIZ_REQUISITOS_NEXO_AE_C04.xlsx",
+      "sizeBytes": 7592,
+      "sha256": "10de65603b14fa0d069f12e51b53096f549834229768ff8dd5da26252c640e71"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/RECONCILIACAO_3500_CENARIOS_E_60_MELHORIAS.json",
+      "sizeBytes": 27365,
+      "sha256": "f4e94e92a1ab237dfe77719b59746d017dc1337ef55ce77540063275dc038f4d"
+    },
+    {
+      "path": "docs/ai-employees/AE-C04/RECONCILIACAO_3500_CENARIOS_E_60_MELHORIAS.xlsx",
+      "sizeBytes": 8017,
+      "sha256": "ba8290f23c34ffeb7843a4b12fd4c5fe3356ea78146e224e2c2f8f5812e97e8a"
+    }
+  ]
+}

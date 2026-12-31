@@ -23,10 +23,20 @@ export function createApprovalRouter(): Router {
   });
 
   router.post('/api/v1/approvals/:id/decide', async (req, res) => {
-    const { decision, action, decidedBy, note, forwardedTo, delegationId, allowSingleOwnerSelfConfirm } = req.body || {};
+    const { decision, action, note, forwardedTo, delegationId, allowSingleOwnerSelfConfirm } = req.body || {};
     const auth = (req as any).auth;
     const tenantId = auth?.tenant_id || getAuthenticatedTenantId(req) || '';
-    const roles = getAuthenticatedRoles(req);
+    const roles = getAuthenticatedRoles(req).map(r => String(r).toUpperCase());
+    if (!auth?.user_id || !tenantId) {
+      return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    }
+    const canDecide = roles.some(r => ['APPROVER', 'SUPERVISOR', 'ADMIN', 'SUPER_ADMIN', 'PLATFORM_ADMIN'].includes(r));
+    if (!canDecide) {
+      return res.status(403).json({
+        error: 'FORBIDDEN: Apenas APPROVER, SUPERVISOR ou ADMIN podem decidir aprovações.',
+        code: 'INSUFFICIENT_PERMISSIONS'
+      });
+    }
     const chosen = String(action || decision || '').toUpperCase() as ApprovalDecisionAction;
     const allowed = [
       'APPROVED',
@@ -45,7 +55,8 @@ export function createApprovalRouter(): Router {
       const updated = await decideOperationalApproval({
         approvalId: req.params.id,
         tenantId,
-        actorId: decidedBy ?? auth?.user_id ?? 'human_reviewer',
+        // AE-C04 GAP-C04-02: Nunca confiar em req.body.decidedBy — usar sempre identidade autenticada
+        actorId: auth.user_id,
         actorRole: roles[0],
         decision: chosen,
         note,

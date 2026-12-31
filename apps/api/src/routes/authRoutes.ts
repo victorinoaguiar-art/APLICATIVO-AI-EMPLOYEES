@@ -10,7 +10,7 @@ import {
 } from '../services/pgAuthRevocationService.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const ALLOWED_MEMBER_ROLES = new Set(['ADMIN', 'APPROVER', 'OPERATOR', 'AUDITOR']);
+const ALLOWED_MEMBER_ROLES = new Set(['ADMIN', 'APPROVER', 'SUPERVISOR', 'OPERATOR', 'AGENT', 'AUDITOR']);
 
 function hashPassword(password: string, salt?: string): { hash: string; salt: string } {
   const usedSalt = salt || randomBytes(16).toString('hex');
@@ -30,9 +30,12 @@ function permissionsForRole(role: string): string[] {
     case 'ADMIN':
       return ['READ', 'WRITE', 'APPROVE', 'ADMIN'];
     case 'APPROVER':
+    case 'SUPERVISOR':
       return ['READ', 'WRITE', 'APPROVE'];
     case 'AUDITOR':
       return ['READ'];
+    case 'AGENT':
+    case 'OPERATOR':
     default:
       return ['READ', 'WRITE'];
   }

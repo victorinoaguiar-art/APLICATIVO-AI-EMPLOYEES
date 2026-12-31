@@ -40,6 +40,27 @@ export function parseAmountToCentimos(raw: string | number | bigint): bigint {
   throw new Error('INVALID_AMOUNT: Unsupported monetary value type.');
 }
 
+export function parseCentimosExact(raw: string | number | bigint): bigint {
+  if (typeof raw === 'bigint') {
+    if (raw < 0n) throw new Error('INVALID_CENTIMOS: Negative monetary amount in cêntimos is forbidden.');
+    return raw;
+  }
+  if (typeof raw === 'number') {
+    if (!Number.isSafeInteger(raw) || raw < 0) {
+      throw new Error(`INVALID_CENTIMOS: Expected non-negative safe integer in cêntimos, received '${raw}'.`);
+    }
+    return BigInt(raw);
+  }
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    if (!/^\d+$/.test(trimmed)) {
+      throw new Error(`INVALID_CENTIMOS: Expected unsigned integer digits in cêntimos, received '${raw}'.`);
+    }
+    return BigInt(trimmed);
+  }
+  throw new Error('INVALID_CENTIMOS: Unsupported cêntimos value type.');
+}
+
 export function formatCentimosKz(centimos: bigint | number | string): string {
   const val = typeof centimos === 'bigint' ? centimos : BigInt(String(centimos || '0'));
   const neg = val < 0n;
@@ -138,7 +159,7 @@ export class FinancialLimitEngine {
 
   private toOptCentimos(val: string | number | bigint | null | undefined): string | null {
     if (val === undefined || val === null || val === '') return null;
-    return parseAmountToCentimos(val).toString();
+    return parseCentimosExact(val).toString();
   }
 
   public async upsertPolicy(input: UpsertLimitInput): Promise<Record<string, any>> {
@@ -273,7 +294,7 @@ export class FinancialLimitEngine {
     reservations: Array<Record<string, any>>;
     limitExceeded?: { scopeType: string; scopeId: string; period: string; limitCentimos: string; usedCentimos: string; requestedCentimos: string; reason: string };
   }> {
-    const rawCentimos = parseAmountToCentimos(input.amountCentimos);
+    const rawCentimos = parseCentimosExact(input.amountCentimos);
     if (rawCentimos <= 0n) {
       throw new Error('INVALID_AMOUNT: Reservation amount must be greater than 0,00 Kz.');
     }
