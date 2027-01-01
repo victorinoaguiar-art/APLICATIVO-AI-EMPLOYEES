@@ -1,0 +1,515 @@
+{
+  "runTag": "audit1",
+  "commitSha": "47986438938490d5c5baa3c1bce2d428ebb14aeb",
+  "executedAt": "2026-12-31T20:34:30.054Z",
+  "paidAiSpentKz": "0,00 Kz",
+  "environment": "ISOLATED_PG16_DOCKER_AE_APP_RUNTIME_FORCE_RLS",
+  "migrations001To011Applied": true,
+  "forceRlsVerified": true,
+  "apiRestartProof": {
+    "pid1": 2028,
+    "pid2": 22728,
+    "distinctPid": true
+  },
+  "balancesComparison": {
+    "reconciliationBeforeA": {
+      "executionsTotal": 2,
+      "executionsByStatus": {
+        "EXECUTED": 2
+      },
+      "policyAuditsTotal": 5,
+      "policyAuditsByOutcome": {
+        "ALLOW": 3,
+        "DENY": 2
+      },
+      "approvalsTotal": 4,
+      "approvalsByStatus": {
+        "APPROVED": 4
+      },
+      "activeLimits": [
+        {
+          "unit_c": "1000000",
+          "daily_c": "5000000"
+        }
+      ]
+    },
+    "reconciliationAfterA": {
+      "executionsTotal": 4,
+      "executionsByStatus": {
+        "EXECUTED": 3,
+        "RECONCILIATION_REQUIRED": 1
+      },
+      "policyAuditsTotal": 9,
+      "policyAuditsByOutcome": {
+        "ALLOW": 5,
+        "DENY": 4
+      },
+      "approvalsTotal": 4,
+      "approvalsByStatus": {
+        "APPROVED": 4
+      },
+      "activeLimits": [
+        {
+          "unit_c": "1000000",
+          "daily_c": "5000000"
+        }
+      ]
+    },
+    "reconciliationBeforeB": {
+      "executionsTotal": 0,
+      "executionsByStatus": {},
+      "policyAuditsTotal": 0,
+      "policyAuditsByOutcome": {},
+      "approvalsTotal": 0,
+      "approvalsByStatus": {},
+      "activeLimits": []
+    },
+    "reconciliationAfterB": {
+      "executionsTotal": 0,
+      "executionsByStatus": {},
+      "policyAuditsTotal": 1,
+      "policyAuditsByOutcome": {
+        "DENY": 1
+      },
+      "approvalsTotal": 0,
+      "approvalsByStatus": {},
+      "activeLimits": []
+    },
+    "fundsBeforeA": {
+      "executionsTotal": 4,
+      "executionsByStatus": {
+        "EXECUTED": 3,
+        "RECONCILIATION_REQUIRED": 1
+      },
+      "policyAuditsTotal": 9,
+      "policyAuditsByOutcome": {
+        "ALLOW": 5,
+        "DENY": 4
+      },
+      "approvalsTotal": 4,
+      "approvalsByStatus": {
+        "APPROVED": 4
+      },
+      "activeLimits": [
+        {
+          "unit_c": "1000000",
+          "daily_c": "5000000"
+        }
+      ]
+    },
+    "fundsAfterA": {
+      "executionsTotal": 5,
+      "executionsByStatus": {
+        "EXECUTED": 4,
+        "RECONCILIATION_REQUIRED": 1
+      },
+      "policyAuditsTotal": 13,
+      "policyAuditsByOutcome": {
+        "ALLOW": 6,
+        "DENY": 7
+      },
+      "approvalsTotal": 7,
+      "approvalsByStatus": {
+        "APPROVED": 6,
+        "EXECUTED": 1
+      },
+      "activeLimits": [
+        {
+          "unit_c": "1000000",
+          "daily_c": "5000000"
+        }
+      ]
+    },
+    "preRestartA": {
+      "executionsTotal": 5,
+      "executionsByStatus": {
+        "EXECUTED": 4,
+        "RECONCILIATION_REQUIRED": 1
+      },
+      "policyAuditsTotal": 13,
+      "policyAuditsByOutcome": {
+        "ALLOW": 6,
+        "DENY": 7
+      },
+      "approvalsTotal": 8,
+      "approvalsByStatus": {
+        "APPROVED": 7,
+        "EXECUTED": 1
+      },
+      "activeLimits": [
+        {
+          "unit_c": "1000000",
+          "daily_c": "5000000"
+        }
+      ]
+    },
+    "postRestartA": {
+      "executionsTotal": 5,
+      "executionsByStatus": {
+        "EXECUTED": 4,
+        "RECONCILIATION_REQUIRED": 1
+      },
+      "policyAuditsTotal": 14,
+      "policyAuditsByOutcome": {
+        "ALLOW": 7,
+        "DENY": 7
+      },
+      "approvalsTotal": 8,
+      "approvalsByStatus": {
+        "APPROVED": 7,
+        "EXECUTED": 1
+      },
+      "activeLimits": [
+        {
+          "unit_c": "1000000",
+          "daily_c": "5000000"
+        }
+      ]
+    }
+  },
+  "totalChecks": 8,
+  "passedChecks": 8,
+  "failedChecks": 0,
+  "allPassed": true,
+  "results": [
+    {
+      "id": "C05-CON-01",
+      "section": "2.2 Conectores — Escopo Mínimo",
+      "name": "minimalScopes em todos os contratos; execução com escopo mínimo aceite (201) e escopo excessivo bloqueado (403 EXCESSIVE_CONNECTOR_SCOPE + auditoria)",
+      "expected": "011 migrações + FORCE RLS, schema 1.1.0-ae-c05, allowed=201, excessive=403 EXCESSIVE_CONNECTOR_SCOPE + DENY audit",
+      "observed": "mig=true, forceRls=true, count=23, missing=0, allMinimal=true, allow=201, excessive=403(EXCESSIVE_CONNECTOR_SCOPE), audit=DENY/POL_CONNECTOR_MINIMAL_SCOPE",
+      "passed": true,
+      "status": "aprovado",
+      "details": {
+        "contractSchemaVersion": "1.1.0-ae-c05",
+        "contractsCount": 23,
+        "contaaiMinimalScopes": [
+          "contaai.accounts.read",
+          "contaai.entries.propose",
+          "contaai.reports.read"
+        ],
+        "excessiveScopesRejected": [
+          "admin:all",
+          "system:raw_sql_write"
+        ]
+      }
+    },
+    {
+      "id": "C05-CON-02",
+      "section": "2.2 Conectores — Token Expirado e Idempotência",
+      "name": "Token expirado rejeitado (401, 0 execuções) e evento repetido bloqueado (200 duplicatePrevented=true, 1 execução na BD)",
+      "expected": "EXPIRED_TOKEN=401 (cnt=0); 1.ª=201, 2.ª=200 duplicatePrevented=true (DB cnt=1)",
+      "observed": "expired=401(dbCnt=0), first=201, repeat=200(dupPrev=true, dbCnt=1)",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C05-CON-03",
+      "section": "2.2 Conectores — Reconciliação Bidireccional",
+      "name": "Detecta divergências local/remoto/montante em BigInt cêntimos, previne replay/conflito, compara saldos/efeitos antes e depois e distingue LOCAL_CONTRACT vs BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "expected": "div=3 (MISSING_LOCAL,MISSING_REMOTE,AMOUNT_MISMATCH,netDelta=-45000), replay=200, conflict=409, balanced=201(0), crossTenant=403, execsA +2 / execsB +0",
+      "observed": "div=201(cnt=3,delta=-45000,env=LOCAL_CONTRACT,ext=BLOQUEADO_SEM_CREDENCIAS_N4_N5), replay=200(prev=true), conflict=409, bal=201(bal=true), xTenant=403, execsA=2->4, execsB=0->0",
+      "passed": true,
+      "status": "aprovado",
+      "details": {
+        "beforeReconA": {
+          "executionsTotal": 2,
+          "executionsByStatus": {
+            "EXECUTED": 2
+          },
+          "policyAuditsTotal": 5,
+          "policyAuditsByOutcome": {
+            "ALLOW": 3,
+            "DENY": 2
+          },
+          "approvalsTotal": 4,
+          "approvalsByStatus": {
+            "APPROVED": 4
+          },
+          "activeLimits": [
+            {
+              "unit_c": "1000000",
+              "daily_c": "5000000"
+            }
+          ]
+        },
+        "afterReconA": {
+          "executionsTotal": 4,
+          "executionsByStatus": {
+            "EXECUTED": 3,
+            "RECONCILIATION_REQUIRED": 1
+          },
+          "policyAuditsTotal": 9,
+          "policyAuditsByOutcome": {
+            "ALLOW": 5,
+            "DENY": 4
+          },
+          "approvalsTotal": 4,
+          "approvalsByStatus": {
+            "APPROVED": 4
+          },
+          "activeLimits": [
+            {
+              "unit_c": "1000000",
+              "daily_c": "5000000"
+            }
+          ]
+        },
+        "beforeReconB": {
+          "executionsTotal": 0,
+          "executionsByStatus": {},
+          "policyAuditsTotal": 0,
+          "policyAuditsByOutcome": {},
+          "approvalsTotal": 0,
+          "approvalsByStatus": {},
+          "activeLimits": []
+        },
+        "afterReconB": {
+          "executionsTotal": 0,
+          "executionsByStatus": {},
+          "policyAuditsTotal": 1,
+          "policyAuditsByOutcome": {
+            "DENY": 1
+          },
+          "approvalsTotal": 0,
+          "approvalsByStatus": {},
+          "activeLimits": []
+        },
+        "divergentSummary": {
+          "localCount": 3,
+          "remoteCount": 3,
+          "matchedCount": 1,
+          "missingLocalCount": 1,
+          "missingRemoteCount": 1,
+          "amountMismatchCount": 1,
+          "totalLocalCentimos": "775000",
+          "totalRemoteCentimos": "730000",
+          "netDeltaCentimos": "-45000",
+          "environmentType": "LOCAL_CONTRACT",
+          "officialExternalEnvStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+          "executionId": "opex_3a65416b-818"
+        },
+        "balancedSummary": {
+          "productKey": "cegid_primavera_v10",
+          "matchedCount": 1,
+          "netDeltaCentimos": "0",
+          "balanced": true,
+          "executionId": "opex_0e14ddd6-e82"
+        }
+      }
+    },
+    {
+      "id": "C05-FIN-01",
+      "section": "2.4 Controlo Humano — Movimentação de Fundos (2.ª Aprovação)",
+      "name": "Movimentação de fundos bloqueada sem 2.ª aprovação (403 SECOND_APPROVAL_REQUIRED_FOR_FUNDS_MOVEMENT) e permitida apenas com 2 decisores independentes distintos; não-monetárias preservadas",
+      "expected": "singleExec=403(dbCnt=0), dual1=PARTIALLY_APPROVED, prematureExec=403, dup=409, dual2=APPROVED+exec=200/201(dbCnt=1, 2 decisores distintos), nonMon=200",
+      "observed": "singleDec=403, singleExec=403(SECOND_APPROVAL_REQUIRED_FOR_FUNDS_MOVEMENT), singleDb=0, dual1=200(PARTIALLY_APPROVED), preExec=403(SECOND_APPROVAL_REQUIRED_FOR_FUNDS_MOVEMENT), dup=409, dual2=200(APPROVED), exec2=200(db=1), approvers=sup1_alfa@synthetic.ao|sup2_alfa@synthetic.ao, nonMon=200",
+      "passed": true,
+      "status": "aprovado",
+      "details": {
+        "beforeFundsA": {
+          "executionsTotal": 4,
+          "executionsByStatus": {
+            "EXECUTED": 3,
+            "RECONCILIATION_REQUIRED": 1
+          },
+          "policyAuditsTotal": 9,
+          "policyAuditsByOutcome": {
+            "ALLOW": 5,
+            "DENY": 4
+          },
+          "approvalsTotal": 4,
+          "approvalsByStatus": {
+            "APPROVED": 4
+          },
+          "activeLimits": [
+            {
+              "unit_c": "1000000",
+              "daily_c": "5000000"
+            }
+          ]
+        },
+        "afterFundsA": {
+          "executionsTotal": 5,
+          "executionsByStatus": {
+            "EXECUTED": 4,
+            "RECONCILIATION_REQUIRED": 1
+          },
+          "policyAuditsTotal": 13,
+          "policyAuditsByOutcome": {
+            "ALLOW": 6,
+            "DENY": 7
+          },
+          "approvalsTotal": 7,
+          "approvalsByStatus": {
+            "APPROVED": 6,
+            "EXECUTED": 1
+          },
+          "activeLimits": [
+            {
+              "unit_c": "1000000",
+              "daily_c": "5000000"
+            }
+          ]
+        },
+        "singleFundsId": "appr_357aa8d2-77f0-4df4-8624-00abec1faef7",
+        "dualFundsId": "appr_b78841a2-955d-44a9-84a8-6baee2437d80",
+        "distinctApprovers": [
+          {
+            "approver_id": "sup1_alfa@synthetic.ao",
+            "approver_role": "SUPERVISOR",
+            "decision": "APPROVED",
+            "is_independent": true
+          },
+          {
+            "approver_id": "sup2_alfa@synthetic.ao",
+            "approver_role": "SUPERVISOR",
+            "decision": "APPROVED",
+            "is_independent": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "C05-SEC-01",
+      "section": "2.4 Isolamento Multiempresa",
+      "name": "Empresa B não acede, decide nem executa aprovações, conectores ou limites da Empresa A (FORCE RLS)",
+      "expected": "read=404, decide=404, execAppr=404/403, execConn=404/403, limitsB=0, betaExecs=0",
+      "observed": "read=404, decide=404, execAppr=404, execConn=404, limitsB=0, betaExecs=0",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C05-SEC-02",
+      "section": "2.4 Permissões no Servidor",
+      "name": "Separação estrita no servidor: AGENT não aprova nem altera limites; SUPERVISOR aprova mas não altera limites; AUDITOR lê mas não muta",
+      "expected": "ag=403/403, supLim=403, supAppr=200, audRead=200/200, audMut=403/403/403",
+      "observed": "ag=403/403, sup=403/200, audR=200/200, audM=403/403/403",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C05-PIL-01",
+      "section": "2.3 Governação de Piloto — Pareceres Independentes",
+      "name": "Pareceres OCPCA/OAA/RH pendentes com signatureVerified=false, simulatedSignatureForbidden=true, sem assinatura fabricada; piloto externo bloqueado (403)",
+      "expected": "3 pareceres íntegros, realFundsEnabled=false, externalPilotStatus=BLOQUEADO, request-external-pilot=403",
+      "observed": "opinions=3, validIntegrity=true, realFunds=false, extStatus=BLOQUEADO, tryExt=403",
+      "passed": true,
+      "status": "aprovado",
+      "details": {
+        "opinions": [
+          {
+            "opinionId": "OP-OCPCA-AO-01",
+            "body": "OCPCA_AO",
+            "scope": "Revisão independente de procedimentos contabilísticos, PGC Angola, SAF-T (AO) e fechos fiscais dos 40 funcionários EP3.",
+            "status": "PENDING_EXTERNAL_REVIEWER",
+            "opinionText": null,
+            "signedBy": null,
+            "signedAt": null,
+            "fabricatedBySystem": false,
+            "signatureVerified": false,
+            "simulatedSignatureForbidden": true,
+            "reviewStage": "AGUARDA_PARECER_INDEPENDENTE_EXTERNO",
+            "lastCheckedAt": "2026-12-31T20:34:17.996Z",
+            "blockingExternalPilot": true,
+            "closingEvidence": "Parecer assinado por Contabilista/Perito inscrito na OCPCA com identificação profissional e data."
+          },
+          {
+            "opinionId": "OP-OAA-AO-02",
+            "body": "OAA_AO",
+            "scope": "Parecer jurídico independente sobre protecção de dados (Lei n.º 22/11), responsabilidade contratual, termos de piloto e limites de actuação da IA.",
+            "status": "PENDING_EXTERNAL_REVIEWER",
+            "opinionText": null,
+            "signedBy": null,
+            "signedAt": null,
+            "fabricatedBySystem": false,
+            "signatureVerified": false,
+            "simulatedSignatureForbidden": true,
+            "reviewStage": "AGUARDA_PARECER_INDEPENDENTE_EXTERNO",
+            "lastCheckedAt": "2026-12-31T20:34:17.996Z",
+            "blockingExternalPilot": true,
+            "closingEvidence": "Parecer jurídico assinado por Advogado inscrito na OAA com minuta de acordo de piloto."
+          },
+          {
+            "opinionId": "OP-RH-CI-03",
+            "body": "RH_CONTROLO_INTERNO_INDEPENDENTE",
+            "scope": "Avaliação independente de segregação de funções (agente/supervisor/auditor), limites financeiros AOA e supervisão humana em operações críticas.",
+            "status": "PENDING_EXTERNAL_REVIEWER",
+            "opinionText": null,
+            "signedBy": null,
+            "signedAt": null,
+            "fabricatedBySystem": false,
+            "signatureVerified": false,
+            "simulatedSignatureForbidden": true,
+            "reviewStage": "AGUARDA_PARECER_INDEPENDENTE_EXTERNO",
+            "lastCheckedAt": "2026-12-31T20:34:17.996Z",
+            "blockingExternalPilot": true,
+            "closingEvidence": "Relatório de auditoria interna/RH assinado por revisor independente sem vínculo de desenvolvimento."
+          }
+        ]
+      }
+    },
+    {
+      "id": "C05-REC-01",
+      "section": "2.4 Recuperação e Persistência",
+      "name": "Persistência integral após reinício real da API com PID distinto (limites, dupla aprovação de fundos e idempotência de reconciliação)",
+      "expected": "pid1 ≠ pid2, limit=1000000, dualFunds=EXECUTED/APPROVED, reconReplay=200(duplicatePrevented=true), contadores preservados",
+      "observed": "pid1=2028, pid2=22728, limit=1000000, dualStatus=EXECUTED, reconReplay=200(prev=true), execs=5->5",
+      "passed": true,
+      "status": "aprovado",
+      "details": {
+        "pid1": 2028,
+        "pid2": 22728,
+        "preRestartState": {
+          "executionsTotal": 5,
+          "executionsByStatus": {
+            "EXECUTED": 4,
+            "RECONCILIATION_REQUIRED": 1
+          },
+          "policyAuditsTotal": 13,
+          "policyAuditsByOutcome": {
+            "ALLOW": 6,
+            "DENY": 7
+          },
+          "approvalsTotal": 8,
+          "approvalsByStatus": {
+            "APPROVED": 7,
+            "EXECUTED": 1
+          },
+          "activeLimits": [
+            {
+              "unit_c": "1000000",
+              "daily_c": "5000000"
+            }
+          ]
+        },
+        "postRestartState": {
+          "executionsTotal": 5,
+          "executionsByStatus": {
+            "EXECUTED": 4,
+            "RECONCILIATION_REQUIRED": 1
+          },
+          "policyAuditsTotal": 14,
+          "policyAuditsByOutcome": {
+            "ALLOW": 7,
+            "DENY": 7
+          },
+          "approvalsTotal": 8,
+          "approvalsByStatus": {
+            "APPROVED": 7,
+            "EXECUTED": 1
+          },
+          "activeLimits": [
+            {
+              "unit_c": "1000000",
+              "daily_c": "5000000"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

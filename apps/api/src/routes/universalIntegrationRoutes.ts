@@ -22,6 +22,8 @@ import {
 import {
   listVersionedConnectorContracts,
   executeConnectorContractOperation,
+  reconcileConnectorBidirectional,
+  type BidirectionalRecordInput,
   type FaultSimulationMode
 } from '../services/connectorContractExecutor.js';
 
@@ -310,16 +312,49 @@ export function createUniversalIntegrationRouter(): Router {
         operation: String(req.body?.operation || ''),
         approvalId: String(req.body?.approvalId || ''),
         idempotencyKey: req.body?.idempotencyKey ? String(req.body.idempotencyKey) : undefined,
+        requestedScopes: Array.isArray(req.body?.requestedScopes) ? req.body.requestedScopes : undefined,
         payload: req.body?.payload && typeof req.body.payload === 'object' ? req.body.payload : {},
         faultMode: req.body?.faultMode ? (String(req.body.faultMode).toUpperCase() as FaultSimulationMode) : undefined,
         actorId: getActor(req)
       });
       return res.status(outcome.statusCode).json(outcome.body);
     } catch (err) {
-      const extra = (err as { execution?: unknown })?.execution;
+      const typedErr = err as {
+        execution?: unknown;
+        code?: string;
+        excessiveScopes?: string[];
+        minimalScopes?: string[];
+      };
       return res.status(errStatus(err)).json({
         error: err instanceof Error ? err.message : 'CONTRACT_EXECUTION_ERROR',
-        ...(extra ? { execution: extra } : {})
+        ...(typedErr?.code ? { code: typedErr.code } : {}),
+        ...(typedErr?.excessiveScopes ? { excessiveScopes: typedErr.excessiveScopes } : {}),
+        ...(typedErr?.minimalScopes ? { minimalScopes: typedErr.minimalScopes } : {}),
+        ...(typedErr?.execution ? { execution: typedErr.execution } : {})
+      });
+    }
+  });
+
+  // === AE-C05 §2.2: Reconciliação Bidireccional por Contrato (Local vs Remoto Sintético) ===
+  router.post('/api/v1/universal-integrations/:productKey/reconcile-bidirectional', async (req, res) => {
+    const tenantId = getAuthenticatedTenantId(req);
+    if (!tenantId) return res.status(401).json({ error: 'INSUFFICIENT_CONTEXT' });
+    try {
+      const outcome = await reconcileConnectorBidirectional({
+        tenantId,
+        productKey: req.params.productKey,
+        localRecords: req.body?.localRecords as BidirectionalRecordInput[],
+        remoteSnapshot: req.body?.remoteSnapshot as BidirectionalRecordInput[],
+        idempotencyKey: req.body?.idempotencyKey ? String(req.body.idempotencyKey) : undefined,
+        approvalId: req.body?.approvalId ? String(req.body.approvalId) : undefined,
+        actorId: getActor(req)
+      });
+      return res.status(outcome.statusCode).json(outcome.body);
+    } catch (err) {
+      const code = (err as { code?: string })?.code;
+      return res.status(errStatus(err)).json({
+        error: err instanceof Error ? err.message : 'BIDIRECTIONAL_RECONCILIATION_ERROR',
+        ...(code ? { code } : {})
       });
     }
   });

@@ -1,0 +1,410 @@
+{
+  "package": "AE-C05 | Entrega para o Nexo",
+  "generatedAt": "2026-12-31T20:42:32.185Z",
+  "commitSha": "47986438938490d5c5baa3c1bce2d428ebb14aeb",
+  "baseCommitSha": "47986438938490d5c5baa3c1bce2d428ebb14aeb",
+  "branch": "feat/ae-c05-connectors-ai-human-control",
+  "paidAiSpentKz": "0,00 Kz",
+  "fullCompletionDeclared": false,
+  "fullCompletionJustification": "Mantêm-se sem remoção todas as dependências externas abertas: 1 parcial (C04-PIL-03 pareceres OCPCA/OAA/RH), 2 bloqueados (C04-INV-03 orçamento IA real 1 835 cenários; C04-CON-05 credenciais/licenças N4/N5) e 1 não executado (C04-MOB-PHYS hardware físico Android/iOS).",
+  "aeC04BaselineCarriedForward": {
+    "total": 20,
+    "previouslyApprovedNoRegression": 16,
+    "openTrackedInAeC05": [
+      "C04-INV-03",
+      "C04-CON-05",
+      "C04-PIL-03",
+      "C04-MOB-PHYS"
+    ]
+  },
+  "totals": {
+    "total": 15,
+    "aprovado": 11,
+    "parcial": 1,
+    "falhou": 0,
+    "bloqueado": 2,
+    "não executado": 1
+  },
+  "audit1Summary": {
+    "suitePassed": "8/8",
+    "browserE2ePassed": "4/4",
+    "apiRestartProof": {
+      "pid1": 2028,
+      "pid2": 22728,
+      "distinctPid": true
+    }
+  },
+  "audit2Summary": {
+    "suitePassed": "8/8",
+    "browserE2ePassed": "4/4",
+    "apiRestartProof": {
+      "pid1": 13464,
+      "pid2": 35412,
+      "distinctPid": true
+    },
+    "balancesComparison": {
+      "reconciliationBeforeA": {
+        "executionsTotal": 2,
+        "executionsByStatus": {
+          "EXECUTED": 2
+        },
+        "policyAuditsTotal": 5,
+        "policyAuditsByOutcome": {
+          "ALLOW": 3,
+          "DENY": 2
+        },
+        "approvalsTotal": 4,
+        "approvalsByStatus": {
+          "APPROVED": 4
+        },
+        "activeLimits": [
+          {
+            "unit_c": "1000000",
+            "daily_c": "5000000"
+          }
+        ]
+      },
+      "reconciliationAfterA": {
+        "executionsTotal": 4,
+        "executionsByStatus": {
+          "EXECUTED": 3,
+          "RECONCILIATION_REQUIRED": 1
+        },
+        "policyAuditsTotal": 9,
+        "policyAuditsByOutcome": {
+          "ALLOW": 5,
+          "DENY": 4
+        },
+        "approvalsTotal": 4,
+        "approvalsByStatus": {
+          "APPROVED": 4
+        },
+        "activeLimits": [
+          {
+            "unit_c": "1000000",
+            "daily_c": "5000000"
+          }
+        ]
+      },
+      "reconciliationBeforeB": {
+        "executionsTotal": 0,
+        "executionsByStatus": {},
+        "policyAuditsTotal": 0,
+        "policyAuditsByOutcome": {},
+        "approvalsTotal": 0,
+        "approvalsByStatus": {},
+        "activeLimits": []
+      },
+      "reconciliationAfterB": {
+        "executionsTotal": 0,
+        "executionsByStatus": {},
+        "policyAuditsTotal": 1,
+        "policyAuditsByOutcome": {
+          "DENY": 1
+        },
+        "approvalsTotal": 0,
+        "approvalsByStatus": {},
+        "activeLimits": []
+      },
+      "fundsBeforeA": {
+        "executionsTotal": 4,
+        "executionsByStatus": {
+          "EXECUTED": 3,
+          "RECONCILIATION_REQUIRED": 1
+        },
+        "policyAuditsTotal": 9,
+        "policyAuditsByOutcome": {
+          "ALLOW": 5,
+          "DENY": 4
+        },
+        "approvalsTotal": 4,
+        "approvalsByStatus": {
+          "APPROVED": 4
+        },
+        "activeLimits": [
+          {
+            "unit_c": "1000000",
+            "daily_c": "5000000"
+          }
+        ]
+      },
+      "fundsAfterA": {
+        "executionsTotal": 5,
+        "executionsByStatus": {
+          "EXECUTED": 4,
+          "RECONCILIATION_REQUIRED": 1
+        },
+        "policyAuditsTotal": 13,
+        "policyAuditsByOutcome": {
+          "ALLOW": 6,
+          "DENY": 7
+        },
+        "approvalsTotal": 7,
+        "approvalsByStatus": {
+          "APPROVED": 6,
+          "EXECUTED": 1
+        },
+        "activeLimits": [
+          {
+            "unit_c": "1000000",
+            "daily_c": "5000000"
+          }
+        ]
+      },
+      "preRestartA": {
+        "executionsTotal": 5,
+        "executionsByStatus": {
+          "EXECUTED": 4,
+          "RECONCILIATION_REQUIRED": 1
+        },
+        "policyAuditsTotal": 13,
+        "policyAuditsByOutcome": {
+          "ALLOW": 6,
+          "DENY": 7
+        },
+        "approvalsTotal": 8,
+        "approvalsByStatus": {
+          "APPROVED": 7,
+          "EXECUTED": 1
+        },
+        "activeLimits": [
+          {
+            "unit_c": "1000000",
+            "daily_c": "5000000"
+          }
+        ]
+      },
+      "postRestartA": {
+        "executionsTotal": 5,
+        "executionsByStatus": {
+          "EXECUTED": 4,
+          "RECONCILIATION_REQUIRED": 1
+        },
+        "policyAuditsTotal": 14,
+        "policyAuditsByOutcome": {
+          "ALLOW": 7,
+          "DENY": 7
+        },
+        "approvalsTotal": 8,
+        "approvalsByStatus": {
+          "APPROVED": 7,
+          "EXECUTED": 1
+        },
+        "activeLimits": [
+          {
+            "unit_c": "1000000",
+            "daily_c": "5000000"
+          }
+        ]
+      }
+    }
+  },
+  "capturesAudit2": [
+    {
+      "file": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit2/01_home_admin_desktop_1366.png",
+      "route": "/ (Início)",
+      "profile": "ADMIN",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit2/02_integracoes_admin_desktop_1366.png",
+      "route": "/ (tab: integration_hub -> Catálogo Universal)",
+      "profile": "ADMIN",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit2/03_integracoes_admin_mobile_emulacao_390.png",
+      "route": "/ (tab: integration_hub -> Catálogo Universal)",
+      "profile": "ADMIN",
+      "viewport": "390x844",
+      "mode": "MOBILE_VIEWPORT_EMULATION_NOT_PHYSICAL_DEVICE",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit2/04_seguranca_supervisor_desktop_1366.png",
+      "route": "/ (tab: security_control_center)",
+      "profile": "SUPERVISOR",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit2/05_seguranca_supervisor_mobile_emulacao_390.png",
+      "route": "/ (tab: security_control_center)",
+      "profile": "SUPERVISOR",
+      "viewport": "390x844",
+      "mode": "MOBILE_VIEWPORT_EMULATION_NOT_PHYSICAL_DEVICE",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C05/EVIDENCIAS/screenshots/audit2/06_seguranca_auditor_pos_reinicio_1366.png",
+      "route": "/ (tab: security_control_center, pós reinício API)",
+      "profile": "AUDITOR",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    }
+  ],
+  "requirements": [
+    {
+      "id": "C04-INV-03",
+      "estadoAnterior": "bloqueado",
+      "esperado": "Executar 1 835 cenários pendentes com IA real por fornecedor (Google Gemini / OpenAI / Anthropic) sem gastar orçamento não autorizado",
+      "observado": "1 835 cenários reconciliados (3 500 = 1 665 + 1 835, 0 dup, 0 órfãos, 100% IDs SCN3-*) e agrupados por 4 modelos de 3 fornecedores (Gemini Flash $0.99/906,67 AOA; Gemini Pro $13.76/12 592,69 AOA; OpenAI gpt-4o-mini $0.99/906,67 AOA; Anthropic Claude 3.5 Sonnet $23.12/21 155,72 AOA) e pré-requisitos; 0 chamadas pagas (0,00 Kz gasto)",
+      "estadoActual": "bloqueado",
+      "prova": "RECONCILIACAO_1835_CENARIOS_AE_C05.json / .xlsx (19 fórmulas SUM)",
+      "risco": "Alto para piloto externo — qualidade generativa real dos 1 835 cenários permanece não medida sem orçamento aprovado.",
+      "proximaAccao": "Aprovar orçamento dedicado de IA externa e fornecer chaves API de staging para execução controlada."
+    },
+    {
+      "id": "C04-CON-05",
+      "estadoAnterior": "bloqueado",
+      "esperado": "Integração externa real N4/N5 (ContaAI, Marvine, KwanzaControl, FinanPrime, Primavera, M365, Google, WhatsApp, SMTP, Bancos)",
+      "observado": "Contratos locais evoluídos para v1.1.0-ae-c05 com minimalScopes e reconciliação bidireccional (LOCAL_CONTRACT), mas 0/191 conectores em N4/N5 (officialExternalEnvStatus=BLOQUEADO_SEM_CREDENCIAS_N4_N5)",
+      "estadoActual": "bloqueado",
+      "prova": "CONTRATOS_BIDIRECCIONAIS_AE_C05.md / .json + ae_c05_suite_audit2.json",
+      "risco": "Alto — nenhuma credencial ou licença oficial de terceiros foi fornecida; integrações reais não estão em operação.",
+      "proximaAccao": "Emitir credenciais OAuth/API oficiais e licenças Cegid Primavera SDK/WebAPI de homologação N4."
+    },
+    {
+      "id": "C04-PIL-03",
+      "estadoAnterior": "parcial",
+      "esperado": "Registar pareceres independentes OCPCA/OAA/RH sem fabricação e manter fundos reais e piloto externo bloqueados",
+      "observado": "opinions=3, validIntegrity=true, realFunds=false, extStatus=BLOQUEADO, tryExt=403 (signatureVerified=false, simulatedSignatureForbidden=true, reviewStage=AGUARDA_PARECER_INDEPENDENTE_EXTERNO)",
+      "estadoActual": "parcial",
+      "prova": "apps/api/src/services/pilotGovernanceService.ts + ae_c05_suite_audit2.json (C05-PIL-01)",
+      "risco": "Alto para piloto externo — gate de integridade reforçado, mas os 3 pareceres humanos externos ainda não foram assinados.",
+      "proximaAccao": "Recolher pareceres físicos assinados por OCPCA_AO, OAA_AO e RH_CONTROLO_INTERNO_INDEPENDENTE."
+    },
+    {
+      "id": "C04-MOB-PHYS",
+      "estadoAnterior": "não executado",
+      "esperado": "Validação em dispositivo físico móvel (Android / iOS) incluindo voz, câmara, permissões e teclado",
+      "observado": "0 dispositivos físicos ligados (adb/android/xcrun/idevice_id ausentes). Apenas emulação CDP 390x844 e guardas locais mobile/tests (13/13) executados.",
+      "estadoActual": "não executado",
+      "prova": "ae_c05_browser_e2e_audit2.json (physicalDeviceTested=false) + mobile/tests/devicePermissionsAndInputs.test.mjs",
+      "risco": "Médio — hardware físico real (microfone, câmara, SO móvel, teclado nativo) continua sem validação em dispositivo físico.",
+      "proximaAccao": "Ligar dispositivo físico Android/iOS com build Expo/EAS ou nativo e registar capturas e evidência de hardware."
+    },
+    {
+      "id": "C05-REC-1835",
+      "estadoAnterior": "novo (AE-C05)",
+      "esperado": "Reconciliar os 20 requisitos AE-C04 e os 3 500 cenários (1 665 + 1 835) com 0 duplicações, 0 órfãos, 100% IDs e agrupamento completo com fórmulas SUM",
+      "observado": "3 500 = 1665 + 1835; dup=0; órfãos=0; SCN3=100%; 4 opções de fornecedor IA; gasto=0,00 Kz",
+      "estadoActual": "aprovado",
+      "prova": "RECONCILIACAO_1835_CENARIOS_AE_C05.json / .xlsx + scripts/ae-c05/reconcile-ae-c05.mjs",
+      "risco": "Baixo — reconciliação matemática e orçamental integralmente verificada localmente.",
+      "proximaAccao": "Atualizar após aprovação de orçamento de IA externa."
+    },
+    {
+      "id": "C05-CON-01",
+      "estadoAnterior": "novo (AE-C05)",
+      "esperado": "Adicionar minimalScopes a todos os contratos e rejeitar escopo excessivo com 403 EXCESSIVE_CONNECTOR_SCOPE e registo de auditoria",
+      "observado": "mig=true, forceRls=true, count=23, missing=0, allMinimal=true, allow=201, excessive=403(EXCESSIVE_CONNECTOR_SCOPE), audit=DENY/POL_CONNECTOR_MINIMAL_SCOPE",
+      "estadoActual": "aprovado",
+      "prova": "apps/api/src/services/connectorContractExecutor.ts + ae_c05_suite_audit1.json & audit2.json",
+      "risco": "Baixo localmente; validar mapeamento de escopos OAuth reais em homologação N4.",
+      "proximaAccao": "Confrontar minimalScopes com documentação OAuth oficial quando credenciais N4 existirem."
+    },
+    {
+      "id": "C05-CON-02",
+      "estadoAnterior": "aprovado (AE-C04)",
+      "esperado": "Rejeitar token expirado (401, 0 execuções) e prevenir evento repetido (200 duplicatePrevented=true, 1 execução BD)",
+      "observado": "expired=401(dbCnt=0), first=201, repeat=200(dupPrev=true, dbCnt=1)",
+      "estadoActual": "aprovado",
+      "prova": "ae_c05_suite_audit1.json & audit2.json (C05-CON-02)",
+      "risco": "Baixo no núcleo local.",
+      "proximaAccao": "Repetir ensaio contra tokens reais em staging N4."
+    },
+    {
+      "id": "C05-CON-03",
+      "estadoAnterior": "novo (AE-C05)",
+      "esperado": "Reconciliação bidireccional com detecção de divergências local/remoto/montante em BigInt cêntimos, idempotência, saldos antes/depois e distinção LOCAL_CONTRACT vs BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "observado": "div=201(cnt=3,delta=-45000,env=LOCAL_CONTRACT,ext=BLOQUEADO_SEM_CREDENCIAS_N4_N5), replay=200(prev=true), conflict=409, bal=201(bal=true), xTenant=403, execsA=2->4, execsB=0->0",
+      "estadoActual": "aprovado",
+      "prova": "POST /api/v1/universal-integrations/:productKey/reconcile-bidirectional + CONTRATOS_BIDIRECCIONAIS_AE_C05.md + ae_c05_suite_audit2.json",
+      "risco": "Médio — validado sobre snapshots sintéticos locais; requer snapshots reais em N4.",
+      "proximaAccao": "Ligar reconciliação bidireccional a sandboxes oficiais dos ERP/bancos."
+    },
+    {
+      "id": "C05-FIN-01",
+      "estadoAnterior": "parcial (AE-C04)",
+      "esperado": "Bloquear movimentação de fundos sem 2.ª aprovação (403 SECOND_APPROVAL_REQUIRED_FOR_FUNDS_MOVEMENT) e permitir apenas com 2 decisores independentes distintos; preservar não-monetárias",
+      "observado": "singleDec=403, singleExec=403(SECOND_APPROVAL_REQUIRED_FOR_FUNDS_MOVEMENT), singleDb=0, dual1=200(PARTIALLY_APPROVED), preExec=403(SECOND_APPROVAL_REQUIRED_FOR_FUNDS_MOVEMENT), dup=409, dual2=200(APPROVED), exec2=200(db=1), approvers=sup1_alfa@synthetic.ao|sup2_alfa@synthetic.ao, nonMon=200",
+      "estadoActual": "aprovado",
+      "prova": "apps/api/src/routes/securityControlRoutes.ts + ae_c05_suite_audit1.json & audit2.json (C05-FIN-01)",
+      "risco": "Baixo — bloqueio activo tanto em auto-execute como em /execute; fundos reais continuam desactivados.",
+      "proximaAccao": "Manter regressão obrigatória em CI."
+    },
+    {
+      "id": "C05-SEC-01",
+      "estadoAnterior": "aprovado (AE-C04)",
+      "esperado": "Isolamento cross-tenant (Empresa B sem acesso nem efeitos sobre Empresa A em aprovações, conectores, reconciliação e limites)",
+      "observado": "read=404, decide=404, execAppr=404, execConn=404, limitsB=0, betaExecs=0",
+      "estadoActual": "aprovado",
+      "prova": "PostgreSQL FORCE RLS (ae_app_runtime) + ae_c05_suite_audit1.json & audit2.json (C05-SEC-01)",
+      "risco": "Baixo localmente.",
+      "proximaAccao": "Revalidar em ambiente remoto de staging."
+    },
+    {
+      "id": "C05-SEC-02",
+      "estadoAnterior": "aprovado (AE-C04)",
+      "esperado": "Permissões no servidor estritas para AGENT, SUPERVISOR e AUDITOR (incl. bloqueio de reconciliação pelo AUDITOR)",
+      "observado": "ag=403/403, sup=403/200, audR=200/200, audM=403/403/403",
+      "estadoActual": "aprovado",
+      "prova": "ae_c05_suite_audit1.json & audit2.json (C05-SEC-02)",
+      "risco": "Baixo localmente.",
+      "proximaAccao": "Nenhuma localmente."
+    },
+    {
+      "id": "C05-PIL-01",
+      "estadoAnterior": "parcial (AE-C04)",
+      "esperado": "Metadados de integridade nos 3 pareceres (signatureVerified=false, simulatedSignatureForbidden=true, reviewStage) sem assinatura fabricada e bloqueio 403 do piloto externo",
+      "observado": "opinions=3, validIntegrity=true, realFunds=false, extStatus=BLOQUEADO, tryExt=403",
+      "estadoActual": "aprovado",
+      "prova": "apps/api/src/services/pilotGovernanceService.ts + ae_c05_suite_audit1.json & audit2.json (C05-PIL-01)",
+      "risco": "Baixo para o controlo técnico de integridade; o gate humano continua pendente em C04-PIL-03.",
+      "proximaAccao": "Ver C04-PIL-03 para obtenção das assinaturas externas."
+    },
+    {
+      "id": "C05-REC-01",
+      "estadoAnterior": "aprovado (AE-C04)",
+      "esperado": "Persistência integral após reinício real da API (PID distinto) incluindo limites, dupla aprovação de fundos e idempotência de reconciliação",
+      "observado": "pid1=13464, pid2=35412, limit=1000000, dualStatus=EXECUTED, reconReplay=200(prev=true), execs=5->5",
+      "estadoActual": "aprovado",
+      "prova": "ae_c05_suite_audit1.json & audit2.json (C05-REC-01)",
+      "risco": "Baixo localmente.",
+      "proximaAccao": "Validar reinício de serviço em staging remoto."
+    },
+    {
+      "id": "C05-MOB-01",
+      "estadoAnterior": "novo (AE-C05)",
+      "esperado": "Guardas móveis locais (voz, câmara, permissões negadas sem crash/escalação e teclado/AOA seguro sem sobreposição/duplicação) com casos permitidos e recusados",
+      "observado": "mobile/src/device/deviceCapabilitiesGuard.ts criado; npm --prefix mobile test passou 13/13 (0 fail, 0 skipped)",
+      "estadoActual": "aprovado",
+      "prova": "mobile/src/device/deviceCapabilitiesGuard.ts + mobile/tests/devicePermissionsAndInputs.test.mjs",
+      "risco": "Médio — lógica validada localmente em Node; não substitui teste em hardware físico (C04-MOB-PHYS).",
+      "proximaAccao": "Executar sobre build nativo em dispositivo físico (ver C04-MOB-PHYS)."
+    },
+    {
+      "id": "C05-UI-01",
+      "estadoAnterior": "aprovado (AE-C04)",
+      "esperado": "Browser E2E isolado (portas 4554/4556, porta 4000 intocada) em desktop 1366x768 e emulação móvel 390x844 com 0 erros React #418 e 0 overflow",
+      "observado": "audit1=4/4, audit2=4/4; pid1=7924->pid2=26428; react418=0; hostPort4000Touched=false",
+      "estadoActual": "aprovado",
+      "prova": "EVIDENCIAS/ae_c05_browser_e2e_audit1.json & audit2.json + screenshots/audit2/*.png",
+      "risco": "Baixo em browser/emulação CDP; não substitui dispositivo físico (C04-MOB-PHYS).",
+      "proximaAccao": "Ver C04-MOB-PHYS."
+    }
+  ]
+}
