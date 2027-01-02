@@ -1,0 +1,93 @@
+{
+  "runTag": "audit1",
+  "commitSha": "423eeaa921bf29f2d8f594be4430e5566d2da7e2",
+  "executedAt": "2027-01-02T11:43:44.803Z",
+  "physicalDeviceTested": false,
+  "hostPort4000Touched": false,
+  "apiRestartProof": {
+    "pid1": 6452,
+    "pid2": 21848,
+    "distinctPid": true
+  },
+  "react418Errors": [],
+  "consoleErrorsCount": 0,
+  "pageErrorsCount": 0,
+  "captures": [
+    {
+      "file": "docs/ai-employees/AE-C06/EVIDENCIAS/screenshots/audit1/01_home_admin_desktop_1366.png",
+      "route": "/ (Início)",
+      "profile": "ADMIN",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C06/EVIDENCIAS/screenshots/audit1/02_integracoes_admin_desktop_1366.png",
+      "route": "/ (tab: integration_hub -> Catálogo Universal)",
+      "profile": "ADMIN",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C06/EVIDENCIAS/screenshots/audit1/03_integracoes_admin_mobile_emulacao_390.png",
+      "route": "/ (tab: integration_hub -> Catálogo Universal)",
+      "profile": "ADMIN",
+      "viewport": "390x844",
+      "mode": "MOBILE_VIEWPORT_EMULATION_NOT_PHYSICAL_DEVICE",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C06/EVIDENCIAS/screenshots/audit1/04_seguranca_supervisor_desktop_1366.png",
+      "route": "/ (tab: security_control_center)",
+      "profile": "SUPERVISOR",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C06/EVIDENCIAS/screenshots/audit1/05_seguranca_supervisor_mobile_emulacao_390.png",
+      "route": "/ (tab: security_control_center)",
+      "profile": "SUPERVISOR",
+      "viewport": "390x844",
+      "mode": "MOBILE_VIEWPORT_EMULATION_NOT_PHYSICAL_DEVICE",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C06/EVIDENCIAS/screenshots/audit1/06_seguranca_auditor_pos_reinicio_1366.png",
+      "route": "/ (tab: security_control_center, pós reinício API)",
+      "profile": "AUDITOR",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "AEC06-UI-01",
+      "name": "Centro Universal com ContaAI e Catálogo 191",
+      "passed": true
+    },
+    {
+      "id": "AEC06-UI-02",
+      "name": "Centro de Controlo acessível para SUPERVISOR e AUDITOR",
+      "passed": true
+    },
+    {
+      "id": "AEC06-UI-03",
+      "name": "Zero overflow horizontal em 1366x768 e emulação 390x844",
+      "passed": true
+    },
+    {
+      "id": "AEC06-UI-04",
+      "name": "Zero React #418 e zero erros de página pós reinício API (PID distinto)",
+      "passed": true
+    }
+  ]
+}

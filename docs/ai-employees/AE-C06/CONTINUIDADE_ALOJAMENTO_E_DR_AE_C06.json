@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2027-01-02T12:00:14.669Z",
+  "baseCommitSha": "423eeaa921bf29f2d8f594be4430e5566d2da7e2",
+  "commitSha": "423eeaa921bf29f2d8f594be4430e5566d2da7e2",
+  "vendorDependencyInventory": {
+    "render": {
+      "runtimeSdkLockIn": false,
+      "configFile": "render.yaml",
+      "status": "BLUEPRINT_OPCIONAL_NAO_ACTIVO",
+      "gaps": [
+        "Sem volume persistente para documentos/backups",
+        "Sem DATABASE_RUNTIME_URL, INTEGRATION_VAULT_KEY e REDIS_URL"
+      ]
+    },
+    "supabase": {
+      "runtimeSdkLockIn": false,
+      "packagesPresent": [],
+      "status": "ZERO_DEPENDENCIAS",
+      "portability": "PostgreSQL 16 padrão (pg) + migrações 001-011 + FORCE RLS + 4 perfis mínimos"
+    },
+    "cloudflare": {
+      "runtimeSdkLockIn": false,
+      "packagesPresent": [],
+      "status": "ZERO_DEPENDENCIAS_RUNTIME",
+      "portability": "Proxy TLS portável em Caddy 2 (caddy:2-alpine); Cloudflare DNS apenas opcional"
+    }
+  },
+  "architectureComparison": [
+    {
+      "target": "Actual (docker-compose.prod.yml)",
+      "host": "Hetzner Cloud / Coolify / Caddy",
+      "db": "PG16 volume local",
+      "docsStorage": "Volume api_data",
+      "walBackup": "Não configurado no compose prod",
+      "lockIn": "Baixo"
+    },
+    {
+      "target": "Staging proposto (infra/environments/docker-compose.staging.yml)",
+      "host": "Docker / Caddy 2",
+      "db": "PG16 (wal_level=replica + archive_mode=on) + ae_app_runtime",
+      "docsStorage": "staging_documents",
+      "walBackup": "staging_wal_archive + staging_backups + Redis 7 AOF",
+      "lockIn": "Nenhum"
+    },
+    {
+      "target": "Render Blueprint (render.yaml)",
+      "host": "Render Frankfurt",
+      "db": "Render PG16 basic-1gb",
+      "docsStorage": "Efêmero (lacuna)",
+      "walBackup": "Gerido pelo fornecedor",
+      "lockIn": "Baixo/Médio (config)"
+    },
+    {
+      "target": "Supabase PG / Cloudflare (opcional futuro)",
+      "host": "Gerido externo",
+      "db": "PG16 compatível (sem SDK)",
+      "docsStorage": "R2/S3 (requer adaptador)",
+      "walBackup": "PITR pago opcional",
+      "lockIn": "Nenhum no estado actual"
+    }
+  ],
+  "disasterRecoveryMeasured": {
+    "audit1": {
+      "backupMs": 5806,
+      "restoreMs": 80881,
+      "rtoMs": 80881,
+      "rpoSeconds": 0,
+      "docsVerified": 3,
+      "docsExpected": 3,
+      "expectedApprCnt": 2,
+      "restoredApprCnt": 2,
+      "rowsDiff": 0,
+      "rollbackClean": true,
+      "pid1": 3984,
+      "pid2": 36252,
+      "distinctPid": true,
+      "backupEncrypted": true
+    },
+    "audit2": {
+      "backupMs": 2991,
+      "restoreMs": 31516,
+      "rtoMs": 31516,
+      "rpoSeconds": 0,
+      "docsVerified": 3,
+      "docsExpected": 3,
+      "expectedApprCnt": 2,
+      "restoredApprCnt": 2,
+      "rowsDiff": 0,
+      "rollbackClean": true,
+      "pid1": 19908,
+      "pid2": 34580,
+      "distinctPid": true,
+      "backupEncrypted": true
+    },
+    "note": "Backup encriptado AES-256-GCM + destruição total do contentor primário PG16 + restauro em contentor descartável novo + 3/3 SHA-256 documentos + rollback transaccional limpo + API reiniciada com PID distinto."
+  },
+  "rollbackProcedure": [
+    "1. Parar workers/API e activar suspensão de emergência se necessário.",
+    "2. Reverter para a tag/imagem anterior (nenhuma migração destrutiva aplicada).",
+    "3. Em falha total de BD, provisionar contentor PG16 limpo e pré-criar os 4 perfis de cluster (ae_app_runtime, ae_worker_runtime, ae_auditor_ro, ae_backup_role) antes do psql/restore.",
+    "4. Executar restoreBackupToIsolatedTarget() com encryptionKeyHex válido e allowIsolatedRestore=true.",
+    "5. Reaplicar GRANT CONNECT ON DATABASE / GRANT USAGE ON SCHEMA public / GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES (pg_dump de base única não inclui grants de cluster/BD).",
+    "6. Validar /api/v1/health (200), FORCE RLS, limites financeiros AOA e SHA-256 dos documentos."
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "package": "AE-C06 | Entrega ao Nexo",
+  "generatedAt": "2027-01-02T12:00:14.673Z",
+  "referenceCommitSha": "423eeaa921bf29f2d8f594be4430e5566d2da7e2",
+  "commitSha": "423eeaa921bf29f2d8f594be4430e5566d2da7e2",
+  "branch": "feat/ae-c06-ai-reconciliation-pilot-auth-hosting-continuity",
+  "paidAiSpentKz": "0,00 Kz",
+  "fullCompletionDeclared": false,
+  "totals": {
+    "total": 10,
+    "aprovado": 6,
+    "parcial": 1,
+    "falhou": 0,
+    "bloqueado": 2,
+    "não executado": 1
+  },
+  "drMetricsAudit2": {
+    "backupMs": 2991,
+    "restoreMs": 31516,
+    "rtoMs": 31516,
+    "rpoSeconds": 0,
+    "docsVerified": 3,
+    "docsExpected": 3,
+    "expectedApprCnt": 2,
+    "restoredApprCnt": 2,
+    "rowsDiff": 0,
+    "rollbackClean": true,
+    "pid1": 19908,
+    "pid2": 34580,
+    "distinctPid": true,
+    "backupEncrypted": true
+  },
+  "capturesAudit2": [
+    {
+      "file": "docs/ai-employees/AE-C06/EVIDENCIAS/screenshots/audit2/01_home_admin_desktop_1366.png",
+      "route": "/ (Início)",
+      "profile": "ADMIN",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C06/EVIDENCIAS/screenshots/audit2/02_integracoes_admin_desktop_1366.png",
+      "route": "/ (tab: integration_hub -> Catálogo Universal)",
+      "profile": "ADMIN",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C06/EVIDENCIAS/screenshots/audit2/03_integracoes_admin_mobile_emulacao_390.png",
+      "route": "/ (tab: integration_hub -> Catálogo Universal)",
+      "profile": "ADMIN",
+      "viewport": "390x844",
+      "mode": "MOBILE_VIEWPORT_EMULATION_NOT_PHYSICAL_DEVICE",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C06/EVIDENCIAS/screenshots/audit2/04_seguranca_supervisor_desktop_1366.png",
+      "route": "/ (tab: security_control_center)",
+      "profile": "SUPERVISOR",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C06/EVIDENCIAS/screenshots/audit2/05_seguranca_supervisor_mobile_emulacao_390.png",
+      "route": "/ (tab: security_control_center)",
+      "profile": "SUPERVISOR",
+      "viewport": "390x844",
+      "mode": "MOBILE_VIEWPORT_EMULATION_NOT_PHYSICAL_DEVICE",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    },
+    {
+      "file": "docs/ai-employees/AE-C06/EVIDENCIAS/screenshots/audit2/06_seguranca_auditor_pos_reinicio_1366.png",
+      "route": "/ (tab: security_control_center, pós reinício API)",
+      "profile": "AUDITOR",
+      "viewport": "1366x768",
+      "mode": "DESKTOP_BROWSER_CDP",
+      "isPhysicalDevice": false,
+      "noHorizontalOverflow": true
+    }
+  ],
+  "requirements": [
+    {
+      "id": "C04-INV-03",
+      "estadoAnterior": "bloqueado",
+      "esperado": "Executar 1 835 cenários com IA real (quota dev não autoriza despesas)",
+      "observado": "Classificados por 4 conectores, custo (Flash ~906,67 AOA / Pro ~12 592,69 AOA) e autorização; 0 chamadas pagas (0,00 Kz)",
+      "estadoActual": "bloqueado",
+      "prova": "RECONCILIACAO_CONECTORES_E_1835_AE_C06.xlsx",
+      "risco": "Alto p/ piloto externo — respostas generativas reais não medidas.",
+      "proximoPasso": "Aprovar orçamento IA externa e chaves de staging."
+    },
+    {
+      "id": "C04-CON-05",
+      "estadoAnterior": "bloqueado",
+      "esperado": "Integração externa real N4/N5 (ContaAI, Primavera, Marvine, KwanzaControl, bancos)",
+      "observado": "0/191 em N4/N5; risco residual mapeado para 24 conectores/grupos",
+      "estadoActual": "bloqueado",
+      "prova": "RECONCILIACAO_CONECTORES_E_1835_AE_C06.json (residualRiskByConnector)",
+      "risco": "Alto — sem credenciais/licenças oficiais de terceiros.",
+      "proximoPasso": "Emitir credenciais OAuth/API e licenças Cegid Primavera de sandbox oficial."
+    },
+    {
+      "id": "C04-PIL-03",
+      "estadoAnterior": "parcial",
+      "esperado": "Pareceres independentes contabilístico (OCPCA), jurídico (OAA) e RH assinados",
+      "observado": "opinions=3, ok=true, realFunds=false, tryExt=403",
+      "estadoActual": "parcial",
+      "prova": "EVIDENCIAS/ae_c06_suite_audit2.json (C06-PIL-01)",
+      "risco": "Alto p/ piloto externo — bloqueio activo, mas sem assinaturas externas.",
+      "proximoPasso": "Recolher os 3 pareceres físicos assinados."
+    },
+    {
+      "id": "C04-MOB-PHYS",
+      "estadoAnterior": "não executado",
+      "esperado": "Em dispositivo físico: voz, câmara, teclado, recusa de permissões e sessão revogada",
+      "observado": "0 dispositivos físicos ligados (adb/android/xcrun/idevice_id ausentes). Apenas emulação CDP 390x844 e testes locais mobile.",
+      "estadoActual": "não executado",
+      "prova": "EVIDENCIAS/ae_c06_browser_e2e_audit2.json (physicalDeviceTested=false)",
+      "risco": "Médio — comportamento real em hardware físico não validado.",
+      "proximoPasso": "Ligar telemóvel Android/iOS autorizado com build nativo e registar capturas e modelo."
+    },
+    {
+      "id": "C06-REC-01",
+      "estadoAnterior": "aprovado (AE-C05)",
+      "esperado": "Reconciliar 15 linhas AE-C05 e 3 500 = 1 665 + 1 835 sem duplicados nem órfãos",
+      "observado": "3 500 = 1665 + 1835; dup=0; órfãos=0; conectores=4",
+      "estadoActual": "aprovado",
+      "prova": "RECONCILIACAO_CONECTORES_E_1835_AE_C06.json / .xlsx",
+      "risco": "Baixo — contagens exactas e fórmulas SUM verificadas.",
+      "proximoPasso": "Reconciliar novamente após execução dos 1 835 cenários."
+    },
+    {
+      "id": "C06-SANDBOX-01",
+      "estadoAnterior": "aprovado (AE-C05)",
+      "esperado": "Escopo mínimo (403), credencial expirada (401), evento repetido (200) e reconciliação bidireccional",
+      "observado": "scope=403, exp=401, ok=201, dup=200(true), recon=201(div=2,env=LOCAL_CONTRACT)",
+      "estadoActual": "aprovado",
+      "prova": "EVIDENCIAS/ae_c06_suite_audit1.json & audit2.json (C06-SANDBOX-01)",
+      "risco": "Médio — sandbox local validada; falta sandbox oficial externa (C04-CON-05).",
+      "proximoPasso": "Repetir em sandbox oficial quando credenciais N4 existirem."
+    },
+    {
+      "id": "C06-FIN-01",
+      "estadoAnterior": "aprovado (AE-C05)",
+      "esperado": "Limites cêntimos (1000000 vs 1000001=409), auto-aprovação (403), 2.ª aprovação fundos e isolamento",
+      "observado": "lim=201, over=409, self=403, v1=PARTIALLY_APPROVED, preExec=403, v2=200(APPROVED), beta=404/execs=0",
+      "estadoActual": "aprovado",
+      "prova": "EVIDENCIAS/ae_c06_suite_audit1.json & audit2.json (C06-FIN-01)",
+      "risco": "Baixo — zero movimentos reais e zero efeitos cross-tenant.",
+      "proximoPasso": "Manter regressão em CI."
+    },
+    {
+      "id": "C06-REV-01",
+      "estadoAnterior": "novo (GAP-C06-01)",
+      "esperado": "Revogação real de sessão no servidor (401 TOKEN_REVOKED) + limpeza segura e callback no cliente móvel",
+      "observado": "before=200, logout=200, after=401(TOKEN_REVOKED); testes locais SESSION-REV-01 + MobileApiClient actualizados",
+      "estadoActual": "aprovado",
+      "prova": "mobile/src/api/mobileApiClient.ts + mobile/src/storage/secureSession.ts + ae_c06_suite_audit2.json",
+      "risco": "Baixo localmente; falta ensaio em dispositivo físico (C04-MOB-PHYS).",
+      "proximoPasso": "Validar fluxo completo de logout/revogação em telemóvel físico."
+    },
+    {
+      "id": "C06-DR-01",
+      "estadoAnterior": "novo (AE-C06 §3)",
+      "esperado": "Inventário Render/Supabase/Cloudflare, rollback limpo, backup encriptado, destruição primário e restauro PG16 + docs SHA-256 com RTO/RPO medidos",
+      "observado": "rollback=true, enc=true, docs=3/3, diff=0, rto=31516ms, rpo=0s, pid=19908->34580, lim=1000000",
+      "estadoActual": "aprovado",
+      "prova": "CONTINUIDADE_ALOJAMENTO_E_DR_AE_C06.md / .json + ae_c06_suite_audit2.json",
+      "risco": "Médio — validado em contentores Docker descartáveis; repetir em servidor remoto de homologação.",
+      "proximoPasso": "Agendar DR trimestral em staging remoto com WAL archiving activo."
+    },
+    {
+      "id": "C06-UI-01",
+      "estadoAnterior": "aprovado (AE-C05)",
+      "esperado": "Browser E2E isolado (4564/4566, porta 4000 intocada), 1366x768 e emulação 390x844 sem React #418/overflow",
+      "observado": "audit1=4/4, audit2=4/4; pid=16392->32840; react418=0",
+      "estadoActual": "aprovado",
+      "prova": "EVIDENCIAS/ae_c06_browser_e2e_audit2.json + screenshots/audit2/*.png",
+      "risco": "Baixo em emulação; não substitui hardware físico.",
+      "proximoPasso": "Ver C04-MOB-PHYS."
+    }
+  ]
+}

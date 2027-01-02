@@ -1,0 +1,89 @@
+{
+  "runTag": "audit1",
+  "commitSha": "423eeaa921bf29f2d8f594be4430e5566d2da7e2",
+  "executedAt": "2027-01-02T11:38:00.392Z",
+  "paidAiSpentKz": "0,00 Kz",
+  "environment": "ISOLATED_PG16_DOCKER_AE_APP_RUNTIME_FORCE_RLS",
+  "drMetrics": {
+    "backupMs": 5806,
+    "restoreMs": 80881,
+    "rtoMs": 80881,
+    "rpoSeconds": 0,
+    "docsVerified": 3,
+    "docsExpected": 3,
+    "expectedApprCnt": 2,
+    "restoredApprCnt": 2,
+    "rowsDiff": 0,
+    "rollbackClean": true,
+    "pid1": 3984,
+    "pid2": 36252,
+    "distinctPid": true,
+    "backupEncrypted": true
+  },
+  "totalChecks": 5,
+  "passedChecks": 5,
+  "failedChecks": 0,
+  "allPassed": true,
+  "results": [
+    {
+      "id": "C06-SANDBOX-01",
+      "name": "Escopo mínimo (403), credencial expirada (401), evento repetido (200) e reconciliação bidireccional",
+      "expected": "403/401/201/200(dup)/201(div=2, LOCAL_CONTRACT vs BLOQUEADO)",
+      "observed": "scope=403, exp=401, ok=201, dup=200(true), recon=201(div=2,env=LOCAL_CONTRACT)",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C06-FIN-01",
+      "name": "Limite cêntimos (1000000 vs 1000001=409), auto-aprovação (403), 2.ª aprovação obrigatória e isolamento",
+      "expected": "lim=201, over=409, self=403, v1=PARTIALLY_APPROVED, preExec=403, v2=APPROVED/EXECUTED, beta=404/0",
+      "observed": "lim=201, over=409, self=403, v1=PARTIALLY_APPROVED, preExec=403, v2=200(APPROVED), beta=404/execs=0",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C06-REV-01",
+      "name": "Sessão revogada real no servidor (POST /api/v1/auth/logout → 401 TOKEN_REVOKED)",
+      "expected": "before=200, logout=200, after=401 TOKEN_REVOKED",
+      "observed": "before=200, logout=200, after=401(TOKEN_REVOKED)",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C06-PIL-01",
+      "name": "Pareceres OCPCA/OAA/RH pendentes sem assinatura fabricada e piloto externo bloqueado (403)",
+      "expected": "3 pareceres PENDING_EXTERNAL_REVIEWER, tryExt=403",
+      "observed": "opinions=3, ok=true, realFunds=false, tryExt=403",
+      "passed": true,
+      "status": "aprovado",
+      "details": {}
+    },
+    {
+      "id": "C06-DR-01",
+      "name": "DR descartável: rollback limpo, backup encriptado, destruição primário, restauro PG16 + 3/3 docs SHA-256 + API novo PID",
+      "expected": "rollback=true, encrypted=true, docs=3/3, rowsDiff=0, pid1≠pid2, limit=1000000",
+      "observed": "rollback=true, enc=true, docs=3/3, diff=0, rto=80881ms, rpo=0s, pid=3984->36252, lim=1000000",
+      "passed": true,
+      "status": "aprovado",
+      "details": {
+        "backupMs": 5806,
+        "restoreMs": 80881,
+        "rtoMs": 80881,
+        "rpoSeconds": 0,
+        "docsVerified": 3,
+        "docsExpected": 3,
+        "expectedApprCnt": 2,
+        "restoredApprCnt": 2,
+        "rowsDiff": 0,
+        "rollbackClean": true,
+        "pid1": 3984,
+        "pid2": 36252,
+        "distinctPid": true,
+        "backupEncrypted": true
+      }
+    }
+  ]
+}
