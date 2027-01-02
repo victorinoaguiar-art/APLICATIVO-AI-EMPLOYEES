@@ -1,0 +1,318 @@
+{
+  "generatedAt": "2027-01-02T10:58:21.390Z",
+  "baseCommitSha": "423eeaa921bf29f2d8f594be4430e5566d2da7e2",
+  "devAgentQuotaNote": "A quota do agente de desenvolvimento NÃO autoriza despesas com IA externa paga.",
+  "paidAiSpentKz": "0,00 Kz",
+  "aeC05Baseline15": {
+    "total": 15,
+    "aprovado": 11,
+    "parcial": 1,
+    "falhou": 0,
+    "bloqueado": 2,
+    "naoExecutado": 1
+  },
+  "scenarios3500": {
+    "totalCatalog": 3500,
+    "executedApproved": 1665,
+    "pendingRealAi": 1835,
+    "duplicates": 0,
+    "orphans": 0,
+    "idsPreservedPct": 100,
+    "equationValid": true,
+    "aeC05ReferencePending": 1835
+  },
+  "pending1835ByConnector": [
+    {
+      "connectorKey": "kwanzacontrol_erp",
+      "pendingScenarios": 1679,
+      "estFlashAoa": 822.71,
+      "estProAoa": 11517.94,
+      "needsCredentialN4": true,
+      "needsHumanReviewCount": 108,
+      "paidAiSpentKz": "0,00 Kz",
+      "authorizationStatus": "BLOQUEADO_SEM_ORCAMENTO_OU_CREDENCIAL"
+    },
+    {
+      "connectorKey": "marvine_fiscal",
+      "pendingScenarios": 67,
+      "estFlashAoa": 32.83,
+      "estProAoa": 459.62,
+      "needsCredentialN4": true,
+      "needsHumanReviewCount": 30,
+      "paidAiSpentKz": "0,00 Kz",
+      "authorizationStatus": "BLOQUEADO_SEM_ORCAMENTO_OU_CREDENCIAL"
+    },
+    {
+      "connectorKey": "cegid_primavera_v10",
+      "pendingScenarios": 61,
+      "estFlashAoa": 29.89,
+      "estProAoa": 418.46,
+      "needsCredentialN4": true,
+      "needsHumanReviewCount": 0,
+      "paidAiSpentKz": "0,00 Kz",
+      "authorizationStatus": "BLOQUEADO_SEM_ORCAMENTO_OU_CREDENCIAL"
+    },
+    {
+      "connectorKey": "contaai",
+      "pendingScenarios": 28,
+      "estFlashAoa": 13.72,
+      "estProAoa": 192.08,
+      "needsCredentialN4": true,
+      "needsHumanReviewCount": 24,
+      "paidAiSpentKz": "0,00 Kz",
+      "authorizationStatus": "BLOQUEADO_SEM_ORCAMENTO_OU_CREDENCIAL"
+    }
+  ],
+  "pending1835ByAuthorization": [
+    {
+      "authorizationGate": "ORCAMENTO_IA_EXTERNA + CREDENCIAL_CONECTOR_N4",
+      "pendingScenarios": 1673
+    },
+    {
+      "authorizationGate": "ORCAMENTO_IA_EXTERNA + CREDENCIAL_CONECTOR_N4 + PARECER_OCPCA_OAA_RH",
+      "pendingScenarios": 162
+    }
+  ],
+  "residualRiskByConnector": [
+    {
+      "productKey": "contaai",
+      "name": "ContaAI (Integração Prioritária P0)",
+      "validationLevel": "N3",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 28,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "ALTO",
+      "residualRiskReason": "Contrato validado apenas localmente (N3); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "marvine_fiscal",
+      "name": "Marvine Suite Fiscal",
+      "validationLevel": "N2",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 67,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "ALTO",
+      "residualRiskReason": "Contrato validado apenas localmente (N2); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "kwanzacontrol_erp",
+      "name": "KwanzaControl ERP",
+      "validationLevel": "N2",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 1679,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "ALTO",
+      "residualRiskReason": "Contrato validado apenas localmente (N2); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "finanprime",
+      "name": "Finanprime",
+      "validationLevel": "N2",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (N2); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "fincore_360",
+      "name": "FinCore 360",
+      "validationLevel": "N2",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (N2); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "bella360",
+      "name": "Bella360",
+      "validationLevel": "N2",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (N2); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "mercadopro_360",
+      "name": "MercadoPro 360",
+      "validationLevel": "N2",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (N2); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "socialflow",
+      "name": "Socialflow",
+      "validationLevel": "N1",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (N1); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "cegid_primavera_v6",
+      "name": "Cegid Primavera V6",
+      "validationLevel": "N2",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (N2); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "cegid_primavera_v7",
+      "name": "Cegid Primavera V7",
+      "validationLevel": "N2",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (N2); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "cegid_primavera_v8",
+      "name": "Cegid Primavera V8",
+      "validationLevel": "N2",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (N2); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "cegid_primavera_v9",
+      "name": "Cegid Primavera V9",
+      "validationLevel": "N2",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (N2); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "cegid_primavera_v10",
+      "name": "Cegid Primavera V10",
+      "validationLevel": "N3",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 61,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "ALTO",
+      "residualRiskReason": "Contrato validado apenas localmente (N3); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "cegid_primavera_cloud",
+      "name": "Cegid Primavera Cloud",
+      "validationLevel": "N1",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (N1); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "m365_graph",
+      "name": "Microsoft 365 (Suite)",
+      "validationLevel": "N2",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (N2); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "google_workspace",
+      "name": "Google Workspace (Suite)",
+      "validationLevel": "N2",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (N2); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "whatsapp_business",
+      "name": "WhatsApp Business Platform",
+      "validationLevel": "N2",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (N2); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "smtp_generic",
+      "name": "SMTP (Correio de Saída)",
+      "validationLevel": "N2",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (N2); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "imap_generic",
+      "name": "IMAP (Correio de Entrada)",
+      "validationLevel": "N2",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (N2); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "angola_banking_payments",
+      "name": "Bancos & Meios de Pagamento (Angola)",
+      "validationLevel": "ADAPTADOR_IMPLEMENTADO",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "ALTO",
+      "residualRiskReason": "Contrato validado apenas localmente (ADAPTADOR_IMPLEMENTADO); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "emis",
+      "name": "EMIS (Rede Multicaixa)",
+      "validationLevel": "N1",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "ALTO",
+      "residualRiskReason": "Contrato validado apenas localmente (N1); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "multicaixa_express",
+      "name": "Multicaixa Express",
+      "validationLevel": "N1",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "ALTO",
+      "residualRiskReason": "Contrato validado apenas localmente (N1); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "pharmaprime",
+      "name": "PharmaPrime",
+      "validationLevel": "INTERFACE_PREPARADA",
+      "contractVersion": "1.0.0",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "BLOQUEADO_SEM_CREDENCIAS_N4_N5",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Contrato validado apenas localmente (INTERFACE_PREPARADA); sem credencial/sandbox oficial N4/N5 nem execução com IA real paga."
+    },
+    {
+      "productKey": "INTERNAL_NO_EXTERNAL_CONNECTOR",
+      "name": "Motores Internos / Sem Conector Externo",
+      "validationLevel": "N3",
+      "contractVersion": "internal",
+      "pendingScenariosLinked": 0,
+      "officialExternalStatus": "NAO_APLICAVEL_INTERNO",
+      "residualRiskLevel": "MEDIO",
+      "residualRiskReason": "Aguarda apenas orçamento autorizado para execução dos cenários com IA real paga."
+    }
+  ]
+}

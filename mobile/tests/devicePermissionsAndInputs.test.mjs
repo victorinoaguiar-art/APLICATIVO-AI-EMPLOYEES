@@ -10,6 +10,12 @@ import {
   createSafeSubmissionGuard,
   getPhysicalDeviceVerificationReport
 } from '../src/device/deviceCapabilitiesGuard.ts';
+import {
+  saveSecureSession,
+  loadSecureSession,
+  isSessionExpired,
+  revokeLocalSession
+} from '../src/storage/secureSession.ts';
 
 const BASE_ONLINE_CTX = {
   hardwarePresent: true,
@@ -263,4 +269,34 @@ test('PHYS-01 (honestidade de hardware): sem adb/dispositivo ligado, C04-MOB-PHY
   assert.equal(report.localContractValidationStatus, 'VALIDADO_LOCALMENTE');
   assert.equal(report.connectedDevicesCount, 0);
   assert.match(report.notePt, /não executado em hardware físico/i);
+});
+
+test('SESSION-REV-01 (GAP-C06-01 regressão): sessão expirada detectada e sessão revogada limpa storage seguro', async () => {
+  const store = new Map();
+  const adapter = {
+    async getItemAsync(k) { return store.has(k) ? store.get(k) : null; },
+    async setItemAsync(k, v) { store.set(k, v); },
+    async deleteItemAsync(k) { store.delete(k); }
+  };
+
+  const activeSession = {
+    token: 'tok_active_synthetic',
+    tenantId: 'tenant_synth',
+    userId: 'mob@synthetic.ao',
+    expiresAtIso: new Date(Date.now() + 3600_000).toISOString()
+  };
+  await saveSecureSession(adapter, activeSession);
+  assert.equal(isSessionExpired(activeSession), false);
+  assert.equal((await loadSecureSession(adapter))?.token, 'tok_active_synthetic');
+
+  const expiredSession = {
+    ...activeSession,
+    expiresAtIso: new Date(Date.now() - 10_000).toISOString()
+  };
+  assert.equal(isSessionExpired(expiredSession), true);
+
+  const receipt = await revokeLocalSession(adapter, 'TOKEN_REVOKED');
+  assert.equal(receipt.revoked, true);
+  assert.equal(receipt.reason, 'TOKEN_REVOKED');
+  assert.equal(await loadSecureSession(adapter), null);
 });
